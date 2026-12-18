@@ -1,14 +1,17 @@
 import { ReactNode } from "react";
 import { cn } from "../lib/utils";
-import { useSettings } from "../contexts/SettingsContext";
+import bgPattern from "../assets/patterns/swirls.png";
 
 /**
- * Page header — the canonical pattern from ListPurchaseOrderList:
- * icon chip + title + subtitle on the left, count + action buttons on the
- * right. Used on desktop inline; mobile pages use `MobilePageHeader`.
- * A soft backdrop (radial glow + SVG pattern tile + emoji scatter) is drawn
- * behind the content, tinted with the selected app theme's --primary hue so
- * it always matches the active theme like other components.
+ * Page header — icon chip + title + subtitle on the left, count + action
+ * buttons on the right. Used on desktop inline; mobile pages use
+ * `MobilePageHeader`.
+ *
+ * Look: a clean white card with a flat swirl pattern as its background, a slim
+ * solid accent bar on the left edge and a ringed icon chip. No gradients.
+ *
+ * The pattern image is expected at `PATTERN_URL` (served from /public). Swap
+ * the path, or replace it with an imported asset, if you keep it elsewhere.
  */
 export interface PageHeaderProps {
   icon: ReactNode;
@@ -23,17 +26,15 @@ export interface PageHeaderProps {
   stackOnMobile?: boolean;
 }
 
-/* ── Theme accent hue (mirrors the --primary values in index.scss) ──── */
+/** Swirl pattern image, e.g. public/patterns/swirl.png */
+const PATTERN_URL = bgPattern;
+/** Size the pattern repeats at, in px. Raise for bigger swirls. */
+const PATTERN_SIZE = 340;
 
-const THEME_HUES: Record<string, number> = {
-  default: 222, // --primary: 222.2 47.4% 11.2%
-  blue: 221, // --primary: 221.2 83.2% 53.3%
-  green: 142, // --primary: 142.1 76.2% 36.3%
-  purple: 262, // --primary: 262.1 83.3% 57.8%
-  orange: 25, // --primary: 24.6 95% 53.1%
-  dark: 240, // --primary: 240 5.9% 10%
-};
-
+/**
+ * Kept so existing imports keep compiling. The header no longer draws these
+ * tiles or emoji; the swirl image replaces them.
+ */
 export type PatternKind =
   | "dots"
   | "stripes"
@@ -42,78 +43,47 @@ export type PatternKind =
   | "waves"
   | "diagonal"
   | "zigzag";
-
-const TILE = 26; // px — seamless SVG tile size
-
-/** Seamless SVG pattern tile in the given hue as a data URI (no extra files). */
-export function patternUrl(kind: PatternKind, hue: number): string {
-  const stroke = `hsl(${hue} 70% 55%)`;
-  const fill = `hsl(${hue} 70% 55%)`;
-  const bodies: Record<PatternKind, string> = {
-    dots: `<circle cx="5" cy="5" r="2.2" fill="${fill}" fill-opacity=".35"/><circle cx="18" cy="18" r="2.2" fill="${fill}" fill-opacity=".35"/>`,
-    stripes: `<path d="M6.5 0v26M19.5 0v26" stroke="${stroke}" stroke-opacity=".35" stroke-width="2.5"/>`,
-    plus: `<path d="M13 8v10M8 13h10" stroke="${stroke}" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>`,
-    grid: `<path d="M0 13h26M13 0v26" stroke="${stroke}" stroke-opacity=".3" stroke-width="1.5"/>`,
-    waves: `<path d="M0 13 Q6.5 4 13 13 T26 13" fill="none" stroke="${stroke}" stroke-opacity=".35" stroke-width="2"/>`,
-    diagonal: `<path d="M-6.5 32.5 L32.5 -6.5 M-6.5 6.5 L6.5 -6.5 M19.5 32.5 L32.5 19.5" stroke="${stroke}" stroke-opacity=".35" stroke-width="3"/>`,
-    zigzag: `<path d="M0 19 L6.5 7 L13 19 L19.5 7 L26 19" fill="none" stroke="${stroke}" stroke-opacity=".35" stroke-width="2"/>`,
-  };
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${TILE}" height="${TILE}" viewBox="0 0 ${TILE} ${TILE}">${bodies[kind]}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
 export type Scatter = readonly [string, string, string];
 
-interface HeaderBackdropProps {
-  hue: number;
-  pattern?: PatternKind;
-  scatter?: Scatter;
-}
+const patternStyle = {
+  backgroundImage: `url("${PATTERN_URL}")`,
+  backgroundSize: `${PATTERN_SIZE}px ${PATTERN_SIZE}px`,
+  backgroundRepeat: "repeat",
+  backgroundPosition: "center",
+} as const;
 
 /**
- * Backdrop layers (bottom→top): radial glow strongest at the top right,
- * then the pattern tile + emoji scatter faded toward the left behind the
- * title via a CSS mask. Purely decorative.
+ * Soft blur + white fade laid over the swirl pattern so the icon chip and
+ * title stay readable. Anchored left, masked so the blur fades out toward the
+ * middle instead of ending on a hard edge. `pointer-events-none` keeps the
+ * action buttons clickable; the parent's `overflow-hidden` clips the corners.
  */
-function HeaderBackdrop({
-  hue,
-  pattern = "dots",
-  scatter,
-}: HeaderBackdropProps) {
-  const rotations = [-12, 8, -5];
+function PatternVeil({ className }: { className?: string }) {
+  const fade = "linear-gradient(to right, black 55%, transparent 100%)";
   return (
-    <>
-      <div
-        aria-hidden
-        className='pointer-events-none absolute inset-0'
-        style={{
-          background: `radial-gradient(520px circle at 88% -30%, hsl(${hue} 90% 92%) 0%, transparent 62%)`,
-        }}
-      />
-      <div
-        aria-hidden
-        className='pointer-events-none absolute inset-0'
-        style={{
-          backgroundImage: patternUrl(pattern, hue),
-          backgroundSize: `${TILE}px ${TILE}px`,
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, black 55%)",
-          maskImage: "linear-gradient(to right, transparent 0%, black 55%)",
-        }}>
-        {scatter && (
-          <div className='absolute right-6 top-1/2 hidden -translate-y-1/2 sm:flex items-center gap-4 opacity-60'>
-            {scatter.map((emoji, i) => (
-              <span
-                key={i}
-                className='text-2xl select-none'
-                style={{ transform: `rotate(${rotations[i]}deg)` }}>
-                {emoji}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </>
+    <span
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-y-0 left-0 z-0",
+        "backdrop-blur-[3px]",
+        "bg-gradient-to-r from-white via-white/85 to-transparent",
+        className,
+      )}
+      style={{
+        WebkitMaskImage: fade,
+        maskImage: fade,
+      }}
+    />
+  );
+}
+
+/** Slim solid accent bar on the left edge. */
+function AccentBar() {
+  return (
+    <span
+      aria-hidden
+      className='pointer-events-none absolute left-0 top-1/2 z-[1] h-8 w-[3px] -translate-y-1/2 rounded-r-full bg-primary'
+    />
   );
 }
 
@@ -126,34 +96,34 @@ export function PageHeader({
   className,
   stackOnMobile,
 }: PageHeaderProps) {
-  const { theme } = useSettings();
-  const hue = THEME_HUES[theme] ?? THEME_HUES.default;
   return (
     <div
+      style={patternStyle}
       className={cn(
         "relative overflow-hidden rounded-2xl bg-white text-black w-full",
         "dark:bg-white dark:text-black",
         "border border-slate-200/70 shadow-sm",
-        "px-5 py-4 sm:px-6 sm:py-5",
+        "px-5 py-4 sm:px-7 sm:py-5",
         className,
       )}>
-      <HeaderBackdrop hue={hue} />
+      <AccentBar />
+      <PatternVeil className='w-[60%]' />
       <div
         className={cn(
           "relative z-10 flex items-center justify-between gap-4",
           stackOnMobile &&
             "flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between",
         )}>
-        <div className='flex items-center gap-3 min-w-0'>
-          <div className='flex items-center justify-center h-10 w-10 shrink-0 rounded-lg bg-primary text-primary-foreground shadow-sm'>
+        <div className='flex items-center gap-3.5 min-w-0'>
+          <div className='flex items-center justify-center h-11 w-11 shrink-0 rounded-xl bg-primary text-primary-foreground shadow-sm ring-4 ring-primary/10'>
             {icon}
           </div>
           <div className='min-w-0'>
-            <h1 className='text-[18px] font-semibold text-foreground tracking-tight leading-tight truncate'>
+            <h1 className='text-[19px] font-semibold text-foreground tracking-tight leading-tight truncate'>
               {title}
             </h1>
             {subtitle && (
-              <p className='text-[13px] text-muted-foreground mt-0.5 truncate'>
+              <p className='text-[13px] text-muted-foreground mt-1 truncate'>
                 {subtitle}
               </p>
             )}
@@ -175,7 +145,7 @@ export function PageHeader({
 }
 
 interface MobilePageHeaderProps extends PageHeaderProps {
-  /** Pattern + emojis for the backdrop, same options as PageHeader. */
+  /** Accepted for backwards compatibility; the swirl image is used instead. */
   pattern?: PatternKind;
   scatter?: Scatter;
 }
@@ -187,25 +157,23 @@ export function MobilePageHeader({
   subtitle,
   count,
   actions,
-  pattern,
-  scatter,
   className,
 }: MobilePageHeaderProps) {
-  const { theme } = useSettings();
-  const hue = THEME_HUES[theme] ?? THEME_HUES.default;
   return (
     <div
+      style={{ ...patternStyle, backgroundSize: `${PATTERN_SIZE * 0.75}px` }}
       className={cn(
         "mobile:flex hidden relative overflow-hidden rounded-2xl bg-white text-black",
         "dark:bg-white dark:text-black",
         "border border-slate-200/70 shadow-sm",
-        "px-3.5 py-3",
+        "px-4 py-3",
         className,
       )}>
-      <HeaderBackdrop hue={hue} pattern={pattern} scatter={scatter} />
+      <AccentBar />
+      <PatternVeil className='w-[70%]' />
       <div className='relative z-10 flex items-center justify-between gap-3 w-full'>
         <div className='flex items-center gap-3 min-w-0'>
-          <div className='h-10 w-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center'>
+          <div className='h-10 w-10 shrink-0 rounded-xl bg-white ring-1 ring-primary/15 flex items-center justify-center'>
             {icon}
           </div>
           <div className='min-w-0'>
@@ -220,7 +188,7 @@ export function MobilePageHeader({
           </div>
         </div>
         {count != null && (
-          <div className='shrink-0 rounded-lg px-3 py-1.5 bg-card border text-[13px] font-semibold tabular-nums'>
+          <div className='shrink-0 rounded-full px-3 py-1 bg-card border text-[13px] font-semibold tabular-nums'>
             {count}
           </div>
         )}

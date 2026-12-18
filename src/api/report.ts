@@ -168,13 +168,15 @@ export const getCustomerInsights = async (
 // Get product performance report
 export const getProductPerformance = async (
   startDate: string,
-  endDate: string
+  endDate: string,
+  page: number = 1,
+  limit: number = 10
 ): Promise<ApiResponse<ProductPerformance>> => {
   try {
     const response = await axios.get<any>(
       `${baseURL}/report/product-performance`,
       {
-        params: { startDate, endDate },
+        params: { startDate, endDate, page, limit },
       }
     );
 

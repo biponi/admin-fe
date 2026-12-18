@@ -86,6 +86,55 @@ export const getBkashTransactionLogs = async (
   }
 };
 
+/**
+ * Current status of a logical payment, derived backend-side from its event set
+ * (see STATUS_PRECEDENCE in bkashTransactionLogService.js).
+ */
+export type BkashPaymentStatus =
+  | "initiated"
+  | "processing"
+  | "successful"
+  | "converted"
+  | "failed"
+  | "timed_out"
+  | "not_found"
+  | "refunding"
+  | "refunded"
+  | "refund_failed";
+
+/** One row per bKash paymentID, aggregated from its event log */
+export interface BkashGroupedTransaction {
+  paymentId: string;
+  trxID: string | null;
+  orderId: string | null;
+  orderNumber: number | null;
+  amount: number | null;
+  mobileNumber: string | null;
+  currentStatus: BkashPaymentStatus;
+  eventCount: number;
+  eventTypes: BkashEventType[];
+  firstEventAt: string;
+  lastEventAt: string;
+  lastErrorMessage: string | null;
+}
+
+export const getBkashGroupedTransactions = async (
+  params?: BkashLogFilters
+): Promise<
+  ApiResponse<{
+    transactions: BkashGroupedTransaction[];
+    pagination: { page: number; limit: number; total: number; totalPages: number };
+  }>
+> => {
+  try {
+    const response = await axiosInstance.get(`${baseURL}/grouped`, { params });
+    return { success: true, data: response.data.data };
+  } catch (error: any) {
+    console.error("Error fetching grouped bkash transactions:", error.message);
+    return handleApiError(error);
+  }
+};
+
 export const getBkashTransactionTimeline = async (
   paymentId: string
 ): Promise<ApiResponse<{ paymentId: string; events: BkashTransactionLog[] }>> => {

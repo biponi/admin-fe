@@ -54,6 +54,8 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
   const [productPerformance, setProductPerformance] = useState<any>(null);
   const [orderFulfillment, setOrderFulfillment] = useState<any>(null);
   const [paymentMethods, setPaymentMethods] = useState<any>(null);
+  const [productPage, setProductPage] = useState(1);
+  const [isChangingPage, setIsChangingPage] = useState(false);
 
   const [isLoadingReports, setIsLoadingReports] = useState(false);
   const [showOTPDialog, setShowOTPDialog] = useState(false);
@@ -65,22 +67,24 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
   // Fetch reports when date range changes
   useEffect(() => {
     if (dateRange.from && dateRange.to) {
+      setProductPage(1);
       fetchAllReports();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);
 
+  const formatLocalDateTime = (date: Date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    const hours = String(date.getHours()).padStart(2, "0");
+    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const seconds = String(date.getSeconds()).padStart(2, "0");
+    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
+  };
+
   const fetchAllReports = async () => {
     setIsLoadingReports(true);
-    const formatLocalDateTime = (date: Date) => {
-      const year = date.getFullYear();
-      const month = String(date.getMonth() + 1).padStart(2, "0");
-      const day = String(date.getDate()).padStart(2, "0");
-      const hours = String(date.getHours()).padStart(2, "0");
-      const minutes = String(date.getMinutes()).padStart(2, "0");
-      const seconds = String(date.getSeconds()).padStart(2, "0");
-      return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
-    };
     const startDate = formatLocalDateTime(dateRange?.from);
     const endDate = formatLocalDateTime(dateRange?.to);
 
@@ -90,7 +94,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
           getSalesOverview(startDate, endDate),
           getSalesTrend(startDate, endDate, "day"),
           getCustomerInsights(startDate, endDate),
-          getProductPerformance(startDate, endDate),
+          getProductPerformance(startDate, endDate, productPage),
           getOrderFulfillment(startDate, endDate),
           getPaymentMethodBreakdown(startDate, endDate),
         ]);
@@ -106,6 +110,22 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
       toast.error("Failed to fetch reports");
     } finally {
       setIsLoadingReports(false);
+    }
+  };
+
+  const handleProductPageChange = async (page: number) => {
+    setProductPage(page);
+    setIsChangingPage(true);
+    const startDate = formatLocalDateTime(dateRange?.from);
+    const endDate = formatLocalDateTime(dateRange?.to);
+    try {
+      const product = await getProductPerformance(startDate, endDate, page);
+      if (product.success) setProductPerformance(product.data);
+    } catch (error) {
+      console.error("Error fetching product performance:", error);
+      toast.error("Failed to fetch product performance");
+    } finally {
+      setIsChangingPage(false);
     }
   };
 
@@ -345,6 +365,9 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
               {productPerformance && (
                 <ProductPerformanceCard
                   data={productPerformance}
+                  page={productPage}
+                  onPageChange={handleProductPageChange}
+                  isLoadingPage={isChangingPage}
                   onDownload={() => handleDownloadRequest("csv")}
                 />
               )}

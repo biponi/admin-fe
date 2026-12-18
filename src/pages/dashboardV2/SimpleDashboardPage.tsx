@@ -167,14 +167,17 @@ const DashboardPage: React.FC = () => {
     // week) so stat cards compare period-correct values.
     const durationDays = Math.max(
       1,
-      Math.round((end.getTime() - start.getTime()) / 86400000)
+      Math.round((end.getTime() - start.getTime()) / 86400000),
     );
     const prevEnd = endOfDay(subDays(startOfDay(start), 1));
     const prevStart = startOfDay(subDays(prevEnd, durationDays));
 
     const fetchRange = (startDate: Date, endDate: Date) =>
       axiosInstance.get(config.dashboard.getDashboardAnalysis(), {
-        params: { startDate: formatISO(startDate), endDate: formatISO(endDate) },
+        params: {
+          startDate: formatISO(startDate),
+          endDate: formatISO(endDate),
+        },
       });
 
     try {
@@ -191,7 +194,10 @@ const DashboardPage: React.FC = () => {
       if (previousResult.status === "fulfilled") {
         setPreviousData(previousResult.value.data);
       } else {
-        console.error("Error fetching previous period data:", previousResult.reason);
+        console.error(
+          "Error fetching previous period data:",
+          previousResult.reason,
+        );
         setPreviousData(null);
       }
     } finally {
@@ -426,11 +432,11 @@ const DashboardPage: React.FC = () => {
 
   return (
     <div className='min-h-screen bg-[#E8E8E6] pb-6'>
-      <div className='bg-white rounded-[32px] md:rounded-[48px] p-3 sm:p-5 lg:p-6 mx-2 sm:mx-4 md:mx-6 my-3 sm:my-4 space-y-3 sm:space-y-4'>
+      <div className='bg-white p-3 sm:p-2 lg:p-6 mx-0 space-y-3 sm:space-y-4'>
         {/* Header */}
         <PageHeader
           icon={
-            <div className='h-10 w-10 rounded-md bg-white flex items-center justify-center text-[#E1573F]'>
+            <div className='h-10 w-10 rounded-md bg-transparent flex items-center justify-center '>
               <BarChart3 className='h-5 w-5' strokeWidth={1.5} />
             </div>
           }

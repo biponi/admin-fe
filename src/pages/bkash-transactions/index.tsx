@@ -21,10 +21,10 @@ import { cn } from "../../lib/utils";
 import { claude } from "../../lib/claude";
 import { PageHeader } from "../../components/PageHeader";
 import {
-  getBkashTransactionLogs,
+  getBkashGroupedTransactions,
   getBkashTransactionStats,
   type BkashEventType,
-  type BkashTransactionLog,
+  type BkashGroupedTransaction,
   type BkashTransactionStats,
 } from "../../api/bkashTransaction";
 import TransactionTable, { TablePagination } from "./TransactionTable";
@@ -32,19 +32,23 @@ import TimelineSheet from "./TimelineSheet";
 
 const PAGE_SIZE = 20;
 
+/**
+ * Event filter means "payments containing at least one event of this type"
+ * (the backend matches events before grouping).
+ */
 const EVENT_FILTERS: { value: BkashEventType | "all"; label: string }[] = [
-  { value: "all", label: "All events" },
-  { value: "payment_initiated", label: "Initiated" },
-  { value: "execute_success", label: "Executed (success)" },
-  { value: "execute_failed", label: "Executed (failed)" },
-  { value: "order_converted", label: "Order converted" },
-  { value: "payment_timeout", label: "Payment timeout" },
+  { value: "all", label: "All payments" },
+  { value: "payment_initiated", label: "Has initiated event" },
+  { value: "execute_success", label: "Has executed success event" },
+  { value: "execute_failed", label: "Has executed failed event" },
+  { value: "order_converted", label: "Converted to order" },
+  { value: "payment_timeout", label: "Timed out" },
   { value: "payment_not_found", label: "Payment not found" },
-  { value: "refund_initiated", label: "Refund started" },
-  { value: "refund_success", label: "Refund success" },
+  { value: "refund_initiated", label: "Has refund started" },
+  { value: "refund_success", label: "Refunded" },
   { value: "refund_failed", label: "Refund failed" },
-  { value: "query", label: "Query" },
-  { value: "search", label: "Search" },
+  { value: "query", label: "Has query event" },
+  { value: "search", label: "Has search event" },
 ];
 
 /** Claude-themed stat tile (ink value, accent icon tile) */
@@ -85,10 +89,10 @@ const StatTile = ({
   </div>
 );
 
-/** bKash transaction log viewer — stats, filterable list, per-payment timeline */
+/** bKash payment viewer — stats, filterable payment list (one row per paymentID), per-payment timeline */
 const BkashTransactionsPage = () => {
   const [stats, setStats] = useState<BkashTransactionStats | null>(null);
-  const [logs, setLogs] = useState<BkashTransactionLog[]>([]);
+  const [transactions, setTransactions] = useState<BkashGroupedTransaction[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
@@ -114,9 +118,9 @@ const BkashTransactionsPage = () => {
     if (result.success && result.data) setStats(result.data);
   }, [startDate, endDate]);
 
-  const fetchLogs = useCallback(async () => {
+  const fetchTransactions = useCallback(async () => {
     setLoading(true);
-    const result = await getBkashTransactionLogs({
+    const result = await getBkashGroupedTransactions({
       page: page + 1, // backend is 1-based
       limit: PAGE_SIZE,
       eventType: eventType === "all" ? undefined : eventType,
@@ -126,11 +130,11 @@ const BkashTransactionsPage = () => {
       endDate: endDate || undefined,
     });
     if (result.success && result.data) {
-      setLogs(result.data.logs);
+      setTransactions(result.data.transactions);
       setTotalPages(result.data.pagination.totalPages || 1);
       setTotal(result.data.pagination.total);
     } else {
-      toast.error(result.error || "Failed to load transaction logs");
+      toast.error(result.error || "Failed to load transactions");
     }
     setLoading(false);
   }, [page, eventType, debouncedPaymentId, debouncedTrxId, startDate, endDate]);
@@ -140,8 +144,8 @@ const BkashTransactionsPage = () => {
   }, [fetchStats]);
 
   useEffect(() => {
-    fetchLogs();
-  }, [fetchLogs]);
+    fetchTransactions();
+  }, [fetchTransactions]);
 
   // Debounce the search inputs; any filter change resets pagination
   useEffect(() => {
@@ -158,7 +162,7 @@ const BkashTransactionsPage = () => {
 
   const refreshAll = () => {
     fetchStats();
-    fetchLogs();
+    fetchTransactions();
   };
 
   const selectTriggerClass = cn(
@@ -172,7 +176,7 @@ const BkashTransactionsPage = () => {
         icon={<CreditCard className='w-5 h-5 text-white' />}
         title='bKash Transactions'
         subtitle='Gateway request, success, failure & refund history'
-        count={<span className='text-[13px] text-[#8A877D]'>{total} events</span>}
+        count={<span className='text-[13px] text-[#8A877D]'>{total} payments</span>}
         actions={
           <Button
             size='sm'
@@ -233,7 +237,7 @@ const BkashTransactionsPage = () => {
           value={eventType}
           onValueChange={(value) => setEventType(value as BkashEventType | "all")}>
           <SelectTrigger className={selectTriggerClass}>
-            <SelectValue placeholder='Event type' />
+            <SelectValue placeholder='Filter payments by event…' />
           </SelectTrigger>
           <SelectContent>
             {EVENT_FILTERS.map((filter) => (
@@ -263,9 +267,9 @@ const BkashTransactionsPage = () => {
       {/* Table */}
       <div className={cn(claude.card, "overflow-hidden")}>
         <TransactionTable
-          logs={logs}
+          transactions={transactions}
           loading={loading}
-          onView={(log) => setDetailPaymentId(log.paymentId)}
+          onView={(paymentId) => setDetailPaymentId(paymentId)}
         />
         <TablePagination page={page} totalPages={totalPages} onChange={setPage} />
       </div>

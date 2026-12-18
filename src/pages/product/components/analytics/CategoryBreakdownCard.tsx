@@ -59,7 +59,12 @@ export const CategoryBreakdownCard = ({
           backgroundColor: labels.map((l) =>
             l === "Other" ? "#8A877D" : "#C96442",
           ),
-          borderRadius: { topLeft: 0, bottomLeft: 0, topRight: 4, bottomRight: 4 },
+          borderRadius: {
+            topLeft: 0,
+            bottomLeft: 0,
+            topRight: 4,
+            bottomRight: 4,
+          },
           borderSkipped: false,
           maxBarThickness: 22,
         },
@@ -143,11 +148,19 @@ export const CategoryBreakdownCard = ({
             <div className='space-y-7 overflow-y-auto max-h-[calc(100vh-160px)] pr-2 pb-6'>
               {buildSheetStats(summary).map(({ label, key, total }) => (
                 <div key={key}>
-                  <h4 className={cn(claude.microLabel, "mb-3")}>{label}</h4>
-                  <div className='space-y-3'>
+                  <h4
+                    className={cn(
+                      claude.microLabel,
+                      "mb-3 border-b text-orange-700 border-[#E8E4DC] font-semibold py-2",
+                    )}>
+                    {label}
+                  </h4>
+                  <div className='space-y-3  rounded-md px-3 '>
                     {categories.map((cat: CategoryStockSummary) => {
                       const catVal = ((cat as any)[key] as number) ?? 0;
-                      const pct = total ? Math.min((catVal / total) * 100, 100) : 0;
+                      const pct = total
+                        ? Math.min((catVal / total) * 100, 100)
+                        : 0;
                       return (
                         <div key={cat.categoryId} className='space-y-1.5'>
                           <div className='flex items-center justify-between gap-3'>
