@@ -28,7 +28,10 @@ export function MobileBottomTabs({ onMore, hidden }: MobileBottomTabsProps) {
   // order list, create order) must not get the global tab bar underneath.
   const pathname = location.pathname;
   const pageHasOwnBottomBar =
-    pathname === "/products" || pathname === "/order" || pathname.startsWith("/order/create");
+    pathname === "/products" ||
+    pathname === "/order" ||
+    pathname.startsWith("/order/create") ||
+    pathname === "/commission";
   if (hidden || pageHasOwnBottomBar) return null;
 
   const tabs = TAB_IDS.map((id) =>

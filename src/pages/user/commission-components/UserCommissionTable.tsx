@@ -191,7 +191,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                       <div className='flex-1 min-w-0'>
                         <div className='flex items-center gap-2'>
                           <Avatar className='h-8 w-8'>
-                            <AvatarFallback className='text-xs bg-blue-100 text-blue-700'>
+                            <AvatarFallback className='text-xs bg-zinc-100 text-zinc-700'>
                               {commission.userName.charAt(0).toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -208,14 +208,14 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                     <Separator />
 
                     {/* Commission Amount */}
-                    <div className='bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-3 border border-blue-200'>
-                      <p className='text-xs text-blue-700 mb-1'>
+                    <div className='bg-zinc-50 rounded-lg p-3 border border-zinc-200'>
+                      <p className='text-xs text-zinc-600 mb-1'>
                         Commission Amount
                       </p>
-                      <p className='text-2xl font-bold text-blue-900'>
+                      <p className='text-2xl font-bold text-zinc-900'>
                         {formatCurrency(commission.commissionAmount)}
                       </p>
-                      <p className='text-xs text-blue-700 mt-1'>
+                      <p className='text-xs text-zinc-600 mt-1'>
                         {commission.commissionType === "percentage"
                           ? `${commission.commissionRate}% rate`
                           : `${formatCurrency(commission.commissionRate)} rate`}
@@ -225,7 +225,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                     {/* Product Info */}
                     <div className='space-y-1'>
                       <div className='flex items-center gap-2 text-sm font-medium'>
-                        <Package className='h-4 w-4 text-purple-600' />
+                        <Package className='h-4 w-4 text-zinc-500' />
                         <span className='line-clamp-1'>
                           {commission.productName}
                         </span>
@@ -245,7 +245,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
 
                     {/* Paid Off Date - Only for paid commissions */}
                     {commission.status === "paid" && commission.paidOffDate && (
-                      <div className='flex items-center gap-2 text-xs text-green-600'>
+                      <div className='flex items-center gap-2 text-xs text-emerald-600'>
                         <CheckCircle2 className='h-3 w-3' />
                         Paid: {formatDate(commission.paidOffDate)}
                       </div>
@@ -285,7 +285,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                       <TableCell>
                         {commission.status === "paid" &&
                         commission.paidOffDate ? (
-                          <div className='flex items-center gap-1 text-sm text-green-600'>
+                          <div className='flex items-center gap-1 text-sm text-emerald-600'>
                             <CheckCircle2 className='h-3 w-3' />
                             {formatDate(commission.paidOffDate)}
                           </div>

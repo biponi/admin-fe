@@ -329,6 +329,10 @@ const config = {
     getUserWiseSummaryStats: () => `${baseURL}/commission/users/summary-stats`,
     // Commission export endpoints
     getExportReport: () => `${baseURL}/commission/export`,
+    // Table endpoints (filter facets + filter-based bulk update)
+    getFacets: () => `${baseURL}/commission/facets`,
+    bulkStatusUpdateByFilter: () =>
+      `${baseURL}/commission/bulk-status-by-filter`,
   },
   blog: {
     getAllPosts: () => `${baseURL}/blog/all`,

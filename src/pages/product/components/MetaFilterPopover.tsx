@@ -3,12 +3,19 @@
 // (backend: POST /product/search with metaFilters / metaSearch).
 import { Fragment } from "react";
 import { Table2, X } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "../../../components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../../components/ui/popover";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { Label } from "../../../components/ui/label";
 import { Badge } from "../../../components/ui/badge";
-import { EMPTY_META_FILTER, type ProductMetaFilter } from "../hooks/useProductList";
+import {
+  EMPTY_META_FILTER,
+  type ProductMetaFilter,
+} from "../hooks/useProductList";
 import { cn } from "../../../lib/utils";
 
 interface MetaFilterPopoverProps {
@@ -43,7 +50,7 @@ export default function MetaFilterPopover({
           variant='outline'
           size='sm'
           className={cn(
-            "h-8 text-xs gap-1.5 rounded-lg border-zinc-200 relative",
+            "h-8 gap-1.5 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 relative",
             hasActiveMetaFilter &&
               (inactiveView
                 ? "border-orange-300 text-orange-600 bg-orange-50"
@@ -101,7 +108,9 @@ export default function MetaFilterPopover({
           <Input
             type='text'
             value={metaFilter.key}
-            onChange={(e) => onMetaFilterChange({ ...metaFilter, key: e.target.value })}
+            onChange={(e) =>
+              onMetaFilterChange({ ...metaFilter, key: e.target.value })
+            }
             placeholder='Key (e.g. age)'
             className={fieldInput}
           />
@@ -109,7 +118,9 @@ export default function MetaFilterPopover({
             <Input
               type='text'
               value={metaFilter.value}
-              onChange={(e) => onMetaFilterChange({ ...metaFilter, value: e.target.value })}
+              onChange={(e) =>
+                onMetaFilterChange({ ...metaFilter, value: e.target.value })
+              }
               placeholder='Value contains…'
               className={fieldInput}
             />
@@ -117,14 +128,18 @@ export default function MetaFilterPopover({
               <Input
                 type='number'
                 value={metaFilter.min}
-                onChange={(e) => onMetaFilterChange({ ...metaFilter, min: e.target.value })}
+                onChange={(e) =>
+                  onMetaFilterChange({ ...metaFilter, min: e.target.value })
+                }
                 placeholder='Min'
                 className={fieldInput}
               />
               <Input
                 type='number'
                 value={metaFilter.max}
-                onChange={(e) => onMetaFilterChange({ ...metaFilter, max: e.target.value })}
+                onChange={(e) =>
+                  onMetaFilterChange({ ...metaFilter, max: e.target.value })
+                }
                 placeholder='Max'
                 className={fieldInput}
               />
@@ -140,14 +155,20 @@ export default function MetaFilterPopover({
           <Fragment>
             <div className='flex flex-wrap gap-1.5'>
               {metaSearch.trim() && (
-                <Badge variant='secondary' className='text-[10px] font-mono gap-1'>
+                <Badge
+                  variant='secondary'
+                  className='text-[10px] font-mono gap-1'>
                   text: {metaSearch.trim()}
                 </Badge>
               )}
               {metaFilter.key.trim() && (
-                <Badge variant='secondary' className='text-[10px] font-mono gap-1'>
+                <Badge
+                  variant='secondary'
+                  className='text-[10px] font-mono gap-1'>
                   {metaFilter.key.trim()}
-                  {metaFilter.value.trim() ? ` ~ ${metaFilter.value.trim()}` : ""}
+                  {metaFilter.value.trim()
+                    ? ` ~ ${metaFilter.value.trim()}`
+                    : ""}
                   {metaFilter.min.trim() ? ` ≥ ${metaFilter.min.trim()}` : ""}
                   {metaFilter.max.trim() ? ` ≤ ${metaFilter.max.trim()}` : ""}
                 </Badge>

@@ -1,4 +1,12 @@
-import { Bell, BellRing, Code, Menu, Settings, Sparkles, Wallet } from "lucide-react";
+import {
+  Bell,
+  BellRing,
+  Code,
+  Menu,
+  Settings,
+  Sparkles,
+  Wallet,
+} from "lucide-react";
 import { Button } from "./ui/button";
 import { BRAND_CONFIG } from "../config/brand";
 import { BrandLogoSm as BrandLogo } from "../assets/brand";
@@ -57,7 +65,9 @@ export function MobileTopbar({ onMenuClick }: MobileTopbarProps) {
           className='h-8 w-auto shrink-0'
           alt={`${BRAND_CONFIG.shortName} Logo`}
         />
-        <span className='font-semibold text-lg truncate'>{BRAND_CONFIG.shortName}</span>
+        <span className='font-semibold text-lg truncate'>
+          {BRAND_CONFIG.shortName}
+        </span>
       </div>
 
       {/* Right Actions: AI Assistant + Notification Bell + User Avatar */}
@@ -80,7 +90,7 @@ export function MobileTopbar({ onMenuClick }: MobileTopbarProps) {
           variant='ghost'
           size='icon'
           onClick={() => navigate("/notifications")}
-          className='m3-ripple relative h-10 w-10 rounded-full hover:bg-muted text-foreground'
+          className='m3-ripple relative h-10 w-10 rounded-sm hover:bg-muted text-foreground'
           aria-label='Notifications'
           {...rippleProps()}>
           {unreadCount > 0 ? (
@@ -92,7 +102,7 @@ export function MobileTopbar({ onMenuClick }: MobileTopbarProps) {
           {unreadCount > 0 && (
             <Badge
               variant='destructive'
-              className='absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 p-0 flex items-center justify-center text-[10px] font-bold rounded-full shadow-sm'>
+              className='absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 p-0 flex items-center justify-center text-[10px] font-bold rounded-md shadow-sm'>
               {unreadCount > 99 ? "99+" : unreadCount}
             </Badge>
           )}
@@ -145,7 +155,8 @@ export function MobileTopbar({ onMenuClick }: MobileTopbarProps) {
               "settings",
               "prepayment_management",
             ) && (
-              <DropdownMenuItem onClick={() => navigate("/settings/prepayment-rules")}>
+              <DropdownMenuItem
+                onClick={() => navigate("/settings/prepayment-rules")}>
                 <Wallet className='mr-2 h-4 w-4' />
                 Prepayment Rules
               </DropdownMenuItem>

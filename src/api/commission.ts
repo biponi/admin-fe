@@ -862,38 +862,235 @@ export const getUserWiseSummaryStats = async (params?: {
   }
 };
 
-// Export functions - wrappers for commissionExport utilities
-export const downloadCommissionPdfSplit = async (
-  startDate?: string,
-  endDate?: string,
-  status?: string,
-  onProgress?: (progress: number) => void,
-) => {
-  const { downloadCommissionPdfSplit: downloadPdf } =
-    await import("../utils/commissionExport");
-  return downloadPdf(startDate, endDate, status, onProgress);
-};
+// ─── Commission table (reference-style data table) ──────────────────────────
+// Additive API surface for the rebuilt /commission page. The functions and
+// types above are still used by src/pages/user/** — do not modify them.
 
-export const downloadCommissionPdf = async (options?: {
-  version?: "order-wise" | "user-wise" | "product-wise";
+export type CommissionStatus =
+  | "pending"
+  | "unpaid"
+  | "paid"
+  | "hold"
+  | "cancelled"
+  | "removed";
+
+export const COMMISSION_STATUSES: CommissionStatus[] = [
+  "pending",
+  "unpaid",
+  "paid",
+  "hold",
+  "cancelled",
+  "removed",
+];
+
+export interface CommissionTableQueryParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  users?: string;
+  statuses?: string;
+  excludeStatuses?: string;
+  excludeIds?: string;
+  orderNumberMin?: number;
+  orderNumberMax?: number;
+  amountMin?: number;
+  amountMax?: number;
+  rateMin?: number;
+  rateMax?: number;
+  priceMin?: number;
+  priceMax?: number;
+  product?: string;
   startDate?: string;
   endDate?: string;
-  status?: string;
-  onProgress?: (progress: number) => void;
-}) => {
-  const { downloadCommissionPdf: downloadPdf } =
-    await import("../utils/commissionExport");
-  return downloadPdf(options);
+  paidOffStartDate?: string;
+  paidOffEndDate?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+  includeFacets?: "true";
+}
+
+export interface FilteredSetAggregates {
+  totalMatching: number;
+  distinctUsers: number;
+  totalAmount: number;
+}
+
+export interface CommissionFacets {
+  users: Array<{ userId: string; userName: string; count: number }>;
+  statuses: Array<{ status: CommissionStatus; count: number }>;
+  userTotals: Array<{
+    userId: string;
+    userName: string;
+    rows: number;
+    amount: number;
+  }>;
+  dateBounds: { minCreatedAt: string | null; maxCreatedAt: string | null };
+}
+
+export interface CommissionTableResponse {
+  commissions: Commission[];
+  pagination: CommissionListResponse["pagination"];
+  summary: CommissionListResponse["summary"];
+  aggregates: FilteredSetAggregates;
+  facets?: Pick<CommissionFacets, "users" | "statuses" | "userTotals">;
+}
+
+export const getCommissionTable = async (
+  params: CommissionTableQueryParams,
+): Promise<{
+  success: boolean;
+  data?: CommissionTableResponse;
+  error?: string;
+}> => {
+  try {
+    const response = await api.get<any>(config.commission.getAll(), { params });
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to fetch commissions",
+    };
+  } catch (error: any) {
+    console.error("Error fetching commission table:", error.message);
+    return handleApiError(error);
+  }
 };
 
-export const downloadCommissionCsv = async (options?: {
-  version?: "order-wise" | "user-wise" | "product-wise";
-  startDate?: string;
-  endDate?: string;
-  status?: string;
-  onProgress?: (progress: number) => void;
-}) => {
-  const { downloadCommissionCsv: downloadCsv } =
-    await import("../utils/commissionExport");
-  return downloadCsv(options);
+export const getCommissionFacets = async (
+  params: Omit<CommissionTableQueryParams, "users" | "statuses" | "includeFacets">,
+): Promise<{
+  success: boolean;
+  data?: CommissionFacets;
+  error?: string;
+}> => {
+  try {
+    const response = await api.get<any>(config.commission.getFacets(), {
+      params,
+    });
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to fetch commission facets",
+    };
+  } catch (error: any) {
+    console.error("Error fetching commission facets:", error.message);
+    return handleApiError(error);
+  }
+};
+
+export const getCommissionExportRows = async (
+  params: CommissionTableQueryParams & { ids?: string; format?: "json" | "csv" },
+): Promise<{
+  success: boolean;
+  data?: { rows: Commission[]; truncated: boolean };
+  error?: string;
+}> => {
+  try {
+    const response = await api.get<any>(config.commission.getExportReport(), {
+      params,
+    });
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to export commissions",
+    };
+  } catch (error: any) {
+    console.error("Error exporting commissions:", error.message);
+    return handleApiError(error);
+  }
+};
+
+export const bulkUpdateCommissionStatusByFilter = async (body: {
+  filter: Omit<CommissionTableQueryParams, "page" | "limit" | "sortBy" | "sortOrder" | "includeFacets">;
+  status: CommissionStatus;
+  notes?: string;
+  paidOffDate?: string;
+  confirmAll?: boolean;
+}): Promise<{
+  success: boolean;
+  data?: {
+    bulkOperationId: string;
+    jobId: string | number;
+    matchedCount: number;
+    estimatedTime: string;
+    message: string;
+  };
+  error?: string;
+}> => {
+  try {
+    const response = await api.post<any>(
+      config.commission.bulkStatusUpdateByFilter(),
+      body,
+    );
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to queue bulk commission update",
+    };
+  } catch (error: any) {
+    console.error("Error queueing bulk commission update:", error.message);
+    return handleApiError(error);
+  }
+};
+
+/**
+ * Single-commission status update that also accepts paidOffDate — needed by
+ * the table page's undo flow (restores status + paid-off date together).
+ * The legacy updateCommissionStatus above does not send paidOffDate.
+ */
+export const updateCommissionStatusWithDate = async (
+  id: string,
+  status: CommissionStatus,
+  options?: { notes?: string; paidOffDate?: string | null },
+): Promise<{ success: boolean; data?: Commission; error?: string }> => {
+  try {
+    const response = await api.patch<any>(config.commission.updateStatus(id), {
+      status,
+      notes: options?.notes,
+      paidOffDate: options?.paidOffDate ?? undefined,
+    });
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to update commission status",
+    };
+  } catch (error: any) {
+    console.error("Error updating commission status:", error.message);
+    return handleApiError(error);
+  }
+};
+
+/**
+ * Bulk operation status poll with an explicit queue type — the filter-based
+ * bulk update runs on its own Bull queue ('commission-filter').
+ */
+export const getBulkOperationStatusByType = async (
+  jobId: string,
+  queueType: "commission-ids" | "order-numbers" | "commission-filter",
+): Promise<{ success: boolean; data?: BulkOperationStatus; error?: string }> => {
+  try {
+    const response = await api.get<any>(
+      config.commission.getBulkOperationStatus(jobId),
+      { params: { queueType } },
+    );
+    if (response.status === 200) {
+      return { success: true, data: response.data?.data };
+    }
+    return {
+      success: false,
+      error: response.data?.error || "Failed to fetch bulk operation status",
+    };
+  } catch (error: any) {
+    console.error("Error fetching bulk operation status:", error.message);
+    return handleApiError(error);
+  }
 };

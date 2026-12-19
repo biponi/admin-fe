@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { useAdminAudit } from "../../../hooks/useAdminAudit";
+import React from "react";
 import { UserPerformanceDetailResponse } from "../../../api/adminAudit";
 import {
   Card,
@@ -19,38 +18,16 @@ import relativeTime from "dayjs/plugin/relativeTime";
 dayjs.extend(relativeTime);
 
 interface UserActivityTimelineProps {
-  userId: string;
-  startDate?: string;
-  endDate?: string;
+  userDetail: UserPerformanceDetailResponse | null;
+  isLoading: boolean;
+  error?: any;
 }
 
 export const UserActivityTimeline: React.FC<UserActivityTimelineProps> = ({
-  userId,
-  startDate,
-  endDate,
+  userDetail,
+  isLoading,
+  error,
 }) => {
-  const { fetchUserDetail, isLoading, error } = useAdminAudit();
-  const [userDetail, setUserDetail] =
-    useState<UserPerformanceDetailResponse | null>(null);
-
-  useEffect(() => {
-    if (userId) {
-      loadUserDetail();
-    }
-    // eslint-disable-next-line
-  }, [userId, startDate, endDate]);
-
-  const loadUserDetail = async () => {
-    const data = await fetchUserDetail(userId, {
-      startDate,
-      endDate,
-    });
-
-    if (data) {
-      setUserDetail(data);
-    }
-  };
-
   if (isLoading && !userDetail) {
     return (
       <Card>
@@ -111,7 +88,7 @@ export const UserActivityTimeline: React.FC<UserActivityTimelineProps> = ({
     <Card className="h-full">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <History className="w-5 h-5 text-blue-600" />
+          <History className="w-5 h-5 text-zinc-900" />
           Recent Activity
         </CardTitle>
         <CardDescription>Your latest operations and changes</CardDescription>

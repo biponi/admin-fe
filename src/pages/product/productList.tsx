@@ -522,7 +522,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
   const { categories, fetchCategories } = useCategory();
   const debounceHandler = useDebounce(inputValue, 500);
 
-  const [viewType, setViewType] = useState<"list" | "grid" | "tree">("list");
+  const [viewType, setViewType] = useState<"list" | "grid" | "tree">("tree");
   const [summary, setSummary] = useState<StockSummaryResponse | null>(null);
   const [selectedTab, setSelectedTab] = useState<TabKey>("all");
   const [mobileSelectedTab, setMobileSelectedTab] = useState<TabKey>("all");
@@ -1276,7 +1276,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
             <Select
               value={sortBy}
               onValueChange={(val) => setSortBy(val as SortField)}>
-              <SelectTrigger className='h-8 w-36 text-xs'>
+              <SelectTrigger className='h-8 w-36 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 '>
                 <ArrowUpDown className='h-3 w-3 mr-1.5' />
                 <SelectValue />
               </SelectTrigger>
@@ -1292,7 +1292,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               variant='ghost'
               size='sm'
               onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
-              className='h-8 w-8 px-0'
+              className='h-8 w-8 px-0 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 '
               title={
                 sortOrder === "asc"
                   ? "Ascending — click for descending"

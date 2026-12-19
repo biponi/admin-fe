@@ -21,6 +21,14 @@ interface ActivityPillGridProps {
   showLegend?: boolean;
   showDayLabels?: boolean;
   className?: string;
+  /** Sequential fill ramp for non-empty cells, low → high. Defaults to the coral claude ramp. */
+  colorRamp?: readonly string[];
+  /** Fill color for zero-activity cells. Defaults to the coral claude empty color. */
+  emptyColor?: string;
+  /** Classes for the month/day-of-week labels and the legend's "Less"/"More" text. */
+  labelClassName?: string;
+  /** Classes for the per-cell tooltip content. */
+  tooltipClassName?: string;
 }
 
 /** Tiny width observer so the grid always fits its box. */
@@ -59,6 +67,10 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
   showLegend = true,
   showDayLabels = true,
   className = "",
+  colorRamp = claudeRamp,
+  emptyColor = claudeRampEmpty,
+  labelClassName = "text-[#8A877D]",
+  tooltipClassName = claude.tooltip,
 }) => {
   const { ref, width } = useElementWidth();
 
@@ -116,9 +128,9 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
     [days]
   );
   const levelFor = (count: number) =>
-    count === 0 ? -1 : Math.min(claudeRamp.length - 1, Math.ceil(count / (max / claudeRamp.length)) - 1);
+    count === 0 ? -1 : Math.min(colorRamp.length - 1, Math.ceil(count / (max / colorRamp.length)) - 1);
   const colorFor = (count: number) =>
-    count === 0 ? claudeRampEmpty : claudeRamp[levelFor(count)];
+    count === 0 ? emptyColor : colorRamp[levelFor(count)];
 
   return (
     <div className={`space-y-2 ${className}`}>
@@ -139,7 +151,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
               <div
                 key={weekIndex}
                 style={{ width: cellSize }}
-                className='text-[9px] leading-3 text-[#8A877D] font-medium whitespace-nowrap'>
+                className={`text-[9px] leading-3 font-medium whitespace-nowrap ${labelClassName}`}>
                 {label?.label || ""}
               </div>
             );
@@ -155,7 +167,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
                   <div
                     key={index}
                     style={{ height: cellSize }}
-                    className='flex items-center justify-end text-[9px] leading-none text-[#8A877D] font-medium pr-1'>
+                    className={`flex items-center justify-end text-[9px] leading-none font-medium pr-1 ${labelClassName}`}>
                     {label}
                   </div>
                 ))}
@@ -178,7 +190,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
                           className='rounded-[2px] hover:ring-1 hover:ring-[#D8D3C8] transition-shadow cursor-default'
                         />
                       </TooltipTrigger>
-                      <TooltipContent side='top' className={claude.tooltip}>
+                      <TooltipContent side='top' className={tooltipClassName}>
                         <p className='font-semibold'>
                           {day.date.format("MMM DD, YYYY")}
                         </p>
@@ -196,15 +208,14 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
       </div>
 
       {showLegend && (
-        <div
-          className={`flex items-center gap-1.5 ${claude.microLabel} normal-case tracking-normal`}>
-          <span className='text-[#8A877D]'>Less</span>
+        <div className='flex items-center gap-1.5 text-[10px] font-semibold'>
+          <span className={labelClassName}>Less</span>
           <div className='flex' style={{ gap: GAP }}>
             <div
               className='w-[10px] h-[10px] rounded-[2px]'
-              style={{ backgroundColor: claudeRampEmpty }}
+              style={{ backgroundColor: emptyColor }}
             />
-            {claudeRamp.map((color) => (
+            {colorRamp.map((color) => (
               <div
                 key={color}
                 className='w-[10px] h-[10px] rounded-[2px]'
@@ -212,7 +223,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
               />
             ))}
           </div>
-          <span className='text-[#8A877D]'>More</span>
+          <span className={labelClassName}>More</span>
         </div>
       )}
     </div>

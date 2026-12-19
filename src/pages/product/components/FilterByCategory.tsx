@@ -124,7 +124,7 @@ const CategoryFilterDropdown: React.FC<CategoryFilterDropdownProps> = ({
         <Button
           variant='outline'
           size='sm'
-          className={`h-10 gap-1.5 w-full md:w-auto md:max-w-[13rem] rounded-lg border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 ${triggerClassName}`}>
+          className={`h-8 gap-1.5 w-full md:w-auto md:max-w-[13rem] rounded-lg border-gray-200 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 ${triggerClassName}`}>
           <ListFilter className='h-4 w-4 shrink-0 text-gray-500' />
           <span className='truncate max-w-[8.5rem] sm:max-w-[11rem]'>
             {showSelectionOnTrigger

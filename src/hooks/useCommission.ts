@@ -36,10 +36,6 @@ import {
   UserCommissionListResponse,
   UserCommissionHistory,
   UserCommissionQueryParams,
-  // Export imports
-  downloadCommissionPdfSplit,
-  downloadCommissionPdf,
-  downloadCommissionCsv,
 } from "../api/commission";
 
 /**
@@ -458,48 +454,6 @@ export const useCommission = () => {
     [],
   );
 
-  // Export commission report (client-side)
-  const downloadCommissionReport = useCallback(
-    async (
-      mode: "order-wise" | "user-wise" | "combined",
-      filters?: {
-        startDate?: string;
-        endDate?: string;
-        status?: string;
-      },
-      onProgress?: (progress: number, message?: string) => void
-    ) => {
-      try {
-        const { downloadCommissionPdfClientSide } = await import(
-          "../utils/commissionExport"
-        );
-
-        const result = await downloadCommissionPdfClientSide(
-          {
-            mode,
-            startDate: filters?.startDate,
-            endDate: filters?.endDate,
-            status: filters?.status,
-          },
-          onProgress
-        );
-
-        if (result.success) {
-          return { success: true, filename: result.filename };
-        } else {
-          return { success: false, error: result.error };
-        }
-      } catch (err: any) {
-        console.error("Error downloading commission report:", err);
-        return {
-          success: false,
-          error: err.message || "Failed to download commission report",
-        };
-      }
-    },
-    []
-  );
-
   return {
     fetchCommissions,
     fetchCommissionSummary,
@@ -520,8 +474,6 @@ export const useCommission = () => {
     fetchUserCommissionCountById,
     fetchTopPerformers,
     fetchUserWiseSummaryStats,
-    // Export functions
-    downloadCommissionReport,
     isLoading,
     error,
   };
