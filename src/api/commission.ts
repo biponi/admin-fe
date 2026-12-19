@@ -917,12 +917,14 @@ export interface FilteredSetAggregates {
 
 export interface CommissionFacets {
   users: Array<{ userId: string; userName: string; count: number }>;
-  statuses: Array<{ status: CommissionStatus; count: number }>;
+  statuses: Array<{ status: CommissionStatus; count: number; totalAmount: number }>;
   userTotals: Array<{
     userId: string;
     userName: string;
     rows: number;
     amount: number;
+    paidAmount: number;
+    unpaidAmount: number;
   }>;
   dateBounds: { minCreatedAt: string | null; maxCreatedAt: string | null };
 }

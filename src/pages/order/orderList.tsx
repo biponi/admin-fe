@@ -129,7 +129,8 @@ import {
   MobileFilterSheet,
   FilterOptions,
 } from "./components/MobileFilterSheet";
-import { MobileSortSheet, SortOption } from "./components/MobileSortSheet";
+import { MobileSortSheet, SortOption, SORT_OPTIONS } from "./components/MobileSortSheet";
+import { sortOrders } from "./utils/sortOrders";
 import useRoleCheck from "../auth/hooks/useRoleCheck";
 import { selectionHasForeignOrders } from "../../utils/orderPermission";
 import { useToast } from "../../components/ui/use-toast";
@@ -168,6 +169,8 @@ const OrderList = () => {
     selectedStatus,
     orderStatusCount,
     setSelectedStatus,
+    sort,
+    setSort,
     performOrderBulkUpdate,
 
     // Return orders
@@ -524,8 +527,9 @@ const OrderList = () => {
     let count = 0;
     if (selectedStatus) count++;
     if (inputValue) count++;
+    if (sort) count++;
     return count;
-  }, [selectedStatus, inputValue]);
+  }, [selectedStatus, inputValue, sort]);
 
   // Filter handlers
   const handleApplyFilters = (filters: FilterOptions) => {
@@ -538,10 +542,18 @@ const OrderList = () => {
   };
 
   const handleSort = (sortBy: SortOption) => {
-    // Implement sort logic here
-    console.log("Sorting by:", sortBy);
-    // TODO: Add actual sorting implementation
+    setSort(sortBy);
   };
+
+  const resetOrderFilters = () => {
+    setSelectedStatus("");
+    setInputValue("");
+    setSort(null);
+  };
+
+  // Client-side sort of the currently loaded page — the backend list
+  // endpoint has no sortBy/sortOrder param (see src/api/order.ts getOrders).
+  const displayOrders = useMemo(() => sortOrders(orders, sort), [orders, sort]);
 
   const renderMobileView = () => {
     return (
@@ -584,7 +596,7 @@ const OrderList = () => {
           {!!orders && orders.length > 0 && (
             <>
               <div className='space-y-2'>
-                {orders.map((order: IOrder, index: number) => (
+                {displayOrders.map((order: IOrder, index: number) => (
                   <MobileOrderCard
                     key={index}
                     order={order}
@@ -757,7 +769,7 @@ const OrderList = () => {
           open={showSortSheet}
           onOpenChange={setShowSortSheet}
           onSort={handleSort}
-          initialSort='date-desc'
+          initialSort={sort ?? "date-desc"}
         />
       </div>
     );
@@ -918,6 +930,76 @@ const OrderList = () => {
             </div>
           </div>
 
+          {/* Sort + Reset + active filter chips */}
+          {!isReturnView && (
+            <div className='mb-2 px-4 md:px-0 space-y-2'>
+              <div className='flex items-center justify-end gap-2'>
+                <Select
+                  value={sort ?? "none"}
+                  onValueChange={(value) =>
+                    setSort(value === "none" ? null : (value as SortOption))
+                  }>
+                  <SelectTrigger className='h-9 w-44 bg-white'>
+                    <SelectValue placeholder='Sort' />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value='none'>Default order</SelectItem>
+                    {SORT_OPTIONS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Button
+                  variant='outline'
+                  size='sm'
+                  disabled={activeFilterCount === 0}
+                  onClick={resetOrderFilters}
+                  title='Clear search, status and sorting'
+                  className='h-9 gap-1.5'>
+                  <RotateCcw className='h-3.5 w-3.5' />
+                  Reset
+                </Button>
+              </div>
+
+              {(selectedStatus || inputValue.trim() || sort) && (
+                <div className='flex flex-wrap items-center gap-1.5'>
+                  {selectedStatus && (
+                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                      Status: {selectedStatus}
+                      <button
+                        onClick={() => setSelectedStatus("")}
+                        className='grid h-[16px] w-[16px] place-items-center rounded-full'>
+                        <X className='h-2.5 w-2.5' />
+                      </button>
+                    </span>
+                  )}
+                  {inputValue.trim() && (
+                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                      Search: "{inputValue.trim()}"
+                      <button
+                        onClick={() => setInputValue("")}
+                        className='grid h-[16px] w-[16px] place-items-center rounded-full'>
+                        <X className='h-2.5 w-2.5' />
+                      </button>
+                    </span>
+                  )}
+                  {sort && (
+                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                      Sorted by: {SORT_OPTIONS.find((o) => o.value === sort)?.label}
+                      <button
+                        onClick={() => setSort(null)}
+                        className='grid h-[16px] w-[16px] place-items-center rounded-full'>
+                        <X className='h-2.5 w-2.5' />
+                      </button>
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Main Content Grid */}
           <div className='grid grid-cols-1 xl:grid-cols-4 gap-4 md:gap-8'>
             {/* Orders List Section */}
@@ -1041,7 +1123,7 @@ const OrderList = () => {
                             </TableRow>
                           </TableHeader>
                           <TableBody>
-                            {orders.map((order: IOrder, index: number) => (
+                            {displayOrders.map((order: IOrder, index: number) => (
                               <SingleItem
                                 key={index}
                                 order={order}

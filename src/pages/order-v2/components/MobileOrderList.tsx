@@ -30,6 +30,11 @@ import {
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "../../../components/ui/tooltip";
+import {
   cn,
   formatCurrency,
   formatDate,
@@ -116,7 +121,16 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
                       {formatOrderNumber(order.orderNumber)}
                     </span>
                     {hasHighRisk && (
-                      <AlertTriangle className='h-3.5 w-3.5 text-red-500 flex-shrink-0' />
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <span className='flex-shrink-0'>
+                            <AlertTriangle className='h-3.5 w-3.5 text-red-500' />
+                          </span>
+                        </TooltipTrigger>
+                        <TooltipContent className='bg-red-700'>
+                          <p>Manual review required</p>
+                        </TooltipContent>
+                      </Tooltip>
                     )}
                   </div>
 
@@ -280,7 +294,7 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
               <div className='flex items-center gap-1.5 text-xs text-gray-500'>
                 <Calendar className='h-3 w-3' />
                 <span>
-                  {formatDate(order.timestamps.createdAt, "relative")}
+                  {formatDate(order.timestamps.createdAt, "datetime")}
                 </span>
               </div>
             </div>

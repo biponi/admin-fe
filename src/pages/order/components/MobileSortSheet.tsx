@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
 
-type SortOption = "date-desc" | "date-asc" | "amount-desc" | "amount-asc" | "status"
+export type SortOption = "date-desc" | "date-asc" | "amount-desc" | "amount-asc" | "status"
 
 interface MobileSortSheetProps {
   open: boolean
@@ -19,7 +19,7 @@ interface MobileSortSheetProps {
   initialSort?: SortOption
 }
 
-const SORT_OPTIONS = [
+export const SORT_OPTIONS = [
   { value: "date-desc" as SortOption, label: "Newest First", icon: "📅⬇️" },
   { value: "date-asc" as SortOption, label: "Oldest First", icon: "📅⬆️" },
   { value: "amount-desc" as SortOption, label: "Highest Amount", icon: "💰⬇️" },

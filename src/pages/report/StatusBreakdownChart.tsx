@@ -43,7 +43,7 @@ function formatCurrency(value: number, currency: string) {
 const StatusBreakdownChart = ({
   chartData = [],
   duration = "",
-  currency = "$",
+  currency = "৳",
 }: {
   chartData?: ChartDataPoint[];
   duration?: string;
@@ -84,7 +84,7 @@ const StatusBreakdownChart = ({
             <h3 className='text-base font-semibold text-slate-900'>
               Order Status Breakdown
             </h3>
-            <p className='text-sm text-slate-500 mt-0.5'>
+            <p className='text-sm text-slate-500 mt-0.5 hidden'>
               Orders and revenue by fulfillment status
             </p>
           </div>
@@ -119,7 +119,7 @@ const StatusBreakdownChart = ({
             </div>
             <div className='px-5 py-4'>
               <p className='text-xs font-medium uppercase tracking-wide text-slate-400'>
-                Leading status
+                Status
               </p>
               <p className='mt-1 text-xl font-semibold text-slate-900'>
                 {stats!.leading?.status ?? "—"}{" "}

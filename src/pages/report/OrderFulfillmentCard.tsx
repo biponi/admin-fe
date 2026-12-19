@@ -48,23 +48,28 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
     })) || [];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className="p-5 border-b border-slate-100">
-        <div className="flex items-start justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">
-              Order Fulfillment
-            </h3>
-            <p className="text-sm text-slate-500 mt-1">
-              Order status distribution and fulfillment metrics
-            </p>
+      <div className='p-4 md:p-5 border-b border-slate-100'>
+        <div className='flex items-start justify-between'>
+          <div className='flex items-center gap-3'>
+            <div className='w-9 h-9 rounded-lg bg-violet-50 flex items-center justify-center shrink-0'>
+              <Package className='h-4.5 w-4.5 text-violet-600' />
+            </div>
+            <div>
+              <h3 className='text-lg font-semibold text-slate-900'>
+                Order Fulfillment
+              </h3>
+              <p className='text-sm text-slate-500 mt-1'>
+                Order status distribution and fulfillment metrics
+              </p>
+            </div>
           </div>
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
               onClick={onDownload}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
-              <Download className="h-3.5 w-3.5" />
+              className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+              <Download className='h-3.5 w-3.5' />
               Download
             </button>
           )}
@@ -72,37 +77,37 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-5 space-y-6">
+      <div className='p-4 md:p-5 space-y-6'>
         {/* Stuck Orders Alert */}
-        <div className="w-full grid grid-cols-1 gap-3 md:grid-cols-2">
+        <div className='w-full grid grid-cols-1 gap-3 md:grid-cols-2'>
           {data.stuckOrders && data.stuckOrders.count > 0 && (
-            <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg">
-              <div className="flex items-center gap-2 text-rose-700 mb-3">
-                <AlertCircle className="h-5 w-5" />
-                <p className="font-semibold">
+            <div className='p-4 bg-rose-50 border border-rose-200 rounded-xl'>
+              <div className='flex items-center gap-2 text-rose-700 mb-3'>
+                <AlertCircle className='h-5 w-5' />
+                <p className='font-semibold'>
                   {data.stuckOrders.count} Orders Need Attention
                 </p>
               </div>
-              <div className="space-y-2">
+              <div className='grid grid-cols-1 gap-2 md:grid-cols-2 max-h-full overflow-y-auto'>
                 {data.stuckOrders.orders
-                  ?.slice(0, 4)
+                  ?.slice(0, 10)
                   .map((order: any, index: number) => (
                     <div
                       key={index}
-                      className="flex items-center justify-between p-3 bg-white rounded-lg border border-slate-100">
+                      className='flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100 hover:border-rose-200 hover:shadow-sm transition-all'>
                       <div>
-                        <p className="font-medium text-slate-900">
+                        <p className='font-medium text-slate-900'>
                           Order #{order.orderNumber}
                         </p>
-                        <p className="text-sm text-slate-500">
+                        <p className='text-sm text-slate-500'>
                           {order.customerName} • {order.customerPhone}
                         </p>
                       </div>
-                      <div className="text-right">
-                        <p className="font-bold text-slate-900">
+                      <div className='text-right'>
+                        <p className='font-bold text-slate-900'>
                           {formatCurrency(order.totalPrice)}
                         </p>
-                        <p className="text-sm text-rose-600">
+                        <p className='text-sm text-rose-600'>
                           {order.ageInDays} days old
                         </p>
                       </div>
@@ -113,19 +118,23 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
           )}
 
           {/* Status Distribution Chart */}
-          <div className="h-96 grid grid-cols-1 gap-3">
-            <div className="bg-slate-50 rounded-lg p-4 h-full">
-              <h4 className="text-sm font-semibold text-slate-900 mb-1">
+          <div className='h-96 grid grid-cols-1 gap-3'>
+            <div className='bg-slate-50 rounded-xl p-4 h-full'>
+              <h4 className='text-sm font-semibold text-slate-900 mb-1'>
                 Order Status Distribution
               </h4>
-              <p className="text-xs text-slate-500 mb-4">
+              <p className='text-xs text-slate-500 mb-4'>
                 Number of orders by status
               </p>
-              <ChartContainer config={chartConfig} className="h-64 w-full">
+              <ChartContainer config={chartConfig} className='h-64 w-full'>
                 <BarChart accessibilityLayer data={statusChartData}>
-                  <CartesianGrid vertical={true} strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid
+                    vertical={true}
+                    strokeDasharray='3 3'
+                    stroke='#e2e8f0'
+                  />
                   <XAxis
-                    dataKey="status"
+                    dataKey='status'
                     tickLine={false}
                     tickMargin={5}
                     axisLine={false}
@@ -135,23 +144,23 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
                   />
                   <ChartTooltip
                     cursor={false}
-                    content={<ChartTooltipContent indicator="dashed" />}
+                    content={<ChartTooltipContent indicator='dashed' />}
                   />
-                  <YAxis yAxisId="left" orientation="left" hide />
-                  <YAxis yAxisId="right" orientation="right" hide />
+                  <YAxis yAxisId='left' orientation='left' hide />
+                  <YAxis yAxisId='right' orientation='right' hide />
                   <Bar
-                    yAxisId="left"
-                    dataKey="count"
-                    fill="var(--color-count)"
+                    yAxisId='left'
+                    dataKey='count'
+                    fill='var(--color-count)'
                     radius={5}
-                    name="Orders"
+                    name='Orders'
                   />
                   <Bar
-                    yAxisId="right"
-                    dataKey="value"
-                    fill="var(--color-value)"
+                    yAxisId='right'
+                    dataKey='value'
+                    fill='var(--color-value)'
                     radius={5}
-                    name="Total Value: "
+                    name='Total Value: '
                   />
                 </BarChart>
               </ChartContainer>
@@ -162,19 +171,19 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
         {/* Average Age by Status */}
         {data.averageAgeByStatus && data.averageAgeByStatus.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2">
-              <Clock className="h-4 w-4" />
+            <h3 className='text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2'>
+              <Clock className='h-4 w-4' />
               Average Order Age by Status
             </h3>
-            <div className="grid gap-3 grid-cols-2 md:grid-cols-4">
+            <div className='grid gap-3 grid-cols-2 md:grid-cols-4'>
               {data.averageAgeByStatus.map((item: any, index: number) => (
                 <div
                   key={index}
-                  className="bg-slate-50 rounded-lg p-3 border border-slate-100">
-                  <p className="text-xs text-slate-500 uppercase tracking-wide">
+                  className='bg-slate-50 rounded-xl p-3 border border-slate-100'>
+                  <p className='text-xs text-slate-500 uppercase tracking-wide'>
                     {item.status}
                   </p>
-                  <p className="text-lg font-bold text-slate-900 mt-1">
+                  <p className='text-lg font-bold text-slate-900 mt-1'>
                     {item.averageAgeInDays.toFixed(1)} days
                   </p>
                 </div>

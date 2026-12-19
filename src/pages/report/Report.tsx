@@ -29,6 +29,8 @@ import { DateRangePicker } from "../../coreComponents/DateRangePicker";
 import { DateRange } from "react-day-picker";
 import MainView from "../../coreComponents/mainView";
 import { PageLoader } from "@/components/loaders";
+import { motion } from "framer-motion";
+import { fadeIn } from "./animations";
 
 // Import report components
 import SalesOverviewCard from "./SalesOverviewCard";
@@ -55,6 +57,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
   const [orderFulfillment, setOrderFulfillment] = useState<any>(null);
   const [paymentMethods, setPaymentMethods] = useState<any>(null);
   const [productPage, setProductPage] = useState(1);
+  const [productLimit, setProductLimit] = useState(100);
   const [isChangingPage, setIsChangingPage] = useState(false);
 
   const [isLoadingReports, setIsLoadingReports] = useState(false);
@@ -94,7 +97,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
           getSalesOverview(startDate, endDate),
           getSalesTrend(startDate, endDate, "day"),
           getCustomerInsights(startDate, endDate),
-          getProductPerformance(startDate, endDate, productPage),
+          getProductPerformance(startDate, endDate, productPage, productLimit),
           getOrderFulfillment(startDate, endDate),
           getPaymentMethodBreakdown(startDate, endDate),
         ]);
@@ -119,7 +122,34 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
     const startDate = formatLocalDateTime(dateRange?.from);
     const endDate = formatLocalDateTime(dateRange?.to);
     try {
-      const product = await getProductPerformance(startDate, endDate, page);
+      const product = await getProductPerformance(
+        startDate,
+        endDate,
+        page,
+        productLimit,
+      );
+      if (product.success) setProductPerformance(product.data);
+    } catch (error) {
+      console.error("Error fetching product performance:", error);
+      toast.error("Failed to fetch product performance");
+    } finally {
+      setIsChangingPage(false);
+    }
+  };
+
+  const handleProductLimitChange = async (newLimit: number) => {
+    setProductLimit(newLimit);
+    setProductPage(1);
+    setIsChangingPage(true);
+    const startDate = formatLocalDateTime(dateRange?.from);
+    const endDate = formatLocalDateTime(dateRange?.to);
+    try {
+      const product = await getProductPerformance(
+        startDate,
+        endDate,
+        1,
+        newLimit,
+      );
       if (product.success) setProductPerformance(product.data);
     } catch (error) {
       console.error("Error fetching product performance:", error);
@@ -163,7 +193,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
         window.URL.revokeObjectURL(url);
 
         toast.success(
-          `Report downloaded successfully as ${downloadAction.type.toUpperCase()}`
+          `Report downloaded successfully as ${downloadAction.type.toUpperCase()}`,
         );
       } else {
         toast.error(response.error || "Failed to download report");
@@ -177,20 +207,20 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
   };
 
   return (
-    <MainView title="Reports & Analytics">
-      <div className="min-h-screen bg-slate-50/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <MainView title='Reports & Analytics'>
+      <div className='min-h-screen bg-slate-50/60'>
+        <div className='max-w-7xl mx-auto px-4 sm:px-0 lg:px-0 py-6 space-y-4 md:space-y-2'>
           {/* Header */}
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 shadow-sm shadow-indigo-200">
-                <BarChart3 className="h-5 w-5 text-white" />
+          <div className='flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 md:gap-4'>
+            <div className='flex items-center gap-3'>
+              <div className='flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-xl bg-indigo-600 shadow-sm shadow-indigo-200 shrink-0'>
+                <BarChart3 className='h-4.5 w-4.5 md:h-5 md:w-5 text-white' />
               </div>
               <div>
-                <h1 className="text-xl font-semibold text-slate-900 leading-tight">
+                <h1 className='text-lg md:text-xl font-semibold text-slate-900 leading-tight'>
                   Reports & Analytics
                 </h1>
-                <p className="text-sm text-slate-500 mt-0.5">
+                <p className='hidden sm:block text-sm text-slate-500 mt-0.5'>
                   Comprehensive business insights and performance metrics
                 </p>
               </div>
@@ -198,23 +228,23 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
 
             {/* Active Users Badge */}
             <Badge
-              variant="secondary"
-              className="px-3 py-1.5 text-sm font-semibold bg-indigo-50 border border-indigo-200 text-indigo-700">
-              <div className="inline-flex items-center gap-2">
-                <div className="rounded-full bg-indigo-600 animate-pulse w-2 h-2" />
-                <Users className="h-3.5 w-3.5" />
+              variant='secondary'
+              className='self-start px-2.5 py-1 md:px-3 md:py-1.5 text-xs md:text-sm font-semibold bg-indigo-50 border border-indigo-200 text-indigo-700'>
+              <div className='inline-flex items-center gap-2'>
+                <div className='rounded-full bg-indigo-600 animate-pulse w-2 h-2' />
+                <Users className='h-3.5 w-3.5' />
                 {activeUsers} Active Users
               </div>
             </Badge>
           </div>
 
           {/* Date Range Picker */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-white rounded-xl border border-slate-100 shadow-sm p-4">
-            <div className="flex items-center gap-2">
-              <div className="inline-flex items-center bg-slate-100 p-1 rounded-lg">
+          <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 bg-white rounded-xl border border-slate-100 shadow-sm p-3 md:p-4'>
+            <div className='flex items-center gap-2'>
+              <div className='flex w-full md:w-auto items-center bg-slate-100 p-1 rounded-lg'>
                 <Button
                   variant={dateMode === "single" ? "default" : "ghost"}
-                  size="sm"
+                  size='sm'
                   onClick={() => {
                     setDateMode("single");
                     const today = new Date();
@@ -223,7 +253,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                       to: endOfDay(today),
                     });
                   }}
-                  className={`rounded-md transition-all duration-200 ${
+                  className={`flex-1 md:flex-initial rounded-md transition-all duration-200 ${
                     dateMode === "single"
                       ? "bg-white shadow-sm text-indigo-600"
                       : "hover:bg-white/50 text-slate-600"
@@ -232,9 +262,9 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                 </Button>
                 <Button
                   variant={dateMode === "range" ? "default" : "ghost"}
-                  size="sm"
+                  size='sm'
                   onClick={() => setDateMode("range")}
-                  className={`rounded-md transition-all duration-200 ${
+                  className={`flex-1 md:flex-initial rounded-md transition-all duration-200 ${
                     dateMode === "range"
                       ? "bg-white shadow-sm text-indigo-600"
                       : "hover:bg-white/50 text-slate-600"
@@ -244,17 +274,17 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className='flex items-center gap-2 w-full md:w-auto'>
               {dateMode === "single" ? (
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button
-                      variant="outline"
+                      variant='outline'
                       className={cn(
-                        "justify-start text-left font-normal min-w-[280px] border-slate-200",
-                        !dateRange && "text-slate-400"
+                        "w-full md:w-auto justify-start text-left font-normal md:min-w-[280px] border-slate-200",
+                        !dateRange && "text-slate-400",
                       )}>
-                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      <CalendarIcon className='mr-2 h-4 w-4' />
                       {dateRange.from ? (
                         format(dateRange.from, "LLL dd, y")
                       ) : (
@@ -262,9 +292,9 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                       )}
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="end">
+                  <PopoverContent className='w-auto p-0' align='end'>
                     <Calendar
-                      mode="single"
+                      mode='single'
                       selected={dateRange.from}
                       onSelect={(date: Date | undefined) => {
                         if (date) {
@@ -305,71 +335,108 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
 
           {/* Reports Grid */}
           {!isLoadingReports && (
-            <div className="space-y-6">
+            <div className='space-y-2'>
               {/* Sales Overview */}
               {salesOverview && (
-                <SalesOverviewCard
-                  data={salesOverview}
-                  duration={`${format(dateRange.from, "MMM dd")} -
+                <motion.div
+                  variants={fadeIn}
+                  initial='hidden'
+                  animate='visible'>
+                  <SalesOverviewCard
+                    data={salesOverview}
+                    duration={`${format(dateRange.from, "MMM dd")} -
                       ${format(dateRange.to, "MMM dd")}`}
-                  onDownload={() => handleDownloadRequest("csv")}
-                />
+                    onDownload={() => handleDownloadRequest("csv")}
+                  />
+                </motion.div>
               )}
 
               {/* Sales Trend Chart */}
               {salesTrend && (
-                <SalesTrendChart
-                  data={salesTrend}
-                  onDownload={() => handleDownloadRequest("pdf")}
-                />
+                <motion.div
+                  variants={fadeIn}
+                  initial='hidden'
+                  animate='visible'>
+                  <SalesTrendChart
+                    data={salesTrend}
+                    onDownload={() => handleDownloadRequest("pdf")}
+                  />
+                </motion.div>
               )}
 
               {/* Two Column Layout */}
-              <div className="grid gap-6 lg:grid-cols-2">
+              <div className='grid gap-6 lg:grid-cols-2'>
                 {/* Customer Insights */}
                 {customerInsights && (
-                  <CustomerInsightsCard
-                    data={customerInsights}
-                    onDownload={() => handleDownloadRequest("csv")}
-                  />
+                  <motion.div
+                    variants={fadeIn}
+                    initial='hidden'
+                    animate='visible'>
+                    <CustomerInsightsCard
+                      data={customerInsights}
+                      onDownload={() => handleDownloadRequest("csv")}
+                    />
+                  </motion.div>
                 )}
 
                 {/* Payment Methods */}
                 {paymentMethods && (
-                  <PaymentMethodsCard
-                    data={paymentMethods}
-                    onDownload={() => handleDownloadRequest("pdf")}
-                  />
+                  <motion.div
+                    variants={fadeIn}
+                    initial='hidden'
+                    animate='visible'>
+                    <PaymentMethodsCard
+                      data={paymentMethods}
+                      onDownload={() => handleDownloadRequest("pdf")}
+                    />
+                  </motion.div>
                 )}
               </div>
 
               {/* Order Fulfillment */}
               {orderFulfillment && (
-                <OrderFulfillmentCard
-                  data={orderFulfillment}
-                  onDownload={() => handleDownloadRequest("pdf")}
-                />
+                <motion.div
+                  variants={fadeIn}
+                  initial='hidden'
+                  animate='visible'>
+                  <OrderFulfillmentCard
+                    data={orderFulfillment}
+                    onDownload={() => handleDownloadRequest("pdf")}
+                  />
+                </motion.div>
               )}
 
               {/* Geographic Distribution */}
               {customerInsights?.geographicDistribution && (
-                <GeographicDistributionCard
-                  duration={`${format(dateRange.from, "MMM dd")} -
+                <motion.div
+                  variants={fadeIn}
+                  initial='hidden'
+                  animate='visible'>
+                  <GeographicDistributionCard
+                    duration={`${format(dateRange.from, "MMM dd")} -
                       ${format(dateRange.to, "MMM dd")}`}
-                  data={customerInsights.geographicDistribution}
-                  onDownload={() => handleDownloadRequest("csv")}
-                />
+                    data={customerInsights.geographicDistribution}
+                    onDownload={() => handleDownloadRequest("csv")}
+                  />
+                </motion.div>
               )}
 
               {/* Product Performance */}
               {productPerformance && (
-                <ProductPerformanceCard
-                  data={productPerformance}
-                  page={productPage}
-                  onPageChange={handleProductPageChange}
-                  isLoadingPage={isChangingPage}
-                  onDownload={() => handleDownloadRequest("csv")}
-                />
+                <motion.div
+                  variants={fadeIn}
+                  initial='hidden'
+                  animate='visible'>
+                  <ProductPerformanceCard
+                    data={productPerformance}
+                    page={productPage}
+                    limit={productLimit}
+                    onPageChange={handleProductPageChange}
+                    onLimitChange={handleProductLimitChange}
+                    isLoadingPage={isChangingPage}
+                    onDownload={() => handleDownloadRequest("csv")}
+                  />
+                </motion.div>
               )}
             </div>
           )}
@@ -383,9 +450,9 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
           onOpenChange={(val) => setShowOTPDialog(val)}
           mobile_number={user.mobile_number || ""}
           email={user.email || ""}
-          purpose="account_verification"
-          title="Verify to Download Report"
-          description="For security purposes, please verify your phone number to download the report"
+          purpose='account_verification'
+          title='Verify to Download Report'
+          description='For security purposes, please verify your phone number to download the report'
           onVerificationSuccess={handleDownloadAfterVerification}
           autoSendOnMount={true}
         />

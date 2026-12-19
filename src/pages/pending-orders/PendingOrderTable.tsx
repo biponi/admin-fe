@@ -1,4 +1,4 @@
-import { Clock, Hourglass, ShoppingBag, TimerOff } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Clock, Hourglass, ShoppingBag, TimerOff } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
   Table,
@@ -14,6 +14,7 @@ import { claude } from "../../lib/claude";
 import { statusColors } from "../../lib/claudeChart";
 import { formatFraudDate } from "../../components/fraud/fraudTheme";
 import type { PendingOrder, PendingOrderStatus } from "../../api/pendingOrder";
+import type { SortKey, SortState } from "./exportUtils";
 
 type Tone = keyof typeof statusColors | "accent";
 
@@ -50,13 +51,57 @@ interface PendingOrderTableProps {
   orders: PendingOrder[];
   loading: boolean;
   emptyMessage?: string;
+  sort?: SortState;
+  onSortChange?: (sort: SortState) => void;
 }
+
+/** Clickable column header that toggles sort direction for `sortKey` */
+const SortableHead = ({
+  label,
+  sortKey,
+  sort,
+  onSortChange,
+  className,
+}: {
+  label: string;
+  sortKey: SortKey;
+  sort?: SortState;
+  onSortChange?: (sort: SortState) => void;
+  className?: string;
+}) => {
+  const active = sort?.key === sortKey;
+  const Icon = active ? (sort!.dir === "asc" ? ArrowUp : ArrowDown) : ArrowUpDown;
+  return (
+    <TableHead className={className}>
+      <button
+        type='button'
+        onClick={() =>
+          onSortChange?.(
+            active
+              ? sort!.dir === "asc"
+                ? { key: sortKey, dir: "desc" }
+                : null
+              : { key: sortKey, dir: "asc" },
+          )
+        }
+        className={cn(
+          "inline-flex items-center gap-1 hover:text-[#141413] transition-colors",
+          active && "text-[#141413]",
+        )}>
+        {label}
+        <Icon className='h-3 w-3' />
+      </button>
+    </TableHead>
+  );
+};
 
 /** Table of pending (pre-payment) orders */
 const PendingOrderTable = ({
   orders,
   loading,
   emptyMessage = "No pending orders found",
+  sort,
+  onSortChange,
 }: PendingOrderTableProps) => {
   if (loading) {
     return (
@@ -88,15 +133,27 @@ const PendingOrderTable = ({
 
   return (
     <Table>
-      <TableHeader>
+      <TableHeader className='sticky top-0 z-10 bg-white'>
         <TableRow className='hover:bg-transparent border-[#E8E4DC]'>
-          <TableHead className={th}>Order</TableHead>
-          <TableHead className={th}>Customer</TableHead>
+          <SortableHead label='Order' sortKey='order' sort={sort} onSortChange={onSortChange} className={th} />
+          <SortableHead
+            label='Customer'
+            sortKey='customer'
+            sort={sort}
+            onSortChange={onSortChange}
+            className={th}
+          />
           <TableHead className={th}>Status</TableHead>
           <TableHead className={cn(th, "hidden md:table-cell")}>Items</TableHead>
-          <TableHead className={cn(th, "hidden md:table-cell")}>Total</TableHead>
+          <SortableHead
+            label='Total'
+            sortKey='total'
+            sort={sort}
+            onSortChange={onSortChange}
+            className={cn(th, "hidden md:table-cell text-right")}
+          />
           <TableHead className={cn(th, "hidden lg:table-cell")}>PaymentID</TableHead>
-          <TableHead className={th}>Created</TableHead>
+          <SortableHead label='Created' sortKey='created' sort={sort} onSortChange={onSortChange} className={th} />
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -129,7 +186,7 @@ const PendingOrderTable = ({
                 {(order.products?.length ?? 0) === 1 ? "" : "s"}
               </div>
             </TableCell>
-            <TableCell className='px-3 py-2.5 hidden md:table-cell'>
+            <TableCell className='px-3 py-2.5 hidden md:table-cell text-right'>
               <div className='text-[11px] font-semibold text-[#141413] tabular-nums'>
                 ৳{order.totalPrice ?? 0}
               </div>

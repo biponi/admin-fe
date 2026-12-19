@@ -18,6 +18,7 @@ import {
   IReturnOrder,
   IReturnOrderStats,
 } from "../interface";
+import type { SortOption } from "../components/MobileSortSheet";
 
 export const useOrderList = () => {
   const { toast } = useToast();
@@ -25,6 +26,7 @@ export const useOrderList = () => {
   const [orderFetching, setOrderFetching] = useState(false);
   const [orders, setOrders] = useState<IOrder[]>([]);
   const [selectedStatus, setSelectedStatus] = useState<string>("");
+  const [sort, setSort] = useState<SortOption | null>(null);
   const [totalOrders, setTotalOrders] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [currentPageNum, setCurrentPage] = useState(0);
@@ -340,6 +342,8 @@ export const useOrderList = () => {
     deleteOrderData,
     orderStatusCount,
     setSelectedStatus,
+    sort,
+    setSort,
     updateCurrentPage,
     performOrderBulkUpdate,
 

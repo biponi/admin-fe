@@ -11,7 +11,7 @@
  * - Loading state: centered spinner with subtle card backdrop.
  */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -25,6 +25,8 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutList,
+  RotateCcw,
+  X,
 } from "lucide-react";
 import { useOrderStore } from "./store/orderStore";
 import { useUIStore } from "./store/uiStore";
@@ -65,7 +67,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../../components/ui/select";
-import { cn, formatCurrency } from "./lib/utils";
+import { cn, formatCurrency, sortOrders, SORT_OPTIONS } from "./lib/utils";
+import type { SortState } from "./lib/utils";
 import { fadeIn } from "./lib/animations";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { orderBulkAction } from "../../api/order";
@@ -129,6 +132,7 @@ const TAB_BADGE_COLORS: Record<string, string> = {
   rose: "bg-rose-50 text-rose-700 ring-1 ring-rose-200",
   amber: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
 };
+
 
 /* ─────────────────────────────────────────────────────────
    Main component
@@ -222,6 +226,7 @@ export const OrderListV2: React.FC = () => {
   const [activeTab, setActiveTab] = useState<OrderStatus | "all" | "return">(
     "all",
   );
+  const [sort, setSort] = useState<SortState>(null);
   const [courierSelectorOpen, setCourierSelectorOpen] = useState(false);
   const [pendingBulkAction, setPendingBulkAction] = useState<"shipped" | null>(
     null,
@@ -243,6 +248,20 @@ export const OrderListV2: React.FC = () => {
    * `selectedOrder` with a short delay so the closing animation still has data.
    */
   const [detailsSheetKey, setDetailsSheetKey] = useState(0);
+
+  // Client-side sort of the currently loaded page — getOrders/searchOrders
+  // (src/api/order.ts) have no sortBy/sortOrder param.
+  const displayOrders = useMemo(
+    () => (sort ? sortOrders(orders, sort.by, sort.dir) : orders),
+    [orders, sort],
+  );
+
+  const resetOrderFilters = () => {
+    setSort(null);
+    setSearchQuery("");
+    if (activeTab !== "all") handleTabChange("all");
+    else clearFilters();
+  };
 
   const openOrderDetails = (order: IOrder) => {
     setSelectedOrder(order);
@@ -921,7 +940,67 @@ export const OrderListV2: React.FC = () => {
                 <SearchBar value={searchQuery} onChange={setSearchQuery} />
               </div>
             )}
+
+            {activeTab !== "return" && (
+              <div className='flex-shrink-0 flex items-center gap-2'>
+                <Select
+                  value={sort ? `${sort.by}:${sort.dir}` : "none"}
+                  onValueChange={(value) => {
+                    if (value === "none") return setSort(null);
+                    const option = SORT_OPTIONS.find((o) => `${o.by}:${o.dir}` === value);
+                    setSort(option ? { by: option.by, dir: option.dir } : null);
+                  }}>
+                  <SelectTrigger className='h-9 w-[180px] bg-white text-xs'>
+                    <SelectValue placeholder='Sort' />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value='none'>Default order</SelectItem>
+                    {SORT_OPTIONS.map((option) => (
+                      <SelectItem key={`${option.by}:${option.dir}`} value={`${option.by}:${option.dir}`}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Button
+                  size='sm'
+                  variant='outline'
+                  disabled={!sort && !searchQuery.trim() && activeTab === "all"}
+                  onClick={resetOrderFilters}
+                  title='Clear search, status and sorting'
+                  className='h-9 gap-1.5'>
+                  <RotateCcw className='h-3.5 w-3.5' />
+                  <span className='hidden sm:inline'>Reset</span>
+                </Button>
+              </div>
+            )}
           </div>
+
+          {activeTab !== "return" && (searchQuery.trim() || sort) && (
+            <div className='flex flex-wrap items-center gap-1.5 pt-2'>
+              {searchQuery.trim() && (
+                <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                  Search: "{searchQuery.trim()}"
+                  <button
+                    onClick={() => setSearchQuery("")}
+                    className='grid h-[16px] w-[16px] place-items-center rounded-full'>
+                    <X className='h-2.5 w-2.5' />
+                  </button>
+                </span>
+              )}
+              {sort && (
+                <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                  Sorted by: {SORT_OPTIONS.find((o) => o.by === sort.by && o.dir === sort.dir)?.label}
+                  <button
+                    onClick={() => setSort(null)}
+                    className='grid h-[16px] w-[16px] place-items-center rounded-full'>
+                    <X className='h-2.5 w-2.5' />
+                  </button>
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </motion.header>
 
@@ -944,7 +1023,9 @@ export const OrderListV2: React.FC = () => {
               <div className='hidden md:block'>
                 <OrderTable
                   key='order-table-desktop'
-                  orders={orders}
+                  orders={displayOrders}
+                  sort={sort}
+                  onSortChange={setSort}
                   onSelectAll={handleSelectAll}
                   selectedIds={selection.selectedIds}
                   onSelect={handleOrderSelection}
@@ -962,7 +1043,7 @@ export const OrderListV2: React.FC = () => {
               <div className='md:hidden pb-[calc(4rem+env(safe-area-inset-bottom))]'>
                 <MobileOrderList
                   key='mobile-order-list'
-                  orders={orders}
+                  orders={displayOrders}
                   selectedIds={selection.selectedIds}
                   onSelect={handleOrderSelection}
                   onView={handleViewOrder}

@@ -3,21 +3,6 @@
 // ============================================
 import React from "react";
 import { Download, Users, UserPlus, UserCheck } from "lucide-react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  LabelList,
-  XAxis,
-  YAxis,
-} from "recharts";
-
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "../../components/ui/chart";
 import useRoleCheck from "../auth/hooks/useRoleCheck";
 
 interface CustomerInsightsCardProps {
@@ -25,24 +10,18 @@ interface CustomerInsightsCardProps {
   onDownload: () => void;
 }
 
-const chartConfig = {
-  name: {
-    label: "Name",
-    color: "#64748b",
-  },
-  spent: {
-    label: "Spent",
-    color: "#6366f1",
-  },
-  label: {
-    color: "#94a3b8",
-  },
-} satisfies ChartConfig;
-
 const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
   data,
   onDownload,
 }) => {
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat("en-BD", {
+      style: "currency",
+      currency: "BDT",
+      minimumFractionDigits: 0,
+    }).format(amount);
+  };
+
   const topCustomersData =
     data.topCustomers?.slice(0, 5).map((customer: any) => ({
       name:
@@ -53,17 +32,22 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
     })) || [];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-slate-100">
         <div className="flex items-start justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">
-              Customer Insights
-            </h3>
-            <p className="text-sm text-slate-500 mt-1">
-              Customer analytics and top performers
-            </p>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0">
+              <Users className="h-4.5 w-4.5 text-indigo-600" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900">
+                Customer Insights
+              </h3>
+              <p className="text-sm text-slate-500 mt-1">
+                Customer analytics and top performers
+              </p>
+            </div>
           </div>
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
@@ -77,10 +61,10 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-5 space-y-6">
-        {/* Summary Metrics */}
-        <div className="grid gap-3 grid-cols-3">
-          <div className="bg-indigo-50 rounded-lg p-4">
+      <div className="p-4 md:p-5 space-y-6">
+        {/* Summary Metrics — desktop grid */}
+        <div className="hidden md:grid gap-3 grid-cols-3">
+          <div className="bg-indigo-50 rounded-xl border border-indigo-100 p-4 transition-colors">
             <div className="flex items-center gap-2 text-indigo-600 mb-2">
               <Users className="h-4 w-4" />
               <p className="text-sm font-medium">Total</p>
@@ -90,7 +74,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
             </p>
           </div>
 
-          <div className="bg-emerald-50 rounded-lg p-4">
+          <div className="bg-emerald-50 rounded-xl border border-emerald-100 p-4 transition-colors">
             <div className="flex items-center gap-2 text-emerald-600 mb-2">
               <UserPlus className="h-4 w-4" />
               <p className="text-sm font-medium">New</p>
@@ -100,7 +84,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
             </p>
           </div>
 
-          <div className="bg-violet-50 rounded-lg p-4">
+          <div className="bg-violet-50 rounded-xl border border-violet-100 p-4 transition-colors">
             <div className="flex items-center gap-2 text-violet-600 mb-2">
               <UserCheck className="h-4 w-4" />
               <p className="text-sm font-medium">Returning</p>
@@ -111,61 +95,80 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
           </div>
         </div>
 
-        {/* Top Customers Chart */}
+        {/* Summary Metrics — mobile scrollable chip row */}
+        <div className="md:hidden flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="shrink-0 min-w-[140px] bg-indigo-50 rounded-xl border border-indigo-100 p-3 transition-colors">
+            <div className="flex items-center gap-2 text-indigo-600 mb-1.5">
+              <Users className="h-3.5 w-3.5" />
+              <p className="text-xs font-medium">Total</p>
+            </div>
+            <p className="text-lg font-bold text-slate-900">
+              {data.summary?.totalUniqueCustomers || 0}
+            </p>
+          </div>
+
+          <div className="shrink-0 min-w-[140px] bg-emerald-50 rounded-xl border border-emerald-100 p-3 transition-colors">
+            <div className="flex items-center gap-2 text-emerald-600 mb-1.5">
+              <UserPlus className="h-3.5 w-3.5" />
+              <p className="text-xs font-medium">New</p>
+            </div>
+            <p className="text-lg font-bold text-slate-900">
+              {data.summary?.newCustomers || 0}
+            </p>
+          </div>
+
+          <div className="shrink-0 min-w-[140px] bg-violet-50 rounded-xl border border-violet-100 p-3 transition-colors">
+            <div className="flex items-center gap-2 text-violet-600 mb-1.5">
+              <UserCheck className="h-3.5 w-3.5" />
+              <p className="text-xs font-medium">Returning</p>
+            </div>
+            <p className="text-lg font-bold text-slate-900">
+              {data.summary?.returningCustomers || 0}
+            </p>
+          </div>
+        </div>
+
+        {/* Top Customers List */}
         {topCustomersData.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-4">
+            <h3 className="text-sm font-semibold text-slate-900 mb-3">
               Top 5 Customers by Spending
             </h3>
-            <ChartContainer config={chartConfig} className="h-64 w-full">
-              <BarChart
-                accessibilityLayer
-                data={topCustomersData}
-                layout="vertical"
-                margin={{
-                  right: 16,
-                }}>
-                <CartesianGrid horizontal={false} vertical={false} />
-                <YAxis
-                  dataKey="name"
-                  type="category"
-                  tickLine={false}
-                  tickMargin={10}
-                  axisLine={false}
-                  tickFormatter={(value) => value.slice(0, 10)}
-                  tick={{ fill: "#64748b", fontSize: 11 }}
-                  width={75}
-                />
-                <XAxis dataKey="spent" type="number" hide />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="line" />}
-                />
-                <Bar dataKey="spent" fill="var(--color-spent)" radius={5}>
-                  <LabelList
-                    dataKey="name"
-                    position="insideLeft"
-                    className="fill-slate-700"
-                    fontSize={12}
-                    fontWeight={500}
-                  />
-                  <LabelList
-                    dataKey="spent"
-                    position="right"
-                    className="fill-slate-900"
-                    fontSize={12}
-                    fontWeight={600}
-                    formatter={(value: number) =>
-                      new Intl.NumberFormat("en-BD", {
-                        style: "currency",
-                        currency: "BDT",
-                        minimumFractionDigits: 0,
-                      }).format(value)
-                    }
-                  />
-                </Bar>
-              </BarChart>
-            </ChartContainer>
+            <div className="space-y-2">
+              {topCustomersData.map((customer: any, index: number) => {
+                const maxSpent = topCustomersData[0]?.spent || 1;
+                const pct = Math.max(
+                  4,
+                  Math.round((customer.spent / maxSpent) * 100),
+                );
+                return (
+                  <div
+                    key={index}
+                    className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-slate-200 hover:shadow-sm transition-all">
+                    <div className="shrink-0 w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-semibold">
+                      {index + 1}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-slate-900 truncate">
+                        {customer.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {customer.orders} orders
+                      </p>
+                      <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                        <div
+                          className="h-full bg-indigo-500 rounded-full"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                    <p className="shrink-0 text-sm font-bold text-slate-900">
+                      {formatCurrency(customer.spent)}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>

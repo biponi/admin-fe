@@ -130,17 +130,22 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-slate-100">
         <div className="flex items-start justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">
-              Geographic Distribution
-            </h3>
-            <p className="text-sm text-slate-500 mt-1">
-              Sales performance by geographic region
-            </p>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+              <MapPin className="h-4.5 w-4.5 text-emerald-600" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900">
+                Geographic Distribution
+              </h3>
+              <p className="text-sm text-slate-500 mt-1">
+                Sales performance by geographic region
+              </p>
+            </div>
           </div>
           {hasRequiredPermission("Report", "download") && (
             <button
@@ -154,7 +159,7 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-5">
+      <div className="p-4 md:p-5">
         <div className="space-y-6">
           <Tabs defaultValue="District">
             <TabsList>
@@ -253,8 +258,56 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
               </div>
             </TabsContent>
             <TabsContent value="Area">
+              {/* Mobile card list */}
+              <div className="md:hidden space-y-2">
+                {data.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-3 bg-white rounded-xl border border-slate-100 p-3 hover:border-slate-200 hover:shadow-sm transition-all">
+                    <div className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
+                      <MapPin className="h-4 w-4 text-slate-500" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium text-slate-900 truncate">
+                        {item.district}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-0.5 truncate">
+                        {item.orderCount} orders ·{" "}
+                        {formatCurrency(item.subtotal)} subtotal
+                      </p>
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-1.5">
+                        <span>
+                          Discounts:{" "}
+                          <span className="text-rose-600">
+                            {formatCurrency(item.discounts)}
+                          </span>
+                        </span>
+                        <span>
+                          Delivery: {formatCurrency(item.deliveryCharge || 0)}
+                        </span>
+                        <span>Paid: {formatCurrency(item.paid || 0)}</span>
+                        <span>Due: {formatCurrency(item.due || 0)}</span>
+                      </div>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-bold text-slate-900">
+                        {formatCurrency(item.revenue)}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {(
+                          ((item.paid || 0) /
+                            (item.revenue + (item.deliveryCharge || 0))) *
+                          100
+                        ).toFixed(1)}
+                        % paid
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
               {/* Data Table */}
-              <div className="rounded-lg border border-slate-200">
+              <div className="hidden md:block rounded-xl border border-slate-200">
                 <div className="max-h-96 overflow-y-auto overflow-x-auto">
                   <table className="w-full text-sm relative">
                     <thead className="sticky top-0 bg-white">

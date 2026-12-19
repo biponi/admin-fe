@@ -16,7 +16,11 @@ import {
   RefreshCcw,
   RotateCcw,
   MinusSquare,
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
 } from "lucide-react";
+import type { SortBy, SortState } from "../lib/utils";
 import {
   cn,
   formatCurrency,
@@ -64,6 +68,8 @@ import CustomerIcon from "../../../assets/customer.png";
 interface OrderTableProps {
   orders: IOrder[];
   selectedIds: Set<number>;
+  sort?: SortState;
+  onSortChange?: (sort: SortState) => void;
   onSelectAll?: (selected: boolean) => void;
   onSelect?: (orderId: number) => void;
   onView?: (order: IOrder) => void;
@@ -77,9 +83,49 @@ interface OrderTableProps {
   className?: string;
 }
 
+/** Clickable column header that toggles sort direction for `sortBy` */
+const SortableHead: React.FC<{
+  label: string;
+  sortBy: SortBy;
+  sort?: SortState;
+  onSortChange?: (sort: SortState) => void;
+  className?: string;
+}> = ({ label, sortBy, sort, onSortChange, className }) => {
+  const active = sort?.by === sortBy;
+  const Icon = active
+    ? sort!.dir === "asc"
+      ? ArrowUp
+      : ArrowDown
+    : ArrowUpDown;
+  return (
+    <TableHead className={className}>
+      <button
+        type='button'
+        onClick={() =>
+          onSortChange?.(
+            active
+              ? sort!.dir === "asc"
+                ? { by: sortBy, dir: "desc" }
+                : null
+              : { by: sortBy, dir: "asc" },
+          )
+        }
+        className={cn(
+          "inline-flex items-center gap-1 hover:text-gray-900",
+          active && "text-gray-900",
+        )}>
+        {label}
+        <Icon className='h-3 w-3' />
+      </button>
+    </TableHead>
+  );
+};
+
 export const OrderTable: React.FC<OrderTableProps> = ({
   orders,
   selectedIds,
+  sort,
+  onSortChange,
   onSelect,
   onSelectAll,
   onView,
@@ -110,7 +156,13 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                 />
               )}
             </TableHead>
-            <TableHead className='font-semibold'>Order #</TableHead>
+            <SortableHead
+              label='Order #'
+              sortBy='orderNumber'
+              sort={sort}
+              onSortChange={onSortChange}
+              className='font-semibold'
+            />
             <TableHead className='font-semibold'> Created By</TableHead>
             <TableHead className='font-semibold'>Customer</TableHead>
             <TableHead className='font-semibold'>Products</TableHead>
@@ -118,10 +170,22 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             <TableHead className='font-semibold'>Status</TableHead>
             <TableHead className='font-semibold'>Payment</TableHead>
             <TableHead className='font-semibold'>Fraud</TableHead>
-            <TableHead className='font-semibold text-right'>Total</TableHead>
+            <SortableHead
+              label='Total'
+              sortBy='amount'
+              sort={sort}
+              onSortChange={onSortChange}
+              className='font-semibold text-right'
+            />
             <TableHead className='font-semibold text-right'>Paid</TableHead>
             <TableHead className='font-semibold text-right'>Due</TableHead>
-            <TableHead className='font-semibold'>Date</TableHead>
+            <SortableHead
+              label='Date'
+              sortBy='date'
+              sort={sort}
+              onSortChange={onSortChange}
+              className='font-semibold'
+            />
             <TableHead className='w-12'></TableHead>
           </TableRow>
         </TableHeader>
@@ -188,7 +252,16 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       onClick={() => onView?.(order)}>
                       {formatOrderNumber(order.orderNumber)}
                       {hasHighRisk && (
-                        <AlertTriangle className='h-3.5 w-3.5 text-red-500' />
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span>
+                              <AlertTriangle className='h-3.5 w-3.5 text-red-500' />
+                            </span>
+                          </TooltipTrigger>
+                          <TooltipContent className='bg-red-700'>
+                            <p>Manual review required</p>
+                          </TooltipContent>
+                        </Tooltip>
                       )}
                     </div>
                   </TableCell>
@@ -346,7 +419,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                         {formatDate(order.timestamps.createdAt, "short")}
                       </span>
                       <span className='text-xs text-gray-500'>
-                        {formatDate(order.timestamps.createdAt, "relative")}
+                        {formatDate(order.timestamps.createdAt, "time")}
                       </span>
                     </div>
                   </TableCell>

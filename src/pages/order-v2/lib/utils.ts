@@ -28,7 +28,10 @@ export function formatCurrency(amount: number): string {
 /**
  * Format date with different styles
  */
-export function formatDate(date: string | Date, style: 'short' | 'long' | 'relative' = 'short'): string {
+export function formatDate(
+  date: string | Date,
+  style: 'short' | 'long' | 'relative' | 'datetime' | 'time' = 'short'
+): string {
   const dateObj = typeof date === 'string' ? new Date(date) : date;
 
   switch (style) {
@@ -36,6 +39,10 @@ export function formatDate(date: string | Date, style: 'short' | 'long' | 'relat
       return format(dateObj, 'MMM dd, yyyy');
     case 'long':
       return format(dateObj, 'MMMM dd, yyyy hh:mm a');
+    case 'datetime':
+      return format(dateObj, 'MMM dd, yyyy, h:mm a');
+    case 'time':
+      return format(dateObj, 'h:mm a');
     case 'relative':
       return formatDistanceToNow(dateObj, { addSuffix: true });
     default:
@@ -176,6 +183,20 @@ export function groupOrdersByDate(orders: IOrder[]): Record<string, IOrder[]> {
 
   return grouped;
 }
+
+export type SortBy = 'date' | 'amount' | 'status' | 'orderNumber';
+export type SortState = { by: SortBy; dir: 'asc' | 'desc' } | null;
+
+export const SORT_OPTIONS: { by: SortBy; dir: 'asc' | 'desc'; label: string }[] = [
+  { by: 'date', dir: 'desc', label: 'Newest first' },
+  { by: 'date', dir: 'asc', label: 'Oldest first' },
+  { by: 'amount', dir: 'desc', label: 'Total: high to low' },
+  { by: 'amount', dir: 'asc', label: 'Total: low to high' },
+  { by: 'orderNumber', dir: 'asc', label: 'Order #: low to high' },
+  { by: 'orderNumber', dir: 'desc', label: 'Order #: high to low' },
+  { by: 'status', dir: 'asc', label: 'Status: A to Z' },
+  { by: 'status', dir: 'desc', label: 'Status: Z to A' },
+];
 
 /**
  * Sort orders by different criteria

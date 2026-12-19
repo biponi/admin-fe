@@ -33,7 +33,6 @@ import {
 import { Button } from "../../../components/ui/button";
 import { Badge } from "../../../components/ui/badge";
 import { Card, CardContent } from "../../../components/ui/card";
-import { Separator } from "../../../components/ui/separator";
 import { FraudDetection } from "../interface";
 import FraudDetailPanel from "../../../components/fraud/FraudDetailPanel";
 import dayjs from "dayjs";
@@ -82,6 +81,7 @@ const FraudDetectionDrawer: React.FC<FraudDetectionDrawerProps> = ({
             <FraudDetailPanel
               phoneNumber={phoneNumber}
               customerName={customerName}
+              neutralIcon
             />
           </div>
           <DrawerFooter>
@@ -148,29 +148,26 @@ const FraudDetectionDrawer: React.FC<FraudDetectionDrawerProps> = ({
     return (
       <div className='px-4 pb-4 md:px-0 md:pb-0 md:pt-2 overflow-y-auto space-y-4'>
         {/* Risk Level Card */}
-        <Card className={`${riskConfig.borderColor} border-2`}>
-          <CardContent className='p-4'>
-            <div className='flex items-start justify-between'>
-              <div className='flex items-start gap-3'>
-                <div className={`${riskConfig.bgColor} p-3 rounded-full`}>
-                  <RiskIcon className={`h-6 w-6 ${riskConfig.color}`} />
-                </div>
-                <div>
-                  <h3 className={`text-lg font-bold ${riskConfig.color}`}>
-                    {riskConfig.label}
-                  </h3>
-                  <p className='text-sm text-muted-foreground'>
-                    {riskConfig.description}
-                  </p>
-                </div>
+        <Card className={`${riskConfig.borderColor} border-2 overflow-hidden`}>
+          <div className='flex items-center justify-between gap-3 bg-gray-50 dark:bg-slate-800/60 border-b border-gray-100 dark:border-slate-700 px-4 py-3'>
+            <div className='flex items-center gap-3'>
+              <div className='bg-gray-200 dark:bg-slate-700 p-3 rounded-full'>
+                <RiskIcon className='h-6 w-6 text-gray-600 dark:text-slate-300' />
               </div>
-              <Badge variant='outline' className={riskConfig.bgColor}>
-                Score: {fraudDetection.riskScore}
-              </Badge>
+              <div>
+                <h3 className='text-lg font-bold text-gray-700 dark:text-slate-200'>
+                  {riskConfig.label}
+                </h3>
+                <p className='text-sm text-muted-foreground'>
+                  {riskConfig.description}
+                </p>
+              </div>
             </div>
-
-            <Separator className='my-3' />
-
+            <Badge variant='outline' className={riskConfig.bgColor}>
+              Score: {fraudDetection.riskScore}
+            </Badge>
+          </div>
+          <CardContent className='p-4'>
             <div className='grid grid-cols-2 gap-3'>
               <div className={`${riskConfig.bgColor} p-3 rounded-lg`}>
                 <p className='text-xs text-muted-foreground mb-1'>Risk Score</p>
@@ -422,6 +419,7 @@ const FraudDetectionDrawer: React.FC<FraudDetectionDrawerProps> = ({
             <FraudDetailPanel
               phoneNumber={phoneNumber}
               customerName={customerName}
+              neutralIcon
             />
           </div>
           <DrawerFooter>
@@ -458,6 +456,7 @@ const FraudDetectionDrawer: React.FC<FraudDetectionDrawerProps> = ({
             <FraudDetailPanel
               phoneNumber={phoneNumber}
               customerName={customerName}
+              neutralIcon
             />
           </div>
           <SheetFooter>

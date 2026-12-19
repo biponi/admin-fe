@@ -232,16 +232,20 @@ const ProfilePage = () => {
           onEditClick={() => setEditOpen(true)}
         />
 
-        {/* Shared date range filter — governs Overview + Activity */}
-        <div className='flex items-center justify-between gap-3 flex-wrap'>
-          <p className='text-sm text-zinc-500'>Showing performance data for the selected range</p>
-          <DateRangePicker
-            initialDateFrom={new Date(dateRange.startDate)}
-            initialDateTo={new Date(dateRange.endDate)}
-            showCompare={false}
-            onUpdate={handleDateRangeUpdate}
-          />
-        </div>
+        {/* Shared date range filter — governs Overview + Activity. Hidden on the
+            Commission tab, which has its own self-contained date + status filter,
+            so only one date picker is ever visible at a time. */}
+        {activeTab !== "commission" && (
+          <div className='flex items-center justify-between gap-3 flex-wrap'>
+            <p className='text-sm text-zinc-500'>Showing performance data for the selected range</p>
+            <DateRangePicker
+              initialDateFrom={new Date(dateRange.startDate)}
+              initialDateTo={new Date(dateRange.endDate)}
+              showCompare={false}
+              onUpdate={handleDateRangeUpdate}
+            />
+          </div>
+        )}
 
         {/* Main Content - Tabs */}
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as ProfileTab)} className='w-full'>

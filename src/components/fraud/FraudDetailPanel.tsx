@@ -45,6 +45,8 @@ interface FraudDetailPanelProps {
   onChanged?: () => void;
   /** Render without the action footer (e.g. read-only contexts) */
   hideActions?: boolean;
+  /** Use a neutral gray icon tile instead of the risk-level accent color */
+  neutralIcon?: boolean;
   className?: string;
 }
 
@@ -58,6 +60,7 @@ const FraudDetailPanel = ({
   customerName,
   onChanged,
   hideActions = false,
+  neutralIcon = false,
   className,
 }: FraudDetailPanelProps) => {
   const { hasRequiredPermission } = useRoleCheck();
@@ -212,7 +215,7 @@ const FraudDetailPanel = ({
             <div
               className={cn(
                 "flex items-center justify-center w-7 h-7 rounded-lg shadow-sm text-white shrink-0",
-                theme.accentBg,
+                neutralIcon ? "bg-slate-400 dark:bg-slate-600" : theme.accentBg,
               )}>
               <RiskIcon className='w-3.5 h-3.5' />
             </div>

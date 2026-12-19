@@ -65,19 +65,24 @@ const SalesTrendChart: React.FC<SalesTrendChartProps> = ({
     })) || [];
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden'>
+    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className='p-5 border-b border-slate-100'>
-        <div className='flex items-start justify-between'>
-          <div>
-            <h3 className='text-lg font-semibold text-slate-900'>
-              Sales Trend
-            </h3>
-            <p className='text-sm text-slate-500 mt-1'>
-              Daily sales performance over selected period
-            </p>
+      <div className='p-4 md:p-5 border-b border-slate-100'>
+        <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3'>
+          <div className='flex items-center gap-3'>
+            <div className='w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0'>
+              <TrendingUp className='h-4.5 w-4.5 text-emerald-600' />
+            </div>
+            <div>
+              <h3 className='text-lg font-semibold text-slate-900'>
+                Sales Trend
+              </h3>
+              <p className='text-sm text-slate-500 mt-1'>
+                Daily sales performance over selected period
+              </p>
+            </div>
           </div>
-          <div className='flex gap-2'>
+          <div className='flex flex-wrap gap-2 gap-y-2'>
             <div className='inline-flex items-center bg-slate-100 p-1 rounded-lg'>
               <Button
                 variant={metric === "revenue" ? "default" : "ghost"}
@@ -115,7 +120,7 @@ const SalesTrendChart: React.FC<SalesTrendChartProps> = ({
       </div>
 
       {/* Content */}
-      <div className='p-5'>
+      <div className='p-4 md:p-5'>
         <ChartContainer config={chartConfig} className='h-[350px] w-full'>
           <LineChart
             accessibilityLayer

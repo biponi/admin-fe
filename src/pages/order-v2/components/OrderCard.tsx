@@ -40,6 +40,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "../../../components/ui/tooltip";
 import type { IOrder } from "../types";
 import useRoleCheck from "../../auth/hooks/useRoleCheck";
 
@@ -126,20 +131,27 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                 {formatOrderNumber(order.orderNumber)}
               </h3>
               <p className='text-sm text-gray-500'>
-                {formatDate(order.timestamps.createdAt, "relative")}
+                {formatDate(order.timestamps.createdAt, "datetime")}
               </p>
             </div>
             <div className='flex flex-col items-end gap-1.5'>
               <StatusBadge status={order.status} size='sm' />
               {hasHighRisk && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onViewFraud?.(order);
-                  }}
-                  className='text-red-600 hover:text-red-700'>
-                  <AlertTriangle className='h-4 w-4' />
-                </button>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onViewFraud?.(order);
+                      }}
+                      className='text-red-600 hover:text-red-700'>
+                      <AlertTriangle className='h-4 w-4' />
+                    </button>
+                  </TooltipTrigger>
+                  <TooltipContent className='bg-red-700'>
+                    <p>Manual review required</p>
+                  </TooltipContent>
+                </Tooltip>
               )}
             </div>
           </div>

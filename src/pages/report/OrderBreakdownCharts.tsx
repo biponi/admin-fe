@@ -392,14 +392,14 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
   };
 
   return (
-    <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+    <div className='grid grid-cols-1 md:grid-cols-3 gap-4 md:mt-2'>
       <StatusBreakdownChart chartData={chartData} duration={duration} />
 
       {/* Main Card with Pie Charts */}
       <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden md:col-span-2'>
         {/* Header */}
         <div className='p-5 border-b border-slate-100'>
-          <div className='flex items-start justify-between'>
+          <div className='flex flex-col md:flex-row items-start justify-between'>
             <div>
               <h3 className='text-lg font-semibold text-slate-900 flex items-center gap-2'>
                 <PieChartIcon className='h-5 w-5' />

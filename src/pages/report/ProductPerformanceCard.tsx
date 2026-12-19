@@ -2,7 +2,15 @@
 // FILE: components/reports/ProductPerformanceCard.tsx
 // ============================================
 import React, { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Button } from "../../components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../../components/ui/select";
 import {
   ChevronLeft,
   ChevronRight,
@@ -19,11 +27,16 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "../../components/ui/empty";
+import { listContainer, listItem } from "./animations";
+
+const LIMIT_OPTIONS = [10, 20, 50, 100];
 
 interface ProductPerformanceCardProps {
   data: any;
   page: number;
+  limit: number;
   onPageChange: (page: number) => void;
+  onLimitChange: (limit: number) => void;
   onDownload: () => void;
   isLoadingPage?: boolean;
 }
@@ -46,24 +59,28 @@ const ProductGrid = ({
 
   return (
     <div className='relative'>
-      <div
+      <motion.div
         ref={scrollRef}
+        variants={listContainer}
+        initial='hidden'
+        animate='visible'
         className={`grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto transition-opacity duration-200 ${
           isLoading ? "opacity-40 pointer-events-none" : ""
         }`}>
         {products?.length === 0 && <EmptyMuted title={emptyTitle} />}
         {products?.map((product: any, index: number) => (
-          <div
+          <motion.div
             key={index}
-            className='flex items-center gap-4 p-4 border border-slate-100 rounded-lg hover:bg-slate-50 transition-colors'>
+            variants={listItem}
+            className='flex items-center gap-4 p-4 border border-slate-100 rounded-xl hover:bg-slate-50 hover:border-slate-200 hover:shadow-sm transition-all'>
             {product.thumbnail ? (
               <img
                 src={product.thumbnail}
                 alt={product.productName}
-                className='w-16 h-16 object-cover rounded-lg'
+                className='w-16 h-16 object-cover rounded-lg shrink-0'
               />
             ) : (
-              <div className='w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center'>
+              <div className='w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center shrink-0'>
                 <Package className='h-8 w-8 text-slate-400' />
               </div>
             )}
@@ -71,13 +88,12 @@ const ProductGrid = ({
               <p className='font-medium text-slate-900 truncate'>
                 {product.productName}
               </p>
-              <div className='flex items-center gap-4 mt-1 text-sm text-slate-500'>
-                <span>{product.totalUnitsSold} units sold</span>
-                <span>•</span>
-                <span>{product.orderCount} orders</span>
-              </div>
+              <p className='text-sm text-slate-500 mt-1 truncate'>
+                {product.totalUnitsSold} units sold · {product.orderCount}{" "}
+                orders
+              </p>
             </div>
-            <div className='text-right'>
+            <div className='text-right shrink-0'>
               <p className='font-bold text-lg text-slate-900'>
                 {formatCurrencyStatic(product.totalRevenue)}
               </p>
@@ -85,9 +101,9 @@ const ProductGrid = ({
                 Avg: {formatCurrencyStatic(product.averageUnitPrice)}
               </p>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
       {isLoading && (
         <div className='absolute inset-0 flex items-center justify-center'>
           <Loader2 className='h-6 w-6 animate-spin text-indigo-600' />
@@ -124,31 +140,36 @@ export function EmptyMuted({ title = "" }: { title?: string }) {
 const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
   data,
   page,
+  limit,
   onPageChange,
+  onLimitChange,
   onDownload,
   isLoadingPage,
 }) => {
   const [metric, setMetric] = useState<"order" | "return">("order");
 
   const pagination =
-    metric === "order"
-      ? data?.order?.pagination
-      : data?.return?.pagination;
+    metric === "order" ? data?.order?.pagination : data?.return?.pagination;
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden'>
+    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className='p-5 border-b border-slate-100'>
-        <div className='flex items-start justify-between'>
-          <div>
-            <h3 className='text-lg font-semibold text-slate-900'>
-              Product Performance
-            </h3>
-            <p className='text-sm text-slate-500 mt-1'>
-              Top performing products by sales
-            </p>
+      <div className='p-4 md:p-5 border-b border-slate-100'>
+        <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3'>
+          <div className='flex items-center gap-3'>
+            <div className='w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center shrink-0'>
+              <Package className='h-4.5 w-4.5 text-amber-600' />
+            </div>
+            <div>
+              <h3 className='text-lg font-semibold text-slate-900'>
+                Product Performance
+              </h3>
+              <p className='text-sm text-slate-500 mt-1'>
+                Top performing products by sales
+              </p>
+            </div>
           </div>
-          <div className='flex gap-2'>
+          <div className='flex flex-wrap gap-2 gap-y-2'>
             <div className='inline-flex items-center bg-slate-100 p-1 rounded-lg'>
               <Button
                 variant={metric === "order" ? "default" : "ghost"}
@@ -186,7 +207,7 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className='p-5'>
+      <div className='p-4 md:p-5'>
         {metric === "order" ? (
           <ProductGrid
             products={data?.order.products}
@@ -202,29 +223,48 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
         )}
 
         {/* Pagination */}
-        {pagination && pagination.totalPages > 1 && (
-          <div className='mt-4 flex items-center justify-center gap-3 text-sm text-slate-500'>
-            <Button
-              variant='outline'
-              size='icon'
-              className='h-8 w-8 rounded-full'
-              disabled={page <= 1}
-              onClick={() => onPageChange(page - 1)}
-              aria-label='Previous page'>
-              <ChevronLeft className='h-4 w-4' />
-            </Button>
-            <p>
-              Page {page} of {pagination.totalPages}
-            </p>
-            <Button
-              variant='outline'
-              size='icon'
-              className='h-8 w-8 rounded-full'
-              disabled={page >= pagination.totalPages}
-              onClick={() => onPageChange(page + 1)}
-              aria-label='Next page'>
-              <ChevronRight className='h-4 w-4' />
-            </Button>
+        {pagination && (
+          <div className='mt-4 pt-4 border-t border-slate-100 flex flex-row sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate-500'>
+            <Select
+              value={String(limit)}
+              onValueChange={(value) => onLimitChange(Number(value))}>
+              <SelectTrigger className='h-8 w-[104px] text-xs rounded-lg border-slate-200 '>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {LIMIT_OPTIONS.map((size) => (
+                  <SelectItem key={size} value={String(size)}>
+                    {size} / page
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {pagination.totalPages > 1 && (
+              <div className='flex items-center justify-center gap-2 text-slate-600 ml-auto'>
+                <Button
+                  variant='ghost'
+                  size='icon'
+                  className='h-8 w-8 rounded-full'
+                  disabled={page <= 1}
+                  onClick={() => onPageChange(page - 1)}
+                  aria-label='Previous page'>
+                  <ChevronLeft className='h-4 w-4' />
+                </Button>
+                <p>
+                  Page {page} of {pagination.totalPages}
+                </p>
+                <Button
+                  variant='ghost'
+                  size='icon'
+                  className='h-8 w-8 rounded-full'
+                  disabled={page >= pagination.totalPages}
+                  onClick={() => onPageChange(page + 1)}
+                  aria-label='Next page'>
+                  <ChevronRight className='h-4 w-4' />
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </div>

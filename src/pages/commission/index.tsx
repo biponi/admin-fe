@@ -4,7 +4,7 @@ import { RotateCcw, Search, SearchX, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import "./commission-page.css";
 import { hasPagePermission } from "../../utils/helperFunction";
-import type { Commission, CommissionStatus } from "../../api/commission";
+import type { Commission, CommissionFacets, CommissionStatus } from "../../api/commission";
 import { getCommissionFacets } from "../../api/commission";
 import { useCommissionTable } from "./hooks/useCommissionTable";
 import { useBulkStatusUpdate } from "./hooks/useBulkStatusUpdate";
@@ -54,8 +54,11 @@ export const CommissionManagementPage = () => {
     /** Explicit ids for single-row actions (bypasses the selection set). */
     ids?: string[];
   } | null>(null);
-  const [allUserTotals, setAllUserTotals] = useState<
-    Array<{ userId: string; userName: string; rows: number; amount: number }> | null
+  const [allUserTotals, setAllUserTotals] = useState<CommissionFacets["userTotals"] | null>(
+    null,
+  );
+  const [allStatusBreakdown, setAllStatusBreakdown] = useState<
+    CommissionFacets["statuses"] | null
   >(null);
 
   const visibleColumns = useMemo(
@@ -70,10 +73,11 @@ export const CommissionManagementPage = () => {
     return map;
   }, [table.facets, allUserTotals]);
 
-  // Dataset-wide user totals for the "All rows" scope of the user-totals dialog.
+  // Dataset-wide user totals + status breakdown for the "All rows" scope of the user-totals dialog.
   useEffect(() => {
     getCommissionFacets({}).then((result) => {
       if (result.success && result.data?.userTotals) setAllUserTotals(result.data.userTotals);
+      if (result.success && result.data?.statuses) setAllStatusBreakdown(result.data.statuses);
     });
   }, []);
 
@@ -440,6 +444,8 @@ export const CommissionManagementPage = () => {
         onClose={() => setShowUserTotals(false)}
         filteredUserTotals={table.facets?.userTotals ?? null}
         allUserTotals={allUserTotals}
+        filteredStatusBreakdown={table.facets?.statuses ?? null}
+        allStatusBreakdown={allStatusBreakdown}
         filteredRowCount={table.data?.aggregates.totalMatching ?? 0}
         allRowCount={allUserTotals?.reduce((s, e) => s + e.rows, 0) ?? 0}
         onPick={(userId) => {

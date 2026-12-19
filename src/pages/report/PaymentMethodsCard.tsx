@@ -33,17 +33,22 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
     })) || [];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-slate-100">
         <div className="flex items-start justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-slate-900">
-              Payment Methods
-            </h3>
-            <p className="text-sm text-slate-500 mt-1">
-              Payment method breakdown and analytics
-            </p>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0">
+              <CreditCard className="h-4.5 w-4.5 text-indigo-600" />
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-slate-900">
+                Payment Methods
+              </h3>
+              <p className="text-sm text-slate-500 mt-1">
+                Payment method breakdown and analytics
+              </p>
+            </div>
           </div>
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
@@ -57,10 +62,10 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-5 space-y-6">
+      <div className="p-4 md:p-5 space-y-6">
         {/* Summary */}
         <div className="grid gap-3 grid-cols-2">
-          <div className="bg-indigo-50 rounded-lg p-4">
+          <div className="bg-indigo-50 rounded-xl border border-indigo-100 p-4 transition-colors">
             <div className="flex items-center gap-2 text-indigo-600 mb-2">
               <CreditCard className="h-4 w-4" />
               <p className="text-sm font-medium">Total Transactions</p>
@@ -69,7 +74,7 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
               {data.summary?.totalTransactions || 0}
             </p>
           </div>
-          <div className="bg-emerald-50 rounded-lg p-4">
+          <div className="bg-gradient-to-br from-emerald-50 to-emerald-100/60 rounded-xl border border-emerald-100 p-4">
             <p className="text-sm font-medium text-emerald-600 mb-2">
               Total Amount
             </p>
@@ -80,7 +85,7 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
         </div>
 
         {/* Chart */}
-        <div className="bg-slate-50 rounded-lg p-4">
+        <div className="bg-slate-50 rounded-xl p-4">
           <h4 className="text-sm font-semibold text-slate-900 mb-1">
             Payment Distribution
           </h4>
@@ -128,7 +133,7 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
             {data.breakdown?.map((method: any, index: number) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-3 bg-slate-50 rounded-lg border border-slate-100">
+                className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100 hover:bg-slate-100/70 hover:border-slate-200 transition-colors">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-3 h-3 rounded-full"
