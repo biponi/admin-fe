@@ -223,6 +223,7 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
                   <DeliveryTimelineBadge
                     deliveryTimeline={order.deliveryTimeline}
                     provider={order?.courier?.provider ?? ""}
+                    deliveryStatus={order?.deliveryStatus}
                   />
                 ) : (
                   <StatusBadge

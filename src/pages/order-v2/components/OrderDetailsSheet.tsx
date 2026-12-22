@@ -297,6 +297,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
               <DeliveryTimelineBadge
                 deliveryTimeline={order.deliveryTimeline}
                 provider={order?.courier?.provider ?? ""}
+                deliveryStatus={order?.deliveryStatus}
               />
             ) : (
               <StatusBadge

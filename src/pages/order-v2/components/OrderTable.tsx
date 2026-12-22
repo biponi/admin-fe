@@ -333,13 +333,10 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     !!order?.deliveryTimeline &&
                     order?.deliveryTimeline.length > 0 ? (
                       <DeliveryTimelineBadge
-                        deliveryTimeline={
-                          !!order?.deliveryTimeline
-                            ? order?.deliveryTimeline.reverse()
-                            : []
-                        }
+                        deliveryTimeline={order?.deliveryTimeline ?? []}
                         provider={order?.courier?.provider ?? ""}
                         orderNumber={order?.orderNumber}
+                        deliveryStatus={order?.deliveryStatus}
                       />
                     ) : (
                       <StatusBadge

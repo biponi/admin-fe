@@ -28,7 +28,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { formatDeliveryStatus } from "@/pages/delivery/types";
-import { Button } from "@/components/ui/button";
 import {
   getProviderLogo,
   getProviderConfig,
@@ -84,6 +83,23 @@ const sanitizeTrackingUrl = (url?: string | null): string | null => {
       )
       .replace(/[?&]$/, "");
   }
+};
+
+// Short, human relative time (e.g. "2h ago") for quick scanning without
+// opening the full sheet.
+const formatRelativeTime = (iso: string): string => {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const diffMin = Math.round(diffMs / 60000);
+  if (diffMin < 1) return "just now";
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.round(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDay = Math.round(diffHr / 24);
+  if (diffDay < 30) return `${diffDay}d ago`;
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
 };
 
 const IN_PROGRESS_KEYWORDS = [
@@ -229,6 +245,9 @@ const getStatusStepInfo = (status: string) => {
       icon: CheckCircle2,
       color: "text-emerald-500",
       bg: "bg-emerald-500",
+      chipBg: "bg-emerald-50",
+      chipText: "text-emerald-700",
+      chipBorder: "border-emerald-200",
       label: "Delivered",
     };
   if (s.includes("partial"))
@@ -236,6 +255,9 @@ const getStatusStepInfo = (status: string) => {
       icon: CheckCircle2,
       color: "text-teal-500",
       bg: "bg-teal-500",
+      chipBg: "bg-teal-50",
+      chipText: "text-teal-700",
+      chipBorder: "border-teal-200",
       label: "Partial Delivery",
     };
   if (s.includes("returned") || s.includes("return"))
@@ -243,6 +265,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-500",
       bg: "bg-red-500",
+      chipBg: "bg-red-50",
+      chipText: "text-red-700",
+      chipBorder: "border-red-200",
       label: "Returned",
     };
   if (s.includes("cancel"))
@@ -250,6 +275,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-500",
       bg: "bg-red-500",
+      chipBg: "bg-red-50",
+      chipText: "text-red-700",
+      chipBorder: "border-red-200",
       label: "Cancelled",
     };
   if (s.includes("fail"))
@@ -257,6 +285,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-400",
       bg: "bg-red-400",
+      chipBg: "bg-red-50",
+      chipText: "text-red-600",
+      chipBorder: "border-red-200",
       label: "Failed",
     };
   if (s.includes("hold"))
@@ -264,6 +295,9 @@ const getStatusStepInfo = (status: string) => {
       icon: AlertCircle,
       color: "text-orange-500",
       bg: "bg-orange-500",
+      chipBg: "bg-orange-50",
+      chipText: "text-orange-700",
+      chipBorder: "border-orange-200",
       label: "On Hold",
     };
   if (s.includes("out for delivery") || s.includes("assigned for delivery"))
@@ -271,6 +305,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Truck,
       color: "text-purple-500",
       bg: "bg-purple-500",
+      chipBg: "bg-purple-50",
+      chipText: "text-purple-700",
+      chipBorder: "border-purple-200",
       label: "Out for Delivery",
     };
   if (s.includes("transit") || s.includes("hub") || s.includes("warehouse"))
@@ -278,6 +315,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Truck,
       color: "text-blue-500",
       bg: "bg-blue-500",
+      chipBg: "bg-blue-50",
+      chipText: "text-blue-700",
+      chipBorder: "border-blue-200",
       label: "In Transit",
     };
   if (s.includes("picked") || s.includes("pickup"))
@@ -285,6 +325,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Package,
       color: "text-cyan-500",
       bg: "bg-cyan-500",
+      chipBg: "bg-cyan-50",
+      chipText: "text-cyan-700",
+      chipBorder: "border-cyan-200",
       label: "Picked Up",
     };
   if (s.includes("pending") || s.includes("created") || s.includes("request"))
@@ -292,12 +335,18 @@ const getStatusStepInfo = (status: string) => {
       icon: Clock,
       color: "text-gray-400",
       bg: "bg-gray-400",
+      chipBg: "bg-gray-100",
+      chipText: "text-gray-600",
+      chipBorder: "border-gray-200",
       label: "Pending",
     };
   return {
     icon: Circle,
     color: "text-slate-400",
     bg: "bg-slate-400",
+    chipBg: "bg-slate-100",
+    chipText: "text-slate-600",
+    chipBorder: "border-slate-200",
     label: formatDeliveryStatus(status),
   };
 };
@@ -306,7 +355,8 @@ export const DeliveryTimelineBadge: React.FC<{
   deliveryTimeline: IDeliveryTimeline[];
   provider: string;
   orderNumber?: number;
-}> = ({ deliveryTimeline, provider, orderNumber }) => {
+  deliveryStatus?: string;
+}> = ({ deliveryTimeline, provider, orderNumber, deliveryStatus }) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [historyData, setHistoryData] =
@@ -340,9 +390,10 @@ export const DeliveryTimelineBadge: React.FC<{
 
   const courier = historyData?.courier;
 
-  // Merge both sources, deduplicate by status (keep latest timestamp)
+  // Merge all sources, deduplicate by status (keep latest timestamp)
   const merged = new Map<string, IDeliveryTimeline>();
   const allRaw = [
+    ...(deliveryTimeline || []),
     ...(historyData?.statusHistory || []),
     ...(historyData?.deliveryTimeline || []),
   ];
@@ -365,9 +416,12 @@ export const DeliveryTimelineBadge: React.FC<{
     return null;
   }
 
-  const latestStatus = deliveryTimeline[deliveryTimeline.length - 1];
-  const statusStepInfo = getStatusStepInfo(latestStatus.status);
-  const latestStatusLower = latestStatus.status?.toLowerCase() || "";
+  const latestStatus = [...deliveryTimeline].sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+  )[0];
+  const effectiveStatus = deliveryStatus?.trim() || latestStatus.status;
+  const statusStepInfo = getStatusStepInfo(effectiveStatus);
+  const latestStatusLower = effectiveStatus?.toLowerCase() || "";
 
   const isInProgress = IN_PROGRESS_KEYWORDS.some((k) =>
     latestStatusLower.includes(k),
@@ -433,20 +487,63 @@ export const DeliveryTimelineBadge: React.FC<{
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          variant='ghost'
-          className='flex items-center gap-2 px-2 h-8 rounded-full hover:bg-slate-100 transition-colors'>
-          <img
-            className='rounded-full shadow-sm w-5 h-5 object-cover ring-1 ring-black/5'
-            src={providerLogo}
-            alt={provider}
-          />
-          <span className='text-sm font-medium text-slate-700'>
-            {formatDeliveryStatus(latestStatus.status)}
+        <button
+          type='button'
+          title={`${formatDeliveryStatus(effectiveStatus)} • Updated ${formatRelativeTime(
+            latestStatus.timestamp,
+          )}`}
+          className={`group inline-flex items-center gap-1.5 pl-1 pr-2.5 h-7 rounded-full border transition-all duration-150 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-300 ${statusStepInfo.chipBg} ${statusStepInfo.chipBorder}`}>
+          <span className='relative flex shrink-0'>
+            <span
+              className={`relative z-10 flex h-5 w-5 items-center justify-center rounded-full ${statusStepInfo.bg}`}>
+              <statusStepInfo.icon className='h-3.5 w-3.5 text-white' />
+            </span>
+            <span className='absolute -right-1 -bottom-2 z-10 flex h-4 w-4 items-center justify-center'>
+              {showMovingTruck && (
+                <span
+                  className={`absolute inset-0 animate-ping rounded-full opacity-60 ${statusStepInfo.bg}`}
+                />
+              )}
+              <img
+                className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
+                src={providerLogo}
+                alt={provider}
+              />
+            </span>
           </span>
-        </Button>
+          <span
+            className={`text-xs font-semibold whitespace-nowrap ${statusStepInfo.chipText}`}>
+            {formatDeliveryStatus(effectiveStatus)}
+          </span>
+        </button>
       </SheetTrigger>
       <SheetContent className='w-full sm:max-w-[440px] p-0 overflow-hidden border-0 shadow-2xl bg-slate-50'>
+        <style>{`
+          @keyframes truckDrive {
+            0% { transform: translateY(-2px); opacity: 0.35; }
+            50% { transform: translateY(16px); opacity: 1; }
+            100% { transform: translateY(34px); opacity: 0.35; }
+          }
+          @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.35); }
+            70% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+            100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+          }
+          .truck-drive {
+            animation: truckDrive 1.9s ease-in-out infinite;
+          }
+          .current-pulse {
+            animation: pulseRing 2s ease-in-out infinite;
+          }
+          .copy-pop {
+            animation: copyPop 0.25s ease-out;
+          }
+          @keyframes copyPop {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+          }
+        `}</style>
+
         {/* Provider Header */}
         <div
           className={`bg-gradient-to-br ${providerTheme.headerGradient} px-6 pt-6 pb-5 text-white relative overflow-hidden`}>
@@ -474,7 +571,7 @@ export const DeliveryTimelineBadge: React.FC<{
             <div className='flex items-center gap-1.5 bg-white/15 backdrop-blur-sm rounded-full px-3 py-1.5'>
               <statusStepInfo.icon className='w-3.5 h-3.5' />
               <span className='text-xs font-semibold'>
-                {formatDeliveryStatus(latestStatus.status)}
+                {formatDeliveryStatus(effectiveStatus)}
               </span>
             </div>
             {showMovingTruck && (
@@ -661,20 +758,16 @@ export const DeliveryTimelineBadge: React.FC<{
                                 }`}
                               />
                             </div>
-                            {/* {!isLast && (
+                            {!isLast && (
                               <div
-                                className={`relative w-0.5 flex-1 my-1 ${
-                                  isFirst
-                                    ? providerTheme.line
-                                    : providerTheme.line
-                                }`}>
+                                className={`relative w-0.5 flex-1 my-1 rounded-full ${providerTheme.lineActive}`}>
                                 {isFirst && showMovingTruck && (
                                   <Truck
                                     className={`truck-drive absolute -left-[7px] top-0 w-4 h-4 ${providerTheme.accentText} bg-white rounded-full p-0.5 shadow`}
                                   />
                                 )}
                               </div>
-                            )} */}
+                            )}
                           </div>
                           {/* Content */}
                           <div
@@ -710,6 +803,10 @@ export const DeliveryTimelineBadge: React.FC<{
                                     minute: "2-digit",
                                   },
                                 )}
+                              </span>
+                              <span className='text-slate-300'>•</span>
+                              <span className='text-slate-400'>
+                                {formatRelativeTime(entry.timestamp)}
                               </span>
                               {entry.location && (
                                 <>
