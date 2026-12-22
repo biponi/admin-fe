@@ -28,7 +28,6 @@ import {
   SheetTrigger,
 } from "../../../components/ui/sheet";
 import { formatDeliveryStatus } from "../../delivery/types";
-import { Button } from "../../../components/ui/button";
 import {
   getProviderLogo,
   getProviderConfig,
@@ -37,6 +36,7 @@ import {
 import config from "../../../utils/config";
 import axiosInstance from "../../../api/axios";
 import { InlineLoader } from "@/components/loaders";
+import DeliveryStageTracker from "../../../components/order/DeliveryStageCard";
 
 interface IDeliveryTimeline {
   status: string;
@@ -85,6 +85,23 @@ const sanitizeTrackingUrl = (url?: string | null): string | null => {
   }
 };
 
+// Short, human relative time (e.g. "2h ago") for quick scanning without
+// opening the full sheet.
+const formatRelativeTime = (iso: string): string => {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const diffMin = Math.round(diffMs / 60000);
+  if (diffMin < 1) return "just now";
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.round(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDay = Math.round(diffHr / 24);
+  if (diffDay < 30) return `${diffDay}d ago`;
+  return new Date(iso).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+};
+
 const IN_PROGRESS_KEYWORDS = [
   "pending",
   "created",
@@ -100,6 +117,64 @@ const IN_PROGRESS_KEYWORDS = [
 ];
 
 const TERMINAL_KEYWORDS = ["delivered", "partial", "return", "cancel", "fail"];
+
+// Horizontal header stepper (Pathao-style): fixed happy-path stages, with a
+// truck icon that travels along the progress line to the current stage.
+const POSITIVE_STAGES: {
+  key: string;
+  label: string;
+  icon: any;
+  match: string[];
+}[] = [
+  {
+    key: "placed",
+    label: "Order Placed",
+    icon: Box,
+    match: ["pending", "created", "request"],
+  },
+  {
+    key: "picked",
+    label: "Picked Up",
+    icon: Package,
+    match: ["picked", "pickup"],
+  },
+  {
+    key: "transit",
+    label: "In Transit",
+    icon: Truck,
+    match: ["transit", "hub", "warehouse"],
+  },
+  {
+    key: "out",
+    label: "Out for Delivery",
+    icon: Truck,
+    match: ["out for delivery", "assigned for delivery"],
+  },
+];
+
+const getTerminalLabel = (statusLower: string) => {
+  if (statusLower.includes("cancel")) return "Cancelled";
+  if (statusLower.includes("fail")) return "Failed";
+  return "Returned";
+};
+
+// Scans every known timeline entry and returns the furthest stage reached,
+// so the stepper reflects real progress even if the "current" entry is a
+// side-status like "hold" that doesn't map to a stage directly.
+const computeStageIndex = (
+  entries: { status: string }[],
+  stages: { match: string[] }[],
+) => {
+  let idx = 0;
+  stages.forEach((stage, i) => {
+    const matched = entries.some((entry) => {
+      const s = entry.status?.toLowerCase() || "";
+      return stage.match.some((k) => s.includes(k));
+    });
+    if (matched && i > idx) idx = i;
+  });
+  return idx;
+};
 
 const getProviderTheme = (provider: string) => {
   const p = provider?.toLowerCase() || "";
@@ -120,17 +195,17 @@ const getProviderTheme = (provider: string) => {
       };
     case "pathao":
       return {
-        gradient: "from-emerald-600 to-emerald-800",
-        lightBg: "bg-emerald-50",
-        lightBorder: "border-emerald-200",
-        accentText: "text-emerald-700",
-        dot: "bg-emerald-500",
-        line: "bg-emerald-200",
-        lineActive: "bg-emerald-500",
-        headerGradient: "from-emerald-600 via-emerald-700 to-emerald-950",
-        badgeBg: "bg-emerald-100 text-emerald-800",
-        ring: "ring-emerald-200",
-        solidChip: "bg-emerald-600",
+        gradient: "from-rose-600 to-rose-800",
+        lightBg: "bg-rose-50",
+        lightBorder: "border-rose-200",
+        accentText: "text-rose-700",
+        dot: "bg-rose-500",
+        line: "bg-rose-200",
+        lineActive: "bg-rose-500",
+        headerGradient: "from-rose-600 via-rose-700 to-rose-950",
+        badgeBg: "bg-rose-100 text-rose-800",
+        ring: "ring-rose-200",
+        solidChip: "bg-rose-600",
       };
     case "carrybee":
       return {
@@ -170,6 +245,9 @@ const getStatusStepInfo = (status: string) => {
       icon: CheckCircle2,
       color: "text-emerald-500",
       bg: "bg-emerald-500",
+      chipBg: "bg-emerald-50",
+      chipText: "text-emerald-700",
+      chipBorder: "border-emerald-200",
       label: "Delivered",
     };
   if (s.includes("partial"))
@@ -177,6 +255,9 @@ const getStatusStepInfo = (status: string) => {
       icon: CheckCircle2,
       color: "text-teal-500",
       bg: "bg-teal-500",
+      chipBg: "bg-teal-50",
+      chipText: "text-teal-700",
+      chipBorder: "border-teal-200",
       label: "Partial Delivery",
     };
   if (s.includes("returned") || s.includes("return"))
@@ -184,6 +265,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-500",
       bg: "bg-red-500",
+      chipBg: "bg-red-50",
+      chipText: "text-red-700",
+      chipBorder: "border-red-200",
       label: "Returned",
     };
   if (s.includes("cancel"))
@@ -191,6 +275,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-500",
       bg: "bg-red-500",
+      chipBg: "bg-red-50",
+      chipText: "text-red-700",
+      chipBorder: "border-red-200",
       label: "Cancelled",
     };
   if (s.includes("fail"))
@@ -198,6 +285,9 @@ const getStatusStepInfo = (status: string) => {
       icon: XCircle,
       color: "text-red-400",
       bg: "bg-red-400",
+      chipBg: "bg-red-50",
+      chipText: "text-red-600",
+      chipBorder: "border-red-200",
       label: "Failed",
     };
   if (s.includes("hold"))
@@ -205,6 +295,9 @@ const getStatusStepInfo = (status: string) => {
       icon: AlertCircle,
       color: "text-orange-500",
       bg: "bg-orange-500",
+      chipBg: "bg-orange-50",
+      chipText: "text-orange-700",
+      chipBorder: "border-orange-200",
       label: "On Hold",
     };
   if (s.includes("out for delivery") || s.includes("assigned for delivery"))
@@ -212,6 +305,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Truck,
       color: "text-purple-500",
       bg: "bg-purple-500",
+      chipBg: "bg-purple-50",
+      chipText: "text-purple-700",
+      chipBorder: "border-purple-200",
       label: "Out for Delivery",
     };
   if (s.includes("transit") || s.includes("hub") || s.includes("warehouse"))
@@ -219,6 +315,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Truck,
       color: "text-blue-500",
       bg: "bg-blue-500",
+      chipBg: "bg-blue-50",
+      chipText: "text-blue-700",
+      chipBorder: "border-blue-200",
       label: "In Transit",
     };
   if (s.includes("picked") || s.includes("pickup"))
@@ -226,6 +325,9 @@ const getStatusStepInfo = (status: string) => {
       icon: Package,
       color: "text-cyan-500",
       bg: "bg-cyan-500",
+      chipBg: "bg-cyan-50",
+      chipText: "text-cyan-700",
+      chipBorder: "border-cyan-200",
       label: "Picked Up",
     };
   if (s.includes("pending") || s.includes("created") || s.includes("request"))
@@ -233,12 +335,18 @@ const getStatusStepInfo = (status: string) => {
       icon: Clock,
       color: "text-gray-400",
       bg: "bg-gray-400",
+      chipBg: "bg-gray-100",
+      chipText: "text-gray-600",
+      chipBorder: "border-gray-200",
       label: "Pending",
     };
   return {
     icon: Circle,
     color: "text-slate-400",
     bg: "bg-slate-400",
+    chipBg: "bg-slate-100",
+    chipText: "text-slate-600",
+    chipBorder: "border-slate-200",
     label: formatDeliveryStatus(status),
   };
 };
@@ -247,7 +355,8 @@ export const DeliveryTimelineBadge: React.FC<{
   deliveryTimeline: IDeliveryTimeline[];
   provider: string;
   orderNumber?: number;
-}> = ({ deliveryTimeline, provider, orderNumber }) => {
+  deliveryStatus?: string;
+}> = ({ deliveryTimeline, provider, orderNumber, deliveryStatus }) => {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [historyData, setHistoryData] =
@@ -281,9 +390,10 @@ export const DeliveryTimelineBadge: React.FC<{
 
   const courier = historyData?.courier;
 
-  // Merge both sources, deduplicate by status (keep latest timestamp)
+  // Merge all sources, deduplicate by status (keep latest timestamp)
   const merged = new Map<string, IDeliveryTimeline>();
   const allRaw = [
+    ...(deliveryTimeline || []),
     ...(historyData?.statusHistory || []),
     ...(historyData?.deliveryTimeline || []),
   ];
@@ -306,9 +416,12 @@ export const DeliveryTimelineBadge: React.FC<{
     return null;
   }
 
-  const latestStatus = deliveryTimeline[deliveryTimeline.length - 1];
-  const statusStepInfo = getStatusStepInfo(latestStatus.status);
-  const latestStatusLower = latestStatus.status?.toLowerCase() || "";
+  const latestStatus = [...deliveryTimeline].sort(
+    (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime(),
+  )[0];
+  const effectiveStatus = deliveryStatus?.trim() || latestStatus.status;
+  const statusStepInfo = getStatusStepInfo(effectiveStatus);
+  const latestStatusLower = effectiveStatus?.toLowerCase() || "";
 
   const isInProgress = IN_PROGRESS_KEYWORDS.some((k) =>
     latestStatusLower.includes(k),
@@ -317,6 +430,44 @@ export const DeliveryTimelineBadge: React.FC<{
     latestStatusLower.includes(k),
   );
   const showMovingTruck = isInProgress && !isTerminal;
+
+  // --- Horizontal header stepper ---
+  const isDelivered =
+    latestStatusLower.includes("delivered") &&
+    !latestStatusLower.includes("partial");
+  const isNegativeTerminal =
+    latestStatusLower.includes("return") ||
+    latestStatusLower.includes("cancel") ||
+    latestStatusLower.includes("fail");
+
+  const finalStageLabel = isNegativeTerminal
+    ? getTerminalLabel(latestStatusLower)
+    : "Delivered";
+  const finalStageIcon = isNegativeTerminal ? XCircle : CheckCircle2;
+
+  const stages = [
+    ...POSITIVE_STAGES,
+    {
+      key: "final",
+      label: finalStageLabel,
+      icon: finalStageIcon,
+      match: ["delivered"],
+    },
+  ];
+
+  // Prefer the merged history once loaded; fall back to the prop passed in
+  // from the parent so the stepper still has something to show immediately.
+  const entriesForStage =
+    allTimeline.length > 0 ? allTimeline : deliveryTimeline;
+
+  const stageIndex =
+    isNegativeTerminal || isDelivered
+      ? stages.length - 1
+      : computeStageIndex(entriesForStage, POSITIVE_STAGES);
+
+  const stageProgressPct =
+    stages.length > 1 ? (stageIndex / (stages.length - 1)) * 100 : 0;
+  const truckIsMoving = showMovingTruck && !isDelivered && !isNegativeTerminal;
 
   const consignmentId = courier?.consignmentId || "";
   const rawTrackingUrl = getTrackingUrl(provider, consignmentId);
@@ -336,18 +487,35 @@ export const DeliveryTimelineBadge: React.FC<{
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button
-          variant='ghost'
-          className='flex items-center gap-2 px-2 h-8 rounded-full hover:bg-slate-100 transition-colors'>
-          <img
-            className='rounded-full shadow-sm w-5 h-5 object-cover ring-1 ring-black/5'
-            src={providerLogo}
-            alt={provider}
-          />
-          <span className='text-sm font-medium text-slate-700'>
-            {formatDeliveryStatus(latestStatus.status)}
+        <button
+          type='button'
+          title={`${formatDeliveryStatus(effectiveStatus)} • Updated ${formatRelativeTime(
+            latestStatus.timestamp,
+          )}`}
+          className={`group inline-flex items-center gap-1.5 pl-1 pr-2.5 h-7 rounded-full border transition-all duration-150 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-300 ${statusStepInfo.chipBg} ${statusStepInfo.chipBorder}`}>
+          <span className='relative flex shrink-0'>
+            <span
+              className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full ${statusStepInfo.bg}`}>
+              <statusStepInfo.icon className='h-3.5 w-3.5 text-white' />
+            </span>
+            <span className='absolute -right-1 -bottom-1 z-10 flex h-4 w-4 items-center justify-center'>
+              {showMovingTruck && (
+                <span
+                  className={`absolute inset-0 animate-ping rounded-full opacity-60 ${statusStepInfo.bg}`}
+                />
+              )}
+              <img
+                className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
+                src={providerLogo}
+                alt={provider}
+              />
+            </span>
           </span>
-        </Button>
+          <span
+            className={`text-xs font-semibold whitespace-nowrap ${statusStepInfo.chipText}`}>
+            {formatDeliveryStatus(effectiveStatus)}
+          </span>
+        </button>
       </SheetTrigger>
       <SheetContent className='w-full sm:max-w-[440px] p-0 overflow-hidden border-0 shadow-2xl bg-slate-50'>
         <style>{`
@@ -403,7 +571,7 @@ export const DeliveryTimelineBadge: React.FC<{
             <div className='flex items-center gap-1.5 bg-white/15 backdrop-blur-sm rounded-full px-3 py-1.5'>
               <statusStepInfo.icon className='w-3.5 h-3.5' />
               <span className='text-xs font-semibold'>
-                {formatDeliveryStatus(latestStatus.status)}
+                {formatDeliveryStatus(effectiveStatus)}
               </span>
             </div>
             {showMovingTruck && (
@@ -466,10 +634,19 @@ export const DeliveryTimelineBadge: React.FC<{
             />
           ) : (
             <>
+              {/* Horizontal step tracker with a traveling truck, Pathao-style */}
+              <DeliveryStageTracker
+                stages={stages}
+                stageIndex={stageIndex}
+                stageProgressPct={stageProgressPct}
+                isNegativeTerminal={isNegativeTerminal}
+                truckIsMoving={truckIsMoving}
+                provider={provider.toLowerCase()}
+              />
               {/* Deliveryman Card */}
               {courier?.deliveryManName && (
                 <div
-                  className={`rounded-2xl border ${providerTheme.lightBorder} ${providerTheme.lightBg} p-4 mb-4 shadow-sm`}>
+                  className={`rounded-2xl mt-2 border ${providerTheme.lightBorder} ${providerTheme.lightBg} p-4 mb-4 shadow-sm`}>
                   <div className='flex items-center gap-2 mb-3'>
                     <div
                       className={`w-8 h-8 rounded-full ${providerTheme.gradient} bg-gradient-to-br flex items-center justify-center shadow-sm`}>
@@ -508,7 +685,7 @@ export const DeliveryTimelineBadge: React.FC<{
               {/* COD Info */}
               {courier &&
                 (courier.codAmount > 0 || courier.collectedAmount > 0) && (
-                  <div className='rounded-2xl border border-slate-200 bg-white p-4 mb-4 shadow-sm'>
+                  <div className='rounded-2xl mt-2 border border-slate-200 bg-white p-4 mb-4 shadow-sm'>
                     <div className='grid grid-cols-2 gap-3'>
                       {courier.codAmount > 0 && (
                         <div>
@@ -545,7 +722,7 @@ export const DeliveryTimelineBadge: React.FC<{
                 )}
 
               {/* Status Timeline */}
-              <div className='rounded-2xl border border-slate-200 bg-white p-4 shadow-sm'>
+              <div className='rounded-2xl mt-2 border border-slate-200 bg-white p-4 shadow-sm'>
                 <h4 className='text-xs font-bold text-slate-400 uppercase tracking-wider mb-4'>
                   Status History
                 </h4>
@@ -584,11 +761,7 @@ export const DeliveryTimelineBadge: React.FC<{
                             </div>
                             {!isLast && (
                               <div
-                                className={`relative w-0.5 flex-1 my-1 ${
-                                  isFirst
-                                    ? providerTheme.line
-                                    : providerTheme.line
-                                }`}>
+                                className={`relative w-0.5 flex-1 my-1 rounded-full ${providerTheme.lineActive}`}>
                                 {isFirst && showMovingTruck && (
                                   <Truck
                                     className={`truck-drive absolute -left-[7px] top-0 w-4 h-4 ${providerTheme.accentText} bg-white rounded-full p-0.5 shadow`}
@@ -631,6 +804,10 @@ export const DeliveryTimelineBadge: React.FC<{
                                     minute: "2-digit",
                                   },
                                 )}
+                              </span>
+                              <span className='text-slate-300'>•</span>
+                              <span className='text-slate-400'>
+                                {formatRelativeTime(entry.timestamp)}
                               </span>
                               {entry.location && (
                                 <>

@@ -5,6 +5,25 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import {
+  Clock,
+  RefreshCw,
+  Package,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle,
+  Undo2,
+  PackageX,
+  Truck,
+  PauseCircle,
+  Wallet,
+  PieChart,
+  CircleOff,
+  ShieldCheck,
+  ShieldAlert,
+  ShieldX,
+  type LucideIcon,
+} from 'lucide-react';
 import { cn } from '../lib/utils';
 import { scaleUp } from '../lib/animations';
 import type { OrderStatus, DeliveryStatus } from '../types';
@@ -23,101 +42,107 @@ const statusConfig: Record<
   {
     label: string;
     color: string;
-    icon?: string;
+    icon?: LucideIcon;
+    pulse?: boolean;
   }
 > = {
   // Order statuses
   pending: {
     label: 'Pending',
-    color: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    icon: '⏳',
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    icon: Clock,
   },
   processing: {
     label: 'Processing',
-    color: 'bg-blue-100 text-blue-800 border-blue-200',
-    icon: '⚙️',
+    color: 'bg-blue-50 text-blue-700 border-blue-200',
+    icon: RefreshCw,
+    pulse: true,
   },
   shipped: {
     label: 'Shipped',
-    color: 'bg-purple-100 text-purple-800 border-purple-200',
-    icon: '📦',
+    color: 'bg-purple-50 text-purple-700 border-purple-200',
+    icon: Package,
   },
   completed: {
     label: 'Completed',
-    color: 'bg-green-100 text-green-800 border-green-200',
-    icon: '✓',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    icon: CheckCircle2,
   },
   cancelled: {
     label: 'Cancelled',
-    color: 'bg-red-100 text-red-800 border-red-200',
-    icon: '✕',
+    color: 'bg-red-50 text-red-700 border-red-200',
+    icon: XCircle,
   },
   cancel: {
     label: 'Cancelled',
-    color: 'bg-red-100 text-red-800 border-red-200',
-    icon: '✕',
+    color: 'bg-red-50 text-red-700 border-red-200',
+    icon: XCircle,
   },
   failed: {
     label: 'Failed',
-    color: 'bg-gray-100 text-gray-800 border-gray-200',
-    icon: '⚠',
+    color: 'bg-gray-100 text-gray-600 border-gray-200',
+    icon: AlertTriangle,
   },
   return: {
     label: 'Returned',
-    color: 'bg-orange-100 text-orange-800 border-orange-200',
-    icon: '↩',
+    color: 'bg-orange-50 text-orange-700 border-orange-200',
+    icon: Undo2,
   },
 
   // Delivery statuses
   not_shipped: {
     label: 'Not Shipped',
-    color: 'bg-gray-100 text-gray-800 border-gray-200',
+    color: 'bg-gray-100 text-gray-600 border-gray-200',
+    icon: PackageX,
   },
   in_transit: {
     label: 'In Transit',
-    color: 'bg-blue-100 text-blue-800 border-blue-200',
-    icon: '🚚',
+    color: 'bg-blue-50 text-blue-700 border-blue-200',
+    icon: Truck,
   },
   delivered: {
     label: 'Delivered',
-    color: 'bg-green-100 text-green-800 border-green-200',
-    icon: '✓',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    icon: CheckCircle2,
   },
   hold: {
     label: 'On Hold',
-    color: 'bg-orange-100 text-orange-800 border-orange-200',
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    icon: PauseCircle,
   },
 
   // Payment statuses
   paid: {
     label: 'Paid',
-    color: 'bg-green-100 text-green-800 border-green-200',
-    icon: '💰',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    icon: Wallet,
   },
   partial: {
     label: 'Partial',
-    color: 'bg-yellow-100 text-yellow-800 border-yellow-200',
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    icon: PieChart,
   },
   unpaid: {
     label: 'Unpaid',
-    color: 'bg-red-100 text-red-800 border-red-200',
+    color: 'bg-red-50 text-red-700 border-red-200',
+    icon: CircleOff,
   },
 
   // Fraud risk levels
   green: {
     label: 'Low Risk',
-    color: 'bg-green-100 text-green-800 border-green-200',
-    icon: '✓',
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    icon: ShieldCheck,
   },
   yellow: {
     label: 'Medium Risk',
-    color: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-    icon: '⚠',
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    icon: ShieldAlert,
   },
   red: {
     label: 'High Risk',
-    color: 'bg-red-100 text-red-800 border-red-200',
-    icon: '⚠',
+    color: 'bg-red-50 text-red-700 border-red-200',
+    icon: ShieldX,
   },
 };
 
@@ -125,6 +150,12 @@ const sizeClasses = {
   sm: 'px-2 py-0.5 text-xs',
   md: 'px-2.5 py-1 text-sm',
   lg: 'px-3 py-1.5 text-base',
+};
+
+const iconSizeClasses = {
+  sm: 'h-3 w-3',
+  md: 'h-3.5 w-3.5',
+  lg: 'h-4 w-4',
 };
 
 export const StatusBadge: React.FC<StatusBadgeProps> = ({
@@ -137,19 +168,28 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 }) => {
   const config = statusConfig[status.toLowerCase()] || {
     label: status,
-    color: 'bg-gray-100 text-gray-800 border-gray-200',
+    color: 'bg-gray-100 text-gray-600 border-gray-200',
   };
+  const Icon = config.icon;
 
   const badgeContent = (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border font-medium transition-colors',
+        'inline-flex items-center gap-1.5 rounded-full border font-semibold transition-colors',
         config.color,
         sizeClasses[size],
         className
       )}
     >
-      {config.icon && <span className="text-xs">{config.icon}</span>}
+      {Icon && (
+        <Icon
+          className={cn(
+            iconSizeClasses[size],
+            'shrink-0',
+            config.pulse && 'animate-pulse [animation-duration:2.5s]'
+          )}
+        />
+      )}
       <span>{config.label}</span>
       {provider && status.toLowerCase() === 'shipped' && (
         <span className="opacity-75">({provider})</span>

@@ -111,13 +111,10 @@ const SingleItem: React.FC<Props> = ({
         order?.deliveryTimeline.length > 0 ? (
           <div>
             <DeliveryTimelineBadge
-              deliveryTimeline={
-                !!order?.deliveryTimeline
-                  ? order?.deliveryTimeline.reverse()
-                  : []
-              }
+              deliveryTimeline={order?.deliveryTimeline ?? []}
               provider={order?.courier?.provider ?? ""}
               orderNumber={order?.orderNumber}
+              deliveryStatus={order?.deliveryStatus}
             />
           </div>
         ) : (
