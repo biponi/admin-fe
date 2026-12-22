@@ -756,7 +756,10 @@ const preloadOrderImages = async (order: IOrder) => {
   const variantProductIds = [
     ...new Set(
       order.products
-        .filter((p) => p.productId && (p.variantId || p.variation?.id))
+        .filter(
+          (p) =>
+            p.productId && (p.variantId || p.variation?.id || p.variant?.id),
+        )
         .map((p) => p.productId),
     ),
   ];
@@ -775,7 +778,8 @@ const preloadOrderImages = async (order: IOrder) => {
   const productImagesMap: Record<string, string> = {};
   const imagePromises = order.products
     .map(async (product) => {
-      const variantId = product.variantId || product.variation?.id;
+      const variantId =
+        product.variantId || product.variation?.id || product.variant?.id;
       const variantImage = variantId
         ? resolveVariantImage(productCache.get(product.productId), variantId)
         : null;
