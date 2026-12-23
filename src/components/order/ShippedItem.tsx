@@ -504,11 +504,18 @@ export const DeliveryTimelineBadge: React.FC<{
                   className={`absolute inset-0 animate-ping rounded-full opacity-60 ${statusStepInfo.bg}`}
                 />
               )}
-              <img
-                className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
-                src={providerLogo}
-                alt={provider}
-              />
+              {providerLogo ? (
+                <img
+                  className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
+                  src={providerLogo}
+                  alt={provider}
+                />
+              ) : (
+                <span
+                  className={`relative flex h-4 w-4 items-center justify-center rounded-full ring-2 ring-white ${statusStepInfo.bg}`}>
+                  <statusStepInfo.icon className='h-2.5 w-2.5 text-white' />
+                </span>
+              )}
             </span>
           </span>
           <span
