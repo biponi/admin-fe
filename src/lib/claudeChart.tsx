@@ -19,6 +19,8 @@ import {
   LinearScale,
   BarElement,
   ArcElement,
+  LineElement,
+  PointElement,
   Tooltip as ChartTooltip,
   Legend as ChartLegend,
   type ChartData,
@@ -31,6 +33,8 @@ ChartJS.register(
   LinearScale,
   BarElement,
   ArcElement,
+  LineElement,
+  PointElement,
   ChartTooltip,
   ChartLegend,
 );
@@ -66,7 +70,7 @@ const sanitizeChartData = <T extends ChartData<any>>(data: T): T => {
  * the error class is unreachable.
  */
 const createSafeChart =
-  (type: "bar" | "doughnut") =>
+  (type: "bar" | "doughnut" | "line") =>
   ({ data, options }: { data: ChartData<any>; options?: ChartOptions<any> }) => {
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
     const chartRef = useRef<ChartJS | null>(null);
@@ -103,6 +107,7 @@ const createSafeChart =
 
 export const SafeBar = createSafeChart("bar");
 export const SafeDoughnut = createSafeChart("doughnut");
+export const SafeLine = createSafeChart("line");
 
 /** Categorical slots in fixed order — slot 1 harmonizes with the coral accent. */
 export const claudeChartPalette = [

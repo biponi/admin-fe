@@ -308,7 +308,7 @@ export const ProtectedRoutes = () => {
         path='/assistant'
         element={
           <ProtectedRoute page='assistant' requiredAction='view'>
-            <MainViewComponent title='MITSHU AI'>
+            <MainViewComponent title='Hikari Spark'>
               <AssistantPage />
             </MainViewComponent>
           </ProtectedRoute>

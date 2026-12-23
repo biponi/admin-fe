@@ -4,9 +4,9 @@ import {
   Code,
   Menu,
   Settings,
-  Sparkles,
   Wallet,
 } from "lucide-react";
+import { Mascot } from "./assistant/Mascot";
 import { Button } from "./ui/button";
 import { BRAND_CONFIG } from "../config/brand";
 import { BrandLogoSm as BrandLogo } from "../assets/brand";
@@ -79,9 +79,9 @@ export function MobileTopbar({ onMenuClick }: MobileTopbarProps) {
             size='icon'
             onClick={() => setAssistantOpen(true)}
             className='m3-ripple relative h-10 w-10 rounded-full hover:bg-muted text-foreground'
-            aria-label='MITSHU AI'
+            aria-label='Hikari Spark'
             {...rippleProps()}>
-            <Sparkles className='h-5 w-5 text-muted-foreground' />
+            <Mascot size={20} label='' />
           </Button>
         )}
 

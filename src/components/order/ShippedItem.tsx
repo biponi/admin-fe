@@ -731,11 +731,11 @@ export const DeliveryTimelineBadge: React.FC<{
                   </p>
                 ) : (
                   <div className='relative space-y-1'>
-                    {allTimeline.map((entry, index) => {
+                    {allTimeline.reverse().map((entry, index) => {
                       const stepInfo = getStatusStepInfo(entry.status);
                       const StepIcon = stepInfo.icon;
-                      const isFirst = index === 0;
-                      const isLast = index === allTimeline.length - 1;
+                      const isLast = index === 0;
+                      const isFirst = index === allTimeline.length - 1;
                       const isCompleted = !isFirst; // anything before "current" already happened
 
                       return (
@@ -758,10 +758,10 @@ export const DeliveryTimelineBadge: React.FC<{
                                 }`}
                               />
                             </div>
-                            {!isLast && (
+                            {!isFirst && (
                               <div
                                 className={`relative w-0.5 flex-1 my-1 rounded-full ${providerTheme.lineActive}`}>
-                                {isFirst && showMovingTruck && (
+                                {isLast && showMovingTruck && (
                                   <Truck
                                     className={`truck-drive absolute -left-[7px] top-0 w-4 h-4 ${providerTheme.accentText} bg-white rounded-full p-0.5 shadow`}
                                   />

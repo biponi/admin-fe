@@ -39,12 +39,24 @@ const newId = (() => {
 })();
 
 /** Welcome-screen suggestion chips (rendered by the thread's ThreadSuggestions). */
-const SUGGESTIONS = [
+const WELCOME_SUGGESTIONS = [
   { title: "Sales this week vs last week", prompt: "Sales this week vs last week" },
-  { title: "How do prepayment rules work?", prompt: "How do prepayment rules work?" },
-  { title: "Top selling products last 30 days", prompt: "Top selling products last 30 days" },
-  { title: "Dead stock older than 90 days", prompt: "Dead stock older than 90 days" },
+  { title: "Orders in Dhaka over ৳2,000 this month", prompt: "Orders in Dhaka over ৳2,000 this month" },
+  { title: "Export last 30 days of orders as a report", prompt: "Export last 30 days of orders as a report" },
+  { title: "Which products are running low on stock?", prompt: "Which products are running low on stock?" },
 ];
+
+/** Pretty-print a tool result preview for the tool-call row — parses JSON
+ * when possible so it renders indented rather than one long unindented line. */
+const formatResultPreview = (preview: string, truncated?: boolean): string => {
+  let text = preview;
+  try {
+    text = JSON.stringify(JSON.parse(preview), null, 2);
+  } catch {
+    // not JSON — show as-is
+  }
+  return truncated ? `${text}\n…(truncated)` : text;
+};
 
 /** Stored session messages → UI messages (tool messages become tool-call parts). */
 const mapStoredMessages = (messages: StoredMessage[]): UiMessage[] => {
@@ -130,6 +142,20 @@ export const useAssistantRuntime = ({
   const sessionIdRef = useRef<string | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
 
+  // One-shot UI context (e.g. composer-picked date range) attached to the
+  // NEXT message only — cleared right after it's sent so it doesn't silently
+  // reapply to a later, unrelated question.
+  const pendingContextRef = useRef<Record<string, unknown> | undefined>(undefined);
+  const [pendingContextLabel, setPendingContextLabel] = useState<string | null>(null);
+  const setPendingContext = useCallback((context: Record<string, unknown> | undefined, label?: string) => {
+    pendingContextRef.current = context;
+    setPendingContextLabel(context ? (label ?? null) : null);
+  }, []);
+
+  // Server-driven follow-up chips for the latest answer — replace the static
+  // welcome suggestions once a real conversation is underway.
+  const [dynamicSuggestions, setDynamicSuggestions] = useState<string[]>([]);
+
   // Live artifacts indexed by partId → message id + descriptor id, so deltas
   // and completion can patch the right in-flight part.
   const partIndexRef = useRef<Map<string, { messageId: string; artifactId: string }>>(new Map());
@@ -193,12 +219,11 @@ export const useAssistantRuntime = ({
           const content = m.content.map((part): UiPart => {
             if (part.type === "tool-call" && part.toolCallId === event.toolCallId && part.result === undefined) {
               changed = true;
+              const fallback = event.ok ? `ok · ${event.durationMs}ms` : `failed after ${event.durationMs}ms`;
               return {
                 ...part,
                 isError: !event.ok,
-                result: event.ok
-                  ? `ok · ${event.durationMs}ms`
-                  : `failed after ${event.durationMs}ms`,
+                result: event.resultPreview !== undefined ? formatResultPreview(event.resultPreview, event.resultTruncated) : fallback,
               };
             }
             return part;
@@ -276,28 +301,26 @@ export const useAssistantRuntime = ({
     [patchAssistantMessage]
   );
 
-  const onNew = useCallback(
-    async (message: AppendMessage) => {
-      const text = message.content
-        .filter((c) => c.type === "text")
-        .map((c) => (c as { text: string }).text)
-        .join("\n")
-        .trim();
-      if (!text) return;
-
-      const userMessage: UiMessage = {
-        id: newId(),
-        role: "user",
-        content: [{ type: "text", text }],
-      };
+  /** Run one turn against an EXISTING user message text, appending a fresh
+   * streaming assistant message. Shared by onNew (which also appends the
+   * user bubble) and onReload (which reuses the user bubble already there). */
+  const runTurn = useCallback(
+    async (text: string) => {
       const assistantMessage: UiMessage = {
         id: newId(),
         role: "assistant",
         streaming: true,
         content: [{ type: "text", text: "" }],
       };
-      setMessages((prev) => [...prev, userMessage, assistantMessage]);
+      setMessages((prev) => [...prev, assistantMessage]);
       setIsRunning(true);
+      setDynamicSuggestions([]);
+
+      // One-shot: snapshot then clear, so a later unrelated question doesn't
+      // silently inherit this turn's date range/filter.
+      const context = pendingContextRef.current;
+      pendingContextRef.current = undefined;
+      setPendingContextLabel(null);
 
       const controller = new AbortController();
       abortRef.current = controller;
@@ -320,8 +343,9 @@ export const useAssistantRuntime = ({
           onToolStart: handleToolStart,
           onToolEnd: handleToolEnd,
           onPart: handlePart,
+          onSuggestions: setDynamicSuggestions,
           onError: (error) => onError?.(error),
-        }, controller.signal);
+        }, controller.signal, context);
         onSessionsRefresh?.();
       } catch {
         // Stream aborted or failed — the trailing text part stays as-is
@@ -337,6 +361,46 @@ export const useAssistantRuntime = ({
     [appendDelta, handleToolEnd, handleToolStart, handlePart, onError, onSessionIdChange, onSessionsRefresh]
   );
 
+  const onNew = useCallback(
+    async (message: AppendMessage) => {
+      const text = message.content
+        .filter((c) => c.type === "text")
+        .map((c) => (c as { text: string }).text)
+        .join("\n")
+        .trim();
+      if (!text) return;
+
+      const userMessage: UiMessage = {
+        id: newId(),
+        role: "user",
+        content: [{ type: "text", text }],
+      };
+      setMessages((prev) => [...prev, userMessage]);
+      await runTurn(text);
+    },
+    [runTurn]
+  );
+
+  /** Regenerate the answer to an existing user message — drops the stale
+   * assistant reply(ies) after it and re-runs the same turn. */
+  const onReload = useCallback(
+    async (parentId: string | null) => {
+      const current = messagesRef.current;
+      const idx = parentId ? current.findIndex((m) => m.id === parentId) : -1;
+      if (idx === -1) return;
+      const target = current[idx];
+      const text = target.content
+        .filter((c): c is { type: "text"; text: string } => c.type === "text")
+        .map((c) => c.text)
+        .join("\n")
+        .trim();
+      if (!text) return;
+      setMessages(current.slice(0, idx + 1));
+      await runTurn(text);
+    },
+    [runTurn]
+  );
+
   const onCancel = useCallback(async () => {
     abortRef.current?.abort();
   }, []);
@@ -344,7 +408,10 @@ export const useAssistantRuntime = ({
   const runtime = useExternalStoreRuntime({
     messages,
     isRunning,
-    suggestions: SUGGESTIONS,
+    suggestions:
+      messages.length === 0
+        ? WELCOME_SUGGESTIONS
+        : dynamicSuggestions.map((s) => ({ title: s, prompt: s })),
     convertMessage: (m: UiMessage): ThreadMessageLike => ({
       id: m.id,
       role: m.role,
@@ -357,6 +424,7 @@ export const useAssistantRuntime = ({
         : {}),
     }),
     onNew,
+    onReload,
     onCancel,
   });
 
@@ -383,7 +451,15 @@ export const useAssistantRuntime = ({
   }, [onSessionIdChange]);
 
   return useMemo(
-    () => ({ runtime, messages, hydrateSession, reset, busy: isRunning }),
-    [runtime, messages, hydrateSession, reset, isRunning]
+    () => ({
+      runtime,
+      messages,
+      hydrateSession,
+      reset,
+      busy: isRunning,
+      setPendingContext,
+      pendingContextLabel,
+    }),
+    [runtime, messages, hydrateSession, reset, isRunning, setPendingContext, pendingContextLabel]
   );
 };

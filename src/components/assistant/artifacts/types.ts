@@ -3,9 +3,9 @@ import { claudeChartPalette, claudeChartTheme, foldToPalette } from "../../../li
 
 // ── Artifact payload shapes (SSE `part` events / StoredMessage.parts) ──────
 
-/** Bar/column chart payload; single series for doughnut kind. */
+/** Bar/column/line chart payload; single series for doughnut kind. */
 export interface ChartArtifactPayload {
-  kind: "bar" | "doughnut";
+  kind: "bar" | "doughnut" | "line";
   labels: (string | number)[];
   series: { label: string; values: number[] }[];
   /** Unit suffix for tooltips, e.g. "BDT" */
@@ -103,6 +103,31 @@ export const toChartData = (
   }
 
   const colors = payload.series.map((_, i) => claudeChartPalette[i % claudeChartPalette.length]);
+
+  if (payload.kind === "line") {
+    return {
+      data: {
+        labels: payload.labels.map((l) => String(l ?? "")),
+        datasets: payload.series.map((s, i) => ({
+          label: s.label,
+          data: s.values,
+          borderColor: colors[i],
+          backgroundColor: colors[i],
+          pointRadius: 3,
+          pointHoverRadius: 4,
+          tension: 0.3,
+          fill: false,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: claudeChartTheme.legend, tooltip: { ...claudeChartTheme.tooltip, callbacks: tooltipCallbacks } },
+        scales: claudeChartTheme.scales,
+      },
+    };
+  }
+
   return {
     data: {
       labels: payload.labels.map((l) => String(l ?? "")),
