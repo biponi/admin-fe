@@ -92,7 +92,7 @@ const FileCard = ({ artifact }: { artifact: ArtifactDescriptor }) => {
 
 /**
  * In-message artifact card — the inline, clickable representation of a chart,
- * sheet or doc produced by the assistant. Opens the full ArtifactDialog.
+ * sheet or doc produced by the assistant. Opens the full ArtifactPanel.
  * Registered as the renderer for `data-artifact` message parts.
  */
 export const ArtifactInlineCard = memo(

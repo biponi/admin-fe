@@ -1,6 +1,6 @@
 {
   "name": "prior-admin-fe",
-  "version": "4.11.2",
+  "version": "4.12.0",
   "private": true,
   "engines": {
     "node": ">=22.0.0"

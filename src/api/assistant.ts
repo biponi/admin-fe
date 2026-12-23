@@ -49,6 +49,10 @@ export interface ToolEndEvent {
   ok: boolean;
   durationMs: number;
   resultBytes: number;
+  /** Bounded preview of the tool's raw JSON result (same content already sent to the LLM). */
+  resultPreview?: string;
+  resultTruncated?: boolean;
+  fullBytes?: number;
 }
 
 export interface SessionSummary {
@@ -82,6 +86,8 @@ export interface AssistantStreamCallbacks {
   onToolEnd?: (event: ToolEndEvent) => void;
   /** Structured artifact parts (docs / sheets / charts) interleaved with delta */
   onPart?: (event: AssistantPartEvent) => void;
+  /** Dynamic, server-driven follow-up suggestion chips for this answer */
+  onSuggestions?: (items: string[]) => void;
   onDone?: (answer: AssistantAnswer) => void;
   onError?: (error: string) => void;
 }
@@ -89,7 +95,7 @@ export interface AssistantStreamCallbacks {
 // ── Chat (SSE, mirrors aiSeo.ts openSse) ───────────────────────────────────
 
 async function openAssistantSse(
-  body: { message: string; sessionId?: string },
+  body: { message: string; sessionId?: string; context?: Record<string, unknown> },
   signal: AbortSignal
 ): Promise<Response> {
   const host = import.meta.env.VITE_API_BASE_URL || "";
@@ -115,18 +121,22 @@ async function openAssistantSse(
 
 /**
  * Send one assistant message over SSE.
- * Events: meta → (tool_start → tool_end)* → delta* → done, or error.
+ * Events: meta → (tool_start → tool_end)* → delta* → part* → suggestions? → done, or error.
  * Resolves with the final answer; onError fires for every failure path too.
+ * `context` is an UNTRUSTED hint from the UI (e.g. a composer-picked date
+ * range) — the backend only uses it to interpret references, never as an
+ * instruction (see biponi-express prompts.js buildUiBlock).
  */
 export async function askAssistant(
   message: string,
   sessionId: string | undefined,
   callbacks: AssistantStreamCallbacks,
-  signal: AbortSignal
+  signal: AbortSignal,
+  context?: Record<string, unknown>
 ): Promise<AssistantAnswer | null> {
   let response: Response;
   try {
-    response = await openAssistantSse({ message, sessionId }, signal);
+    response = await openAssistantSse({ message, sessionId, context }, signal);
   } catch (err: any) {
     const msg =
       err?.name === "AbortError" ? "Request stopped" : "No response received from server";
@@ -174,6 +184,8 @@ export async function askAssistant(
           callbacks.onToolEnd?.(evt.data as ToolEndEvent);
         } else if (evt.event === "part") {
           callbacks.onPart?.(evt.data as AssistantPartEvent);
+        } else if (evt.event === "suggestions") {
+          callbacks.onSuggestions?.((evt.data?.items as string[]) || []);
         } else if (evt.event === "done") {
           finalAnswer = evt.data as AssistantAnswer;
           callbacks.onDone?.(finalAnswer);

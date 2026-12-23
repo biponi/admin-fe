@@ -5,7 +5,6 @@ import {
   Plus,
   RefreshCw,
   Search,
-  Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "../../components/ui/button";
@@ -17,11 +16,14 @@ import {
   SheetTitle,
 } from "../../components/ui/sheet";
 import { Skeleton } from "../../components/ui/skeleton";
+import { TooltipIconButton } from "../../components/assistant-ui/elements/tooltip-icon-button";
 import AssistantThread, {
   type AssistantRuntimeApi,
 } from "../../components/assistant/AssistantThread";
+import { Mascot, SeasonalBackdrop, announceHikariVersion } from "../../components/assistant/Mascot";
 import { useAssistantRuntime } from "../../components/assistant/useAssistantRuntime";
 import { listSessions, type SessionSummary } from "../../api/assistant";
+import { hikari, getHikariTitle } from "../../lib/hikari";
 
 /** "Today 14:32" / "12 Nov" style stamp for session rows. */
 const formatSessionTime = (iso: string) => {
@@ -41,7 +43,7 @@ interface SessionListProps {
   onSelect: (id: string) => void;
 }
 
-/** Shared session list — rendered in the desktop sidebar and the mobile sheet. */
+/** Session list — rendered inside the history sheet (opened via the header icon). */
 const SessionList = ({
   sessions,
   activeId,
@@ -100,24 +102,27 @@ const SessionList = ({
 };
 
 /**
- * Full-page assistant: page header + sessions sidebar + assistant-ui thread.
- * The runtime lives here so the sidebar can hydrate/reset the thread without
- * remounting it (the header sheet owns its own runtime instead).
+ * Full-page assistant: a compact ChatGPT/Claude-style header (history icon +
+ * name + new-chat icon) + assistant-ui thread — history lives behind the
+ * icon in a slide-over sheet on demand instead of a persistent sidebar, so
+ * the thread gets the full width/height. The runtime lives here so the
+ * sheet can hydrate/reset the thread without remounting it (the header
+ * sheet owns its own runtime instead).
  */
 const AssistantPage = () => {
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [sessionsLoading, setSessionsLoading] = useState(true);
   const [sessionId, setSessionId] = useState<string | undefined>(undefined);
   const [query, setQuery] = useState("");
-  const [sessionsOpen, setSessionsOpen] = useState(false); // mobile sheet
+  const [sessionsOpen, setSessionsOpen] = useState(false);
 
-  const { runtime, hydrateSession, reset } = useAssistantRuntime({
+  const { runtime, hydrateSession, reset, setPendingContext, pendingContextLabel } = useAssistantRuntime({
     onSessionIdChange: setSessionId,
     onSessionsRefresh: () => void refreshSessions(),
     onError: (message) => toast.error(message),
   });
 
-  const runtimeApi: AssistantRuntimeApi = { runtime, hydrateSession, reset };
+  const runtimeApi: AssistantRuntimeApi = { runtime, hydrateSession, reset, setPendingContext, pendingContextLabel };
 
   const refreshSessions = useCallback(async () => {
     setSessionsLoading(true);
@@ -129,6 +134,10 @@ const AssistantPage = () => {
   useEffect(() => {
     refreshSessions();
   }, [refreshSessions]);
+
+  useEffect(() => {
+    void announceHikariVersion(["Flexible report filters", "Faster multi-step answers", "Follow-up suggestions"]);
+  }, []);
 
   const filteredSessions = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -151,87 +160,42 @@ const AssistantPage = () => {
   };
 
   return (
-    <div className='flex h-[calc(100dvh-84px)] min-h-0 flex-col gap-0 overflow-hidden md:h-[calc(100vh-80px)] '>
-      {/* Page header */}
-      <div className='flex items-center justify-between gap-2 bg-white px-5 py-4 shadow-sm dark:bg-slate-800 md:rounded-none'>
-        <div className='min-w-0'>
-          <h1 className='flex items-center gap-2 truncate text-lg font-semibold'>
-            <span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-sm'>
-              <Sparkles className='h-3.5 w-3.5 text-white' />
-            </span>
-            MITSHU AI
-          </h1>
-          <p className='truncate text-xs text-muted-foreground mt-1'>
-            Customer lookups · order status · analytics · internal docs
-          </p>
-        </div>
-        <div className='flex shrink-0 items-center gap-2'>
-          {/* Mobile: sessions live in a sheet (sidebar is hidden below md) */}
-          <Button
-            variant='outline'
-            size='sm'
-            className='md:hidden'
+    <div className='relative isolate flex h-[calc(100dvh-84px)] min-h-0 flex-col gap-0 overflow-hidden md:h-[calc(100vh-80px)] '>
+      <SeasonalBackdrop />
+      {/* Page header — icon-only buttons (ChatGPT/Claude style) so it stays
+          a single slim row; history lives in the sheet below, not a
+          persistent sidebar, so the thread gets the rest of the height. */}
+      <div className='flex shrink-0 items-center justify-between gap-2 bg-white px-3 py-2 shadow-sm dark:bg-slate-800 md:rounded-none'>
+        <div className='flex min-w-0 items-center gap-1'>
+          <TooltipIconButton
+            tooltip='History'
+            variant='ghost'
+            size='icon'
+            className='h-8 w-8'
             onClick={() => setSessionsOpen(true)}>
             <History className='h-4 w-4' />
-            Sessions
-          </Button>
-          <Button variant='outline' size='sm' onClick={newChat}>
-            <Plus className='h-4 w-4' />
-            New chat
-          </Button>
+          </TooltipIconButton>
+          <h1 className={`flex min-w-0 items-center gap-2 truncate text-sm font-semibold ${hikari.heading}`}>
+            <Mascot size={28} label='' />
+            {getHikariTitle()}
+          </h1>
         </div>
+        <TooltipIconButton tooltip='New chat' variant='ghost' size='icon' className='h-8 w-8' onClick={newChat}>
+          <Plus className='h-4 w-4' />
+        </TooltipIconButton>
       </div>
 
-      <div className='flex min-h-0 flex-1 gap-0'>
-        {/* Desktop sessions sidebar */}
-        <aside className='hidden w-72 shrink-0 flex-col overflow-hidden rounded-none border-r border-t bg-card md:flex'>
-          <div className='space-y-2 border-b p-3'>
-            <div className='flex items-center justify-between'>
-              <span className='flex items-center gap-2 text-sm font-medium'>
-                <History className='h-4 w-4' /> Sessions
-              </span>
-              <Button
-                variant='ghost'
-                size='icon'
-                className='h-7 w-7'
-                onClick={() => void refreshSessions()}
-                title='Refresh sessions'>
-                <RefreshCw className='h-3.5 w-3.5' />
-              </Button>
-            </div>
-            <div className='relative'>
-              <Search className='pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground' />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder='Search sessions'
-                className='h-8 pl-8 text-xs'
-              />
-            </div>
-          </div>
-          <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
-            <SessionList
-              sessions={filteredSessions}
-              activeId={sessionId}
-              loading={sessionsLoading}
-              onSelect={loadSession}
-            />
-          </div>
-        </aside>
+      <AssistantThread
+        runtimeApi={runtimeApi}
+        onError={(m) => toast.error(m)}
+      />
 
-        {/* Thread column */}
-        <AssistantThread
-          runtimeApi={runtimeApi}
-          onError={(m) => toast.error(m)}
-        />
-      </div>
-
-      {/* Mobile sessions sheet */}
+      {/* Session history — slide-over sheet opened from the header icon */}
       <Sheet open={sessionsOpen} onOpenChange={setSessionsOpen}>
         <SheetContent side='left' className='w-72 p-0 flex flex-col gap-0'>
           <SheetHeader className='flex flex-row items-center justify-between space-y-0 border-b px-3 py-3'>
             <SheetTitle className='flex items-center gap-2 text-sm font-medium'>
-              <History className='h-4 w-4' /> Sessions
+              <History className='h-4 w-4' /> History
             </SheetTitle>
             <Button
               variant='ghost'
@@ -242,6 +206,15 @@ const AssistantPage = () => {
               <RefreshCw className='h-3.5 w-3.5' />
             </Button>
           </SheetHeader>
+          <div className='relative border-b p-2'>
+            <Search className='pointer-events-none absolute left-4.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground' />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder='Search sessions'
+              className='h-8 pl-8 text-xs'
+            />
+          </div>
           <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
             <SessionList
               sessions={filteredSessions}

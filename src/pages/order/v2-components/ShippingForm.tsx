@@ -156,8 +156,8 @@ export function ShippingForm({
             />
             {/* Division error */}
             {validationErrors?.division && (
-              <Alert className='mt-2 border-red-200 bg-red-50 py-2'>
-                <AlertCircle className='w-4 h-4 text-red-500' />
+              <Alert className='mt-2 border-red-200 bg-red-50 py-2 flex items-center gap-2 [&>svg]:static [&>svg]:text-red-500 [&>svg~*]:pl-0 [&>svg+div]:translate-y-0'>
+                <AlertCircle className='w-4 h-4 shrink-0' />
                 <AlertDescription className='text-red-700 text-sm'>
                   {validationErrors.division[0]}
                 </AlertDescription>
@@ -190,8 +190,8 @@ export function ShippingForm({
             />
             {/* District error */}
             {validationErrors?.district && (
-              <Alert className='mt-2 border-red-200 bg-red-50 py-2'>
-                <AlertCircle className='w-4 h-4 text-red-500' />
+              <Alert className='mt-2 border-red-200 bg-red-50 py-2 flex items-center gap-2 [&>svg]:static [&>svg]:text-red-500 [&>svg~*]:pl-0 [&>svg+div]:translate-y-0'>
+                <AlertCircle className='w-4 h-4 shrink-0' />
                 <AlertDescription className='text-red-700 text-sm'>
                   {validationErrors.district[0]}
                 </AlertDescription>
@@ -246,8 +246,8 @@ export function ShippingForm({
             </div>
             {/* Address error */}
             {validationErrors?.address && (
-              <Alert className='mt-2 border-red-200 bg-red-50 py-2'>
-                <AlertCircle className='w-4 h-4 text-red-500' />
+              <Alert className='mt-2 border-red-200 bg-red-50 py-2 flex items-center gap-2 [&>svg]:static [&>svg]:text-red-500 [&>svg~*]:pl-0 [&>svg+div]:translate-y-0'>
+                <AlertCircle className='w-4 h-4 shrink-0' />
                 <AlertDescription className='text-red-700 text-sm'>
                   {validationErrors.address[0]}
                 </AlertDescription>

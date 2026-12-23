@@ -30,7 +30,7 @@ export const useFileDownload = () => {
     } catch (err: any) {
       const status = err?.response?.status;
       if (status === 410 || status === 404) {
-        toast.error("This report link has expired — ask MITSHU AI to generate it again.");
+        toast.error("This report link has expired — ask Hikari Spark to generate it again.");
       } else if (status === 403) {
         toast.error("Your role no longer allows this report.");
       } else {

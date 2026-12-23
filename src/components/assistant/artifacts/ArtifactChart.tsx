@@ -1,5 +1,5 @@
 import { ChartArtifactPayload, toChartData } from "./types";
-import { SafeBar, SafeDoughnut } from "../../../lib/claudeChart";
+import { SafeBar, SafeDoughnut, SafeLine } from "../../../lib/claudeChart";
 
 /** Chart artifact renderer — reuses the app's Claude chart system. */
 const ArtifactChart = ({ payload }: { payload: ChartArtifactPayload }) => {
@@ -15,7 +15,13 @@ const ArtifactChart = ({ payload }: { payload: ChartArtifactPayload }) => {
 
   return (
     <div className='w-full' style={{ height: 320 }}>
-      {payload.kind === "doughnut" ? <SafeDoughnut data={data} options={options} /> : <SafeBar data={data} options={options} />}
+      {payload.kind === "doughnut" ? (
+        <SafeDoughnut data={data} options={options} />
+      ) : payload.kind === "line" ? (
+        <SafeLine data={data} options={options} />
+      ) : (
+        <SafeBar data={data} options={options} />
+      )}
     </div>
   );
 };

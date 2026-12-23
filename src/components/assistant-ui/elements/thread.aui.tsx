@@ -23,6 +23,8 @@ import {
   ToolGroupTrigger,
 } from "src/components/assistant-ui/elements/tool-group.aui";
 import { TooltipIconButton } from "src/components/assistant-ui/elements/tooltip-icon-button";
+import { Mascot } from "src/components/assistant/Mascot";
+import { getCurrentOccasion, HIKARI_OCCASION_COPY } from "src/lib/hikari";
 import { Button } from "src/components/ui/button";
 import { Skeleton } from "src/components/ui/skeleton";
 import { cn } from "src/lib/utils";
@@ -229,7 +231,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
     <ThreadPrimitive.Root
       className="aui-root aui-thread-root bg-background @container flex h-full flex-col"
       style={{
-        ["--thread-max-width" as string]: "44rem",
+        ["--thread-max-width" as string]: "40rem",
         ["--composer-bg" as string]:
           "color-mix(in oklab, hsl(var(--muted)) 30%, transparent)",
         ["--composer-radius" as string]: "1rem",
@@ -243,7 +245,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-[var(--thread-max-width)] flex-1 flex-col px-4 pt-4",
+            "mx-auto flex w-full max-w-[var(--thread-max-width)] flex-1 flex-col px-6 pt-4",
             isEmpty && "justify-center",
           )}
         >
@@ -258,7 +260,7 @@ const ThreadRoot: FC<{ isEmpty: boolean; autoFocus: boolean }> = ({
 
           <div
             data-slot="aui_message-group"
-            className="mb-14 flex flex-col gap-y-6 empty:hidden"
+            className="mb-14 flex flex-col gap-y-8 empty:hidden"
           >
             <ThreadPrimitive.Messages>
               {() => <ThreadMessage />}
@@ -482,10 +484,13 @@ const ThreadScrollToBottom: FC = () => {
 };
 
 const ThreadWelcome: FC = () => {
+  const occasion = getCurrentOccasion();
+  const message = occasion ? HIKARI_OCCASION_COPY[occasion].welcome : "How can I help you today?";
   return (
-    <div className="aui-thread-welcome-root mb-6 flex flex-col px-2">
+    <div className="aui-thread-welcome-root mb-6 flex flex-col gap-3 px-2">
+      <Mascot size={40} className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both duration-200" />
       <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-2xl font-medium tracking-tight duration-200">
-        How can I help you today?
+        {message}
       </p>
     </div>
   );
@@ -493,7 +498,7 @@ const ThreadWelcome: FC = () => {
 
 const ThreadSuggestions: FC = () => {
   return (
-    <div className="aui-thread-welcome-suggestions flex w-full flex-col">
+    <div className="aui-thread-welcome-suggestions flex w-full flex-wrap gap-2">
       <ThreadPrimitive.Suggestions>
         {() => <ThreadSuggestionItem />}
       </ThreadPrimitive.Suggestions>
@@ -507,18 +512,10 @@ const ThreadSuggestionItem: FC = () => {
       <SuggestionPrimitive.Trigger send asChild>
         <button
           type="button"
-          className="aui-thread-welcome-suggestion group hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex w-full items-baseline gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors outline-none focus-visible:ring-1 motion-reduce:transition-none"
+          className="aui-thread-welcome-suggestion group border-foreground/10 hover:bg-foreground/[0.04] hover:border-foreground/25 focus-visible:ring-ring/50 inline-flex items-center gap-1.5 rounded-full border bg-background px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-1 motion-reduce:transition-none"
         >
-          <span
-            aria-hidden
-            className="text-muted-foreground/60 group-hover:text-foreground font-mono text-xs transition-colors motion-reduce:transition-none"
-          >
-            {">"}
-          </span>
-          <span className="min-w-0 flex-1 truncate">
-            <SuggestionPrimitive.Title className="aui-thread-welcome-suggestion-text-1 text-foreground" />{" "}
-            <SuggestionPrimitive.Description className="aui-thread-welcome-suggestion-text-2 text-muted-foreground empty:hidden" />
-          </span>
+          <SuggestionPrimitive.Title className="aui-thread-welcome-suggestion-text-1 text-foreground" />
+          <SuggestionPrimitive.Description className="aui-thread-welcome-suggestion-text-2 text-muted-foreground empty:hidden" />
         </button>
       </SuggestionPrimitive.Trigger>
     </div>
@@ -557,17 +554,25 @@ const ComposerAction: FC = () => {
       s.composer.submission !== undefined &&
       !(s.thread.isRunning && s.thread.capabilities.cancel),
   );
+  // Live mascot reacting to the conversation: thinks while a reply streams,
+  // perks up while the user has a draft typed, idle otherwise.
+  const isRunning = useAuiState((s) => s.thread.isRunning);
+  const hasDraft = useAuiState((s) => !s.composer.isEmpty);
+  const mascotState = isRunning ? "thinking" : hasDraft ? "listening" : "idle";
 
   return (
     <div className="aui-composer-action-wrapper relative flex items-center justify-between">
-      {ComposerExtra ? (
-        <div className="aui-composer-action-start flex items-center gap-1.5">
+      <div className="aui-composer-action-start flex items-center gap-1.5">
+        <Mascot state={mascotState} size={22} label="" />
+        {ComposerExtra ? (
+          <>
+            <ComposerAddAttachment />
+            <ComposerExtra />
+          </>
+        ) : (
           <ComposerAddAttachment />
-          <ComposerExtra />
-        </div>
-      ) : (
-        <ComposerAddAttachment />
-      )}
+        )}
+      </div>
       <div className="flex items-center gap-1.5">
         <AuiIf condition={(s) => s.thread.capabilities.dictation}>
           <AuiIf condition={(s) => s.composer.dictation == null}>

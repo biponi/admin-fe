@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
-import { Sparkles } from "lucide-react";
 import AssistantThread from "./AssistantThread";
+import { Mascot, SeasonalBackdrop, announceHikariVersion } from "./Mascot";
+import { hikari, getHikariTitle } from "../../lib/hikari";
 
 interface AssistantSheetProps {
   open: boolean;
@@ -13,23 +15,25 @@ interface AssistantSheetProps {
  * site-header (desktop) and mobile-topbar, gated on assistant:view upstream.
  */
 const AssistantSheet = ({ open, onOpenChange }: AssistantSheetProps) => {
+  useEffect(() => {
+    if (open) void announceHikariVersion(["Flexible report filters", "Faster multi-step answers", "Follow-up suggestions"]);
+  }, [open]);
+
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side='right'
-        className='w-full sm:max-w-[440px] p-0 flex flex-col gap-0
+        className='w-full sm:max-w-[440px] p-0 flex flex-col gap-0 isolate
           data-[state=open]:duration-300'
       >
+        <SeasonalBackdrop />
         <SheetHeader
-          className='px-4 py-3 border-b
-            bg-gradient-to-r from-violet-50 to-indigo-50 dark:from-violet-950/30 dark:to-indigo-950/30
+          className='px-4 py-3 border-b bg-muted/40
             flex flex-row items-center justify-between space-y-0'
         >
           <div className='flex items-center gap-2'>
-            <div className='flex items-center justify-center w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-sm'>
-              <Sparkles className='w-3.5 h-3.5 text-white' />
-            </div>
-            <SheetTitle className='text-sm font-semibold'>MITSHU AI</SheetTitle>
+            <Mascot size={28} label='' />
+            <SheetTitle className={`text-sm font-semibold ${hikari.heading}`}>{getHikariTitle()}</SheetTitle>
           </div>
         </SheetHeader>
         {/* Thread fills the remaining height; content unmounts on close so each

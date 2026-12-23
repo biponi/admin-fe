@@ -348,7 +348,7 @@ export const navItems = [
   // },
   {
     icon: <Sparkles className='w-5 h-5' />,
-    title: "MITSHU AI",
+    title: "Hikari Spark",
     link: "/assistant",
     active: true,
     id: "assistant",

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   AlertCircle,
   XCircle,
+  AlertTriangle,
 } from "lucide-react";
 import { Input } from "../../../components/ui/input";
 import { Label } from "../../../components/ui/label";
@@ -278,9 +279,9 @@ export function CustomerSelector({
             </div>
             {/* Name error */}
             {validationErrors?.customerName && (
-              <Alert className='mt-2 border-red-200 bg-red-50 py-2'>
-                <AlertCircle className='w-4 h-4 text-red-500' />
-                <AlertDescription className='text-red-700 text-sm'>
+              <Alert className='mt-2 border-red-200 bg-red-50 py-2 flex items-center gap-2 [&>svg]:static [&>svg]:text-red-500 [&>svg~*]:pl-0 [&>svg+div]:translate-y-0'>
+                <AlertTriangle className='h-4 w-4 shrink-0' />
+                <AlertDescription className='text-red-700 text-xs'>
                   {validationErrors.customerName[0]}
                 </AlertDescription>
               </Alert>

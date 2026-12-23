@@ -865,6 +865,16 @@ body[data-rain-banner="true"] div:has(> [data-sidebar="sidebar"]) {
    few it relies on that Tailwind 3 does not ship (see
    src/components/assistant-ui/elements/). */
 
+/* Hikari Spark brand type — scoped utility classes, intentionally NOT wired
+   into tailwind.config.js's global fontFamily.sans (that would re-font every
+   untouched page in the dashboard). Apply only inside the assistant tree. */
+.font-hikari-heading {
+  font-family: "Zen Maru Gothic", "Inter", sans-serif;
+}
+.font-hikari-body {
+  font-family: "Inter", sans-serif;
+}
+
 @keyframes collapsible-down {
   from {
     height: 0;

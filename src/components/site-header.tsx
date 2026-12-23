@@ -18,10 +18,11 @@ import { hasPagePermission } from "../utils/helperFunction";
 import { useSelector } from "react-redux";
 import NotificationBell from "../notification/NotificationBell";
 import { useState } from "react";
-import { Settings, Sparkles } from "lucide-react";
+import { Settings } from "lucide-react";
 import { Button } from "./ui/button";
 import { SettingsPanel } from "./settings-panel";
 import AssistantSheet from "./assistant/AssistantSheet";
+import { Mascot } from "./assistant/Mascot";
 import { HeaderDateTimeWeather } from "./HeaderDateTimeWeather";
 import { Oneko, getOnekoCritter } from "./oneko";
 import { useSettings } from "../contexts/SettingsContext";
@@ -184,8 +185,8 @@ export function SiteHeader({ title }: SiteHeaderProps) {
                   size='icon'
                   onClick={() => setAssistantOpen(true)}
                   className='relative h-9 w-9 rounded-2xl text-gray-900/80 bg-transparent hover:text-gray-500 hover:bg-white/20'>
-                  <Sparkles className='h-[18px] w-[18px] ' />
-                  <span className='sr-only'>Open MITSHU AI</span>
+                  <Mascot size={18} label='' />
+                  <span className='sr-only'>Open Hikari Spark</span>
                 </Button>
               )}
               <ButtonGroupSeparator className='bg-gray-100' />
