@@ -309,6 +309,11 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                             <p className='font-medium text-gray-900 truncate'>
                               {product.name}
                             </p>
+                            {product.sku && (
+                              <p className='text-[11px] text-gray-400 truncate'>
+                                SKU: {product.sku}
+                              </p>
+                            )}
                             <p className='text-xs text-gray-500'>
                               Qty: {product.quantity} ×{" "}
                               {formatCurrency(product.unitPrice)}

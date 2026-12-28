@@ -95,10 +95,17 @@ const ProductChip: React.FC<{ val: any }> = ({ val }) => (
         className='w-7 h-7 object-cover rounded-md border border-violet-200 shrink-0'
       />
     )}
-    <span
-      className='font-medium text-gray-800 truncate max-w-[90px]'
-      title={val?.name}>
-      {val?.name}
+    <span className='flex flex-col max-w-[90px]'>
+      <span
+        className='font-medium text-gray-800 truncate'
+        title={val?.name}>
+        {val?.name}
+      </span>
+      {val?.sku && (
+        <span className='text-[10px] text-gray-500 truncate' title={val.sku}>
+          SKU: {val.sku}
+        </span>
+      )}
     </span>
     {val.variantDetails?.size && (
       <span className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-blue-50 text-blue-600 border border-blue-100 text-[10px] font-medium'>
