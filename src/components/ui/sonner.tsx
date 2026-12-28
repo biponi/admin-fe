@@ -1,14 +1,18 @@
-import { useTheme } from "next-themes"
 import { Toaster as Sonner } from "sonner"
+import { useSettings } from "../../contexts/SettingsContext"
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const { colorMode } = useSettings()
+  const isDark =
+    colorMode === "dark" ||
+    (colorMode === "system" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
 
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme={isDark ? "dark" : "light"}
       className="toaster group"
       toastOptions={{
         classNames: {

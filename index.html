@@ -1,7 +1,24 @@
 <!doctype html>
-<html lang="en" class="h-full bg-white">
+<html lang="en" class="h-full">
   <head>
     <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var stored = JSON.parse(
+            localStorage.getItem("prior-admin-settings") || "{}",
+          );
+          var mode = stored.colorMode || "light";
+          var dark =
+            mode === "dark" ||
+            (mode === "system" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"

@@ -214,6 +214,7 @@ export interface IOrderProduct {
   id: string;
   productId: string;
   name: string;
+  sku?: string;
   thumbnail?: string;
   quantity: number;
   unitPrice: number;

@@ -390,6 +390,11 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                         <p className='text-xs font-semibold text-gray-900 leading-snug line-clamp-2 mb-1'>
                           {product.name}
                         </p>
+                        {product.sku && (
+                          <p className='text-[10px] text-gray-400 mb-1'>
+                            SKU: {product.sku}
+                          </p>
+                        )}
                         <div className='flex items-center gap-1.5 flex-wrap'>
                           <span className='text-[11px] text-gray-500'>
                             {product.quantity} ×{" "}

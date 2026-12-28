@@ -28,12 +28,24 @@ const isValidSidebarWeatherStyle = (
   return VALID_SIDEBAR_WEATHER_STYLES.includes(style as SidebarWeatherStyle);
 };
 
+// Color mode is independent of the accent `theme` above — it controls the
+// shadcn light/dark CSS-variable palette (the `.dark` class), while `theme`
+// only ever repaints accent/sidebar colors.
+const VALID_COLOR_MODES = ["light", "dark", "system"] as const;
+type ColorMode = (typeof VALID_COLOR_MODES)[number];
+
+const isValidColorMode = (mode: string): mode is ColorMode => {
+  return VALID_COLOR_MODES.includes(mode as ColorMode);
+};
+
 interface SettingsContextType {
   layoutType: LayoutType;
   setLayoutType: (type: LayoutType) => void;
   toggleLayout: () => void;
   theme: ThemeType;
   setTheme: (theme: ThemeType | string) => void;
+  colorMode: ColorMode;
+  setColorMode: (mode: ColorMode | string) => void;
   createOrderLayoutType: CreateOrderLayoutType;
   setCreateOrderLayoutType: (type: CreateOrderLayoutType) => void;
   sidebarWeatherStyle: SidebarWeatherStyle;
@@ -57,6 +69,7 @@ const SETTINGS_STORAGE_KEY = "prior-admin-settings";
 interface Settings {
   layoutType: LayoutType;
   theme: ThemeType;
+  colorMode: ColorMode;
   createOrderLayoutType: CreateOrderLayoutType;
   sidebarWeatherStyle: SidebarWeatherStyle;
   onekoEnabled: boolean;
@@ -68,6 +81,7 @@ interface Settings {
 const defaultSettings: Settings = {
   layoutType: "modern",
   theme: "default", // shadcn default light sidebar
+  colorMode: "light",
   createOrderLayoutType: "product-first",
   sidebarWeatherStyle: "animated", // live CSS weather scene (sidebar + header)
   onekoEnabled: false, // cursor-chasing cat easter egg
@@ -81,6 +95,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     defaultSettings.layoutType,
   );
   const [theme, setThemeState] = useState<ThemeType>(defaultSettings.theme);
+  const [colorMode, setColorModeState] = useState<ColorMode>(
+    defaultSettings.colorMode,
+  );
   const [createOrderLayoutType, setCreateOrderLayoutTypeState] =
     useState<CreateOrderLayoutType>(defaultSettings.createOrderLayoutType);
   const [sidebarWeatherStyle, setSidebarWeatherStyleState] =
@@ -132,6 +149,33 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     }
   }, [theme, layoutType]);
 
+  // Apply the real light/dark palette (the shadcn `.dark` class). Independent
+  // of the accent-theme effect above, which never touches background/foreground.
+  useEffect(() => {
+    const root = document.documentElement;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const applyResolved = () => {
+      const resolvedDark =
+        colorMode === "dark" || (colorMode === "system" && media.matches);
+      root.classList.toggle("dark", resolvedDark);
+      const metaThemeColor = document.querySelector(
+        'meta[name="theme-color"]',
+      );
+      metaThemeColor?.setAttribute(
+        "content",
+        resolvedDark ? "#0f172a" : "#ffffff",
+      );
+    };
+
+    applyResolved();
+
+    if (colorMode === "system") {
+      media.addEventListener("change", applyResolved);
+      return () => media.removeEventListener("change", applyResolved);
+    }
+  }, [colorMode]);
+
   // Load settings from localStorage on mount
   useEffect(() => {
     try {
@@ -145,6 +189,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         const loadedTheme = settings.theme;
         const validatedTheme = isValidTheme(loadedTheme) ? loadedTheme : defaultSettings.theme;
         setThemeState(validatedTheme);
+
+        // Validate color mode - fallback to light if invalid
+        const loadedColorMode = settings.colorMode;
+        const validatedColorMode =
+          loadedColorMode && isValidColorMode(loadedColorMode)
+            ? loadedColorMode
+            : defaultSettings.colorMode;
+        setColorModeState(validatedColorMode);
 
         setCreateOrderLayoutTypeState(
           settings.createOrderLayoutType ||
@@ -183,6 +235,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
       const settings: Settings = {
         layoutType,
         theme,
+        colorMode,
         createOrderLayoutType,
         sidebarWeatherStyle,
         onekoEnabled,
@@ -207,6 +260,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     const validatedTheme = isValidTheme(newTheme) ? newTheme : defaultSettings.theme;
     setThemeState(validatedTheme);
     saveSettings({ theme: validatedTheme });
+  };
+
+  const setColorMode = (mode: ColorMode | string) => {
+    const validatedColorMode = isValidColorMode(mode)
+      ? mode
+      : defaultSettings.colorMode;
+    setColorModeState(validatedColorMode);
+    saveSettings({ colorMode: validatedColorMode });
   };
 
   const setCreateOrderLayoutType = (type: CreateOrderLayoutType) => {
@@ -251,6 +312,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         toggleLayout,
         theme,
         setTheme,
+        colorMode,
+        setColorMode,
         createOrderLayoutType,
         setCreateOrderLayoutType,
         sidebarWeatherStyle,

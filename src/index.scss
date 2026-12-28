@@ -7,6 +7,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark mode conversion convention — when replacing hardcoded Tailwind colors
+   with the tokens below, prefer a semantic class whose *purpose* matches
+   (bg-white -> bg-background/bg-card, text-gray-900/text-black ->
+   text-foreground, text-gray-500/400 -> text-muted-foreground,
+   border-gray-* -> border-border, bg-gray-50/100 -> bg-muted/bg-accent).
+   Only fall back to a paired `dark:` utility variant for colors that are
+   intentionally off-palette (brand literals, status/severity colors, chart
+   series) — see ui/tiptap/Editor.tsx for the established pattern. */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -331,15 +339,12 @@ div[data-sidebar="sidebar"] {
   }
 }
 
+/* Light-mode-only mobile body wash — the .dark class lives on <html>, so
+   this is scoped with html:not(.dark) to never fight --background once
+   dark mode is active. */
 @media (max-width: 767px) {
-  body {
+  html:not(.dark) body {
     background: #dfe6e9;
-  }
-}
-
-@media (min-width: 768px) {
-  body {
-    background: white;
   }
 }
 

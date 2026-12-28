@@ -10,6 +10,7 @@ import {
   Package,
   ArrowLeft,
   Monitor,
+  Sun,
   ImageIcon,
   CloudSun,
   Cat,
@@ -66,7 +67,7 @@ const themeOptions: {
   {
     value: "dark",
     label: "Slate",
-    icon: Moon,
+    icon: Palette,
     swatch: "bg-slate-800",
   },
   {
@@ -154,6 +155,8 @@ function SettingsContentBody() {
     layoutType,
     theme,
     setTheme,
+    colorMode,
+    setColorMode,
     createOrderLayoutType,
     setCreateOrderLayoutType,
     sidebarWeatherStyle,
@@ -187,6 +190,65 @@ function SettingsContentBody() {
 
   return (
     <div className='space-y-7'>
+      {/* ── Color Mode ── */}
+      <section>
+        <SectionLabel icon={Moon} label='Color Mode' />
+        <RadioGroup
+          value={colorMode}
+          onValueChange={(v) =>
+            setColorMode(v as "light" | "dark" | "system")
+          }
+          className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+          <RadioOptionCard
+            value='light'
+            currentValue={colorMode}
+            id='color-mode-light'>
+            <div className='flex items-center gap-2 mb-1'>
+              <Sun className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
+              <span className='font-medium text-sm text-[#141413]'>
+                Light
+              </span>
+            </div>
+            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+              Always use the light palette
+            </p>
+          </RadioOptionCard>
+
+          <RadioOptionCard
+            value='dark'
+            currentValue={colorMode}
+            id='color-mode-dark'>
+            <div className='flex items-center gap-2 mb-1'>
+              <Moon className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
+              <span className='font-medium text-sm text-[#141413]'>
+                Dark
+              </span>
+            </div>
+            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+              Always use the dark palette
+            </p>
+          </RadioOptionCard>
+
+          <RadioOptionCard
+            value='system'
+            currentValue={colorMode}
+            id='color-mode-system'>
+            <div className='flex items-center gap-2 mb-1'>
+              <Monitor className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
+              <span className='font-medium text-sm text-[#141413]'>
+                System
+              </span>
+            </div>
+            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+              Match your device's setting
+            </p>
+          </RadioOptionCard>
+        </RadioGroup>
+      </section>
+
+      {/* Divider */}
+      <div className='border-t border-dashed border-border/70' />
+
       {/* ── Theme Colour (modern only) ── */}
       {layoutType === "modern" && (
         <section>

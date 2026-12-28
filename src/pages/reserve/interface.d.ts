@@ -9,6 +9,7 @@ export interface VariantDetails {
 export interface IRecordProduct {
   id: string;
   name: string;
+  sku?: string;
   quantity: number;
   unitPrice: number;
   variantId: string;

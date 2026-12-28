@@ -201,6 +201,12 @@ const styles = StyleSheet.create({
     fontSize: 8,
     textAlign: "left",
   },
+  skuText: {
+    fontSize: 6,
+    textAlign: "left",
+    color: "#888888",
+    marginTop: 1,
+  },
   tableCellRight: {
     textAlign: "right",
   },
@@ -568,13 +574,14 @@ const InvoiceDocument: React.FC<InvoiceDocumentProps> = ({
                     />
                   )}
                 </View>
-                <Text
-                  style={[
-                    styles.tableCellProduct,
-                    { width: "20%", textAlign: "left" },
-                  ]}>
-                  {product.name ? product.name.toUpperCase() : ""}
-                </Text>
+                <View style={{ width: "20%" }}>
+                  <Text style={styles.tableCellProduct}>
+                    {product.name ? product.name.toUpperCase() : ""}
+                  </Text>
+                  {product.sku && (
+                    <Text style={styles.skuText}>SKU: {product.sku}</Text>
+                  )}
+                </View>
                 <Text style={[styles.tableCell, { width: "18%" }]}>
                   {!product?.variation
                     ? "—"
