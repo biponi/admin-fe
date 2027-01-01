@@ -12,9 +12,13 @@
    (bg-white -> bg-background/bg-card, text-gray-900/text-black ->
    text-foreground, text-gray-500/400 -> text-muted-foreground,
    border-gray-* -> border-border, bg-gray-50/100 -> bg-muted/bg-accent).
+   `slate-*` is used throughout the app as a second, parallel gray scale —
+   apply the exact same mapping to it (text-slate-500 -> text-muted-foreground,
+   border-slate-200 -> border-border, etc.); grep for both scales together.
    Only fall back to a paired `dark:` utility variant for colors that are
    intentionally off-palette (brand literals, status/severity colors, chart
-   series) — see ui/tiptap/Editor.tsx for the established pattern. */
+   series, self-contained colored banners/chips with their own fixed
+   background) — see ui/tiptap/Editor.tsx for the established pattern. */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -65,41 +69,44 @@
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* True neutral black — zero saturation, not the shadcn-default
+       blue-tinted navy (hue 222/217/240 at high saturation). Keep every
+       dark surface token on the 0 0% N% axis so nothing reads as "navy". */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 98%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 83%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 0 0% 90%;
+    --sidebar-primary-foreground: 0 0% 9%;
+    --sidebar-accent: 0 0% 13%;
+    --sidebar-accent-foreground: 0 0% 92%;
+    --sidebar-border: 0 0% 13%;
+    --sidebar-ring: 0 0% 83%;
   }
 }
 
@@ -220,23 +227,6 @@
    here we re-pin the defaults directly on the sidebar container (a value set
    on the element always beats an inherited one) and make the surface itself
    transparent so the art sits on nothing but itself. */
-/* ─── Header weather background ──────────────────────────────────────────────
-   The desktop header shows the same weather art as the sidebar (settings
-   toggle). When the art is dark (data-light-text, same rule the sidebar
-   uses), header text tokens flip to white so breadcrumbs and triggers stay
-   readable. */
-header[data-light-text="true"] {
-  --foreground: 0 0% 100%;
-  --muted-foreground: 0 0% 65%;
-}
-
-/* The date/time/weather pill swaps to dark glass over dark art — white text
-   on white glass would vanish */
-header[data-light-text="true"] .header-weather-pill {
-  background: rgb(8 12 24 / 0.35);
-  border-color: rgb(255 255 255 / 0.15);
-}
-
 div[data-sidebar="sidebar"] {
   --sidebar-background: 0 0% 98%;
   --sidebar-foreground: 240 5.3% 26.1%;
@@ -291,16 +281,16 @@ div[data-sidebar="sidebar"] {
      unreadable). Image-backdrop mode is untouched. */
   &:has(.weather-scene) {
     /* Hover / open / active states → dark translucent, not the accent tint */
-    [data-sidebar='menu-button'],
-    [data-sidebar='menu-sub-button'],
-    [data-sidebar='menu-action'] {
+    [data-sidebar="menu-button"],
+    [data-sidebar="menu-sub-button"],
+    [data-sidebar="menu-action"] {
       &:hover,
-      &[data-state='open'] {
+      &[data-state="open"] {
         background-color: rgb(0 0 0 / 0.22);
         color: hsl(var(--sidebar-foreground));
       }
 
-      &[data-active='true'] {
+      &[data-active="true"] {
         background-color: rgb(0 0 0 / 0.28);
         box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
         color: hsl(var(--sidebar-foreground));
@@ -312,17 +302,17 @@ div[data-sidebar="sidebar"] {
     }
 
     /* Section labels ≥90% opacity (AA at 11px uppercase) */
-    [data-sidebar='group-label'] {
+    [data-sidebar="group-label"] {
       color: hsl(var(--sidebar-foreground) / 0.9);
     }
 
     /* Text shadow on every text-bearing sidebar surface so labels lift off
        bright art details behind the scrim */
-    [data-sidebar='menu-button'],
-    [data-sidebar='menu-sub-button'],
-    [data-sidebar='menu-badge'],
-    [data-sidebar='group-label'],
-    [data-sidebar='footer'] {
+    [data-sidebar="menu-button"],
+    [data-sidebar="menu-sub-button"],
+    [data-sidebar="menu-badge"],
+    [data-sidebar="group-label"],
+    [data-sidebar="footer"] {
       text-shadow:
         0 1px 2px rgb(0 0 0 / 0.45),
         0 0 12px rgb(0 0 0 / 0.3);
@@ -348,8 +338,34 @@ div[data-sidebar="sidebar"] {
   }
 }
 
+/* Thin scrollbar everywhere — same look as the sidebar's .glass-scrollbar,
+   applied app-wide so every scrollable element matches instead of only
+   ones that opt in. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--foreground) / 0.2) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.2);
+    border-radius: 9999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground) / 0.4);
+  }
+}
+
 @layer utilities {
-  /* Thin, minimal scrollbar — used by the sidebar content */
+  /* Thin, minimal scrollbar on the sidebar's own foreground token — kept as
+     its own class since the sidebar uses a different background/foreground
+     pair than the rest of the app. */
   .glass-scrollbar {
     /* Firefox */
     scrollbar-width: thin;
@@ -776,6 +792,121 @@ body[data-rain-banner="true"] div:has(> [data-sidebar="sidebar"]) {
 @media (prefers-reduced-motion: reduce) {
   .weather-scene,
   .weather-scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─── Spooky dark-mode sidebar scene ─────────────────────────────────────
+   Dark-mode-only replacement for the weather backdrop (see AppSidebar /
+   MobileSheetNav's SpookySidebarScene): a calm night scene — moon, stars,
+   drifting fog, floating ghosts — so the sidebar goes fully dark instead of
+   showing the bright weather photo/scene. Independent of .weather-scene;
+   the two are never rendered together. */
+.spooky-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  container-type: size;
+}
+
+.spooky-scene .spk-sky {
+  position: absolute;
+  inset: 0;
+  /* Literal hex, not hsl(var(--sidebar-background)) — that var is hardcoded
+     to a light value on div[data-sidebar="sidebar"] regardless of .dark
+     (see the big sidebar rule above), so it can't be used here. Matches the
+     app's --background dark value (0 0% 7%). */
+  background: #121212;
+}
+
+.spooky-scene .spk-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    rgba(255, 255, 255, 0.04),
+    transparent 60%
+  );
+}
+
+.spooky-scene .spk-stars {
+  position: absolute;
+  inset: 0;
+}
+.spooky-scene .spk-stars i {
+  position: absolute;
+  background: #e8e3ff;
+  border-radius: 9999px;
+}
+
+.spooky-scene .spk-moon {
+  position: absolute;
+  right: 14%;
+  top: 8%;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fdf6e3 0%,
+    #e8dcc4 55%,
+    #c9bda0 100%
+  );
+  box-shadow:
+    0 0 18px 6px rgba(232, 220, 196, 0.35),
+    0 0 40px 14px rgba(255, 255, 255, 0.1);
+}
+
+.spooky-scene .spk-fog {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 22%;
+  filter: blur(8px);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.04),
+    transparent
+  );
+}
+.spooky-scene .spk-fog-1 {
+  bottom: 4%;
+}
+.spooky-scene .spk-fog-2 {
+  bottom: -6%;
+}
+
+.spooky-scene .spk-ghosts {
+  position: absolute;
+  inset: 0;
+}
+.spooky-scene .spk-ghost {
+  position: absolute;
+  left: 0;
+  display: inline-block;
+  font-size: calc(0.95rem * var(--spk-ghost-scale, 1));
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(232, 220, 255, 0.45));
+}
+
+.spooky-scene .spk-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.18) 0%,
+    rgb(0 0 0 / 0.32) 50%,
+    rgb(0 0 0 / 0.55) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spooky-scene,
+  .spooky-scene * {
     animation: none !important;
     transition: none !important;
   }

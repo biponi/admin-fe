@@ -138,7 +138,7 @@ const MobileProductSummary: React.FC<MobileProductSummaryProps> = ({
           {/* Category Breakdown */}
           {summary?.categories && summary.categories.length > 0 && (
             <div>
-              <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+              <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                 <Tag className="h-4 w-4" />
                 Category Breakdown
               </h3>
@@ -146,17 +146,17 @@ const MobileProductSummary: React.FC<MobileProductSummaryProps> = ({
               <div className="space-y-4">
                 {statsCards.map(({ title, value, key }, cardIndex) => (
                   <div key={cardIndex} className="space-y-3">
-                    <h4 className="text-sm font-semibold text-gray-700 border-b pb-2">
+                    <h4 className="text-sm font-semibold text-foreground border-b pb-2">
                       {title}
                     </h4>
                     <div className="space-y-3">
                       {summary.categories?.map((category: CategoryStockSummary, index: number) => (
-                        <div key={index} className="space-y-2 p-3 bg-gray-50 rounded-xl">
+                        <div key={index} className="space-y-2 p-3 bg-muted rounded-xl">
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-medium text-gray-700 truncate">
+                            <span className="text-sm font-medium text-foreground truncate">
                               {category.categoryName}
                             </span>
-                            <Badge variant="secondary" className="px-2 py-0.5 text-xs bg-gray-200">
+                            <Badge variant="secondary" className="px-2 py-0.5 text-xs bg-muted">
                               {formatNumber(category[key as keyof CategoryStockSummary] as number)}
                             </Badge>
                           </div>
@@ -167,7 +167,7 @@ const MobileProductSummary: React.FC<MobileProductSummaryProps> = ({
                             }
                             className="h-2"
                           />
-                          <div className="text-xs text-gray-500">
+                          <div className="text-xs text-muted-foreground">
                             {(
                               ((category[key as keyof CategoryStockSummary] as number) / 
                                (typeof value === 'string' ? 1 : value || 1)) * 100

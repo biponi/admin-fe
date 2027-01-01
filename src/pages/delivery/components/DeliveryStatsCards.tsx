@@ -104,17 +104,17 @@ export const DeliveryStatsCards: React.FC<DeliveryStatsCardsProps> = ({
         return (
           <div
             key={index}
-            className="flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm hover:shadow-md transition-all duration-200"
+            className="flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm hover:shadow-md transition-all duration-200"
           >
             <div className={`w-2 h-2 rounded-full ${stat.accentColor}`} />
             <div className="min-w-0 flex-1">
               <p className={`text-lg font-semibold ${stat.valueColor} leading-none`}>
                 {stat.value}
               </p>
-              <p className="text-xs text-slate-500 mt-0.5">{stat.title}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{stat.title}</p>
             </div>
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 shrink-0">
-              <Icon className="w-4 h-4 text-slate-400" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-muted shrink-0">
+              <Icon className="w-4 h-4 text-muted-foreground" />
             </div>
           </div>
         );

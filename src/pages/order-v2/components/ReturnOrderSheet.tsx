@@ -327,8 +327,8 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
     }}>
       <SheetContent className='sm:max-w-2xl overflow-hidden flex flex-col p-0 gap-0'>
         {/* Header */}
-        <SheetHeader className='px-6 pt-6 pb-5 border-b border-gray-100 space-y-0'>
-          <SheetTitle className='flex items-center gap-3 text-gray-900'>
+        <SheetHeader className='px-6 pt-6 pb-5 border-b border-border space-y-0'>
+          <SheetTitle className='flex items-center gap-3 text-foreground'>
             <div className='w-10 h-10 rounded-xl bg-gray-900 flex items-center justify-center shadow-sm'>
               <RotateCcw className='w-[18px] h-[18px] text-white' />
             </div>
@@ -336,7 +336,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
               <span className='text-base font-semibold leading-tight'>
                 Process return
               </span>
-              <SheetDescription className='text-xs text-gray-500 mt-0.5'>
+              <SheetDescription className='text-xs text-muted-foreground mt-0.5'>
                 Order #{order.orderNumber}
               </SheetDescription>
             </div>
@@ -357,10 +357,10 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                 {/* Return Reason Selection */}
                 <div className='space-y-3'>
                   <div className='flex items-center justify-between'>
-                    <Label className='text-[13px] font-semibold text-gray-900 tracking-wide uppercase'>
+                    <Label className='text-[13px] font-semibold text-foreground tracking-wide uppercase'>
                       Return reason
                     </Label>
-                    <span className='text-xs text-gray-400'>Required</span>
+                    <span className='text-xs text-muted-foreground'>Required</span>
                   </div>
 
                   <RadioGroup
@@ -390,7 +390,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                                   }
                                 : undefined
                             }
-                            className='flex items-start gap-2.5 px-3 py-2.5 rounded-lg border bg-white border-gray-200 cursor-pointer transition-colors duration-150 hover:border-gray-300'>
+                            className='flex items-start gap-2.5 px-3 py-2.5 rounded-lg border bg-background border-border cursor-pointer transition-colors duration-150 hover:border-muted-foreground/40'>
                             <div
                               style={{
                                 backgroundColor: isSelected
@@ -406,10 +406,10 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                               />
                             </div>
                             <div className='flex-1 min-w-0 pt-0.5'>
-                              <div className='text-[13px] font-medium text-gray-900 leading-tight'>
+                              <div className='text-[13px] font-medium text-foreground leading-tight'>
                                 {reason.label}
                               </div>
-                              <div className='text-[11px] text-gray-500 mt-0.5 leading-snug'>
+                              <div className='text-[11px] text-muted-foreground mt-0.5 leading-snug'>
                                 {reason.description}
                               </div>
                             </div>
@@ -439,7 +439,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                 <div className='space-y-2 mt-5'>
                   <Label
                     htmlFor='returnReasonDetails'
-                    className='text-[13px] font-semibold text-gray-900 tracking-wide uppercase'>
+                    className='text-[13px] font-semibold text-foreground tracking-wide uppercase'>
                     Additional details <span className='text-red-500'>*</span>
                   </Label>
                   <Textarea
@@ -447,18 +447,18 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                     placeholder='Describe the issue — what’s damaged, what was expected, etc.'
                     value={returnReasonDetails}
                     onChange={(e) => setReturnReasonDetails(e.target.value)}
-                    className='min-h-[76px] resize-none text-sm border-gray-200 focus-visible:ring-gray-900/10'
+                    className='min-h-[76px] resize-none text-sm border-border focus-visible:ring-gray-900/10'
                     disabled={isSubmitting}
                   />
                 </div>
 
-                <Separator className='my-5 bg-gray-100' />
+                <Separator className='my-5 bg-muted' />
 
                 {/* Products Selection Header */}
                 <div className='flex items-center justify-between mb-2.5'>
                   <div className='flex items-center gap-2'>
-                    <Package className='h-4 w-4 text-gray-500' />
-                    <h3 className='text-[13px] font-semibold text-gray-900 tracking-wide uppercase'>
+                    <Package className='h-4 w-4 text-muted-foreground' />
+                    <h3 className='text-[13px] font-semibold text-foreground tracking-wide uppercase'>
                       Products
                     </h3>
                   </div>
@@ -474,15 +474,15 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                         );
                       });
                     }}
-                    className='text-xs font-medium text-gray-500 hover:text-gray-900 transition-colors'>
+                    className='text-xs font-medium text-muted-foreground hover:text-foreground transition-colors'>
                     Select all
                   </button>
                 </div>
 
                 {/* Products List */}
-                <div className='rounded-lg border border-gray-200 overflow-hidden bg-white'>
+                <div className='rounded-lg border border-border overflow-hidden bg-background'>
                   {/* Table Header */}
-                  <div className='grid grid-cols-12 gap-2 px-3 py-2 bg-gray-50/80 border-b border-gray-100 text-[11px] font-medium text-gray-500 uppercase tracking-wide'>
+                  <div className='grid grid-cols-12 gap-2 px-3 py-2 bg-muted/80 border-b border-border text-[11px] font-medium text-muted-foreground uppercase tracking-wide'>
                     <div className='col-span-5'>Product</div>
                     <div className='col-span-2 text-center'>Available</div>
                     <div className='col-span-3 text-center'>Return qty</div>
@@ -490,7 +490,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                   </div>
 
                   {/* Table Body */}
-                  <div className='divide-y divide-gray-100'>
+                  <div className='divide-y divide-border'>
                     {order.products.map((product, index) => {
                       const variationData = getVariationData(product);
                       const hasVariationData = variationData !== null;
@@ -515,15 +515,15 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                           animate={{ opacity: 1 }}
                           transition={{ delay: index * 0.02 }}
                           className={`grid grid-cols-12 gap-2 px-3 py-2.5 items-center transition-colors duration-150 ${
-                            isActive ? "bg-emerald-50/40" : "hover:bg-gray-50"
+                            isActive ? "bg-emerald-50/40" : "hover:bg-muted"
                           }`}>
                           {/* Product Name & Variation */}
                           <div className='col-span-5 flex items-center gap-2.5 min-w-0'>
-                            <div className='w-8 h-8 rounded-md bg-gray-100 flex items-center justify-center flex-shrink-0'>
-                              <Package className='w-3.5 h-3.5 text-gray-500' />
+                            <div className='w-8 h-8 rounded-md bg-muted flex items-center justify-center flex-shrink-0'>
+                              <Package className='w-3.5 h-3.5 text-muted-foreground' />
                             </div>
                             <div className='flex-1 min-w-0'>
-                              <div className='text-[13px] font-medium text-gray-900 truncate'>
+                              <div className='text-[13px] font-medium text-foreground truncate'>
                                 {product.name}
                               </div>
                               {hasVariationData && (
@@ -545,7 +545,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
 
                           {/* Available Quantity */}
                           <div className='col-span-2 flex items-center justify-center'>
-                            <span className='text-xs font-medium text-gray-500 tabular-nums'>
+                            <span className='text-xs font-medium text-muted-foreground tabular-nums'>
                               {product.quantity} pcs
                             </span>
                           </div>
@@ -565,7 +565,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                                 )
                               }
                               disabled={returnQuantity <= 0}
-                              className='h-7 w-7 p-0 border-gray-200'>
+                              className='h-7 w-7 p-0 border-border'>
                               <Minus className='w-3 h-3' />
                             </Button>
 
@@ -584,7 +584,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                               }}
                               min='0'
                               max={product.quantity}
-                              className='text-center h-7 w-11 text-xs font-semibold p-0 tabular-nums border-gray-200'
+                              className='text-center h-7 w-11 text-xs font-semibold p-0 tabular-nums border-border'
                             />
 
                             <Button
@@ -603,7 +603,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                                 )
                               }
                               disabled={returnQuantity >= product.quantity}
-                              className='h-7 w-7 p-0 border-gray-200'>
+                              className='h-7 w-7 p-0 border-border'>
                               <Plus className='w-3 h-3' />
                             </Button>
                           </div>
@@ -615,7 +615,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                                 {formatCurrency(refundAmount)}
                               </span>
                             ) : (
-                              <span className='text-gray-300 text-xs'>—</span>
+                              <span className='text-muted-foreground text-xs'>—</span>
                             )}
                           </div>
                         </motion.div>
@@ -624,8 +624,8 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
                   </div>
 
                   {/* Footer */}
-                  <div className='px-3 py-2 bg-gray-50/80 border-t border-gray-100'>
-                    <span className='text-[11px] text-gray-500'>
+                  <div className='px-3 py-2 bg-muted/80 border-t border-border'>
+                    <span className='text-[11px] text-muted-foreground'>
                       {order.products.length} product
                       {order.products.length !== 1 ? "s" : ""} in this order
                     </span>
@@ -668,8 +668,8 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
         </ScrollArea>
 
         {/* Footer */}
-        <SheetFooter className='px-6 py-4 border-t border-gray-100 bg-white gap-2 sm:gap-2'>
-          <div className='flex items-center gap-2 mr-auto text-xs text-gray-400'>
+        <SheetFooter className='px-6 py-4 border-t border-border bg-background gap-2 sm:gap-2'>
+          <div className='flex items-center gap-2 mr-auto text-xs text-muted-foreground'>
             <Receipt className='w-3.5 h-3.5' />
             <span>
               {selectedProducts.length > 0
@@ -683,7 +683,7 @@ export const ReturnOrderSheet: React.FC<ReturnOrderSheetProps> = ({
             variant='outline'
             onClick={handleClose}
             disabled={isSubmitting}
-            className='border-gray-200'>
+            className='border-border'>
             Cancel
           </Button>
           <Button

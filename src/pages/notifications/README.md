@@ -163,7 +163,7 @@ Edit `NotificationPage.tsx`:
 ```typescript
 const getPriorityColor = (priority: string): string => {
   const colors: Record<string, string> = {
-    low: 'bg-gray-100 text-gray-800 border-gray-300',
+    low: 'bg-muted text-foreground border-border',
     // Customize colors here
   };
   return colors[priority] || colors.normal;

@@ -145,7 +145,7 @@ const ReturnOrdersView: React.FC<ReturnOrdersViewProps> = ({
   }, [limit]);
 
   return (
-    <div className='flex flex-col h-full bg-white'>
+    <div className='flex flex-col h-full bg-background'>
       <div className='flex-1 overflow-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-5 pb-[calc(4rem+env(safe-area-inset-bottom))]'>
         {/* Stats */}
         {hasRequiredPermission("reportss", "view") && (
@@ -157,7 +157,7 @@ const ReturnOrdersView: React.FC<ReturnOrdersViewProps> = ({
         {/* Search + Actions */}
         <div className='mb-3 sm:mb-4 space-y-2 sm:space-y-0 flex justify-between items-center gap-2 sm:gap-3 flex-col sm:flex-row'>
           <div className='relative w-full sm:w-1/2 lg:w-1/3'>
-            <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4' />
+            <Search className='absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4' />
             <Input
               type='text'
               placeholder='Search return orders...'
@@ -174,7 +174,7 @@ const ReturnOrdersView: React.FC<ReturnOrdersViewProps> = ({
                 fetchReturnOrderList();
                 fetchStats();
               }}
-              className='flex-1 sm:flex-none border-gray-300 hover:bg-gray-50'>
+              className='flex-1 sm:flex-none border-border hover:bg-muted'>
               <RefreshCw className='w-4 h-4 sm:mr-1.5' />
               <span className='hidden sm:inline'>Refresh</span>
             </Button>
@@ -211,7 +211,7 @@ const ReturnOrdersView: React.FC<ReturnOrdersViewProps> = ({
             {/* Pagination */}
             {returnOrders.length > 0 && (
               <div className='mt-3 sm:mt-4 flex flex-col sm:flex-row items-center justify-between gap-3'>
-                <div className='text-xs sm:text-sm text-gray-600'>
+                <div className='text-xs sm:text-sm text-muted-foreground'>
                   Showing{" "}
                   <span className='font-semibold'>
                     {(returnCurrentPage - 1) * limit + 1}-
@@ -245,7 +245,7 @@ const ReturnOrdersView: React.FC<ReturnOrdersViewProps> = ({
                       }>
                       <ChevronLeft className='h-4 w-4' />
                     </Button>
-                    <span className='text-xs text-gray-500 px-1'>
+                    <span className='text-xs text-muted-foreground px-1'>
                       {returnCurrentPage}/{returnTotalPages}
                     </span>
                     <Button

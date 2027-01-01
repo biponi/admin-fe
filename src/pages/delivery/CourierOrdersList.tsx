@@ -134,14 +134,14 @@ export const CourierOrdersList: React.FC = () => {
     return (
       <div className='flex flex-col md:flex-row gap-4 mb-6'>
         <div className='flex-1 relative'>
-          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4' />
+          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4' />
           <Input
             type='text'
             placeholder='Search by invoice, consignment ID, tracking code, name, or phone...'
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            className='pl-10 pr-4 border-slate-200 focus:border-indigo-300'
+            className='pl-10 pr-4 border-border focus:border-indigo-300'
           />
         </div>
         <Button onClick={handleSearch} className='gap-2 bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all duration-150'>
@@ -158,7 +158,7 @@ export const CourierOrdersList: React.FC = () => {
         <Select
           value={statusFilter || "all"}
           onValueChange={(val) => filterByStatus(val === "all" ? "" : val)}>
-          <SelectTrigger className='w-full md:w-[200px] border-slate-200 focus:border-indigo-300'>
+          <SelectTrigger className='w-full md:w-[200px] border-border focus:border-indigo-300'>
             <SelectValue placeholder='All Statuses' />
           </SelectTrigger>
           <SelectContent>
@@ -178,7 +178,7 @@ export const CourierOrdersList: React.FC = () => {
         <Select
           value={provider || "all"}
           onValueChange={(val) => filterByProvider(val === "all" ? "" : val)}>
-          <SelectTrigger className='w-full md:w-[200px] border-slate-200 focus:border-indigo-300'>
+          <SelectTrigger className='w-full md:w-[200px] border-border focus:border-indigo-300'>
             <SelectValue placeholder='All Couriers' />
           </SelectTrigger>
           <SelectContent>
@@ -197,7 +197,7 @@ export const CourierOrdersList: React.FC = () => {
         </Select>
 
         <div className='flex gap-2 flex-1 md:flex-none'>
-          <Button variant='outline' onClick={clearFilters} className='flex-1 border-slate-200 text-slate-600 hover:bg-slate-50 transition-all duration-150'>
+          <Button variant='outline' onClick={clearFilters} className='flex-1 border-border text-muted-foreground hover:bg-muted transition-all duration-150'>
             Clear Filters
           </Button>
           <Button onClick={refresh} className='flex-1 gap-2 bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all duration-150'>
@@ -213,9 +213,9 @@ export const CourierOrdersList: React.FC = () => {
     return (
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
         {[1, 2, 3, 4, 5, 6].map((i) => (
-          <Card key={i} className='border-slate-100 shadow-sm'>
+          <Card key={i} className='border-border shadow-sm'>
             <CardContent className='p-4'>
-              <Skeleton className='h-64 w-full bg-slate-100' />
+              <Skeleton className='h-64 w-full bg-muted' />
             </CardContent>
           </Card>
         ))}
@@ -228,7 +228,7 @@ export const CourierOrdersList: React.FC = () => {
       <Card className='border-rose-200 bg-rose-50'>
         <CardContent className='p-6 text-center'>
           <p className='text-rose-600 mb-4'>{error}</p>
-          <Button onClick={refresh} variant='outline' className='gap-2 border-slate-200 text-slate-600 hover:bg-slate-50 transition-all duration-150'>
+          <Button onClick={refresh} variant='outline' className='gap-2 border-border text-muted-foreground hover:bg-muted transition-all duration-150'>
             <RefreshCw className='w-4 h-4' />
             Try Again
           </Button>
@@ -239,15 +239,15 @@ export const CourierOrdersList: React.FC = () => {
 
   const renderEmptyState = () => {
     return (
-      <Card className='border-dashed border-2 border-slate-200'>
+      <Card className='border-dashed border-2 border-border'>
         <CardContent className='flex flex-col items-center justify-center py-16 text-center'>
-          <div className='w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6'>
-            <Package className='w-10 h-10 text-slate-400' />
+          <div className='w-20 h-20 bg-muted rounded-full flex items-center justify-center mb-6'>
+            <Package className='w-10 h-10 text-muted-foreground' />
           </div>
-          <h3 className='text-xl font-semibold text-slate-900 mb-2'>
+          <h3 className='text-xl font-semibold text-foreground mb-2'>
             {searchQuery ? "No Orders Found" : "No Courier Orders Yet"}
           </h3>
-          <p className='text-slate-600 mb-6 max-w-sm'>
+          <p className='text-muted-foreground mb-6 max-w-sm'>
             {searchQuery
               ? `No courier orders match your search for "${searchQuery}".`
               : "You haven't created any courier orders yet."}
@@ -259,7 +259,7 @@ export const CourierOrdersList: React.FC = () => {
                 search("");
               }}
               variant='outline'
-              className='border-slate-200 text-slate-600 hover:bg-slate-50 transition-all duration-150'>
+              className='border-border text-muted-foreground hover:bg-muted transition-all duration-150'>
               Clear Search
             </Button>
           )}
@@ -271,19 +271,19 @@ export const CourierOrdersList: React.FC = () => {
   const renderPagination = () => {
     return (
       <CardFooter className='flex flex-col sm:flex-row justify-between items-center gap-4 mt-4'>
-        <div className='text-sm text-slate-600'>
+        <div className='text-sm text-muted-foreground'>
           Showing{" "}
-          <span className='font-semibold text-slate-900'>
+          <span className='font-semibold text-foreground'>
             {(currentPage - 1) * pageLimit + 1}-
             {Math.min(currentPage * pageLimit, pagination.total)}
           </span>{" "}
-          of <span className='font-semibold text-slate-900'>{pagination.total}</span> orders
+          of <span className='font-semibold text-foreground'>{pagination.total}</span> orders
         </div>
         <div className='flex items-center gap-2'>
           <Select
             value={`${pageLimit}`}
             onValueChange={(value) => changeLimit(parseInt(value))}>
-            <SelectTrigger className='w-24 border-slate-200 focus:border-indigo-300'>
+            <SelectTrigger className='w-24 border-border focus:border-indigo-300'>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -302,7 +302,7 @@ export const CourierOrdersList: React.FC = () => {
               variant='outline'
               size='sm'
               onClick={prevPage}
-              className='border-slate-200 text-slate-600 hover:bg-slate-50 transition-all duration-150'>
+              className='border-border text-muted-foreground hover:bg-muted transition-all duration-150'>
               <ChevronLeft className='h-4 w-4' />
             </Button>
             <Button
@@ -310,7 +310,7 @@ export const CourierOrdersList: React.FC = () => {
               variant='outline'
               size='sm'
               onClick={nextPage}
-              className='border-slate-200 text-slate-600 hover:bg-slate-50 transition-all duration-150'>
+              className='border-border text-muted-foreground hover:bg-muted transition-all duration-150'>
               <ChevronRight className='h-4 w-4' />
             </Button>
           </div>
@@ -377,11 +377,11 @@ export const CourierOrdersList: React.FC = () => {
 
               {/* Timeline */}
               <div>
-                <h3 className='text-lg font-semibold mb-4 flex items-center gap-2 text-slate-900'>
+                <h3 className='text-lg font-semibold mb-4 flex items-center gap-2 text-foreground'>
                   <Package className='w-5 h-5' />
                   Delivery Timeline
                 </h3>
-                <p className='text-sm text-slate-600 mb-4'>
+                <p className='text-sm text-muted-foreground mb-4'>
                   Track the delivery status updates for this order.
                 </p>
 
@@ -393,8 +393,8 @@ export const CourierOrdersList: React.FC = () => {
                     provider={selectedOrder?.provider}
                   />
                 ) : (
-                  <div className='text-center text-slate-500 py-8 bg-slate-50 rounded-lg border-2 border-dashed border-slate-200'>
-                    <Package className='w-12 h-12 mx-auto mb-3 text-slate-400' />
+                  <div className='text-center text-muted-foreground py-8 bg-muted rounded-lg border-2 border-dashed border-border'>
+                    <Package className='w-12 h-12 mx-auto mb-3 text-muted-foreground' />
                     <p>No timeline data available yet.</p>
                     <p className='text-sm mt-2'>
                       Status updates will appear here as the order progresses.
@@ -412,9 +412,9 @@ export const CourierOrdersList: React.FC = () => {
   if (isLoading && orders.length === 0) {
     return (
       <div className='space-y-4'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader>
-            <CardTitle className='text-slate-900'>Courier Orders</CardTitle>
+            <CardTitle className='text-foreground'>Courier Orders</CardTitle>
           </CardHeader>
           <CardContent>
             {renderSearchBar()}
@@ -429,9 +429,9 @@ export const CourierOrdersList: React.FC = () => {
   if (error && orders.length === 0) {
     return (
       <div className='space-y-4'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader>
-            <CardTitle className='text-slate-900'>Courier Orders</CardTitle>
+            <CardTitle className='text-foreground'>Courier Orders</CardTitle>
           </CardHeader>
           <CardContent>
             {renderSearchBar()}
@@ -445,14 +445,14 @@ export const CourierOrdersList: React.FC = () => {
 
   return (
     <div className='space-y-4'>
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader>
           <div className='flex items-center justify-between'>
-            <CardTitle className='flex items-center gap-2 text-slate-900'>
+            <CardTitle className='flex items-center gap-2 text-foreground'>
               <Package className='w-5 h-5' />
               Courier Orders
             </CardTitle>
-            <p className='text-sm text-slate-600'>
+            <p className='text-sm text-muted-foreground'>
               Total: {pagination.total} orders
             </p>
           </div>

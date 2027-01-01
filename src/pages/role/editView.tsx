@@ -218,7 +218,7 @@ const EditRolePage: React.FC = () => {
               <p className='text-rose-600 mb-4'>{error}</p>
               <Button
                 onClick={() => navigate("/roles")}
-                className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+                className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
                 <ArrowLeft className='h-4 w-4 mr-2' />
                 Back to Roles
               </Button>
@@ -237,7 +237,7 @@ const EditRolePage: React.FC = () => {
             <p className='text-rose-600 mb-4'>Role not found.</p>
             <Button
               onClick={() => navigate("/roles")}
-              className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+              className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
               <ArrowLeft className='h-4 w-4 mr-2' />
               Back to Roles
             </Button>
@@ -263,7 +263,7 @@ const EditRolePage: React.FC = () => {
               variant='outline'
               size='sm'
               onClick={() => navigate("/roles")}
-              className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+              className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
               <ArrowLeft className='h-4 w-4 mr-2' />
               Back
             </Button>
@@ -280,15 +280,15 @@ const EditRolePage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className='space-y-6'>
           {/* Basic Information Card */}
-          <Card className='rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
-            <CardHeader className='px-4 py-3 border-b border-slate-200 bg-muted/50 space-y-0.5'>
+          <Card className='rounded-lg border border-border bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+            <CardHeader className='px-4 py-3 border-b border-border bg-muted/50 space-y-0.5'>
               <CardTitle className='flex items-center gap-2 text-[13px] font-semibold text-foreground'>
                 <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground'>
                   <Shield className='h-3.5 w-3.5' />
                 </span>
                 Basic Information
               </CardTitle>
-              <CardDescription className='text-[11px] text-slate-400'>
+              <CardDescription className='text-[11px] text-muted-foreground'>
                 Update role details
               </CardDescription>
             </CardHeader>
@@ -297,7 +297,7 @@ const EditRolePage: React.FC = () => {
                 <div className='space-y-2'>
                   <Label
                     htmlFor='name'
-                    className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+                    className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
                     Role Name <span className='text-rose-500'>*</span>
                   </Label>
                   <Input
@@ -306,14 +306,14 @@ const EditRolePage: React.FC = () => {
                     value={formData.name || ""}
                     onChange={(e) => handleInputChange("name", e.target.value)}
                     required
-                    className='rounded-md border-slate-200 bg-white text-[13px] focus:border-zinc-400'
+                    className='rounded-md border-border/60 bg-background text-[13px] focus:border-border'
                   />
                 </div>
 
                 <div className='space-y-2'>
                   <Label
                     htmlFor='active'
-                    className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+                    className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
                     Status
                   </Label>
                   <div className='flex items-center space-x-2 h-10'>
@@ -326,7 +326,7 @@ const EditRolePage: React.FC = () => {
                     />
                     <Label
                       htmlFor='active'
-                      className='text-[13px] text-slate-600 cursor-pointer'>
+                      className='text-[13px] text-muted-foreground cursor-pointer'>
                       {formData.active ? "Active" : "Inactive"}
                     </Label>
                   </div>
@@ -336,7 +336,7 @@ const EditRolePage: React.FC = () => {
               <div className='space-y-2'>
                 <Label
                   htmlFor='description'
-                  className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+                  className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
                   Description
                 </Label>
                 <Textarea
@@ -347,22 +347,22 @@ const EditRolePage: React.FC = () => {
                     handleInputChange("description", e.target.value)
                   }
                   rows={3}
-                  className='rounded-md border-slate-200 bg-white text-[13px] focus:border-zinc-400 resize-none'
+                  className='rounded-md border-border/60 bg-background text-[13px] focus:border-border resize-none'
                 />
               </div>
             </CardContent>
           </Card>
 
           {/* Permissions Card */}
-          <Card className='rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
-            <CardHeader className='px-4 py-3 border-b border-slate-200 bg-muted/50 space-y-0.5'>
+          <Card className='rounded-lg border border-border bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+            <CardHeader className='px-4 py-3 border-b border-border bg-muted/50 space-y-0.5'>
               <CardTitle className='flex items-center gap-2 text-[13px] font-semibold text-foreground'>
                 <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground'>
                   <KeyRound className='h-3.5 w-3.5' />
                 </span>
                 Permissions
               </CardTitle>
-              <CardDescription className='text-[11px] text-slate-400'>
+              <CardDescription className='text-[11px] text-muted-foreground'>
                 Manage what actions this role can perform on different pages
               </CardDescription>
             </CardHeader>
@@ -381,8 +381,8 @@ const EditRolePage: React.FC = () => {
                       <AccordionItem
                         key={pageName}
                         value={pageName}
-                        className='rounded-md border border-slate-200 bg-white overflow-hidden last:border-b'>
-                        <AccordionTrigger className='px-3 py-2.5 hover:no-underline [&[data-state=open]]:border-b [&[data-state=open]]:border-slate-100'>
+                        className='rounded-md border border-border bg-background overflow-hidden last:border-b'>
+                        <AccordionTrigger className='px-3 py-2.5 hover:no-underline [&[data-state=open]]:border-b [&[data-state=open]]:border-border'>
                           <div className='flex items-center justify-between w-full mr-2'>
                             <div
                               className='flex items-center gap-2.5'
@@ -401,11 +401,11 @@ const EditRolePage: React.FC = () => {
                               />
                               <Label
                                 htmlFor={`page-${pageName}`}
-                                className='text-[11px] font-semibold uppercase tracking-wider text-slate-500 cursor-pointer'>
+                                className='text-[11px] font-semibold uppercase tracking-wider text-muted-foreground cursor-pointer'>
                                 {pageName}
                               </Label>
                             </div>
-                            <span className='text-[11px] text-slate-400 tabular-nums'>
+                            <span className='text-[11px] text-muted-foreground tabular-nums'>
                               {selectedCount} / {totalCount}
                             </span>
                           </div>
@@ -436,7 +436,7 @@ const EditRolePage: React.FC = () => {
                                     />
                                     <Label
                                       htmlFor={`${pageName}-${permission}`}
-                                      className='text-[13px] text-slate-600 capitalize cursor-pointer'>
+                                      className='text-[13px] text-muted-foreground capitalize cursor-pointer'>
                                       {permission.replace("_", " ")}
                                     </Label>
                                     {isOwnOnlyEligible(
@@ -446,8 +446,8 @@ const EditRolePage: React.FC = () => {
                                       <span
                                         className={
                                           isActionChecked
-                                            ? "inline-flex items-center gap-1 text-xs text-slate-400"
-                                            : "inline-flex items-center gap-1 text-xs text-slate-300"
+                                            ? "inline-flex items-center gap-1 text-xs text-muted-foreground"
+                                            : "inline-flex items-center gap-1 text-xs text-muted-foreground"
                                         }
                                         title='Restrict to orders this role member created themselves'>
                                         <Switch
@@ -481,12 +481,12 @@ const EditRolePage: React.FC = () => {
           </Card>
 
           {/* Action Buttons */}
-          <div className='flex items-center justify-end gap-3 pt-4 border-t border-slate-200/70 mobile:sticky mobile:bottom-0 mobile:z-20 mobile:-mx-3 mobile:bg-background/95 mobile:backdrop-blur mobile:px-4 mobile:pt-2 mobile:pb-[calc(0.5rem+env(safe-area-inset-bottom))] mobile:border-t'>
+          <div className='flex items-center justify-end gap-3 pt-4 border-t border-border/70 mobile:sticky mobile:bottom-0 mobile:z-20 mobile:-mx-3 mobile:bg-background/95 mobile:backdrop-blur mobile:px-4 mobile:pt-2 mobile:pb-[calc(0.5rem+env(safe-area-inset-bottom))] mobile:border-t'>
             <Button
               type='button'
               variant='outline'
               onClick={() => navigate("/roles")}
-              className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400 mobile:flex-1 mobile:h-10'>
+              className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border mobile:flex-1 mobile:h-10'>
               Cancel
             </Button>
             <Button

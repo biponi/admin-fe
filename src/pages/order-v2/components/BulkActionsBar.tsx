@@ -97,7 +97,7 @@ export const BulkActionsBar: React.FC<BulkActionsBarProps> = ({
           animate="visible"
           exit="exit"
           className={cn(
-            'fixed bottom-0 left-0 right-0 z-50 border-t bg-white shadow-2xl',
+            'fixed bottom-0 left-0 right-0 z-50 border-t bg-background shadow-2xl',
             'md:bottom-6 md:left-1/2 md:-translate-x-1/2 md:w-auto md:min-w-[600px] md:max-w-3xl md:rounded-lg md:border',
             className
           )}
@@ -126,7 +126,7 @@ export const BulkActionsBar: React.FC<BulkActionsBarProps> = ({
                     <Badge className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 text-base font-semibold">
                       {selectedCount}
                     </Badge>
-                    <p className="text-sm font-medium text-gray-700">
+                    <p className="text-sm font-medium text-foreground">
                       {selectedCount === 1 ? 'order' : 'orders'} selected
                     </p>
                   </div>
@@ -169,7 +169,7 @@ export const BulkActionsBar: React.FC<BulkActionsBarProps> = ({
               <div className="flex items-center gap-4 px-2">
                 <Dots className="h-4 w-6 text-primary" />
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-foreground">
                     Processing {progress.completed + progress.failed} of {progress.total}...
                   </p>
                   {progress.failed > 0 && (

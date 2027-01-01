@@ -28,7 +28,7 @@ interface MetaFilterPopoverProps {
 }
 
 const fieldInput =
-  "h-8 text-xs bg-white border-zinc-200 rounded-lg focus-visible:ring-1 focus-visible:ring-indigo-500";
+  "h-8 text-xs bg-white dark:bg-slate-900 border-zinc-200 dark:border-zinc-700 rounded-lg focus-visible:ring-1 focus-visible:ring-indigo-500";
 
 export default function MetaFilterPopover({
   metaFilter,
@@ -50,7 +50,7 @@ export default function MetaFilterPopover({
           variant='outline'
           size='sm'
           className={cn(
-            "h-8 gap-1.5 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 relative",
+            "h-8 gap-1.5 rounded-lg text-xs font-medium text-gray-700 dark:bg-background dark:text-white dark:border-border hover:bg-gray-50 hover:border-gray-300 relative",
             hasActiveMetaFilter &&
               (inactiveView
                 ? "border-orange-300 text-orange-600 bg-orange-50"
@@ -70,8 +70,8 @@ export default function MetaFilterPopover({
       </PopoverTrigger>
       <PopoverContent align='start' className='w-80 p-4 space-y-3'>
         <div className='flex items-center justify-between'>
-          <div className='flex items-center gap-1.5 text-sm font-semibold text-zinc-900'>
-            <Table2 className='h-3.5 w-3.5 text-zinc-500' />
+          <div className='flex items-center gap-1.5 text-sm font-semibold text-zinc-900 dark:text-zinc-100'>
+            <Table2 className='h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400' />
             Search by meta data
           </div>
           {hasActiveMetaFilter && (
@@ -87,7 +87,7 @@ export default function MetaFilterPopover({
 
         {/* Free-text across all meta keys/values */}
         <div className='space-y-1'>
-          <Label className='text-xs text-zinc-600'>Text search</Label>
+          <Label className='text-xs text-zinc-600 dark:text-zinc-300'>Text search</Label>
           <Input
             type='text'
             value={metaSearch}
@@ -95,16 +95,16 @@ export default function MetaFilterPopover({
             placeholder='e.g. cotton, 5-10y…'
             className={fieldInput}
           />
-          <p className='text-[10px] text-zinc-400'>
+          <p className='text-[10px] text-zinc-400 dark:text-zinc-500'>
             Matches any meta key or value, product or variant level.
           </p>
         </div>
 
-        <div className='h-px bg-zinc-100' />
+        <div className='h-px bg-zinc-100 dark:bg-zinc-800' />
 
         {/* Key + value / range filter — matches ONE meta entry */}
         <div className='space-y-2'>
-          <Label className='text-xs text-zinc-600'>Key filter</Label>
+          <Label className='text-xs text-zinc-600 dark:text-zinc-300'>Key filter</Label>
           <Input
             type='text'
             value={metaFilter.key}
@@ -145,7 +145,7 @@ export default function MetaFilterPopover({
               />
             </div>
           </div>
-          <p className='text-[10px] text-zinc-400'>
+          <p className='text-[10px] text-zinc-400 dark:text-zinc-500'>
             Min/Max need numeric meta values (e.g. age = 8). Filters combine
             with the text search above.
           </p>

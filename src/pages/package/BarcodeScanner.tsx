@@ -202,7 +202,7 @@ export function BarcodeScannerPage() {
           ) : (
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Enter barcode or order number"
                   value={barcodeInput}
@@ -259,7 +259,7 @@ export function BarcodeScannerPage() {
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold">Barcode Scanner</h1>
-        <p className="text-gray-500 mt-1">
+        <p className="text-muted-foreground mt-1">
           Scan packages to mark them as packed
         </p>
       </div>
@@ -299,7 +299,7 @@ export function BarcodeScannerPage() {
           ) : (
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                <Barcode className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
                   placeholder="Enter barcode or order number"
                   value={barcodeInput}

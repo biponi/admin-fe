@@ -830,13 +830,13 @@ const TransactionsPage: React.FC = () => {
                                   </div>
                                   <Separator />
                                   <div className='space-y-2'>
-                                    <p className='text-xs text-gray-600'>
+                                    <p className='text-xs text-muted-foreground'>
                                       Transaction ID:
                                     </p>
                                     <div className='flex items-center space-x-2'>
                                       <Badge
                                         variant='secondary'
-                                        className='cursor-pointer hover:bg-gray-200 transition-colors font-mono text-xs'
+                                        className='cursor-pointer hover:bg-muted transition-colors font-mono text-xs'
                                         onClick={() =>
                                           handleCopy(
                                             transaction?.vendor_transaction_id,
@@ -861,7 +861,7 @@ const TransactionsPage: React.FC = () => {
                               </HoverCardContent>
                             </HoverCard>
                           ) : (
-                            <Badge variant='outline' className='text-gray-500'>
+                            <Badge variant='outline' className='text-muted-foreground'>
                               <CreditCard className='h-3 w-3 mr-1' />
                               Manual
                             </Badge>
@@ -942,14 +942,14 @@ const TransactionsPage: React.FC = () => {
         {!loading && transactions.length > 0 && (
           <Card className='border-0 shadow-none md:!mt-[-70px] z-10'>
             <CardContent className='flex flex-col sm:flex-row justify-between items-center py-4 space-y-4 sm:space-y-0'>
-              <div className='text-sm text-gray-600'>
+              <div className='text-sm text-muted-foreground'>
                 Showing{" "}
-                <span className='font-semibold text-gray-900'>
+                <span className='font-semibold text-foreground'>
                   {Math.max(1, (currentPageNum - 1) * limit + 1)}-
                   {Math.min(currentPageNum * limit, totalTransactions)}
                 </span>{" "}
                 of{" "}
-                <span className='font-semibold text-gray-900'>
+                <span className='font-semibold text-foreground'>
                   {totalTransactions}
                 </span>{" "}
                 transactions

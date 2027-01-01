@@ -82,7 +82,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
   };
 
   return (
-    <TableRow className='group border-slate-100 hover:bg-slate-50/80 transition-colors'>
+    <TableRow className='group border-border hover:bg-muted/80 transition-colors'>
       {/* Tree guide + expand toggle + name */}
       <TableCell className='py-2.5'>
         <div className='flex items-stretch'>
@@ -94,7 +94,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
                 className='relative shrink-0'
                 style={{ width: GUIDE_WIDTH }}>
                 {hasMore && (
-                  <span className='absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-slate-200' />
+                  <span className='absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-muted' />
                 )}
               </div>
             ))}
@@ -102,11 +102,11 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
             {/* Current level elbow connector */}
             {level > 0 && (
               <div className='relative shrink-0' style={{ width: GUIDE_WIDTH }}>
-                <span className='absolute left-1/2 top-0 h-1/2 w-px -translate-x-1/2 bg-slate-200' />
+                <span className='absolute left-1/2 top-0 h-1/2 w-px -translate-x-1/2 bg-muted' />
                 {!isLast && (
-                  <span className='absolute left-1/2 top-1/2 bottom-0 w-px -translate-x-1/2 bg-slate-200' />
+                  <span className='absolute left-1/2 top-1/2 bottom-0 w-px -translate-x-1/2 bg-muted' />
                 )}
-                <span className='absolute left-1/2 top-1/2 h-px w-2.5 -translate-y-1/2 bg-slate-200' />
+                <span className='absolute left-1/2 top-1/2 h-px w-2.5 -translate-y-1/2 bg-muted' />
               </div>
             )}
           </div>
@@ -118,7 +118,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
                 type='button'
                 onClick={onToggleExpand}
                 aria-label={isExpanded ? "Collapse" : "Expand"}
-                className='flex h-5 w-5 items-center justify-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 transition-colors'>
+                className='flex h-5 w-5 items-center justify-center rounded-md text-muted-foreground hover:bg-indigo-50 hover:text-indigo-600 transition-colors'>
                 <ChevronRight
                   className={`h-3.5 w-3.5 transition-transform duration-150 ${
                     isExpanded ? "rotate-90" : ""
@@ -135,11 +135,11 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
             <img
               alt={name}
               src={img || PlaceHolderImage}
-              className='h-8 w-8 shrink-0 rounded-lg object-cover ring-1 ring-slate-100'
+              className='h-8 w-8 shrink-0 rounded-lg object-cover ring-1 ring-border'
             />
             <div className='min-w-0'>
               <div className='flex items-center gap-1.5'>
-                <span className='font-medium text-sm text-slate-800 truncate'>
+                <span className='font-medium text-sm text-foreground truncate'>
                   {name}
                 </span>
                 {level === 0 && (
@@ -149,7 +149,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
                 )}
               </div>
               {parentCategoryName && (
-                <div className='text-[11px] text-slate-400 truncate'>
+                <div className='text-[11px] text-muted-foreground truncate'>
                   under {parentCategoryName}
                 </div>
               )}
@@ -161,11 +161,11 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
       {/* Breadcrumb */}
       <TableCell className='hidden lg:table-cell'>
         {breadcrumb ? (
-          <span className='text-[11px] text-slate-400 truncate max-w-[220px] block'>
+          <span className='text-[11px] text-muted-foreground truncate max-w-[220px] block'>
             {breadcrumb}
           </span>
         ) : (
-          <span className='text-slate-300'>—</span>
+          <span className='text-muted-foreground'>—</span>
         )}
       </TableCell>
 
@@ -175,7 +175,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
           className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium ${
             active
               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-slate-200 bg-slate-50 text-slate-500"
+              : "border-border bg-muted text-muted-foreground"
           }`}>
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -188,7 +188,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
 
       {/* Depth */}
       <TableCell className='hidden md:table-cell'>
-        <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-slate-200 px-1.5 font-mono text-[11px] text-slate-500'>
+        <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-border px-1.5 font-mono text-[11px] text-muted-foreground'>
           L{level}
         </span>
       </TableCell>
@@ -196,9 +196,9 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
       {/* Total products */}
       <TableCell className='hidden md:table-cell'>
         <div className='flex items-center gap-1.5'>
-          <span className='text-sm text-slate-600'>{totalProducts}</span>
+          <span className='text-sm text-muted-foreground'>{totalProducts}</span>
           {totalProducts === 0 && (
-            <span className='text-[10px] uppercase tracking-widest text-slate-300'>
+            <span className='text-[10px] uppercase tracking-widest text-muted-foreground'>
               Empty
             </span>
           )}
@@ -212,7 +212,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
             {discount}% off
           </span>
         ) : (
-          <span className='text-xs text-slate-300'>—</span>
+          <span className='text-xs text-muted-foreground'>—</span>
         )}
       </TableCell>
 
@@ -224,7 +224,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
               aria-haspopup='true'
               size='icon'
               variant='ghost'
-              className='h-8 w-8 text-slate-400 hover:text-slate-700'>
+              className='h-8 w-8 text-muted-foreground hover:text-foreground'>
               <MoreHorizontal className='h-4 w-4' />
               <span className='sr-only'>Toggle menu</span>
             </Button>
@@ -253,7 +253,7 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
                       <div className='space-y-3'>
                         <p>
                           Are you sure you want to delete{" "}
-                          <span className='font-medium text-slate-700'>
+                          <span className='font-medium text-foreground'>
                             "{name}"
                           </span>
                           ?
@@ -275,9 +275,9 @@ const CategoryTreeRow: React.FC<CategoryTreeRowProps> = ({
                             type='checkbox'
                             checked={forceDelete}
                             onChange={(e) => setForceDelete(e.target.checked)}
-                            className='rounded border-slate-300 text-indigo-600 focus:ring-indigo-500'
+                            className='rounded border-border text-indigo-600 focus:ring-indigo-500'
                           />
-                          <span className='text-[11px] uppercase tracking-widest text-slate-500'>
+                          <span className='text-[11px] uppercase tracking-widest text-muted-foreground'>
                             Force delete children &amp; products
                           </span>
                         </label>

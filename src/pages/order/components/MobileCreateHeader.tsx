@@ -87,7 +87,7 @@ const MobileCreateHeader: React.FC<MobileCreateHeaderProps> = ({
           <div className='relative'>
             <div className='h-2 bg-white/20 rounded-full overflow-hidden'>
               <div
-                className='h-full bg-white rounded-full transition-all duration-700 ease-out shadow-sm'
+                className='h-full bg-background rounded-full transition-all duration-700 ease-out shadow-sm'
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>
@@ -100,7 +100,7 @@ const MobileCreateHeader: React.FC<MobileCreateHeaderProps> = ({
                   className={cn(
                     "h-4 w-4 rounded-full border-2 transition-all duration-500",
                     index <= currentStep
-                      ? "bg-white border-white shadow-lg"
+                      ? "bg-background border-white shadow-lg"
                       : "bg-transparent border-white/50"
                   )}
                   style={{
@@ -114,7 +114,7 @@ const MobileCreateHeader: React.FC<MobileCreateHeaderProps> = ({
       </div>
 
       {/* Bottom gradient with better visual separation */}
-      <div className='h-4 bg-gradient-to-b from-transparent to-gray-50/30' />
+      <div className='h-4 bg-gradient-to-b from-transparent to-muted/30' />
     </div>
   );
 };

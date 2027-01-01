@@ -65,7 +65,7 @@ export function MobileKeyboardSearch({
       }}
     >
       <form
-        className="mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl"
+        className="mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-border bg-background p-2 shadow-2xl"
         onSubmit={(event) => {
           event.preventDefault();
           inputRef.current?.blur();
@@ -82,7 +82,7 @@ export function MobileKeyboardSearch({
         </Button>
 
         <div className="relative min-w-0 flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={inputRef}
             value={searchValue}
@@ -90,7 +90,7 @@ export function MobileKeyboardSearch({
             placeholder="Search orders, customers..."
             inputMode="search"
             enterKeyHint="search"
-            className="h-11 rounded-xl border-gray-200 pl-9 pr-9 text-base"
+            className="h-11 rounded-xl border-border pl-9 pr-9 text-base"
           />
           {searchValue && (
             <button
@@ -98,7 +98,7 @@ export function MobileKeyboardSearch({
               onClick={() => onSearchChange("")}
               className="absolute right-3 top-1/2 -translate-y-1/2"
             >
-              <XCircle className="h-4 w-4 text-gray-400" />
+              <XCircle className="h-4 w-4 text-muted-foreground" />
             </button>
           )}
         </div>

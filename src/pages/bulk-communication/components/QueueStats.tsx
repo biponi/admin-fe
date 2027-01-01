@@ -139,9 +139,9 @@ const QueueStats = ({ type }: QueueStatsProps) => {
       {/* Section header */}
       <div className='flex items-center justify-between'>
         <div>
-          <h3 className='text-sm font-semibold text-slate-800'>Live Queue</h3>
+          <h3 className='text-sm font-semibold text-foreground'>Live Queue</h3>
           {lastUpdated && (
-            <p className='text-xs text-slate-400 mt-0.5'>
+            <p className='text-xs text-muted-foreground mt-0.5'>
               Updated{" "}
               {lastUpdated.toLocaleTimeString([], {
                 hour: "2-digit",
@@ -153,7 +153,7 @@ const QueueStats = ({ type }: QueueStatsProps) => {
         <button
           onClick={handleRefresh}
           disabled={refreshing}
-          className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors shadow-sm'>
+          className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-50 transition-colors shadow-sm'>
           <RefreshCw
             className={`h-3 w-3 ${refreshing ? "animate-spin" : ""}`}
           />
@@ -170,10 +170,10 @@ const QueueStats = ({ type }: QueueStatsProps) => {
             return (
               <div
                 key={key}
-                className={`relative flex flex-col gap-3 p-4 rounded-xl bg-white border border-slate-100 shadow-sm overflow-hidden`}>
+                className={`relative flex flex-col gap-3 p-4 rounded-xl bg-background border border-border shadow-sm overflow-hidden`}>
                 {/* top row */}
                 <div className='flex items-center justify-between'>
-                  <span className='text-xs font-medium text-slate-500'>
+                  <span className='text-xs font-medium text-muted-foreground'>
                     {label}
                   </span>
                   <div
@@ -186,10 +186,10 @@ const QueueStats = ({ type }: QueueStatsProps) => {
                   <p className={`text-2xl font-bold tabular-nums ${color}`}>
                     {value.toLocaleString()}
                   </p>
-                  <p className='text-xs text-slate-400 mt-0.5'>{description}</p>
+                  <p className='text-xs text-muted-foreground mt-0.5'>{description}</p>
                 </div>
                 {/* mini progress */}
-                <div className='h-1 bg-slate-100 rounded-full overflow-hidden'>
+                <div className='h-1 bg-muted rounded-full overflow-hidden'>
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       STATS_CONFIG.find((s) => s.key === key)?.bar
@@ -197,7 +197,7 @@ const QueueStats = ({ type }: QueueStatsProps) => {
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <span className='text-[10px] text-slate-400 tabular-nums'>
+                <span className='text-[10px] text-muted-foreground tabular-nums'>
                   {pct}% of total
                 </span>
               </div>
@@ -232,8 +232,8 @@ const QueueStats = ({ type }: QueueStatsProps) => {
         ].map(({ label, value, valueClass }) => (
           <div
             key={label}
-            className='flex flex-col gap-1 px-4 py-3.5 bg-white rounded-xl border border-slate-100 shadow-sm'>
-            <p className='text-xs text-slate-500'>{label}</p>
+            className='flex flex-col gap-1 px-4 py-3.5 bg-background rounded-xl border border-border shadow-sm'>
+            <p className='text-xs text-muted-foreground'>{label}</p>
             <p className={`text-xl font-bold tabular-nums ${valueClass}`}>
               {value}
             </p>
@@ -242,11 +242,11 @@ const QueueStats = ({ type }: QueueStatsProps) => {
       </div>
 
       {/* Failed jobs */}
-      <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
-        <div className='flex items-center justify-between px-4 py-3.5 border-b border-slate-100'>
+      <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
+        <div className='flex items-center justify-between px-4 py-3.5 border-b border-border'>
           <div className='flex items-center gap-2'>
             <XCircle className='h-3.5 w-3.5 text-rose-500' />
-            <h3 className='text-sm font-semibold text-slate-800'>
+            <h3 className='text-sm font-semibold text-foreground'>
               Failed Jobs
             </h3>
             <span className='text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600 ring-1 ring-rose-100 tabular-nums'>
@@ -256,7 +256,7 @@ const QueueStats = ({ type }: QueueStatsProps) => {
           <button
             onClick={() => fetchFailedJobs()}
             disabled={retryingId !== null}
-            className='inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors'>
+            className='inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-50 transition-colors'>
             <RefreshCw className='h-3 w-3' />
             Refresh
           </button>
@@ -267,13 +267,13 @@ const QueueStats = ({ type }: QueueStatsProps) => {
         ) : failedJobs.length === 0 ? (
           <div className='flex flex-col items-center justify-center h-24 gap-1.5'>
             <CheckCircle2 className='h-5 w-5 text-emerald-500' />
-            <p className='text-sm text-slate-500'>No failed jobs</p>
+            <p className='text-sm text-muted-foreground'>No failed jobs</p>
           </div>
         ) : (
           <div className='overflow-x-auto'>
             <Table>
               <TableHeader>
-                <TableRow className='bg-slate-50/60 hover:bg-slate-50/60'>
+                <TableRow className='bg-muted/60 hover:bg-muted/60'>
                   <TableHead className='h-9 text-xs'>
                     {type === "sms" ? "Phone Number" : "Email"}
                   </TableHead>
@@ -295,23 +295,23 @@ const QueueStats = ({ type }: QueueStatsProps) => {
                       : job.data?.email;
                   return (
                     <TableRow key={job.id}>
-                      <TableCell className='py-2.5 text-xs font-medium text-slate-700 whitespace-nowrap'>
+                      <TableCell className='py-2.5 text-xs font-medium text-foreground whitespace-nowrap'>
                         {recipient || "—"}
                       </TableCell>
-                      <TableCell className='py-2.5 text-xs text-slate-600 whitespace-nowrap'>
+                      <TableCell className='py-2.5 text-xs text-muted-foreground whitespace-nowrap'>
                         {job.data?.campaignName || "—"}
                       </TableCell>
-                      <TableCell className='py-2.5 text-xs text-slate-500 max-w-[260px]'>
+                      <TableCell className='py-2.5 text-xs text-muted-foreground max-w-[260px]'>
                         <span
                           className='block truncate text-rose-600'
                           title={job.failedReason}>
                           {job.failedReason || "Unknown error"}
                         </span>
                       </TableCell>
-                      <TableCell className='py-2.5 text-xs text-slate-600 tabular-nums'>
+                      <TableCell className='py-2.5 text-xs text-muted-foreground tabular-nums'>
                         {job.attemptsMade ?? 0}
                       </TableCell>
-                      <TableCell className='py-2.5 text-xs text-slate-500 whitespace-nowrap'>
+                      <TableCell className='py-2.5 text-xs text-muted-foreground whitespace-nowrap'>
                         {new Date(job.createdAt).toLocaleString([], {
                           month: "short",
                           day: "numeric",
@@ -323,7 +323,7 @@ const QueueStats = ({ type }: QueueStatsProps) => {
                         <button
                           onClick={() => handleRetry(job)}
                           disabled={isRetrying}
-                          className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-indigo-600 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50 disabled:opacity-50 transition-colors'>
+                          className='inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-indigo-600 bg-background border border-indigo-200 rounded-lg hover:bg-indigo-50 disabled:opacity-50 transition-colors'>
                           {isRetrying ? (
                             <ButtonLoadingText text='Retrying…' />
                           ) : (
@@ -344,20 +344,20 @@ const QueueStats = ({ type }: QueueStatsProps) => {
       </div>
 
       {/* Legend */}
-      <div className='rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-4'>
+      <div className='rounded-xl border border-border bg-muted/60 px-4 py-4'>
         <div className='flex items-center gap-2 mb-3'>
-          <Info className='h-3.5 w-3.5 text-slate-400' />
-          <span className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+          <Info className='h-3.5 w-3.5 text-muted-foreground' />
+          <span className='text-xs font-semibold text-muted-foreground uppercase tracking-wide'>
             Status definitions
           </span>
         </div>
         <dl className='grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5'>
           {LEGEND.map(({ label, detail }) => (
-            <div key={label} className='flex gap-2 text-xs text-slate-600'>
-              <dt className='font-semibold text-slate-700 shrink-0'>
+            <div key={label} className='flex gap-2 text-xs text-muted-foreground'>
+              <dt className='font-semibold text-foreground shrink-0'>
                 {label}:
               </dt>
-              <dd className='text-slate-500'>{detail}</dd>
+              <dd className='text-muted-foreground'>{detail}</dd>
             </div>
           ))}
         </dl>

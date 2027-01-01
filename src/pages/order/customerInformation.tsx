@@ -467,11 +467,11 @@ const CustomerInformation: React.FC<Props> = ({
     return (
       <Card className='border  shadow-sm'>
         <CardHeader className='bg-gradient-to-r from-blue-50 to-purple-50 border-b p-3 rounded-xl mx-2 mt-2 shadow'>
-          <CardTitle className='flex items-center gap-2 text-base text-gray-800'>
+          <CardTitle className='flex items-center gap-2 text-base text-foreground'>
             <User className='w-5 h-5 text-blue-600' />
             Customer Information
           </CardTitle>
-          <CardDescription className='text-xs text-gray-600'>
+          <CardDescription className='text-xs text-muted-foreground'>
             Enter customer details for order processing
           </CardDescription>
         </CardHeader>
@@ -485,7 +485,7 @@ const CustomerInformation: React.FC<Props> = ({
               Customer Name *
             </Label>
             <div className='relative'>
-              <User className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+              <User className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
               <Input
                 type='text'
                 id='name'
@@ -496,7 +496,7 @@ const CustomerInformation: React.FC<Props> = ({
                 className={`pl-9 h-9 text-sm ${
                   errors.name
                     ? "border-red-500 focus:border-red-500"
-                    : "border-gray-200 focus:border-blue-500"
+                    : "border-border focus:border-blue-500"
                 }`}
               />
               {personalInfomation.name && !errors.name && (
@@ -525,7 +525,7 @@ const CustomerInformation: React.FC<Props> = ({
               </Badge>
             </Label>
             <div className='relative'>
-              <Mail className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+              <Mail className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
               <Input
                 type='email'
                 id='email'
@@ -536,7 +536,7 @@ const CustomerInformation: React.FC<Props> = ({
                 className={`pl-9 h-9 text-sm ${
                   errors.email
                     ? "border-red-500 focus:border-red-500"
-                    : "border-gray-200 focus:border-blue-500"
+                    : "border-border focus:border-blue-500"
                 }`}
               />
               {personalInfomation.email && !errors.email && (
@@ -562,7 +562,7 @@ const CustomerInformation: React.FC<Props> = ({
               Phone Number *
             </Label>
             <div className='relative'>
-              <Phone className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+              <Phone className='absolute left-2.5 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
               <Input
                 type='text'
                 inputMode='numeric'
@@ -577,7 +577,7 @@ const CustomerInformation: React.FC<Props> = ({
                 className={`pl-9 h-9 text-sm ${
                   errors.phoneNumber
                     ? "border-red-500 focus:border-red-500"
-                    : "border-gray-200 focus:border-blue-500"
+                    : "border-border focus:border-blue-500"
                 }`}
               />
               {personalInfomation.phoneNumber &&
@@ -610,7 +610,7 @@ const CustomerInformation: React.FC<Props> = ({
               </Alert>
             )}
             {!errors.phoneNumber && (
-              <p className='text-xs text-gray-500 flex items-center gap-1'>
+              <p className='text-xs text-muted-foreground flex items-center gap-1'>
                 <Globe className='w-3 h-3' />
                 BD mobile format (11 digits, starts with 01)
               </p>
@@ -629,11 +629,11 @@ const CustomerInformation: React.FC<Props> = ({
     return (
       <Card className=' shadow-sm rounded-xl'>
         <CardHeader className='bg-gradient-to-r from-green-50 to-blue-50 border-b p-3 rounded-xl mx-2 mt-2 shadow'>
-          <CardTitle className='flex items-center gap-2 text-base text-gray-800'>
+          <CardTitle className='flex items-center gap-2 text-base text-foreground'>
             <Truck className='w-5 h-5 text-green-600' />
             Shipping Information
           </CardTitle>
-          <CardDescription className='text-xs text-gray-600'>
+          <CardDescription className='text-xs text-muted-foreground'>
             Select delivery location and address details
           </CardDescription>
         </CardHeader>
@@ -653,7 +653,7 @@ const CustomerInformation: React.FC<Props> = ({
               }}>
               <SelectTrigger
                 className={`h-12 ${
-                  errors.division ? "border-red-500" : "border-gray-200"
+                  errors.division ? "border-red-500" : "border-border"
                 }`}>
                 <SelectValue
                   className='text-sidebar'
@@ -663,7 +663,7 @@ const CustomerInformation: React.FC<Props> = ({
               <SelectContent className='max-h-64'>
                 <div className='p-2'>
                   <div className='relative'>
-                    <Search className='absolute left-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+                    <Search className='absolute left-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
                     <Input
                       type='text'
                       className='pl-8'
@@ -719,14 +719,14 @@ const CustomerInformation: React.FC<Props> = ({
                   }}>
                   <SelectTrigger
                     className={`h-12 ${
-                      errors.district ? "border-red-500" : "border-gray-200"
+                      errors.district ? "border-red-500" : "border-border"
                     }`}>
                     <SelectValue placeholder='Select Area' />
                   </SelectTrigger>
                   <SelectContent className='max-h-64'>
                     <div className='p-2'>
                       <div className='relative'>
-                        <Search className='absolute left-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+                        <Search className='absolute left-2 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
                         <Input
                           type='text'
                           className='pl-8'
@@ -786,7 +786,7 @@ const CustomerInformation: React.FC<Props> = ({
               className={`min-h-24 resize-none ${
                 errors.address
                   ? "border-red-500 focus:border-red-500"
-                  : "border-gray-200 focus:border-green-500"
+                  : "border-border focus:border-green-500"
               }`}
               rows={3}
             />
@@ -799,11 +799,11 @@ const CustomerInformation: React.FC<Props> = ({
                   </AlertDescription>
                 </Alert>
               ) : (
-                <p className='text-xs text-gray-500'>
+                <p className='text-xs text-muted-foreground'>
                   Be specific to ensure successful delivery
                 </p>
               )}
-              <span className='text-xs text-gray-400 ml-2'>
+              <span className='text-xs text-muted-foreground ml-2'>
                 {shippingAddress.address.length}/500
               </span>
             </div>
@@ -862,31 +862,31 @@ const CustomerInformation: React.FC<Props> = ({
           <div className='hidden md:block'>
             <div className='space-y-5'>
               {/* Summary Header */}
-              <div className='flex items-center gap-3 pb-3 border-b border-slate-200'>
-                <div className='w-8 h-8 bg-gradient-to-r from-slate-100 to-slate-200 rounded-full flex items-center justify-center'>
-                  <Calculator className='w-4 h-4 text-slate-600' />
+              <div className='flex items-center gap-3 pb-3 border-b border-border'>
+                <div className='w-8 h-8 bg-muted rounded-full flex items-center justify-center'>
+                  <Calculator className='w-4 h-4 text-muted-foreground' />
                 </div>
-                <h3 className='font-semibold text-slate-800'>Order Summary</h3>
+                <h3 className='font-semibold text-foreground'>Order Summary</h3>
               </div>
 
               {/* Subtotal */}
-              <div className='flex items-center justify-between p-4 bg-gradient-to-r from-slate-50 to-slate-100 rounded-xl border border-slate-200'>
-                <span className='font-medium text-slate-700'>Subtotal</span>
-                <span className='text-lg font-bold text-slate-800'>
+              <div className='flex items-center justify-between p-4 bg-muted rounded-xl border border-border'>
+                <span className='font-medium text-foreground'>Subtotal</span>
+                <span className='text-lg font-bold text-foreground'>
                   ৳{transaction.totalPrice.toFixed(2)}
                 </span>
               </div>
 
               {/* Discount */}
               <div className='space-y-3'>
-                <Label className='flex items-center gap-2 text-sm font-medium text-slate-700'>
+                <Label className='flex items-center gap-2 text-sm font-medium text-foreground'>
                   <div className='w-6 h-6 bg-amber-100 rounded-full flex items-center justify-center'>
                     <Percent className='w-3 h-3 text-amber-600' />
                   </div>
                   Discount Amount
                 </Label>
                 <div className='relative'>
-                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400' />
+                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
                   <Input
                     type='number'
                     max={transaction.totalPrice}
@@ -904,7 +904,7 @@ const CustomerInformation: React.FC<Props> = ({
                         discount,
                       });
                     }}
-                    className='pl-10 bg-white border-slate-200 focus:border-amber-400 focus:ring-amber-100'
+                    className='pl-10 bg-background border-border focus:border-amber-400 focus:ring-amber-100'
                     placeholder='0.00'
                   />
                 </div>
@@ -912,14 +912,14 @@ const CustomerInformation: React.FC<Props> = ({
 
               {/* Delivery Charge */}
               <div className='space-y-3'>
-                <Label className='flex items-center gap-2 text-sm font-medium text-slate-700'>
+                <Label className='flex items-center gap-2 text-sm font-medium text-foreground'>
                   <div className='w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center'>
                     <Truck className='w-3 h-3 text-blue-600' />
                   </div>
                   Delivery Charge
                 </Label>
                 <div className='relative'>
-                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400' />
+                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
                   <Input
                     type='number'
                     disabled={isDisabled}
@@ -938,7 +938,7 @@ const CustomerInformation: React.FC<Props> = ({
                         deliveryCharge,
                       });
                     }}
-                    className='pl-10 bg-white border-slate-200 focus:border-blue-400 focus:ring-blue-100'
+                    className='pl-10 bg-background border-border focus:border-blue-400 focus:ring-blue-100'
                     placeholder='0.00'
                   />
                 </div>
@@ -946,7 +946,7 @@ const CustomerInformation: React.FC<Props> = ({
 
               {/* Paid Amount */}
               <div className='space-y-3'>
-                <Label className='flex items-center gap-2 text-sm font-medium text-slate-700'>
+                <Label className='flex items-center gap-2 text-sm font-medium text-foreground'>
                   <div className='w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center'>
                     <CreditCard className='w-3 h-3 text-emerald-600' />
                   </div>
@@ -967,7 +967,7 @@ const CustomerInformation: React.FC<Props> = ({
                     </p>
                   )}
                 <div className='relative'>
-                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400' />
+                  <DollarSign className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
                   <Input
                     type='number'
                     max={transaction.totalPrice + transaction.deliveryCharge}
@@ -983,26 +983,26 @@ const CustomerInformation: React.FC<Props> = ({
                         paid,
                       });
                     }}
-                    className='pl-10 bg-white border-slate-200 focus:border-emerald-400 focus:ring-emerald-100'
+                    className='pl-10 bg-background border-border focus:border-emerald-400 focus:ring-emerald-100'
                     placeholder='0.00'
                   />
                 </div>
               </div>
 
-              <Separator className='my-5 border-slate-200' />
+              <Separator className='my-5 border-border' />
 
               {/* Summary Cards */}
               <div className='space-y-3'>
-                <div className='flex items-center justify-between p-4 bg-gradient-to-r from-slate-50 via-blue-50 to-slate-50 rounded-xl border border-slate-200 shadow-sm'>
+                <div className='flex items-center justify-between p-4 bg-muted rounded-xl border border-border shadow-sm'>
                   <div className='flex items-center gap-2'>
                     <div className='w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center'>
                       <Receipt className='w-3 h-3 text-blue-600' />
                     </div>
-                    <span className='font-semibold text-slate-700'>
+                    <span className='font-semibold text-foreground'>
                       Grand Total
                     </span>
                   </div>
-                  <span className='text-xl font-bold text-slate-800'>
+                  <span className='text-xl font-bold text-foreground'>
                     ৳{grandTotal.toFixed(2)}
                   </span>
                 </div>
@@ -1026,7 +1026,7 @@ const CustomerInformation: React.FC<Props> = ({
                         <CheckCircle2 className='w-3 h-3 text-emerald-600' />
                       )}
                     </div>
-                    <span className='font-semibold text-slate-700'>
+                    <span className='font-semibold text-foreground'>
                       {grandTotal - transaction.paid > 0
                         ? "Due Amount"
                         : "Fully Paid"}
@@ -1051,7 +1051,7 @@ const CustomerInformation: React.FC<Props> = ({
                       ? "bg-emerald-50 border-l-emerald-500 border border-emerald-200"
                       : transaction.paid > 0
                         ? "bg-amber-50 border-l-amber-500 border border-amber-200"
-                        : "bg-slate-50 border-l-slate-400 border border-slate-200"
+                        : "bg-muted border-l-slate-400 border border-border"
                   }`}>
                   <div className='flex items-center gap-2'>
                     {grandTotal - transaction.paid === 0 ? (
@@ -1070,8 +1070,8 @@ const CustomerInformation: React.FC<Props> = ({
                       </>
                     ) : (
                       <>
-                        <Clock className='w-4 h-4 text-slate-500' />
-                        <span className='text-sm font-medium text-slate-600'>
+                        <Clock className='w-4 h-4 text-muted-foreground' />
+                        <span className='text-sm font-medium text-muted-foreground'>
                           Pending Payment
                         </span>
                       </>
@@ -1086,28 +1086,28 @@ const CustomerInformation: React.FC<Props> = ({
           <div className='block md:hidden'>
             <div className='space-y-4'>
               {/* Order Summary */}
-              <div className='grid grid-cols-2 gap-4 p-4 bg-white rounded-lg border'>
+              <div className='grid grid-cols-2 gap-4 p-4 bg-background rounded-lg border'>
                 <div className='text-center'>
                   <div className='text-lg font-bold text-blue-600'>
                     {transaction.totalPrice.toFixed(2)}
                   </div>
-                  <div className='text-xs text-gray-600'>Subtotal (৳)</div>
+                  <div className='text-xs text-muted-foreground'>Subtotal (৳)</div>
                 </div>
                 <div className='text-center'>
                   <div className='text-lg font-bold text-green-600'>
                     {grandTotal.toFixed(2)}
                   </div>
-                  <div className='text-xs text-gray-600'>Final Total (৳)</div>
+                  <div className='text-xs text-muted-foreground'>Final Total (৳)</div>
                 </div>
               </div>
 
               {/* Mobile Transaction Controls */}
-              <div className='space-y-3 p-3 bg-gray-50 rounded-lg border'>
+              <div className='space-y-3 p-3 bg-muted rounded-lg border'>
                 {/* Discount Row */}
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center gap-2'>
                     <Percent className='h-4 w-4 text-orange-600' />
-                    <span className='text-sm font-medium text-gray-700'>
+                    <span className='text-sm font-medium text-foreground'>
                       Discount
                     </span>
                   </div>
@@ -1156,7 +1156,7 @@ const CustomerInformation: React.FC<Props> = ({
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center gap-2'>
                     <Truck className='h-4 w-4 text-blue-600' />
-                    <span className='text-sm font-medium text-gray-700'>
+                    <span className='text-sm font-medium text-foreground'>
                       Delivery
                     </span>
                   </div>
@@ -1207,7 +1207,7 @@ const CustomerInformation: React.FC<Props> = ({
                 <div className='flex items-center justify-between'>
                   <div className='flex items-center gap-2'>
                     <CreditCard className='h-4 w-4 text-green-600' />
-                    <span className='text-sm font-medium text-gray-700'>
+                    <span className='text-sm font-medium text-foreground'>
                       Paid Amount
                     </span>
                   </div>
@@ -1254,7 +1254,7 @@ const CustomerInformation: React.FC<Props> = ({
 
                 {/* Remaining Balance */}
                 <div
-                  className={`flex items-center justify-between pt-2 px-2 py-1 rounded border-t border-gray-200 ${
+                  className={`flex items-center justify-between pt-2 px-2 py-1 rounded border-t border-border ${
                     grandTotal - transaction.paid > 0
                       ? "bg-red-50 border border-red-200"
                       : "bg-green-50 border border-green-200"
@@ -1287,16 +1287,16 @@ const CustomerInformation: React.FC<Props> = ({
   return (
     <div className='space-y-3'>
       {/* Form Progress Indicator */}
-      <div className='bg-white rounded-lg p-3 border border-gray-200 hidden md:block'>
+      <div className='bg-background rounded-lg p-3 border border-border hidden md:block'>
         <div className='flex items-center gap-3'>
           <div className='w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center'>
             <User className='w-5 h-5 text-blue-600' />
           </div>
           <div>
-            <h2 className='text-xl font-bold text-gray-900'>
+            <h2 className='text-xl font-bold text-foreground'>
               Customer Details
             </h2>
-            <p className='text-xs text-gray-600'>
+            <p className='text-xs text-muted-foreground'>
               Complete customer and shipping information
             </p>
           </div>
@@ -1313,8 +1313,8 @@ const CustomerInformation: React.FC<Props> = ({
       {renderTransactionControls()}
 
       {/* Action Buttons */}
-      <Card className='border border-gray-200 shadow-sm'>
-        <CardFooter className='bg-gray-50 border-t p-3 rounded-lg'>
+      <Card className='border border-border shadow-sm'>
+        <CardFooter className='bg-muted border-t p-3 rounded-lg'>
           <div className='flex flex-col sm:flex-row gap-2 w-full'>
             <Button
               variant='outline'
@@ -1326,7 +1326,7 @@ const CustomerInformation: React.FC<Props> = ({
                 setDistrictQuery("");
                 toast.success("Form reset successfully");
               }}
-              className='flex items-center gap-1.5 border-gray-300 hover:bg-gray-50 h-9 text-sm'
+              className='flex items-center gap-1.5 border-border hover:bg-muted h-9 text-sm'
               disabled={isValidating}>
               <RotateCcw className='w-3.5 h-3.5' />
               Reset Form
@@ -1337,7 +1337,7 @@ const CustomerInformation: React.FC<Props> = ({
               onClick={() => {
                 handleBack();
               }}
-              className='flex items-center gap-1.5 border-gray-300 hover:bg-gray-50 h-9 text-sm'
+              className='flex items-center gap-1.5 border-border hover:bg-muted h-9 text-sm'
               disabled={isValidating}>
               <ArrowLeft className='w-3.5 h-3.5' />
               Back to Products

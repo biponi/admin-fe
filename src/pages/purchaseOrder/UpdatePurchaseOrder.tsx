@@ -96,8 +96,8 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
   return (
     <div
       className={cn(
-        "rounded-xl border bg-white p-3 shadow-sm space-y-3",
-        hasChanged ? "border-slate-200 bg-slate-50" : "border-slate-100",
+        "rounded-xl border bg-white dark:bg-slate-900 p-3 shadow-sm space-y-3",
+        hasChanged ? "border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" : "border-slate-100 dark:border-slate-800",
       )}>
       {/* Product info */}
       <div className='flex items-start gap-3'>
@@ -109,10 +109,10 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
           />
         )}
         <div className='flex-1 min-w-0'>
-          <p className='text-sm font-medium text-slate-900 leading-snug'>
+          <p className='text-sm font-medium text-slate-900 dark:text-slate-100 leading-snug'>
             {product.name}
           </p>
-          <p className='text-xs font-mono text-slate-400 mt-0.5'>
+          <p className='text-xs font-mono text-slate-400 dark:text-slate-500 mt-0.5'>
             {product.sku}
           </p>
           <div className='flex items-center gap-1.5 mt-1 flex-wrap'>
@@ -170,7 +170,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
       {/* Quantity + price controls */}
       <div className='grid grid-cols-2 gap-3'>
         <div className='space-y-1.5'>
-          <Label className='text-[10px] font-semibold text-slate-500 uppercase tracking-wide'>
+          <Label className='text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
             Quantity
           </Label>
           <div className='flex items-center gap-1'>
@@ -216,7 +216,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
         </div>
 
         <div className='space-y-1.5'>
-          <Label className='text-[10px] font-semibold text-slate-500 uppercase tracking-wide'>
+          <Label className='text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
             Unit Price (৳)
           </Label>
           <Input
@@ -241,7 +241,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
       </div>
 
       {/* Line total */}
-      <div className='flex items-center justify-between pt-2 border-t border-slate-100'>
+      <div className='flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800'>
         <span className='text-xs text-muted-foreground'>Line total</span>
         <span className='text-sm font-semibold text-primary'>
           ৳{lineTotal.toFixed(2)}
@@ -809,7 +809,7 @@ const UpdatePurchaseOrder: React.FC = () => {
           </Button>
         }
       >
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-slate-50/60 dark:bg-slate-800/60'>
         <div className='max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6'>
           {/* Header */}
           <div className='hidden md:block'>
@@ -921,22 +921,22 @@ const UpdatePurchaseOrder: React.FC = () => {
         {hasValidationErrors && (
           <Alert
             variant='destructive'
-            className='border-l-4 border-red-600 bg-white shadow-sm'>
+            className='border-l-4 border-red-600 bg-white dark:bg-slate-900 shadow-sm'>
             <div className='flex gap-3'>
               <div className='flex-shrink-0'>
-                <div className='rounded-full bg-slate-50 p-2'>
+                <div className='rounded-full bg-slate-50 dark:bg-slate-800 p-2'>
                   <AlertTriangle className='h-5 w-5 text-red-600' />
                 </div>
               </div>
               <AlertDescription className='flex-1'>
-                <div className='font-semibold text-slate-900 mb-3 text-base'>
+                <div className='font-semibold text-slate-900 dark:text-slate-100 mb-3 text-base'>
                   Please fix the following errors:
                 </div>
                 <ul className='space-y-2'>
                   {validationErrors.map((error, index) => (
                     <li
                       key={index}
-                      className='flex items-start gap-2 text-sm text-slate-700'>
+                      className='flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300'>
                       <span className='inline-block w-1.5 h-1.5 rounded-full bg-red-500 mt-1.5 flex-shrink-0'></span>
                       <span>
                         {error.productIndex !== undefined ? (
@@ -960,22 +960,22 @@ const UpdatePurchaseOrder: React.FC = () => {
 
         {/* Inventory Warnings */}
         {inventoryWarnings.length > 0 && (
-          <Alert className='bg-white border border-slate-100 border-l-4 border-amber-500 shadow-sm'>
+          <Alert className='bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 border-l-4 border-amber-500 shadow-sm'>
             <div className='flex gap-3'>
               <div className='flex-shrink-0'>
-                <div className='rounded-full bg-slate-50 p-2'>
+                <div className='rounded-full bg-slate-50 dark:bg-slate-800 p-2'>
                   <AlertTriangle className='h-5 w-5 text-amber-600' />
                 </div>
               </div>
               <AlertDescription className='flex-1'>
-                <div className='font-semibold text-slate-900 mb-3 text-base'>
+                <div className='font-semibold text-slate-900 dark:text-slate-100 mb-3 text-base'>
                   Inventory Changes:
                 </div>
                 <ul className='space-y-2'>
                   {inventoryWarnings.map((warning, index) => (
                     <li
                       key={index}
-                      className='flex items-start gap-2 text-sm text-slate-700'>
+                      className='flex items-start gap-2 text-sm text-slate-700 dark:text-slate-300'>
                       <span className='inline-block w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 flex-shrink-0'></span>
                       <span>{warning}</span>
                     </li>
@@ -987,26 +987,26 @@ const UpdatePurchaseOrder: React.FC = () => {
         )}
 
         {/* Order Info */}
-        <Card className='border-slate-100 shadow-sm bg-white'>
-          <CardHeader className='border-b border-slate-100 bg-slate-50/60 pb-3'>
-            <CardTitle className='text-lg font-bold text-slate-900 flex items-center gap-2'>
+        <Card className='border-slate-100 dark:border-slate-800 shadow-sm bg-white dark:bg-slate-900'>
+          <CardHeader className='border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/60 pb-3'>
+            <CardTitle className='text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2'>
               <div className='w-1 h-5 bg-indigo-600 rounded-full'></div>
               Order Information
             </CardTitle>
           </CardHeader>
           <CardContent className='pt-4'>
             <div className='grid grid-cols-1 md:grid-cols-4 gap-3'>
-              <div className='space-y-1.5 p-3 rounded-lg bg-white border border-slate-100 hover:border-slate-200 transition-colors'>
-                <Label className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+              <div className='space-y-1.5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700 transition-colors'>
+                <Label className='text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
                   Purchase Number
                 </Label>
-                <div className='font-mono text-base font-bold text-slate-900 bg-slate-50 px-2 py-1.5 rounded border border-slate-200'>
+                <div className='font-mono text-base font-bold text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-800 px-2 py-1.5 rounded border border-slate-200 dark:border-slate-700'>
                   {purchaseOrder.purchaseNumber}
                 </div>
               </div>
 
-              <div className='space-y-1.5 p-3 rounded-lg bg-white border border-slate-100 hover:border-slate-200 transition-colors'>
-                <Label className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+              <div className='space-y-1.5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700 transition-colors'>
+                <Label className='text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
                   Original Total
                 </Label>
                 <div className='text-xl font-bold text-indigo-600'>
@@ -1014,11 +1014,11 @@ const UpdatePurchaseOrder: React.FC = () => {
                 </div>
               </div>
 
-              <div className='space-y-1.5 p-3 rounded-lg bg-white border border-slate-100 hover:border-slate-200 transition-colors'>
-                <Label className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+              <div className='space-y-1.5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700 transition-colors'>
+                <Label className='text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
                   Created At
                 </Label>
-                <div className='flex items-center gap-2 text-slate-700 text-sm'>
+                <div className='flex items-center gap-2 text-slate-700 dark:text-slate-300 text-sm'>
                   <div className='rounded-full bg-indigo-100 p-1'>
                     <Calendar className='h-3.5 w-3.5 text-indigo-600' />
                   </div>
@@ -1037,11 +1037,11 @@ const UpdatePurchaseOrder: React.FC = () => {
                 </div>
               </div>
 
-              <div className='space-y-1.5 p-3 rounded-lg bg-white border border-slate-100 hover:border-slate-200 transition-colors'>
-                <Label className='text-xs font-semibold text-slate-500 uppercase tracking-wide'>
+              <div className='space-y-1.5 p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700 transition-colors'>
+                <Label className='text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide'>
                   Last Updated
                 </Label>
-                <div className='flex items-center gap-2 text-slate-700 text-sm'>
+                <div className='flex items-center gap-2 text-slate-700 dark:text-slate-300 text-sm'>
                   <div className='rounded-full bg-indigo-100 p-1'>
                     <Calendar className='h-3.5 w-3.5 text-indigo-600' />
                   </div>
@@ -1064,10 +1064,10 @@ const UpdatePurchaseOrder: React.FC = () => {
         </Card>
 
         {/* Products Table */}
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-slate-100 dark:border-slate-800 shadow-sm'>
           <CardHeader>
-            <CardTitle className='text-slate-900'>Products</CardTitle>
-            <CardDescription className='text-slate-500'>
+            <CardTitle className='text-slate-900 dark:text-slate-100'>Products</CardTitle>
+            <CardDescription className='text-slate-500 dark:text-slate-400'>
               Modify quantities and unit prices for each product
             </CardDescription>
           </CardHeader>
@@ -1114,7 +1114,7 @@ const UpdatePurchaseOrder: React.FC = () => {
                       return (
                         <TableRow
                           key={product.id}
-                          className={hasChanged ? "bg-slate-50" : ""}>
+                          className={hasChanged ? "bg-slate-50 dark:bg-slate-800" : ""}>
                           <TableCell>
                             <div className='flex items-center gap-3'>
                               {product.image && (
@@ -1125,7 +1125,7 @@ const UpdatePurchaseOrder: React.FC = () => {
                                 />
                               )}
                               <div>
-                                <span className='font-medium text-slate-900'>
+                                <span className='font-medium text-slate-900 dark:text-slate-100'>
                                   {product.name}
                                 </span>
                                 {hasChanged && (
@@ -1521,7 +1521,7 @@ const UpdatePurchaseOrder: React.FC = () => {
       </div>
     {/* End of max-w-7xl container */}
     </div>
-  {/* End of bg-slate-50/60 wrapper */}
+  {/* End of bg-slate-50/60 dark:bg-slate-800/60 wrapper */}
       </MobilePage>
     </MainView>
   );

@@ -124,8 +124,8 @@ const CategoryFilterDropdown: React.FC<CategoryFilterDropdownProps> = ({
         <Button
           variant='outline'
           size='sm'
-          className={`h-8 gap-1.5 w-full md:w-auto md:max-w-[13rem] rounded-lg border-gray-200 bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 ${triggerClassName}`}>
-          <ListFilter className='h-4 w-4 shrink-0 text-gray-500' />
+          className={`h-8 gap-1.5 w-full dark:bg-background dark:text-white md:w-auto md:max-w-[13rem] rounded-lg border-gray-200 dark:border-border bg-white text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 ${triggerClassName}`}>
+          <ListFilter className='h-4 w-4 shrink-0 text-gray-500 dark:text-gray-400' />
           <span className='truncate max-w-[8.5rem] sm:max-w-[11rem]'>
             {showSelectionOnTrigger
               ? selectedCategoryName || "All Categories"
@@ -137,7 +137,7 @@ const CategoryFilterDropdown: React.FC<CategoryFilterDropdownProps> = ({
             )}
           </span>
           <svg
-            className='h-3.5 w-3.5 shrink-0 text-gray-400'
+            className='h-3.5 w-3.5 shrink-0 text-gray-400 dark:text-gray-500'
             xmlns='http://www.w3.org/2000/svg'
             viewBox='0 0 24 24'
             fill='none'

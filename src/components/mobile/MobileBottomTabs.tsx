@@ -11,7 +11,7 @@ import { cn } from "../../lib/utils";
  * Each entry maps to a navItems id so permission filtering stays in sync with
  * the sidebar. "More" is always last and opens the full menu (MobileSheetNav).
  */
-const TAB_IDS = ["dashboard", "order", "product"] as const;
+const TAB_IDS = ["home", "order", "product"] as const;
 
 interface MobileBottomTabsProps {
   onMore: () => void;
@@ -38,7 +38,8 @@ export function MobileBottomTabs({ onMore, hidden }: MobileBottomTabsProps) {
     navItems.find((item) => item.id === id),
   ).filter(
     (item): item is (typeof navItems)[number] =>
-      !!item && hasRequiredPermission(item.id, "view"),
+      !!item &&
+      (item.id === "home" || hasRequiredPermission(item.id, "view")),
   );
 
   const isActive = (link: string) =>

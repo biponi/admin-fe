@@ -137,7 +137,7 @@ const ComingSoonPage: React.FC = () => {
       Efficiency: "bg-emerald-50 text-emerald-700",
       Automation: "bg-pink-50 text-pink-700",
     };
-    return colors[category as keyof typeof colors] || "bg-gray-50 text-gray-700";
+    return colors[category as keyof typeof colors] || "bg-muted text-foreground";
   };
 
   return (
@@ -156,10 +156,10 @@ const ComingSoonPage: React.FC = () => {
             </div>
           </div>
           
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-foreground mb-4">
             Advanced Inbox Features
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-6">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-6">
             We're working on exciting new features to revolutionize your customer support experience. 
             Here's what's coming to make your inbox even more powerful and efficient.
           </p>
@@ -181,15 +181,15 @@ const ComingSoonPage: React.FC = () => {
         <div className="flex justify-center gap-6 mb-8">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">In Development</span>
+            <span className="text-sm text-muted-foreground">In Development</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">Coming Soon</span>
+            <span className="text-sm text-muted-foreground">Coming Soon</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-            <span className="text-sm text-gray-600">Planned</span>
+            <span className="text-sm text-muted-foreground">Planned</span>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ const ComingSoonPage: React.FC = () => {
                       {feature.icon}
                     </div>
                     <div>
-                      <CardTitle className="text-lg font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
+                      <CardTitle className="text-lg font-semibold text-foreground group-hover:text-blue-700 transition-colors">
                         {feature.title}
                       </CardTitle>
                     </div>
@@ -229,7 +229,7 @@ const ComingSoonPage: React.FC = () => {
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   {feature.description}
                 </p>
               </CardContent>
@@ -238,11 +238,11 @@ const ComingSoonPage: React.FC = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center bg-white/60 backdrop-blur-sm rounded-2xl p-8 border border-gray-100 shadow-lg">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+        <div className="text-center bg-white/60 backdrop-blur-sm rounded-2xl p-8 border border-border shadow-lg">
+          <h2 className="text-2xl font-bold text-foreground mb-4">
             Stay Updated
           </h2>
-          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
             Want to be the first to know when these features are released? 
             We'll notify you as soon as they're available.
           </p>
@@ -256,7 +256,7 @@ const ComingSoonPage: React.FC = () => {
               <Bell className="w-4 h-4 mr-2" />
               Get Notified
             </Button>
-            <Button variant="outline" size="lg" className="border-gray-300 hover:bg-gray-50">
+            <Button variant="outline" size="lg" className="border-border hover:bg-muted">
               <MessageSquare className="w-4 h-4 mr-2" />
               Back to Chat
             </Button>
@@ -265,7 +265,7 @@ const ComingSoonPage: React.FC = () => {
 
         {/* Timeline Section */}
         <div className="mt-12">
-          <h3 className="text-2xl font-bold text-center text-gray-900 mb-8">
+          <h3 className="text-2xl font-bold text-center text-foreground mb-8">
             Development Timeline
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

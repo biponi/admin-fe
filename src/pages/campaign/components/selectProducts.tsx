@@ -83,18 +83,18 @@ const SelectProductForCampaign: React.FC<Props> = ({
   return (
     <div className='grid grid-cols-1 lg:grid-cols-2 w-full'>
       {/* ─── LEFT PANEL: Product Search ─── */}
-      <div className='flex flex-col rounded-none border border-gray-100 bg-gray-50/50 overflow-hidden'>
+      <div className='flex flex-col rounded-none border border-border bg-muted/50 overflow-hidden'>
         {/* Panel header */}
-        <div className='px-4 py-3 bg-white border-b border-gray-100 flex items-center justify-between gap-3'>
+        <div className='px-4 py-3 bg-background border-b border-border flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2'>
             <div className='w-7 h-7 rounded-lg bg-indigo-50 flex items-center justify-center'>
               <ShoppingBag className='w-3.5 h-3.5 text-indigo-600' />
             </div>
             <div>
-              <p className='text-sm font-semibold text-gray-900 leading-none'>
+              <p className='text-sm font-semibold text-foreground leading-none'>
                 Product catalogue
               </p>
-              <p className='text-[11px] text-gray-400 mt-0.5'>
+              <p className='text-[11px] text-muted-foreground mt-0.5'>
                 {availableProducts.length} available
               </p>
             </div>
@@ -102,25 +102,25 @@ const SelectProductForCampaign: React.FC<Props> = ({
         </div>
 
         {/* Search input */}
-        <div className='px-4 py-3 bg-white border-b border-gray-100'>
+        <div className='px-4 py-3 bg-background border-b border-border'>
           <div className='relative'>
-            <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400' />
+            <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground' />
             <Input
               type='text'
               placeholder='Search by name, SKU…'
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className='pl-9 h-9 text-sm bg-gray-50 border-gray-200 rounded-lg
-                         focus:bg-white focus:border-indigo-300 focus:ring-1 focus:ring-indigo-100
-                         placeholder:text-gray-400 transition-all'
+              className='pl-9 h-9 text-sm bg-muted border-border rounded-lg
+                         focus:bg-background focus:border-indigo-300 focus:ring-1 focus:ring-indigo-100
+                         placeholder:text-muted-foreground transition-all'
             />
           </div>
         </div>
 
         {/* Product list */}
-        <div className='flex-1 overflow-y-auto overscroll-contain max-h-[60vh] md:max-h-[420px] divide-y divide-gray-100'>
+        <div className='flex-1 overflow-y-auto overscroll-contain max-h-[60vh] md:max-h-[420px] divide-y divide-border'>
           {availableProducts.length === 0 ? (
-            <div className='flex flex-col items-center justify-center h-48 gap-2 text-gray-400'>
+            <div className='flex flex-col items-center justify-center h-48 gap-2 text-muted-foreground'>
               <PackageX className='w-8 h-8 opacity-40' />
               <p className='text-sm font-medium'>No products found</p>
               <p className='text-xs opacity-70'>Try a different search term</p>
@@ -132,11 +132,11 @@ const SelectProductForCampaign: React.FC<Props> = ({
                 <div
                   key={product.id}
                   className={cn(
-                    "flex items-center gap-3 px-4 py-3 bg-white hover:bg-gray-50/80 transition-colors group",
+                    "flex items-center gap-3 px-4 py-3 bg-background hover:bg-muted/80 transition-colors group",
                     isUnavailable && "opacity-60",
                   )}>
                   {/* Thumbnail */}
-                  <div className='w-11 h-11 rounded-lg overflow-hidden border border-gray-100 shrink-0 bg-gray-50'>
+                  <div className='w-11 h-11 rounded-lg overflow-hidden border border-border shrink-0 bg-muted'>
                     <img
                       src={product.thumbnail || PlaceHolderImage}
                       alt={product.name}
@@ -146,12 +146,12 @@ const SelectProductForCampaign: React.FC<Props> = ({
 
                   {/* Info */}
                   <div className='flex-1 min-w-0'>
-                    <p className='text-sm font-medium text-gray-900 truncate leading-snug'>
+                    <p className='text-sm font-medium text-foreground truncate leading-snug'>
                       {product.name}
                     </p>
                     <div className='flex items-center gap-2 mt-0.5'>
                       {product.sku && (
-                        <span className='text-[11px] text-gray-400 font-mono'>
+                        <span className='text-[11px] text-muted-foreground font-mono'>
                           {product.sku}
                         </span>
                       )}
@@ -165,7 +165,7 @@ const SelectProductForCampaign: React.FC<Props> = ({
 
                   {/* Price + action */}
                   <div className='flex flex-col items-end gap-1.5 shrink-0'>
-                    <span className='text-sm font-semibold text-gray-800 tabular-nums'>
+                    <span className='text-sm font-semibold text-foreground tabular-nums'>
                       {formatPrice(product.unitPrice)}
                     </span>
                     {isUnavailable ? (
@@ -193,26 +193,26 @@ const SelectProductForCampaign: React.FC<Props> = ({
       </div>
 
       {/* ─── RIGHT PANEL: Selected Products ─── */}
-      <div className='flex flex-col rounded-none border border-gray-100 overflow-hidden'>
+      <div className='flex flex-col rounded-none border border-border overflow-hidden'>
         {/* Panel header */}
-        <div className='px-4 py-3 bg-white border-b border-gray-100 flex items-center justify-between gap-3'>
+        <div className='px-4 py-3 bg-background border-b border-border flex items-center justify-between gap-3'>
           <div className='flex items-center gap-2'>
             <div
               className={cn(
                 "w-7 h-7 rounded-lg flex items-center justify-center transition-colors",
-                selectedProducts.length >= 3 ? "bg-emerald-50" : "bg-gray-100",
+                selectedProducts.length >= 3 ? "bg-emerald-50" : "bg-muted",
               )}>
               <CheckCircle2
                 className={cn(
                   "w-3.5 h-3.5 transition-colors",
                   selectedProducts.length >= 3
                     ? "text-emerald-600"
-                    : "text-gray-400",
+                    : "text-muted-foreground",
                 )}
               />
             </div>
             <div>
-              <p className='text-sm font-semibold text-gray-900 leading-none'>
+              <p className='text-sm font-semibold text-foreground leading-none'>
                 Selected
               </p>
               <p
@@ -220,7 +220,7 @@ const SelectProductForCampaign: React.FC<Props> = ({
                   "text-[11px] mt-0.5 font-medium transition-colors",
                   selectedProducts.length >= 3
                     ? "text-emerald-600"
-                    : "text-gray-400",
+                    : "text-muted-foreground",
                 )}>
                 {selectedProducts.length} / 3 minimum
               </p>
@@ -230,23 +230,23 @@ const SelectProductForCampaign: React.FC<Props> = ({
           {selectedProducts.length > 0 && (
             <button
               onClick={() => setSelectedProducts([])}
-              className='text-[11px] text-gray-400 hover:text-red-500 transition-colors font-medium'>
+              className='text-[11px] text-muted-foreground hover:text-red-500 transition-colors font-medium'>
               Clear all
             </button>
           )}
         </div>
 
         {/* Selected list */}
-        <div className='flex-1 overflow-y-auto overscroll-contain max-h-[60vh] md:max-h-[420px] divide-y divide-gray-100 bg-white'>
+        <div className='flex-1 overflow-y-auto overscroll-contain max-h-[60vh] md:max-h-[420px] divide-y divide-border bg-background'>
           {selectedProducts.length === 0 ? (
             <div className='flex flex-col items-center justify-center h-48 gap-2'>
-              <div className='w-12 h-12 rounded-full bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center'>
-                <Plus className='w-5 h-5 text-gray-300' />
+              <div className='w-12 h-12 rounded-full bg-muted border-2 border-dashed border-border flex items-center justify-center'>
+                <Plus className='w-5 h-5 text-muted-foreground' />
               </div>
-              <p className='text-sm font-medium text-gray-400'>
+              <p className='text-sm font-medium text-muted-foreground'>
                 No products selected
               </p>
-              <p className='text-xs text-gray-300'>
+              <p className='text-xs text-muted-foreground'>
                 Add from the catalogue on the left
               </p>
             </div>
@@ -254,9 +254,9 @@ const SelectProductForCampaign: React.FC<Props> = ({
             selectedProducts.map((product: any, index: number) => (
               <div
                 key={`${product.id}-${index}`}
-                className='flex items-center gap-3 px-4 py-3 hover:bg-gray-50/60 transition-colors group'>
+                className='flex items-center gap-3 px-4 py-3 hover:bg-muted/60 transition-colors group'>
                 {/* Thumbnail */}
-                <div className='w-11 h-11 rounded-lg overflow-hidden border border-gray-100 shrink-0 bg-gray-50'>
+                <div className='w-11 h-11 rounded-lg overflow-hidden border border-border shrink-0 bg-muted'>
                   <img
                     src={product.thumbnail || PlaceHolderImage}
                     alt={product.name}
@@ -266,17 +266,17 @@ const SelectProductForCampaign: React.FC<Props> = ({
 
                 {/* Info */}
                 <div className='flex-1 min-w-0'>
-                  <p className='text-sm font-medium text-gray-900 truncate leading-snug'>
+                  <p className='text-sm font-medium text-foreground truncate leading-snug'>
                     {product.name}
                   </p>
-                  <p className='text-[11px] text-gray-400 mt-0.5'>
+                  <p className='text-[11px] text-muted-foreground mt-0.5'>
                     Qty: {product.quantity}
                   </p>
                 </div>
 
                 {/* Price + remove */}
                 <div className='flex flex-col items-end gap-1.5 shrink-0'>
-                  <span className='text-sm font-semibold text-gray-800 tabular-nums'>
+                  <span className='text-sm font-semibold text-foreground tabular-nums'>
                     {formatPrice(product.unitPrice)}
                   </span>
                   <button
@@ -294,12 +294,12 @@ const SelectProductForCampaign: React.FC<Props> = ({
 
         {/* Footer summary */}
         {selectedProducts.length > 0 && (
-          <div className='px-4 py-3 border-t border-gray-100 bg-gray-50/80 flex items-center justify-between'>
-            <p className='text-xs text-gray-500'>
+          <div className='px-4 py-3 border-t border-border bg-muted/80 flex items-center justify-between'>
+            <p className='text-xs text-muted-foreground'>
               {selectedProducts.length} product
               {selectedProducts.length !== 1 ? "s" : ""} · Total
             </p>
-            <p className='text-sm font-bold text-gray-900 tabular-nums'>
+            <p className='text-sm font-bold text-foreground tabular-nums'>
               {formatPrice(
                 selectedProducts.reduce(
                   (sum, p) => sum + Number(p.unitPrice),

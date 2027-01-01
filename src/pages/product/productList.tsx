@@ -112,7 +112,7 @@ const TAB_CONFIG: {
   {
     value: "all",
     label: "All",
-    badgeClass: "bg-zinc-100 text-zinc-600",
+    badgeClass: "bg-muted text-muted-foreground",
     emptyTitle: "No products found",
     emptyDescription: "Add your first product to get started",
     filter: () => true,
@@ -162,10 +162,10 @@ const StatCard: React.FC<{
   info?: { title: string; description: string; formula?: string };
 }> = ({ title, value, description, icon, accent, info }) => (
   <div
-    className={`relative overflow-hidden rounded-xl border bg-white p-4 ${accent}`}>
+    className={`relative overflow-hidden rounded-xl border bg-background p-4 ${accent}`}>
     <div className='flex items-start justify-between gap-2'>
       <div className='min-w-0'>
-        <p className='text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1 flex items-center gap-1'>
+        <p className='text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1 flex items-center gap-1'>
           {title}
           {info && (
             // Local provider: ModernLayout doesn't wrap the app in TooltipProvider
@@ -176,7 +176,7 @@ const StatCard: React.FC<{
                     role='button'
                     tabIndex={0}
                     aria-label={`About ${title}`}
-                    className='shrink-0 inline-flex items-center justify-center rounded-full text-zinc-300 hover:text-indigo-600 transition-colors cursor-help align-middle'>
+                    className='shrink-0 inline-flex items-center justify-center rounded-full text-muted-foreground hover:text-indigo-600 transition-colors cursor-help align-middle'>
                     <Info className='h-3 w-3' />
                   </span>
                 </TooltipTrigger>
@@ -184,22 +184,22 @@ const StatCard: React.FC<{
                   side='bottom'
                   align='start'
                   sideOffset={6}
-                  className='w-72 p-0 bg-white border border-zinc-200 shadow-lg'>
-                  <div className='border-b border-zinc-100 px-3 py-2'>
-                    <h4 className='text-xs font-semibold text-zinc-900'>
+                  className='w-72 p-0 bg-background border border-border shadow-lg'>
+                  <div className='border-b border-border px-3 py-2'>
+                    <h4 className='text-xs font-semibold text-foreground'>
                       {info.title}
                     </h4>
                   </div>
                   <div className='px-3 py-2 space-y-2'>
-                    <p className='text-[11px] text-zinc-600 leading-relaxed'>
+                    <p className='text-[11px] text-muted-foreground leading-relaxed'>
                       {info.description}
                     </p>
                     {info.formula && (
-                      <div className='bg-zinc-50 rounded-md px-2 py-1.5'>
-                        <p className='text-[9px] font-medium text-zinc-500 uppercase tracking-wide mb-0.5'>
+                      <div className='bg-muted rounded-md px-2 py-1.5'>
+                        <p className='text-[9px] font-medium text-muted-foreground uppercase tracking-wide mb-0.5'>
                           How it&apos;s calculated
                         </p>
-                        <p className='text-[10px] text-zinc-700 font-mono leading-relaxed'>
+                        <p className='text-[10px] text-foreground font-mono leading-relaxed'>
                           {info.formula}
                         </p>
                       </div>
@@ -210,12 +210,12 @@ const StatCard: React.FC<{
             </TooltipProvider>
           )}
         </p>
-        <p className='text-2xl font-bold text-zinc-900 leading-tight'>
+        <p className='text-2xl font-bold text-foreground leading-tight'>
           {value}
         </p>
-        <p className='text-[11px] text-zinc-400 mt-1 truncate'>{description}</p>
+        <p className='text-[11px] text-muted-foreground mt-1 truncate'>{description}</p>
       </div>
-      <div className='shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-zinc-50 border border-zinc-100'>
+      <div className='shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-muted border border-border'>
         {icon}
       </div>
     </div>
@@ -225,42 +225,42 @@ const StatCard: React.FC<{
 // ─── Table skeleton overlay ───────────────────────────────────────────────────
 
 const TableLoadingOverlay: React.FC = () => (
-  <div className='absolute inset-0 bg-white/70 backdrop-blur-[1px] z-20 flex items-start pt-12 justify-center'>
+  <div className='absolute inset-0 bg-background/70 backdrop-blur-[1px] z-20 flex items-start pt-12 justify-center'>
     <InlineLoader domain='products' text='Loading Products' className='py-0' />
   </div>
 );
 
 const TableRowSkeleton: React.FC = () => (
-  <tr className='border-b border-zinc-100 animate-pulse'>
+  <tr className='border-b border-border animate-pulse'>
     <td className='py-3 px-4 w-12'>
-      <div className='w-9 h-9 rounded-lg bg-zinc-100' />
+      <div className='w-9 h-9 rounded-lg bg-muted' />
     </td>
     <td className='py-3 px-4'>
       <div className='space-y-1.5'>
-        <div className='h-3.5 w-36 bg-zinc-200 rounded' />
-        <div className='h-2.5 w-20 bg-zinc-100 rounded' />
+        <div className='h-3.5 w-36 bg-muted rounded' />
+        <div className='h-2.5 w-20 bg-muted rounded' />
       </div>
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-20 bg-zinc-100 rounded' />
+      <div className='h-3 w-20 bg-muted rounded' />
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-16 bg-zinc-100 rounded' />
+      <div className='h-3 w-16 bg-muted rounded' />
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-12 bg-zinc-100 rounded' />
+      <div className='h-3 w-12 bg-muted rounded' />
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-10 bg-zinc-100 rounded' />
+      <div className='h-3 w-10 bg-muted rounded' />
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-14 bg-zinc-100 rounded' />
+      <div className='h-3 w-14 bg-muted rounded' />
     </td>
     <td className='py-3 px-4'>
-      <div className='h-3 w-20 bg-zinc-100 rounded' />
+      <div className='h-3 w-20 bg-muted rounded' />
     </td>
     <td className='py-3 px-4 w-10'>
-      <div className='w-5 h-5 rounded bg-zinc-100' />
+      <div className='w-5 h-5 rounded bg-muted' />
     </td>
   </tr>
 );
@@ -295,13 +295,13 @@ const MobileStatStrip: React.FC<{ summary: StockSummaryResponse | null }> = ({
     },
   ];
   return (
-    <div className='grid grid-cols-4 gap-px bg-zinc-200 rounded-xl overflow-hidden border border-zinc-200'>
+    <div className='grid grid-cols-4 gap-px bg-muted rounded-xl overflow-hidden border border-border'>
       {items.map((item, i) => (
-        <div key={i} className='bg-white px-2 py-2.5 text-center'>
+        <div key={i} className='bg-background px-2 py-2.5 text-center'>
           <p className={`text-sm font-bold ${item.color} leading-tight`}>
             {item.value}
           </p>
-          <p className='text-[9px] text-zinc-400 font-medium mt-0.5 uppercase tracking-wide'>
+          <p className='text-[9px] text-muted-foreground font-medium mt-0.5 uppercase tracking-wide'>
             {item.label}
           </p>
         </div>
@@ -331,7 +331,7 @@ const MobileTabPills: React.FC<{
             className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
               active
                 ? "bg-zinc-900 text-white shadow-sm"
-                : "bg-white text-zinc-500 border border-zinc-200"
+                : "bg-background text-muted-foreground border border-border"
             }`}>
             {label}
             <span
@@ -361,17 +361,17 @@ const MobileEmptyState: React.FC<{
   onClearFilters,
 }) => (
   <div className='flex flex-col items-center justify-center py-16 px-6 text-center'>
-    <div className='w-16 h-16 rounded-2xl bg-zinc-100 flex items-center justify-center mb-4'>
+    <div className='w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-4'>
       {type === "no-products" ? (
-        <Package className='w-7 h-7 text-zinc-300' />
+        <Package className='w-7 h-7 text-muted-foreground' />
       ) : (
-        <Search className='w-7 h-7 text-zinc-300' />
+        <Search className='w-7 h-7 text-muted-foreground' />
       )}
     </div>
-    <h3 className='text-base font-semibold text-zinc-800 mb-1'>
+    <h3 className='text-base font-semibold text-foreground mb-1'>
       {type === "no-products" ? "No products yet" : "No results found"}
     </h3>
-    <p className='text-sm text-zinc-500 mb-5'>
+    <p className='text-sm text-muted-foreground mb-5'>
       {type === "no-products"
         ? "Add your first product to start managing inventory."
         : searchQuery
@@ -388,7 +388,7 @@ const MobileEmptyState: React.FC<{
     {type === "no-results" && onClearFilters && (
       <button
         onClick={onClearFilters}
-        className='inline-flex items-center gap-2 bg-zinc-100 text-zinc-700 text-sm font-semibold px-4 py-2.5 rounded-xl'>
+        className='inline-flex items-center gap-2 bg-muted text-foreground text-sm font-semibold px-4 py-2.5 rounded-xl'>
         Clear filters
       </button>
     )}
@@ -414,19 +414,19 @@ const MobilePagination: React.FC<{
   onNext,
   onLimitChange,
 }) => (
-  <div className='bg-white border-t border-zinc-100 px-4 py-3'>
+  <div className='bg-background border-t border-border px-4 py-3'>
     <div className='flex items-center justify-between'>
       <button
         disabled={currentPageNum < 2}
         onClick={onPrev}
-        className='flex items-center gap-1.5 text-sm font-medium text-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-transform'>
+        className='flex items-center gap-1.5 text-sm font-medium text-muted-foreground disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-transform'>
         <ChevronLeft className='h-4 w-4' /> Prev
       </button>
       <div className='text-center'>
-        <p className='text-xs font-semibold text-zinc-800'>
+        <p className='text-xs font-semibold text-foreground'>
           {currentPageNum} / {totalPages}
         </p>
-        <p className='text-[10px] text-zinc-400'>
+        <p className='text-[10px] text-muted-foreground'>
           {Math.max(1, (currentPageNum - 1) * limit + 1)}–
           {Math.min(currentPageNum * limit, totalProducts)} of {totalProducts}
         </p>
@@ -434,16 +434,16 @@ const MobilePagination: React.FC<{
       <button
         disabled={currentPageNum >= totalPages}
         onClick={onNext}
-        className='flex items-center gap-1.5 text-sm font-medium text-zinc-600 disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-transform'>
+        className='flex items-center gap-1.5 text-sm font-medium text-muted-foreground disabled:opacity-30 disabled:cursor-not-allowed active:scale-95 transition-transform'>
         Next <ChevronRight className='h-4 w-4' />
       </button>
     </div>
-    <div className='flex items-center justify-center mt-2 pt-2 border-t border-zinc-100'>
-      <span className='text-[10px] text-zinc-400 mr-1.5'>Per page</span>
+    <div className='flex items-center justify-center mt-2 pt-2 border-t border-border'>
+      <span className='text-[10px] text-muted-foreground mr-1.5'>Per page</span>
       <Select
         value={`${limit}`}
         onValueChange={(v) => onLimitChange(parseInt(v, 10))}>
-        <SelectTrigger className='h-6 w-[60px] text-[10px] rounded-md border-zinc-200'>
+        <SelectTrigger className='h-6 w-[60px] text-[10px] rounded-md border-border'>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -465,14 +465,14 @@ const MobileLoadingSkeleton: React.FC = () => (
     {[...Array(6)].map((_, i) => (
       <div
         key={i}
-        className='bg-white rounded-xl border border-zinc-100 overflow-hidden animate-pulse'>
-        <div className='aspect-[4/3] bg-zinc-100' />
+        className='bg-background rounded-xl border border-border overflow-hidden animate-pulse'>
+        <div className='aspect-[4/3] bg-muted' />
         <div className='p-2.5 space-y-2'>
-          <div className='h-3.5 bg-zinc-200 rounded w-4/5' />
-          <div className='h-3 bg-zinc-100 rounded w-3/5' />
+          <div className='h-3.5 bg-muted rounded w-4/5' />
+          <div className='h-3 bg-muted rounded w-3/5' />
           <div className='flex gap-1.5'>
-            <div className='flex-1 h-6 bg-zinc-100 rounded-lg' />
-            <div className='flex-1 h-6 bg-zinc-100 rounded-lg' />
+            <div className='flex-1 h-6 bg-muted rounded-lg' />
+            <div className='flex-1 h-6 bg-muted rounded-lg' />
           </div>
         </div>
       </div>
@@ -758,7 +758,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
         <SheetContent className='w-full sm:max-w-2xl overflow-y-auto'>
           <SheetHeader className='mb-5'>
             <SheetTitle className='flex items-center gap-2 text-base'>
-              <BarChartHorizontalBig className='h-4 w-4 text-zinc-500' />
+              <BarChartHorizontalBig className='h-4 w-4 text-muted-foreground' />
               Category Breakdown
             </SheetTitle>
             <SheetDescription className='text-sm'>
@@ -768,7 +768,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
           <div className='grid grid-cols-1 gap-6 lg:grid-cols-2'>
             {statCards.map(({ title, total, key, prefix }, i) => (
               <div key={i}>
-                <h4 className='text-xs font-semibold text-zinc-500 uppercase tracking-wider mb-3 pb-2 border-b'>
+                <h4 className='text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 pb-2 border-b'>
                   {title}
                 </h4>
                 <div className='space-y-3'>
@@ -781,16 +781,16 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
                       return (
                         <div key={j} className='space-y-1.5'>
                           <div className='flex items-center justify-between'>
-                            <span className='text-sm text-zinc-700 font-medium truncate'>
+                            <span className='text-sm text-foreground font-medium truncate'>
                               {res.categoryName}
                             </span>
-                            <span className='text-sm font-semibold text-zinc-900 ml-2 shrink-0'>
+                            <span className='text-sm font-semibold text-foreground ml-2 shrink-0'>
                               {prefix}
                               {formatNumber(val)}
                             </span>
                           </div>
                           <Progress value={+pct} className='h-1.5' />
-                          <div className='text-[10px] text-zinc-400'>
+                          <div className='text-[10px] text-muted-foreground'>
                             {pct}% of total
                           </div>
                         </div>
@@ -894,21 +894,21 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
     return (
       <>
         {/* Mobile loading */}
-        <div className='md:hidden bg-gray-50 min-h-screen'>
-          <div className='bg-white border-b border-zinc-200 px-4 py-3 flex items-center justify-between'>
+        <div className='md:hidden bg-muted min-h-screen'>
+          <div className='bg-background border-b border-border px-4 py-3 flex items-center justify-between'>
             <div className='space-y-1'>
-              <div className='h-5 w-24 bg-zinc-200 rounded animate-pulse' />
-              <div className='h-3 w-16 bg-zinc-100 rounded animate-pulse' />
+              <div className='h-5 w-24 bg-muted rounded animate-pulse' />
+              <div className='h-3 w-16 bg-muted rounded animate-pulse' />
             </div>
-            <div className='h-8 w-28 bg-zinc-200 rounded-xl animate-pulse' />
+            <div className='h-8 w-28 bg-muted rounded-xl animate-pulse' />
           </div>
           <div className='px-4 py-3'>
-            <div className='h-10 bg-zinc-200 rounded-xl animate-pulse mb-3' />
-            <div className='grid grid-cols-4 gap-px bg-zinc-200 rounded-xl overflow-hidden border border-zinc-200 mb-3'>
+            <div className='h-10 bg-muted rounded-xl animate-pulse mb-3' />
+            <div className='grid grid-cols-4 gap-px bg-muted rounded-xl overflow-hidden border border-border mb-3'>
               {[...Array(4)].map((_, i) => (
-                <div key={i} className='bg-white px-2 py-2.5 text-center'>
-                  <div className='h-5 bg-zinc-200 rounded mb-1 animate-pulse' />
-                  <div className='h-2 bg-zinc-100 rounded animate-pulse' />
+                <div key={i} className='bg-background px-2 py-2.5 text-center'>
+                  <div className='h-5 bg-muted rounded mb-1 animate-pulse' />
+                  <div className='h-2 bg-muted rounded animate-pulse' />
                 </div>
               ))}
             </div>
@@ -919,40 +919,40 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
         <div className='hidden md:block space-y-3'>
           <div className='flex items-center justify-between'>
             <div className='flex items-center gap-2.5'>
-              <div className='w-8 h-8 rounded-lg bg-zinc-200 animate-pulse' />
+              <div className='w-8 h-8 rounded-lg bg-muted animate-pulse' />
               <div className='space-y-1'>
-                <div className='h-4 w-24 bg-zinc-200 rounded animate-pulse' />
-                <div className='h-3 w-16 bg-zinc-100 rounded animate-pulse' />
+                <div className='h-4 w-24 bg-muted rounded animate-pulse' />
+                <div className='h-3 w-16 bg-muted rounded animate-pulse' />
               </div>
             </div>
-            <div className='h-8 w-28 bg-zinc-200 rounded-lg animate-pulse' />
+            <div className='h-8 w-28 bg-muted rounded-lg animate-pulse' />
           </div>
           <div className='grid grid-cols-4 gap-3'>
             {[...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className='rounded-xl border border-zinc-100 bg-white p-4 animate-pulse'>
-                <div className='h-3 w-20 bg-zinc-100 rounded mb-2' />
-                <div className='h-7 w-16 bg-zinc-200 rounded mb-1' />
-                <div className='h-2.5 w-24 bg-zinc-100 rounded' />
+                className='rounded-xl border border-border bg-background p-4 animate-pulse'>
+                <div className='h-3 w-20 bg-muted rounded mb-2' />
+                <div className='h-7 w-16 bg-muted rounded mb-1' />
+                <div className='h-2.5 w-24 bg-muted rounded' />
               </div>
             ))}
           </div>
-          <div className='rounded-xl border border-zinc-200 bg-white overflow-hidden'>
-            <div className='p-3 border-b border-zinc-100 bg-zinc-50/50'>
-              <div className='h-8 w-64 bg-zinc-200 rounded-lg animate-pulse' />
+          <div className='rounded-xl border border-border bg-background overflow-hidden'>
+            <div className='p-3 border-b border-border bg-muted/50'>
+              <div className='h-8 w-64 bg-muted rounded-lg animate-pulse' />
             </div>
-            <div className='divide-y divide-zinc-100'>
+            <div className='divide-y divide-border'>
               {[...Array(8)].map((_, i) => (
                 <div key={i} className='flex items-center gap-4 px-4 py-3'>
-                  <div className='w-9 h-9 rounded-lg bg-zinc-100 animate-pulse shrink-0' />
+                  <div className='w-9 h-9 rounded-lg bg-muted animate-pulse shrink-0' />
                   <div className='flex-1 space-y-1.5'>
-                    <div className='h-3.5 w-40 bg-zinc-200 rounded animate-pulse' />
-                    <div className='h-2.5 w-24 bg-zinc-100 rounded animate-pulse' />
+                    <div className='h-3.5 w-40 bg-muted rounded animate-pulse' />
+                    <div className='h-2.5 w-24 bg-muted rounded animate-pulse' />
                   </div>
-                  <div className='h-3 w-16 bg-zinc-100 rounded animate-pulse' />
-                  <div className='h-3 w-12 bg-zinc-100 rounded animate-pulse' />
-                  <div className='h-3 w-10 bg-zinc-100 rounded animate-pulse' />
+                  <div className='h-3 w-16 bg-muted rounded animate-pulse' />
+                  <div className='h-3 w-12 bg-muted rounded animate-pulse' />
+                  <div className='h-3 w-10 bg-muted rounded animate-pulse' />
                 </div>
               ))}
             </div>
@@ -1005,9 +1005,9 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
       {/* ══════════════════════════════════════════════════════════════════════
           MOBILE VIEW (< sm)
       ═══════════════════════════════════════════════════════════════════════ */}
-      <div className='md:hidden bg-zinc-50 min-h-screen flex flex-col'>
+      <div className='md:hidden bg-muted min-h-screen flex flex-col'>
         {/* Sticky top bar */}
-        <div className='sticky top-0 z-30 bg-white border-b border-zinc-200 shadow-sm'>
+        <div className='sticky top-0 z-30 bg-background border-b border-border shadow-sm'>
           {/* Header row */}
           <div
             className={`flex items-center justify-between px-4 py-3 bg-gradient-to-r ${isInactiveView ? "from-orange-500 to-amber-500" : "from-white to-white"}`}>
@@ -1022,7 +1022,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               <p
                 className={cn(
                   "text-[11px]",
-                  isInactiveView ? "text-white" : "text-zinc-500",
+                  isInactiveView ? "text-white" : "text-muted-foreground",
                 )}>
                 {totalProducts.toLocaleString()} total
               </p>
@@ -1031,7 +1031,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               {hasRequiredPermission("product", "create") && (
                 <Button
                   onClick={() => navigate("/products/create")}
-                  className='flex items-center gap-1.5 bg-white text-zinc-900 text-xs font-semibold px-3 py-2 rounded-md'>
+                  className='flex items-center gap-1.5 bg-background text-foreground text-xs font-semibold px-3 py-2 rounded-md'>
                   <PlusCircle className='w-3.5 h-3.5' /> New
                 </Button>
               )}
@@ -1106,7 +1106,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
 
         {/* Sticky bottom pagination */}
         {inputValue === "" && totalPages > 1 && (
-          <div className='sticky bottom-0 z-20 border-t mb-20 border-zinc-200 bg-white/95 backdrop-blur-sm safe-area-bottom'>
+          <div className='sticky bottom-0 z-20 border-t mb-20 border-border bg-background/95 backdrop-blur-sm safe-area-bottom'>
             <MobilePagination
               currentPageNum={currentPageNum}
               totalPages={totalPages}
@@ -1205,10 +1205,10 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               <ShoppingBag className='h-4 w-4 text-white' />
             </div>
             <div>
-              <h1 className='text-lg font-semibold text-zinc-900 leading-tight'>
+              <h1 className='text-lg font-semibold text-foreground leading-tight'>
                 Products
               </h1>
-              <p className='text-xs text-zinc-500'>
+              <p className='text-xs text-muted-foreground'>
                 {totalProducts > 0
                   ? `${totalProducts.toLocaleString()} total`
                   : "No products yet"}
@@ -1238,22 +1238,22 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
         )}
 
         {/* Main panel */}
-        <div className='rounded-xl border border-zinc-200 bg-white overflow-hidden shadow-sm'>
+        <div className='rounded-xl border border-border bg-background overflow-hidden shadow-sm'>
           {/* Command bar */}
-          <div className='flex items-center gap-2 px-4 py-2.5 border-b border-zinc-100 bg-zinc-50/50'>
+          <div className='flex items-center gap-2 px-4 py-2.5 border-b border-border bg-muted/50'>
             <div className='relative flex-1 max-w-sm'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400 pointer-events-none' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none' />
               <Input
                 type='text'
                 placeholder='Search by name, SKU, category…'
-                className={`pl-9 h-8 text-sm bg-white border-zinc-200 rounded-lg placeholder:text-zinc-400 focus-visible:ring-1 ${isInactiveView ? "focus-visible:ring-orange-500" : "focus-visible:ring-indigo-500"}`}
+                className={`pl-9 h-8 text-sm bg-background border-border rounded-lg placeholder:text-muted-foreground focus-visible:ring-1 ${isInactiveView ? "focus-visible:ring-orange-500" : "focus-visible:ring-indigo-500"}`}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
               />
               {inputValue && (
                 <button
                   onClick={() => setInputValue("")}
-                  className='absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600'>
+                  className='absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-muted-foreground'>
                   <X className='h-3.5 w-3.5' />
                 </button>
               )}
@@ -1276,7 +1276,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
             <Select
               value={sortBy}
               onValueChange={(val) => setSortBy(val as SortField)}>
-              <SelectTrigger className='h-8 w-36 text-xs font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 '>
+              <SelectTrigger className='h-8 w-36 text-xs font-medium text-foreground hover:bg-muted hover:border-border '>
                 <ArrowUpDown className='h-3 w-3 mr-1.5' />
                 <SelectValue />
               </SelectTrigger>
@@ -1292,7 +1292,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               variant='ghost'
               size='sm'
               onClick={() => setSortOrder(sortOrder === "asc" ? "desc" : "asc")}
-              className='h-8 w-8 px-0 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-300 '
+              className='h-8 w-8 px-0 text-sm font-medium text-foreground hover:bg-muted hover:border-border '
               title={
                 sortOrder === "asc"
                   ? "Ascending — click for descending"
@@ -1319,12 +1319,12 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               </Button>
             )}
             <div className='ml-auto flex items-center gap-1.5'>
-              <div className='flex items-center rounded-lg border border-zinc-200 bg-white p-0.5'>
+              <div className='flex items-center rounded-lg border border-border bg-background p-0.5'>
                 {(["list", "tree", "grid"] as const).map((type) => (
                   <button
                     key={type}
                     onClick={() => setViewType(type)}
-                    className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors ${viewType === type ? "bg-zinc-900 text-white" : "text-zinc-400 hover:text-zinc-600"}`}>
+                    className={`w-7 h-7 flex items-center justify-center rounded-md transition-colors ${viewType === type ? "bg-zinc-900 text-white" : "text-muted-foreground/70 hover:text-muted-foreground"}`}>
                     {type === "list" ? (
                       <List className='h-3.5 w-3.5' />
                     ) : type === "grid" ? (
@@ -1337,7 +1337,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               </div>
               <button
                 onClick={getProductSummaryDetails}
-                className='w-8 h-8 flex items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-400 hover:text-zinc-600 hover:bg-zinc-50 transition-colors'
+                className='w-8 h-8 flex items-center justify-center rounded-lg border border-border bg-background text-muted-foreground/70 hover:text-muted-foreground hover:bg-muted transition-colors'
                 title='Refresh'>
                 <RefreshCw className='h-3.5 w-3.5' />
               </button>
@@ -1345,7 +1345,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
           </div>
 
           {/* Tab strip */}
-          <div className='flex items-center gap-0 px-4 border-b border-zinc-100 overflow-x-auto scrollbar-hide'>
+          <div className='flex items-center gap-0 px-4 border-b border-border overflow-x-auto scrollbar-hide'>
             {TAB_CONFIG.map(({ value, label, badgeClass }) => (
               <button
                 key={value}
@@ -1355,7 +1355,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
                     ? isInactiveView
                       ? "border-orange-500 text-orange-600"
                       : "border-indigo-600 text-indigo-600"
-                    : "border-transparent text-zinc-500 hover:text-zinc-700"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}>
                 {label}
                 <span
@@ -1384,14 +1384,14 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
             {["list", "tree"].includes(viewType) ? (
               filteredProducts.length === 0 ? (
                 <div className='flex flex-col items-center justify-center py-16 text-center px-4'>
-                  <div className='w-14 h-14 rounded-2xl bg-zinc-100 flex items-center justify-center mb-4'>
-                    <Package className='h-7 w-7 text-zinc-300' />
+                  <div className='w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mb-4'>
+                    <Package className='h-7 w-7 text-muted-foreground' />
                   </div>
-                  <h3 className='text-base font-semibold text-zinc-800 mb-1'>
+                  <h3 className='text-base font-semibold text-foreground mb-1'>
                     {TAB_CONFIG.find((t) => t.value === selectedTab)
                       ?.emptyTitle ?? "No products"}
                   </h3>
-                  <p className='text-sm text-zinc-500 mb-5 max-w-xs'>
+                  <p className='text-sm text-muted-foreground mb-5 max-w-xs'>
                     {inputValue
                       ? `No products match "${inputValue}"`
                       : TAB_CONFIG.find((t) => t.value === selectedTab)
@@ -1412,19 +1412,19 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
                 <div className='max-h-[560px] overflow-y-auto'>
                   <Table divClass='relative'>
                     <TableHeader className='sticky top-0 z-10'>
-                      <TableRow className='bg-zinc-50 border-b border-zinc-200 hover:bg-zinc-50'>
-                        <TableHead className='w-8 bg-zinc-50 py-2.5' />
-                        <TableHead className='w-12 bg-zinc-50 text-zinc-400 py-2.5'>
+                      <TableRow className='bg-muted/60 border-b border-border hover:bg-muted'>
+                        <TableHead className='w-8 bg-muted py-2.5' />
+                        <TableHead className='w-12 bg-muted text-muted-foreground py-2.5'>
                           <Image className='h-3.5 w-3.5' />
                         </TableHead>
                         {TABLE_HEADERS.map((h) => (
                           <TableHead
                             key={h}
-                            className='bg-zinc-50 text-zinc-500 text-xs font-semibold uppercase tracking-wide py-2.5'>
+                            className='bg-muted text-muted-foreground text-xs font-semibold uppercase tracking-wide py-2.5'>
                             {h}
                           </TableHead>
                         ))}
-                        <TableHead className='w-10 bg-zinc-50 text-zinc-400 py-2.5'>
+                        <TableHead className='w-10 bg-muted text-muted-foreground py-2.5'>
                           <MoreHorizontal className='h-3.5 w-3.5' />
                         </TableHead>
                       </TableRow>
@@ -1469,8 +1469,8 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
               <div className='max-h-[560px] overflow-y-auto p-4'>
                 {filteredProducts.length === 0 ? (
                   <div className='flex flex-col items-center justify-center py-12 text-center'>
-                    <Package className='h-10 w-10 text-zinc-300 mb-3' />
-                    <p className='text-sm font-medium text-zinc-500'>
+                    <Package className='h-10 w-10 text-muted-foreground mb-3' />
+                    <p className='text-sm font-medium text-muted-foreground'>
                       No products in this view
                     </p>
                   </div>
@@ -1509,21 +1509,21 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
 
           {/* Pagination footer */}
           {inputValue === "" && (
-            <div className='border-t border-zinc-100 px-4 py-2.5 flex items-center justify-between bg-zinc-50/50'>
-              <p className='text-xs text-zinc-500'>
+            <div className='border-t border-border px-4 py-2.5 flex items-center justify-between bg-muted/50'>
+              <p className='text-xs text-muted-foreground'>
                 Showing{" "}
-                <span className='font-semibold text-zinc-700'>
+                <span className='font-semibold text-foreground'>
                   {Math.max(1, (currentPageNum - 1) * limit + 1)}–
                   {Math.min(currentPageNum * limit, totalProducts)}
                 </span>{" "}
                 of{" "}
-                <span className='font-semibold text-zinc-700'>
+                <span className='font-semibold text-foreground'>
                   {totalProducts}
                 </span>{" "}
                 products
               </p>
               <div className='flex items-center gap-1.5'>
-                <PaginationSelect className='h-7 w-[70px] text-xs border-zinc-200' />
+                <PaginationSelect className='h-7 w-[70px] text-xs border-border' />
                 <div className='flex items-center gap-1'>
                   <Button
                     disabled={currentPageNum < 2 || isTableLoading}
@@ -1533,7 +1533,7 @@ const ProductList: React.FC<Props> = ({ handleEditProduct }) => {
                     className='h-7 w-7 p-0 rounded-md'>
                     <ChevronLeft className='h-3.5 w-3.5' />
                   </Button>
-                  <span className='text-xs text-zinc-600 font-medium px-2 min-w-[60px] text-center'>
+                  <span className='text-xs text-muted-foreground font-medium px-2 min-w-[60px] text-center'>
                     {currentPageNum} / {totalPages}
                   </span>
                   <Button

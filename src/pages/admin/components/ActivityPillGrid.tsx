@@ -69,7 +69,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
   className = "",
   colorRamp = claudeRamp,
   emptyColor = claudeRampEmpty,
-  labelClassName = "text-[#8A877D]",
+  labelClassName = "text-[#8A877D] dark:text-[#808080]",
   tooltipClassName = claude.tooltip,
 }) => {
   const { ref, width } = useElementWidth();
@@ -187,7 +187,7 @@ export const ActivityPillGrid: React.FC<ActivityPillGridProps> = ({
                             height: cellSize,
                             backgroundColor: colorFor(day.count),
                           }}
-                          className='rounded-[2px] hover:ring-1 hover:ring-[#D8D3C8] transition-shadow cursor-default'
+                          className='rounded-[2px] hover:ring-1 hover:ring-[#D8D3C8] hover:dark:ring-[#333333] transition-shadow cursor-default'
                         />
                       </TooltipTrigger>
                       <TooltipContent side='top' className={tooltipClassName}>

@@ -137,25 +137,25 @@ export function MobileCommissionList({
     <div className="space-y-3 pb-24">
       {/* compact header */}
       <div>
-        <h1 className="text-xl font-semibold tracking-tight text-zinc-900">Commissions</h1>
-        <p className="text-[13px] text-zinc-400">{totalItems.toLocaleString()} commission lines</p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Commissions</h1>
+        <p className="text-[13px] text-muted-foreground">{totalItems.toLocaleString()} commission lines</p>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">
-        <div className="shrink-0 rounded-xl border border-zinc-200 bg-white px-3 py-2">
-          <p className="text-[10px] uppercase tracking-wide text-zinc-400">Matching</p>
-          <p className="text-[14px] font-semibold text-zinc-900">
+        <div className="shrink-0 rounded-xl border border-border bg-background px-3 py-2">
+          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Matching</p>
+          <p className="text-[14px] font-semibold text-foreground">
             {isHeaderLoading ? "…" : (aggregates?.totalMatching ?? 0).toLocaleString()}
           </p>
         </div>
-        <div className="shrink-0 rounded-xl border border-zinc-200 bg-white px-3 py-2">
-          <p className="text-[10px] uppercase tracking-wide text-zinc-400">Users</p>
-          <p className="text-[14px] font-semibold text-zinc-900">
+        <div className="shrink-0 rounded-xl border border-border bg-background px-3 py-2">
+          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Users</p>
+          <p className="text-[14px] font-semibold text-foreground">
             {isHeaderLoading ? "…" : (aggregates?.distinctUsers ?? 0).toLocaleString()}
           </p>
         </div>
-        <div className="shrink-0 rounded-xl border border-zinc-200 bg-white px-3 py-2">
-          <p className="text-[10px] uppercase tracking-wide text-zinc-400">Amount</p>
-          <p className="text-[14px] font-semibold text-zinc-900">
+        <div className="shrink-0 rounded-xl border border-border bg-background px-3 py-2">
+          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Amount</p>
+          <p className="text-[14px] font-semibold text-foreground">
             {isHeaderLoading ? "…" : money(aggregates?.totalAmount ?? 0)}
           </p>
         </div>
@@ -164,9 +164,9 @@ export function MobileCommissionList({
       {/* search + icon actions */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
-            className="h-11 w-full rounded-xl border border-zinc-200 bg-white pl-9 pr-9 text-[14px] text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20"
+            className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-9 text-[14px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary/20"
             placeholder="Search orders, users, products…"
             value={searchInput}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -176,7 +176,7 @@ export function MobileCommissionList({
             <button
               aria-label="Clear search"
               onClick={() => onSearchChange("")}
-              className="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-zinc-400"
+              className="absolute right-2.5 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground"
             >
               <X size={13} />
             </button>
@@ -185,11 +185,11 @@ export function MobileCommissionList({
         <button
           aria-label="Filters"
           onClick={() => setFilterOpen(true)}
-          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600"
+          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-background text-muted-foreground"
         >
           <ListFilter size={17} />
           {activeFilterCount > 0 && (
-            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-zinc-900 px-1 text-[10px] font-semibold text-white">
+            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
               {activeFilterCount}
             </span>
           )}
@@ -197,8 +197,8 @@ export function MobileCommissionList({
         <button
           aria-label="Sort"
           onClick={() => setSortOpen(true)}
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border bg-white ${
-            sort.key ? "border-zinc-900 text-zinc-900" : "border-zinc-200 text-zinc-600"
+          className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border bg-background ${
+            sort.key ? "border-primary text-foreground" : "border-border text-muted-foreground"
           }`}
         >
           <SlidersHorizontal size={17} />
@@ -206,11 +206,11 @@ export function MobileCommissionList({
         <button
           aria-label="More"
           onClick={() => setMoreOpen(true)}
-          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600"
+          className="relative grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-border bg-background text-muted-foreground"
         >
           <MoreHorizontal size={17} />
           {hasUpdatePermission && selectionCount > 0 && (
-            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-zinc-900 px-1 text-[10px] font-semibold text-white">
+            <span className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
               {selectionCount > 99 ? "99+" : selectionCount}
             </span>
           )}
@@ -221,7 +221,7 @@ export function MobileCommissionList({
       {hasChips && (
         <div className="flex gap-1.5 overflow-x-auto pb-1">
           {searchInput.trim() && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full bg-zinc-100 py-1 pl-3 pr-1 text-[12px] text-zinc-700">
+            <span className="flex shrink-0 items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[12px] text-foreground">
               Search: “{searchInput.trim()}”
               <button onClick={onRemoveSearch} className="grid h-[18px] w-[18px] place-items-center rounded-full">
                 <X size={11} />
@@ -231,7 +231,7 @@ export function MobileCommissionList({
           {activeColumns.map((column) => (
             <span
               key={column.key}
-              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-zinc-100 py-1 pl-3 pr-1 text-[12px] text-zinc-700"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-muted py-1 pl-3 pr-1 text-[12px] text-foreground"
             >
               {columnFilterChipText(column, filters, userNameById)}
               <button
@@ -243,7 +243,7 @@ export function MobileCommissionList({
             </span>
           ))}
           {sortText && (
-            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-zinc-100 py-1 pl-3 pr-1 text-[12px] text-zinc-700">
+            <span className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-muted py-1 pl-3 pr-1 text-[12px] text-foreground">
               {sortText}
               <button onClick={onRemoveSort} className="grid h-[18px] w-[18px] place-items-center rounded-full">
                 <X size={11} />
@@ -255,15 +255,15 @@ export function MobileCommissionList({
 
       {/* card list */}
       {error ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-zinc-200 py-12 text-center text-zinc-500">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border py-12 text-center text-muted-foreground">
           <SearchX size={26} />
           <div>
-            <p className="font-semibold text-zinc-900">Could not load commissions</p>
+            <p className="font-semibold text-foreground">Could not load commissions</p>
             <p className="text-[13px]">{error}</p>
           </div>
           <button
             onClick={onRetry}
-            className="rounded-xl border border-zinc-200 px-3 py-1.5 text-[13px] font-medium text-zinc-700"
+            className="rounded-xl border border-border px-3 py-1.5 text-[13px] font-medium text-foreground"
           >
             Retry
           </button>
@@ -271,20 +271,20 @@ export function MobileCommissionList({
       ) : isLoading ? (
         <div className="space-y-2.5">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-[148px] animate-pulse rounded-2xl bg-zinc-100" />
+            <div key={i} className="h-[148px] animate-pulse rounded-2xl bg-muted" />
           ))}
         </div>
       ) : rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-zinc-200 py-12 text-center text-zinc-500">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border py-12 text-center text-muted-foreground">
           <SearchX size={26} />
           <div>
-            <p className="font-semibold text-zinc-900">No commissions match</p>
+            <p className="font-semibold text-foreground">No commissions match</p>
             <p className="text-[13px]">Try removing a filter or changing the search.</p>
           </div>
           {hasActiveFilters && (
             <button
               onClick={onReset}
-              className="rounded-xl border border-zinc-200 px-3 py-1.5 text-[13px] font-medium text-zinc-700"
+              className="rounded-xl border border-border px-3 py-1.5 text-[13px] font-medium text-foreground"
             >
               Reset filters
             </button>
@@ -311,7 +311,7 @@ export function MobileCommissionList({
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-10 rounded-xl border border-zinc-200 bg-white px-2 text-[13px] text-zinc-700"
+            className="h-10 rounded-xl border border-border bg-background px-2 text-[13px] text-foreground"
             aria-label="Rows per page"
           >
             {PAGE_SIZE_OPTIONS.map((size) => (
@@ -325,18 +325,18 @@ export function MobileCommissionList({
               disabled={page === 0}
               onClick={() => onPageChange(page - 1)}
               aria-label="Previous page"
-              className="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600 disabled:opacity-40"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground disabled:opacity-40"
             >
               <ChevronLeft size={17} />
             </button>
-            <span className="text-[13px] text-zinc-500">
+            <span className="text-[13px] text-muted-foreground">
               {page + 1} / {totalPages}
             </span>
             <button
               disabled={page >= totalPages - 1}
               onClick={() => onPageChange(page + 1)}
               aria-label="Next page"
-              className="grid h-10 w-10 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-600 disabled:opacity-40"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background text-muted-foreground disabled:opacity-40"
             >
               <ChevronRight size={17} />
             </button>

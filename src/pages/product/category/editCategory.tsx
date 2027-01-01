@@ -58,14 +58,14 @@ const EditCategoryPage = () => {
   if (error || !existingCategory) {
     return (
       <MainView title="Edit Category">
-        <div className="min-h-screen bg-slate-50/60">
+        <div className="min-h-screen bg-muted/60">
           <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6">
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => navigate("/category")}
-                className="border-slate-200">
+                className="border-border">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back
               </Button>
@@ -79,7 +79,7 @@ const EditCategoryPage = () => {
             <Button
               variant="outline"
               onClick={() => navigate("/category")}
-              className="border-slate-200">
+              className="border-border">
               Back to Categories
             </Button>
           </div>

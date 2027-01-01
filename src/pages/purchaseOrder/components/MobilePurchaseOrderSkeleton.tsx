@@ -7,7 +7,7 @@ const MobilePurchaseOrderSkeleton: React.FC = () => {
       {[1, 2, 3].map((index) => (
         <div
           key={index}
-          className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          className="bg-background rounded-2xl border border-border shadow-sm overflow-hidden">
           {/* Header Skeleton */}
           <div className="flex items-center justify-between p-4 pb-3">
             <div className="flex items-center gap-3">

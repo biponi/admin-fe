@@ -144,8 +144,8 @@ const MobileEmptyState: React.FC<MobileEmptyStateProps> = ({
 
       {/* Content */}
       <div className="space-y-4 max-w-sm mx-auto">
-        <h3 className="text-2xl font-bold text-gray-900">{config.title}</h3>
-        <p className="text-gray-600 leading-relaxed">
+        <h3 className="text-2xl font-bold text-foreground">{config.title}</h3>
+        <p className="text-muted-foreground leading-relaxed">
           {config.description}
         </p>
       </div>
@@ -169,7 +169,7 @@ const MobileEmptyState: React.FC<MobileEmptyStateProps> = ({
         {/* Secondary Actions */}
         {type === "no-orders" && !hasCreatePermission && (
           <div className="pt-4">
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Orders will appear here once customers start placing them through your store or when you manually create orders.
             </p>
           </div>
@@ -180,14 +180,14 @@ const MobileEmptyState: React.FC<MobileEmptyStateProps> = ({
             <Button
               variant="outline"
               onClick={() => onClearSearch?.()}
-              className="h-10 rounded-xl border-2 hover:bg-gray-50"
+              className="h-10 rounded-xl border-2 hover:bg-muted"
             >
               Clear Filters
             </Button>
             <Button
               variant="outline"
               onClick={() => onRetry?.()}
-              className="h-10 rounded-xl border-2 hover:bg-gray-50"
+              className="h-10 rounded-xl border-2 hover:bg-muted"
             >
               <RefreshCw className="h-4 w-4 mr-1" />
               Refresh

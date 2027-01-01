@@ -89,10 +89,10 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className='bg-white border border-[#E8E4DC] rounded-xl p-4 md:p-5 animate-pulse'>
-            <div className='h-8 w-8 bg-[#EDE4D6] rounded-lg mb-3'></div>
-            <div className='h-2.5 bg-[#EDE4D6] rounded w-2/3 mb-2'></div>
-            <div className='h-6 bg-[#EDE4D6] rounded w-3/4'></div>
+            className='bg-white border border-[#E8E4DC] dark:border-[#292929] rounded-xl p-4 md:p-5 animate-pulse'>
+            <div className='h-8 w-8 bg-[#EDE4D6] dark:bg-[#262626] rounded-lg mb-3'></div>
+            <div className='h-2.5 bg-[#EDE4D6] dark:bg-[#262626] rounded w-2/3 mb-2'></div>
+            <div className='h-6 bg-[#EDE4D6] dark:bg-[#262626] rounded w-3/4'></div>
           </div>
         ))}
       </div>
@@ -142,7 +142,7 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
             key={index}
             className={cn(
               claude.card,
-              "p-4 md:p-5 hover:border-[#D8D3C8] transition-colors flex flex-col gap-3",
+              "p-4 md:p-5 hover:border-[#D8D3C8] hover:dark:border-[#333333] transition-colors flex flex-col gap-3",
             )}>
             <div className='flex items-start justify-between gap-2'>
               <span className={claude.microLabel + " leading-snug"}>
@@ -151,10 +151,10 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
               <span className={claude.iconTile + " shrink-0"}>{stat.icon}</span>
             </div>
             <div className='min-w-0'>
-              <p className='text-xl md:text-2xl font-semibold text-[#141413] tabular-nums truncate'>
+              <p className='text-xl md:text-2xl font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums truncate'>
                 {stat.value}
               </p>
-              <p className='text-[11px] md:text-xs text-[#8A877D] mt-0.5 truncate'>
+              <p className='text-[11px] md:text-xs text-[#8A877D] dark:text-[#808080] mt-0.5 truncate'>
                 {stat.note}
               </p>
             </div>
@@ -169,17 +169,17 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
             onClick={() => setIsTopCustomersExpanded(!isTopCustomersExpanded)}
             className={cn(
               claude.cardHeader,
-              "w-full flex items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#F5F1EA] transition-colors text-left",
+              "w-full flex items-center justify-between gap-2 px-5 py-3.5 hover:bg-[#F5F1EA] hover:dark:bg-[#262626] transition-colors text-left",
             )}>
             <div className='flex items-center gap-2.5 min-w-0'>
               <span className={claude.iconTile}>
                 <Trophy className='h-4 w-4' />
               </span>
               <span className='min-w-0'>
-                <span className='block text-sm font-semibold text-[#141413] truncate'>
+                <span className='block text-sm font-semibold text-[#141413] dark:text-[#FAFAFA] truncate'>
                   Top customers by revenue
                 </span>
-                <span className='block text-xs text-[#8A877D]'>
+                <span className='block text-xs text-[#8A877D] dark:text-[#808080]'>
                   {topCustomers.length} highest spenders · tap to{" "}
                   {isTopCustomersExpanded ? "collapse" : "expand"}
                 </span>
@@ -189,7 +189,7 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
               <span className={claude.badge}>{topCustomers.length}</span>
               <ChevronDown
                 className={cn(
-                  "h-4 w-4 text-[#8A877D] transition-transform",
+                  "h-4 w-4 text-[#8A877D] dark:text-[#808080] transition-transform",
                   isTopCustomersExpanded && "rotate-180",
                 )}
               />
@@ -200,16 +200,16 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
             <div className='p-4 md:p-5 pt-4'>
               {/* Bulk Actions Panel */}
               {selectedTopCustomers.size > 0 && (
-                <div className='mb-4 p-3 bg-[#D97757]/[0.06] border border-[#D97757]/25 rounded-xl'>
+                <div className='mb-4 p-3 bg-[#D97757]/[0.06] dark:bg-[#E08A63]/[0.06] border border-[#D97757]/25 dark:border-[#E08A63]/25 rounded-xl'>
                   <div className='flex items-center justify-between gap-2 flex-wrap'>
                     <div className='flex items-center gap-2 flex-1 min-w-0 flex-wrap'>
-                      <div className='bg-[#B85A3D] text-white px-3 py-1 rounded-full text-xs font-medium shrink-0'>
+                      <div className='bg-[#B85A3D] dark:bg-[#E08A63] text-white px-3 py-1 rounded-full text-xs font-medium shrink-0'>
                         {selectedTopCustomers.size} selected
                       </div>
                       {hasRequiredPermission("BulkCommunication", "create") && (
                         <Button
                           onClick={handleBulkCommunicateClick}
-                          className='bg-[#141413] hover:bg-[#57554D] text-sm'
+                          className='bg-[#141413] dark:bg-[#FAFAFA] hover:bg-[#57554D] hover:dark:bg-[#A6A6A6] text-sm'
                           size='sm'>
                           <Megaphone className='h-3.5 w-3.5 mr-1.5' />
                           {isMobile ? "Send campaign" : "Send bulk SMS/Email"}
@@ -220,7 +220,7 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
                       variant='ghost'
                       size='sm'
                       onClick={handleClearTopCustomerSelection}
-                      className='text-[#57554D] hover:text-[#141413] shrink-0'>
+                      className='text-[#57554D] dark:text-[#A6A6A6] hover:text-[#141413] hover:dark:text-[#FAFAFA] shrink-0'>
                       <X className='h-4 w-4' />
                     </Button>
                   </div>
@@ -237,7 +237,7 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
                   onCheckedChange={handleSelectAllTopCustomers}
                   aria-label='Select all top customers'
                 />
-                <span className='text-sm text-[#57554D]'>Select all</span>
+                <span className='text-sm text-[#57554D] dark:text-[#A6A6A6]'>Select all</span>
               </div>
 
               <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 md:gap-3'>
@@ -256,8 +256,8 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
                       className={cn(
                         "flex items-start justify-between gap-3 p-3 md:p-3.5 border rounded-xl transition-colors cursor-pointer",
                         isSelected
-                          ? "bg-[#D97757]/[0.06] border-[#D97757]/30"
-                          : "border-[#E8E4DC] hover:bg-[#F5F1EA]",
+                          ? "bg-[#D97757]/[0.06] dark:bg-[#E08A63]/[0.06] border-[#D97757]/30 dark:border-[#E08A63]/30"
+                          : "border-[#E8E4DC] dark:border-[#292929] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]",
                       )}>
                       <div className='flex items-center gap-3 min-w-0 flex-1'>
                         <Checkbox
@@ -273,32 +273,32 @@ const CustomerStats = ({ onBulkCommunicate }: CustomerStatsProps) => {
                           className={cn(
                             "h-9 w-9 shrink-0 rounded-full grid place-items-center font-semibold text-sm",
                             index === 0
-                              ? "bg-[#D97757] text-white"
-                              : "bg-[#F5F1EA] text-[#57554D]",
+                              ? "bg-[#D97757] dark:bg-[#E08A63] text-white"
+                              : "bg-[#F5F1EA] dark:bg-[#262626] text-[#57554D] dark:text-[#A6A6A6]",
                           )}>
                           {index + 1}
                         </div>
                         <div className='min-w-0 flex-1'>
-                          <p className='font-medium text-sm text-[#141413] truncate'>
+                          <p className='font-medium text-sm text-[#141413] dark:text-[#FAFAFA] truncate'>
                             {customer.customerName}
                           </p>
-                          <p className='text-xs text-[#8A877D] truncate'>
+                          <p className='text-xs text-[#8A877D] dark:text-[#808080] truncate'>
                             {customer.customerPhone}
                           </p>
                           {/* Revenue share bar — relative to #1 */}
-                          <div className='mt-1.5 h-1.5 rounded-full bg-[#F5F1EA] overflow-hidden'>
+                          <div className='mt-1.5 h-1.5 rounded-full bg-[#F5F1EA] dark:bg-[#262626] overflow-hidden'>
                             <div
-                              className='h-full rounded-full bg-[#C96442]'
+                              className='h-full rounded-full bg-[#C96442] dark:bg-[#ED9B76]'
                               style={{ width: `${share}%` }}
                             />
                           </div>
                         </div>
                       </div>
                       <div className='text-right shrink-0'>
-                        <p className='font-semibold text-sm md:text-base text-[#141413] tabular-nums whitespace-nowrap'>
+                        <p className='font-semibold text-sm md:text-base text-[#141413] dark:text-[#FAFAFA] tabular-nums whitespace-nowrap'>
                           ৳{safeNumber(customer.totalSpent)}
                         </p>
-                        <p className='text-[11px] md:text-xs text-[#8A877D] whitespace-nowrap'>
+                        <p className='text-[11px] md:text-xs text-[#8A877D] dark:text-[#808080] whitespace-nowrap'>
                           {safeNumber(customer.orderCount)} orders
                         </p>
                       </div>

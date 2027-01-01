@@ -82,21 +82,21 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
     ];
     return (
       colors[level % colors.length] ||
-      "bg-gray-100 text-gray-800 border-gray-200"
+      "bg-muted text-foreground border-border"
     );
   };
 
   return (
     <div
       className={cn(
-        "bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden",
+        "bg-background rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden",
         isChild && "ml-4 border-l-4 border-l-primary/30"
       )}>
       {/* Header */}
       <div className='flex items-center justify-between p-4 pb-3'>
         <div className='flex items-center gap-3 flex-1 min-w-0'>
           {/* Category Image */}
-          <div className='relative h-12 w-12 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0'>
+          <div className='relative h-12 w-12 rounded-xl overflow-hidden bg-muted flex-shrink-0'>
             {image ? (
               <img
                 src={image}
@@ -115,17 +115,17 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
                 "h-full w-full flex items-center justify-center",
                 image ? "hidden" : "flex"
               )}>
-              <FolderTree className='h-6 w-6 text-gray-400' />
+              <FolderTree className='h-6 w-6 text-muted-foreground' />
             </div>
           </div>
 
           {/* Category Info */}
           <div className='flex-1 min-w-0'>
-            <h3 className='font-semibold text-lg text-gray-900 truncate'>
+            <h3 className='font-semibold text-lg text-foreground truncate'>
               {name}
             </h3>
             {parentName && (
-              <div className='flex items-center gap-1 text-xs text-gray-500 mt-0.5'>
+              <div className='flex items-center gap-1 text-xs text-muted-foreground mt-0.5'>
                 <TreePine className='h-3 w-3' />
                 <span className='truncate'>in {parentName}</span>
               </div>
@@ -149,7 +149,7 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
                 <Button
                   variant='ghost'
                   size='sm'
-                  className='h-8 w-8 p-0 hover:bg-gray-100 rounded-full'>
+                  className='h-8 w-8 p-0 hover:bg-muted rounded-full'>
                   <MoreVertical className='h-4 w-4' />
                 </Button>
               </DropdownMenuTrigger>
@@ -181,12 +181,12 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
       {/* Hierarchy Path */}
       {breadcrumb && breadcrumb !== name && (
         <div className='px-4 pb-3'>
-          <div className='p-2 bg-gray-50 rounded-lg'>
-            <div className='flex items-center gap-1 text-xs text-gray-600'>
+          <div className='p-2 bg-muted rounded-lg'>
+            <div className='flex items-center gap-1 text-xs text-muted-foreground'>
               <Layers className='h-3 w-3' />
               <span className='font-medium'>Path:</span>
             </div>
-            <p className='text-xs text-gray-700 mt-1 truncate'>{breadcrumb}</p>
+            <p className='text-xs text-foreground mt-1 truncate'>{breadcrumb}</p>
           </div>
         </div>
       )}
@@ -195,7 +195,7 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
       <div className='px-4 pb-3'>
         <div className='grid grid-cols-3 gap-3'>
           {/* Level */}
-          <div className='text-center p-2 bg-gray-50 rounded-lg'>
+          <div className='text-center p-2 bg-muted rounded-lg'>
             <Badge
               className={cn(
                 "text-xs font-medium border mb-1",
@@ -204,8 +204,8 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
               Level {level}
             </Badge>
             <div className='flex items-center justify-center gap-1'>
-              <Layers className='h-3 w-3 text-gray-500' />
-              <span className='text-xs text-gray-600'>Depth</span>
+              <Layers className='h-3 w-3 text-muted-foreground' />
+              <span className='text-xs text-muted-foreground'>Depth</span>
             </div>
           </div>
 
@@ -232,7 +232,7 @@ const MobileCategoryCard: React.FC<MobileCategoryCardProps> = ({
       {/* Footer */}
       <div className='px-4 pb-4'>
         <div className='flex items-center justify-between'>
-          <div className='text-xs text-gray-500'>ID: {id.slice(-8)}</div>
+          <div className='text-xs text-muted-foreground'>ID: {id.slice(-8)}</div>
           <div className='flex items-center gap-1 text-xs text-primary'>
             <span>View Details</span>
             <ArrowRight className='h-3 w-3' />

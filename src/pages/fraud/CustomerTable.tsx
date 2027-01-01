@@ -46,7 +46,7 @@ const CustomerTable = ({
     return (
       <div className='flex flex-col items-center justify-center px-4 py-10 text-center'>
         <div className='flex items-center justify-center w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-700 mb-3'>
-          <Sparkles className='w-5 h-5 text-slate-400' />
+          <Sparkles className='w-5 h-5 text-slate-400 dark:text-slate-500' />
         </div>
         <div className='text-sm font-semibold text-slate-700 dark:text-slate-200'>
           {emptyMessage}
@@ -63,22 +63,22 @@ const CustomerTable = ({
     <Table>
       <TableHeader>
         <TableRow className='hover:bg-transparent'>
-          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Customer
           </TableHead>
-          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Risk
           </TableHead>
-          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Score
           </TableHead>
-          <TableHead className='h-9 px-3 hidden md:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 hidden md:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Orders
           </TableHead>
-          <TableHead className='h-9 px-3 hidden lg:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 hidden lg:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Top flag
           </TableHead>
-          <TableHead className='h-9 px-3 hidden lg:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+          <TableHead className='h-9 px-3 hidden lg:table-cell text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500'>
             Last analyzed
           </TableHead>
           <TableHead className='h-9 px-3' />
@@ -129,7 +129,7 @@ const CustomerTable = ({
               <TableCell className='px-3 py-2.5 hidden md:table-cell'>
                 <div className='text-[11px] text-slate-600 dark:text-slate-300 tabular-nums'>
                   {customer.totalOrders}
-                  <span className='text-slate-400'>
+                  <span className='text-slate-400 dark:text-slate-500'>
                     {" "}
                     ({customer.cancelledOrders} cancel)
                   </span>
@@ -141,7 +141,7 @@ const CustomerTable = ({
                     {topFlag}
                   </span>
                 ) : (
-                  <span className='text-[11px] text-slate-400'>—</span>
+                  <span className='text-[11px] text-slate-400 dark:text-slate-500'>—</span>
                 )}
               </TableCell>
               <TableCell className='px-3 py-2.5 hidden lg:table-cell'>

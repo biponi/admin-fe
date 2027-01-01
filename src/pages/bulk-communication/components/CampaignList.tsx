@@ -163,19 +163,19 @@ const CampaignList = ({ type }: CampaignListProps) => {
       <div className='flex flex-col md:flex-row gap-3'>
         {/* Search */}
         <div className='relative flex-1 mobile:max-w-none max-w-xs'>
-          <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none' />
+          <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none' />
           <Input
             placeholder='Search campaigns...'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && applyFilters()}
-            className='pl-9 h-9 text-sm border-slate-200 bg-white focus-visible:ring-indigo-500'
+            className='pl-9 h-9 text-sm border-border bg-background focus-visible:ring-indigo-500'
           />
         </div>
 
         {/* Status */}
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className='w-full md:w-44 h-9 text-sm border-slate-200 bg-white focus:ring-indigo-500'>
+          <SelectTrigger className='w-full md:w-44 h-9 text-sm border-border bg-background focus:ring-indigo-500'>
             <SelectValue placeholder='All statuses' />
           </SelectTrigger>
           <SelectContent>
@@ -198,7 +198,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
         {hasFilters && (
           <button
             onClick={handleReset}
-            className='h-9 px-3 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5'>
+            className='h-9 px-3 text-sm font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors inline-flex items-center gap-1.5'>
             <X className='h-3.5 w-3.5' />
             Clear
           </button>
@@ -206,7 +206,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
       </div>
 
       {/* Table Card (desktop) */}
-      <div className='hidden md:block rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+      <div className='hidden md:block rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
         {loading && !campaigns ? (
           <PageLoader domain='chat' text='Loading Campaigns' className='h-64' />
         ) : (
@@ -214,23 +214,23 @@ const CampaignList = ({ type }: CampaignListProps) => {
             <div className='overflow-x-auto'>
               <Table>
                 <TableHeader>
-                  <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Campaign
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Recipients
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Status
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 min-w-[140px]'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 min-w-[140px]'>
                       Progress
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Scheduled
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Created
                     </TableHead>
                     <TableHead className='w-10' />
@@ -240,7 +240,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
                   {filteredCampaigns.length === 0 ? (
                     <TableRow>
                       <TableCell colSpan={7} className='py-16 text-center'>
-                        <div className='flex flex-col items-center gap-2 text-slate-400'>
+                        <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                           <Inbox className='h-8 w-8 opacity-40' />
                           <p className='text-sm font-medium'>
                             No campaigns found
@@ -259,15 +259,15 @@ const CampaignList = ({ type }: CampaignListProps) => {
                     filteredCampaigns.map((campaign) => (
                       <TableRow
                         key={campaign.id}
-                        className='border-b border-slate-50 hover:bg-slate-50/60 transition-colors cursor-default group'>
+                        className='border-b border-border hover:bg-muted/60 transition-colors cursor-default group'>
                         <TableCell className='py-3.5'>
                           <span
-                            className='font-medium text-slate-800 hover:text-indigo-600 cursor-pointer transition-colors'
+                            className='font-medium text-foreground hover:text-indigo-600 cursor-pointer transition-colors'
                             onClick={() => handleViewCampaign(campaign.id)}>
                             {campaign.name}
                           </span>
                         </TableCell>
-                        <TableCell className='py-3.5 text-sm tabular-nums text-slate-600'>
+                        <TableCell className='py-3.5 text-sm tabular-nums text-muted-foreground'>
                           {campaign.totalRecipients.toLocaleString()}
                         </TableCell>
                         <TableCell className='py-3.5'>
@@ -276,23 +276,23 @@ const CampaignList = ({ type }: CampaignListProps) => {
                         <TableCell className='py-3.5'>
                           <ProgressBar value={campaign.progress} />
                         </TableCell>
-                        <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                        <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                           {campaign.scheduledFor ? (
                             format(
                               new Date(campaign.scheduledFor),
                               "MMM d, yyyy · HH:mm",
                             )
                           ) : (
-                            <span className='text-slate-300'>—</span>
+                            <span className='text-muted-foreground'>—</span>
                           )}
                         </TableCell>
-                        <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                        <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                           {format(new Date(campaign.createdAt), "MMM d, yyyy")}
                         </TableCell>
                         <TableCell className='py-3.5 text-right pr-3'>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <button className='inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 opacity-0 group-hover:opacity-100 transition-all focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'>
+                              <button className='inline-flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted opacity-0 group-hover:opacity-100 transition-all focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'>
                                 <MoreHorizontal className='h-4 w-4' />
                               </button>
                             </DropdownMenuTrigger>
@@ -302,7 +302,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
                               <DropdownMenuItem
                                 onClick={() => handleViewCampaign(campaign.id)}
                                 className='gap-2 cursor-pointer'>
-                                <Eye className='h-3.5 w-3.5 text-slate-500' />
+                                <Eye className='h-3.5 w-3.5 text-muted-foreground' />
                                 View details
                               </DropdownMenuItem>
                               {(campaign.status === "queued" ||
@@ -336,14 +336,14 @@ const CampaignList = ({ type }: CampaignListProps) => {
 
             {/* Pagination */}
             {totalItems > 0 && (
-              <div className='hidden md:flex flex-col md:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-slate-100 bg-slate-50/50'>
-                <p className='text-xs text-slate-500 order-2 md:order-1'>
+              <div className='hidden md:flex flex-col md:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-border bg-muted/50'>
+                <p className='text-xs text-muted-foreground order-2 md:order-1'>
                   Showing{" "}
-                  <span className='font-medium text-slate-700'>
+                  <span className='font-medium text-foreground'>
                     {rangeStart}–{rangeEnd}
                   </span>{" "}
                   of{" "}
-                  <span className='font-medium text-slate-700'>
+                  <span className='font-medium text-foreground'>
                     {totalItems}
                   </span>{" "}
                   campaigns
@@ -352,16 +352,16 @@ const CampaignList = ({ type }: CampaignListProps) => {
                   <button
                     disabled={currentPage === 1}
                     onClick={() => goToPage(currentPage - 1)}
-                    className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
+                    className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
                     <ChevronLeft className='h-3.5 w-3.5' />
                     Previous
                   </button>
-                  <span className='px-3 py-1.5 text-xs text-slate-500 font-medium'>
+                  <span className='px-3 py-1.5 text-xs text-muted-foreground font-medium'>
                     Page {currentPage}
                   </span>
                   <button
                     onClick={() => goToPage(currentPage + 1)}
-                    className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+                    className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors'>
                     Next
                     <ChevronRight className='h-3.5 w-3.5' />
                   </button>
@@ -427,7 +427,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
                   }
                   badge={<StatusBadge status={campaign.status} />}
                   trailing={
-                    <span className='text-xs font-medium tabular-nums text-slate-500'>
+                    <span className='text-xs font-medium tabular-nums text-muted-foreground'>
                       {campaign.progress}%
                     </span>
                   }
@@ -451,7 +451,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
         title={actionCampaign?.name}
         actions={[
           {
-            icon: <Eye className='h-4 w-4 text-slate-500' />,
+            icon: <Eye className='h-4 w-4 text-muted-foreground' />,
             label: "View details",
             onClick: () => handleViewCampaign(actionCampaign!.id),
           },
@@ -491,7 +491,7 @@ const CampaignList = ({ type }: CampaignListProps) => {
           <AlertDialogHeader>
             <AlertDialogTitle>Cancel this campaign?</AlertDialogTitle>
             <AlertDialogDescription>
-              <strong className='text-slate-700'>
+              <strong className='text-foreground'>
                 "{campaignToCancel?.name}"
               </strong>{" "}
               will stop sending. Messages already delivered won't be recalled.

@@ -78,14 +78,14 @@ const InfoRow = ({
   value: React.ReactNode;
   valueClassName?: string;
 }) => (
-  <div className='flex items-center justify-between gap-4 py-2.5 border-b border-gray-100 last:border-0'>
-    <span className='flex items-center gap-2 text-xs text-gray-500 shrink-0'>
-      {Icon && <Icon className='h-3.5 w-3.5 text-gray-400' />}
+  <div className='flex items-center justify-between gap-4 py-2.5 border-b border-border last:border-0'>
+    <span className='flex items-center gap-2 text-xs text-muted-foreground shrink-0'>
+      {Icon && <Icon className='h-3.5 w-3.5 text-muted-foreground' />}
       {label}
     </span>
     <span
       className={cn(
-        "text-xs font-medium text-gray-900 text-right truncate max-w-[55%]",
+        "text-xs font-medium text-foreground text-right truncate max-w-[55%]",
         valueClassName,
       )}>
       {value}
@@ -109,12 +109,12 @@ const Section = ({
   children: React.ReactNode;
   trailing?: React.ReactNode;
 }) => (
-  <div className='rounded-xl border border-gray-100 bg-white overflow-hidden'>
-    <div className='flex items-center gap-2.5 px-4 py-2.5 bg-gray-50/70 border-b border-gray-100'>
+  <div className='rounded-xl border border-border bg-background overflow-hidden'>
+    <div className='flex items-center gap-2.5 px-4 py-2.5 bg-muted/70 border-b border-border'>
       <span className={cn("p-1.5 rounded-lg", iconBg)}>
         <Icon className={cn("h-3.5 w-3.5", iconColor)} />
       </span>
-      <span className='text-[12px] font-bold uppercase tracking-widest text-gray-500'>
+      <span className='text-[12px] font-bold uppercase tracking-widest text-muted-foreground'>
         {title}
       </span>
       {trailing && <div className='ml-auto'>{trailing}</div>}
@@ -140,7 +140,7 @@ const ToolbarButton = ({
     title={label}
     onClick={onClick}
     className={cn(
-      "h-8 w-8 flex items-center justify-center rounded-lg border border-gray-200 bg-white hover:bg-gray-50 hover:border-gray-300 transition-colors text-gray-600 hover:text-gray-900",
+      "h-8 w-8 flex items-center justify-center rounded-lg border border-border/60 bg-background hover:bg-muted hover:border-border transition-colors text-muted-foreground hover:text-foreground",
       active && "border-green-300 bg-green-50 text-green-700",
     )}>
     <Icon className='h-3.5 w-3.5' />
@@ -235,23 +235,23 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
         className={cn(
           "flex flex-col gap-0 p-0",
           "w-full sm:max-w-lg md:max-w-xl",
-          "bg-gray-50 border-l border-gray-200",
+          "bg-muted border-l border-border",
         )}>
         {/* ── Header ── */}
-        <SheetHeader className='px-5 pt-5 pb-4 bg-white border-b border-gray-100 space-y-0'>
+        <SheetHeader className='px-5 pt-5 pb-4 bg-background border-b border-border space-y-0'>
           {/* Top row: title + toolbar */}
           <div className='flex items-start justify-between gap-3'>
             <div className='min-w-0'>
-              <SheetTitle className='flex items-center gap-2 text-base font-semibold text-gray-900 leading-tight'>
+              <SheetTitle className='flex items-center gap-2 text-base font-semibold text-foreground leading-tight'>
                 <Package className='h-4 w-4 text-blue-500 shrink-0' />
                 Order Details
               </SheetTitle>
-              <p className='mt-0.5 flex items-center gap-1.5 text-xs text-gray-500'>
+              <p className='mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground'>
                 <Hash className='h-3 w-3' />
                 <span className='font-mono font-semibold text-blue-600'>
                   {formatOrderNumber(order.orderNumber)}
                 </span>
-                <span className='text-gray-300'>·</span>
+                <span className='text-muted-foreground'>·</span>
                 <span>{formatDate(order.timestamps.createdAt)}</span>
               </p>
             </div>
@@ -366,37 +366,37 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                   return (
                     <div
                       key={index}
-                      className='flex items-start gap-3 py-3 border-b border-gray-100 last:border-0'>
+                      className='flex items-start gap-3 py-3 border-b border-border last:border-0'>
                       {/* Thumbnail */}
                       {product.thumbnail ? (
                         <div className='relative shrink-0'>
                           <img
                             src={product.thumbnail}
                             alt={product.name}
-                            className='w-11 h-11 object-cover rounded-lg border border-gray-200'
+                            className='w-11 h-11 object-cover rounded-lg border border-border'
                           />
                           <span className='absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-blue-600 text-white text-[10px] font-bold px-1 shadow-sm'>
                             {product.quantity}
                           </span>
                         </div>
                       ) : (
-                        <div className='w-11 h-11 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center shrink-0'>
-                          <Package className='h-4 w-4 text-gray-300' />
+                        <div className='w-11 h-11 rounded-lg border border-dashed border-border bg-muted flex items-center justify-center shrink-0'>
+                          <Package className='h-4 w-4 text-muted-foreground' />
                         </div>
                       )}
 
                       {/* Details */}
                       <div className='flex-1 min-w-0'>
-                        <p className='text-xs font-semibold text-gray-900 leading-snug line-clamp-2 mb-1'>
+                        <p className='text-xs font-semibold text-foreground leading-snug line-clamp-2 mb-1'>
                           {product.name}
                         </p>
                         {product.sku && (
-                          <p className='text-[10px] text-gray-400 mb-1'>
+                          <p className='text-[10px] text-muted-foreground mb-1'>
                             SKU: {product.sku}
                           </p>
                         )}
                         <div className='flex items-center gap-1.5 flex-wrap'>
-                          <span className='text-[11px] text-gray-500'>
+                          <span className='text-[11px] text-muted-foreground'>
                             {product.quantity} ×{" "}
                             {formatCurrency(product.unitPrice)}
                           </span>
@@ -414,7 +414,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                       </div>
 
                       {/* Price */}
-                      <p className='text-sm font-semibold text-gray-900 shrink-0 tabular-nums'>
+                      <p className='text-sm font-semibold text-foreground shrink-0 tabular-nums'>
                         {formatCurrency(product.totalPrice)}
                       </p>
                     </div>
@@ -498,7 +498,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                 iconBg='bg-green-50'
                 iconColor='text-green-600'>
                 <div className='py-3'>
-                  <p className='text-xs text-gray-700 leading-relaxed'>
+                  <p className='text-xs text-foreground leading-relaxed'>
                     {order.shipping.address}
                   </p>
                   <div className='mt-2 flex items-center gap-1.5 flex-wrap'>
@@ -582,10 +582,10 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                   />
                   {order.returnReasonDetails && (
                     <div className='py-3 border-b border-orange-100 last:border-0'>
-                      <p className='text-[11px] font-medium text-gray-500 mb-1'>
+                      <p className='text-[11px] font-medium text-muted-foreground mb-1'>
                         Details
                       </p>
-                      <p className='text-xs text-gray-700 leading-relaxed bg-white rounded-lg border border-orange-100 px-3 py-2'>
+                      <p className='text-xs text-foreground leading-relaxed bg-background rounded-lg border border-orange-100 px-3 py-2'>
                         {order.returnReasonDetails}
                       </p>
                     </div>
@@ -608,7 +608,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                 <p className='text-[11px] font-semibold text-amber-700 uppercase tracking-wide mb-1.5'>
                   Notes
                 </p>
-                <p className='text-xs text-gray-700 leading-relaxed italic'>
+                <p className='text-xs text-foreground leading-relaxed italic'>
                   "{order.notes}"
                 </p>
               </div>
@@ -620,12 +620,12 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
         </ScrollArea>
 
         {/* ── Footer ── */}
-        <div className='shrink-0 px-4 py-3 bg-white border-t border-gray-100'>
+        <div className='shrink-0 px-4 py-3 bg-background border-t border-border'>
           <div className='flex items-center gap-2 flex-wrap'>
             <Button
               variant='outline'
               size='sm'
-              className='flex-1 min-w-[80px] text-xs border-gray-200 text-gray-600 hover:text-gray-900'
+              className='flex-1 min-w-[80px] text-xs border-border text-muted-foreground hover:text-foreground'
               onClick={() => onOpenChange(false)}>
               Close
             </Button>
@@ -635,7 +635,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                 <Button
                   variant='outline'
                   size='sm'
-                  className='text-xs gap-1.5 border-gray-200 text-gray-700 hover:text-gray-900'
+                  className='text-xs gap-1.5 border-border text-muted-foreground hover:text-foreground'
                   onClick={handlePrint}>
                   <Printer className='h-3.5 w-3.5' />
                   <span className='hidden sm:inline'>Print</span>
@@ -643,7 +643,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                 <Button
                   variant='outline'
                   size='sm'
-                  className='text-xs gap-1.5 border-gray-200 text-gray-700 hover:text-gray-900'
+                  className='text-xs gap-1.5 border-border text-muted-foreground hover:text-foreground'
                   onClick={handleDownloadInvoice}>
                   <Download className='h-3.5 w-3.5' />
                   <span className='hidden sm:inline'>Invoice</span>
@@ -651,7 +651,7 @@ export const OrderDetailsSheet: React.FC<OrderDetailsSheetProps> = ({
                 <Button
                   variant='outline'
                   size='sm'
-                  className='text-xs gap-1.5 border-gray-200 text-gray-700 hover:text-gray-900'
+                  className='text-xs gap-1.5 border-border text-muted-foreground hover:text-foreground'
                   onClick={handleDownloadPackingSlip}>
                   <Box className='h-3.5 w-3.5' />
                   <span className='hidden sm:inline'>Packing slip</span>

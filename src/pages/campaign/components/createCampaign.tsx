@@ -44,15 +44,15 @@ const Section: React.FC<{
   className?: string;
 }> = ({ icon, title, description, children, className = "" }) => (
   <div
-    className={`bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden ${className}`}>
-    <div className='px-4 py-4 md:px-6 md:py-5 border-b border-gray-100 flex items-center gap-3'>
+    className={`bg-background rounded-2xl border border-border shadow-sm overflow-hidden ${className}`}>
+    <div className='px-4 py-4 md:px-6 md:py-5 border-b border-border flex items-center gap-3'>
       <span className='flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600'>
         {icon}
       </span>
       <div>
-        <h3 className='text-sm font-semibold text-gray-900'>{title}</h3>
+        <h3 className='text-sm font-semibold text-foreground'>{title}</h3>
         {description && (
-          <p className='text-xs text-gray-500 mt-0.5'>{description}</p>
+          <p className='text-xs text-muted-foreground mt-0.5'>{description}</p>
         )}
       </div>
     </div>
@@ -70,7 +70,7 @@ const Field: React.FC<{
   <div className={`flex flex-col gap-2 ${className}`}>
     <Label
       htmlFor={htmlFor}
-      className='text-xs font-medium text-gray-600 uppercase tracking-wide'>
+      className='text-xs font-medium text-muted-foreground uppercase tracking-wide'>
       {label}
     </Label>
     {children}
@@ -92,18 +92,18 @@ const StepIndicator: React.FC<{ step: number }> = ({ step }) => (
                 ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
                 : step > n
                   ? "bg-emerald-500 text-white"
-                  : "bg-gray-100 text-gray-400"
+                  : "bg-muted text-muted-foreground"
             }`}>
             {step > n ? <CheckCircle2 className='w-4 h-4' /> : n}
           </span>
           <span
-            className={`text-sm font-medium hidden md:block ${step === n ? "text-gray-900" : "text-gray-400"}`}>
+            className={`text-sm font-medium hidden md:block ${step === n ? "text-foreground" : "text-muted-foreground"}`}>
             {label}
           </span>
         </div>
         {idx < 1 && (
           <div
-            className={`flex-1 h-px transition-all duration-300 ${step > n ? "bg-emerald-400" : "bg-gray-200"}`}
+            className={`flex-1 h-px transition-all duration-300 ${step > n ? "bg-emerald-400" : "bg-muted"}`}
           />
         )}
       </React.Fragment>
@@ -237,7 +237,7 @@ const CreateCampaignForm: React.FC = () => {
                     placeholder='e.g. Summer Sale 2025'
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className='h-10 text-sm rounded-lg border-gray-200 focus:border-indigo-400 focus:ring-indigo-100'
+                    className='h-10 text-sm rounded-lg border-border focus:border-indigo-400 focus:ring-indigo-100'
                     required
                   />
                 </Field>
@@ -248,7 +248,7 @@ const CreateCampaignForm: React.FC = () => {
                     value={description}
                     rows={4}
                     onChange={(e) => setDescription(e.target.value)}
-                    className='text-sm rounded-lg border-gray-200 focus:border-indigo-400 focus:ring-indigo-100 resize-none'
+                    className='text-sm rounded-lg border-border focus:border-indigo-400 focus:ring-indigo-100 resize-none'
                     required
                   />
                 </Field>
@@ -261,7 +261,7 @@ const CreateCampaignForm: React.FC = () => {
               title='Campaign Image'
               description='Shown on campaign listings and banners'>
               <div
-                className='relative group cursor-pointer rounded-xl overflow-hidden border-2 border-dashed border-gray-200 hover:border-indigo-300 transition-colors'
+                className='relative group cursor-pointer rounded-xl overflow-hidden border-2 border-dashed border-border hover:border-indigo-300 transition-colors'
                 onClick={() => fileRef.current?.click()}>
                 <img
                   alt='Campaign preview'
@@ -284,7 +284,7 @@ const CreateCampaignForm: React.FC = () => {
                 accept='.png,.jpg,.jpeg'
                 onChange={handleImageChange}
               />
-              <p className='text-xs text-gray-400 mt-2 text-center'>
+              <p className='text-xs text-muted-foreground mt-2 text-center'>
                 PNG, JPG, JPEG accepted
               </p>
             </Section>
@@ -302,7 +302,7 @@ const CreateCampaignForm: React.FC = () => {
                   <Select value={discountType} onValueChange={setDiscountType}>
                     <SelectTrigger
                       id='discount-type'
-                      className='h-10 text-sm rounded-lg border-gray-200'>
+                      className='h-10 text-sm rounded-lg border-border'>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -321,7 +321,7 @@ const CreateCampaignForm: React.FC = () => {
                         isNaN(Number(e.target.value)) ? "" : e.target.value,
                       )
                     }
-                    className='h-10 text-sm rounded-lg border-gray-200'
+                    className='h-10 text-sm rounded-lg border-border'
                     required
                   />
                 </Field>
@@ -339,7 +339,7 @@ const CreateCampaignForm: React.FC = () => {
                     <Select
                       value={prepaymentType}
                       onValueChange={setPrepaymentType}>
-                      <SelectTrigger className='h-10 text-sm rounded-lg border-gray-200'>
+                      <SelectTrigger className='h-10 text-sm rounded-lg border-border'>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -363,7 +363,7 @@ const CreateCampaignForm: React.FC = () => {
                             isNaN(Number(e.target.value)) ? "" : e.target.value,
                           )
                         }
-                        className='h-10 text-sm rounded-lg border-gray-200'
+                        className='h-10 text-sm rounded-lg border-border'
                         max={prepaymentType === "percentage" ? 100 : undefined}
                       />
                     </Field>
@@ -379,7 +379,7 @@ const CreateCampaignForm: React.FC = () => {
                           isNaN(Number(e.target.value)) ? "" : e.target.value,
                         )
                       }
-                      className='h-10 text-sm rounded-lg border-gray-200'
+                      className='h-10 text-sm rounded-lg border-border'
                     />
                   </Field>
                   <Field label='Max Amount'>
@@ -392,7 +392,7 @@ const CreateCampaignForm: React.FC = () => {
                           isNaN(Number(e.target.value)) ? "" : e.target.value,
                         )
                       }
-                      className='h-10 text-sm rounded-lg border-gray-200'
+                      className='h-10 text-sm rounded-lg border-border'
                     />
                   </Field>
                 </div>
@@ -416,7 +416,7 @@ const CreateCampaignForm: React.FC = () => {
                         if (v === "none" || v === "free")
                           setDeliveryDiscountAmount("0");
                       }}>
-                      <SelectTrigger className='h-10 text-sm rounded-lg border-gray-200'>
+                      <SelectTrigger className='h-10 text-sm rounded-lg border-border'>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -452,7 +452,7 @@ const CreateCampaignForm: React.FC = () => {
                                 : e.target.value,
                             )
                           }
-                          className='h-10 text-sm rounded-lg border-gray-200'
+                          className='h-10 text-sm rounded-lg border-border'
                         />
                       </Field>
                     )}
@@ -507,7 +507,7 @@ const CreateCampaignForm: React.FC = () => {
             <Section icon={<Settings className='w-4 h-4' />} title='Status'>
               <Field label='Campaign Status'>
                 <Select onValueChange={(v) => setActive(Boolean(v))}>
-                  <SelectTrigger className='h-10 text-sm rounded-lg border-gray-200'>
+                  <SelectTrigger className='h-10 text-sm rounded-lg border-border'>
                     <SelectValue placeholder='Select status' />
                   </SelectTrigger>
                   <SelectContent>
@@ -556,7 +556,7 @@ const CreateCampaignForm: React.FC = () => {
   const stepTwoComponent = () => {
     return (
       <div className='flex flex-col gap-4'>
-        <div className='bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden'>
+        <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
           {/* ─── Header ─── */}
           <div className='px-6 pt-5 pb-4'>
             <div className='flex items-center gap-2 mb-3'>
@@ -566,10 +566,10 @@ const CreateCampaignForm: React.FC = () => {
             </div>
             <div className='flex flex-col md:flex-row md:items-start md:justify-between gap-4'>
               <div>
-                <h3 className='text-base font-semibold text-gray-900 leading-snug'>
+                <h3 className='text-base font-semibold text-foreground leading-snug'>
                   Select Products
                 </h3>
-                <p className='text-sm text-gray-500 mt-0.5'>
+                <p className='text-sm text-muted-foreground mt-0.5'>
                   Choose at least 3 products to include in this campaign.
                 </p>
               </div>
@@ -578,7 +578,7 @@ const CreateCampaignForm: React.FC = () => {
                   variant='outline'
                   size='sm'
                   onClick={() => setStep(1)}
-                  className='gap-1.5 rounded-lg border-gray-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900 transition-colors'>
+                  className='gap-1.5 rounded-lg border-border text-muted-foreground hover:bg-muted hover:text-foreground transition-colors'>
                   <ChevronLeft className='w-4 h-4' />
                   Back
                 </Button>
@@ -590,7 +590,7 @@ const CreateCampaignForm: React.FC = () => {
                     "hidden md:inline-flex gap-2 rounded-lg font-medium transition-all",
                     products.length >= 3
                       ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm shadow-indigo-100"
-                      : "bg-gray-100 text-gray-400 cursor-not-allowed",
+                      : "bg-muted text-muted-foreground cursor-not-allowed",
                   )}>
                   {loading ? (
                     <ButtonLoadingText text='Creating…' />
@@ -607,7 +607,7 @@ const CreateCampaignForm: React.FC = () => {
 
           {/* ─── Progress bar ─── */}
           <div className='px-6 pb-4'>
-            <div className='w-full bg-gray-100 rounded-full h-1.5'>
+            <div className='w-full bg-muted rounded-full h-1.5'>
               <div
                 className='bg-indigo-600 h-1.5 rounded-full transition-all duration-500'
                 style={{ width: "100%" }}
@@ -645,7 +645,7 @@ const CreateCampaignForm: React.FC = () => {
           </div>
 
           {/* ─── Product selector ─── */}
-          <div className='border-t border-gray-100'>
+          <div className='border-t border-border'>
             <SelectProductForCampaign
               productList={[]}
               updateProductList={(list: string[]) => setProducts(list)}
@@ -655,7 +655,7 @@ const CreateCampaignForm: React.FC = () => {
 
         {/* ─── Bottom action row (desktop) — mobile uses the sticky bar ─── */}
         <div className='hidden md:flex items-center justify-between px-1'>
-          <p className='text-xs text-gray-400'>
+          <p className='text-xs text-muted-foreground'>
             {products.length >= 3
               ? "Ready to launch your campaign."
               : `${Math.max(0, 3 - products.length)} more product${3 - products.length !== 1 ? "s" : ""} needed.`}
@@ -667,7 +667,7 @@ const CreateCampaignForm: React.FC = () => {
               "gap-2 rounded-xl px-5 font-medium transition-all",
               products.length >= 3
                 ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-100"
-                : "bg-gray-100 text-gray-400 cursor-not-allowed",
+                : "bg-muted text-muted-foreground cursor-not-allowed",
             )}>
             {loading ? (
               <ButtonLoadingText text='Creating…' />
@@ -689,7 +689,7 @@ const CreateCampaignForm: React.FC = () => {
               "m3-ripple w-full h-11 rounded-full font-semibold gap-2 transition-all",
               products.length >= 3
                 ? "bg-indigo-600 hover:bg-indigo-700 text-white"
-                : "bg-gray-100 text-gray-400 cursor-not-allowed",
+                : "bg-muted text-muted-foreground cursor-not-allowed",
             )}>
             {loading ? (
               <ButtonLoadingText text='Creating…' />
@@ -713,7 +713,7 @@ const CreateCampaignForm: React.FC = () => {
         subtitle='Set up a new promotional campaign with discounts and product selections.'
         back
       >
-      <div className='bg-gray-50/60 px-4 min-h-0 flex-1 overflow-y-auto'>
+      <div className='bg-muted/60 px-4 min-h-0 flex-1 overflow-y-auto'>
         <div className='max-w-6xl mx-auto'>
           {/* Header */}
           <div className='hidden md:block mb-8'>

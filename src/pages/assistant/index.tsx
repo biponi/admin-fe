@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  History,
-  MessageSquare,
-  Plus,
-  RefreshCw,
-  Search,
-} from "lucide-react";
+import { History, MessageSquare, Plus, RefreshCw, Search } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
@@ -20,7 +14,11 @@ import { TooltipIconButton } from "../../components/assistant-ui/elements/toolti
 import AssistantThread, {
   type AssistantRuntimeApi,
 } from "../../components/assistant/AssistantThread";
-import { Mascot, SeasonalBackdrop, announceHikariVersion } from "../../components/assistant/Mascot";
+import {
+  Mascot,
+  SeasonalBackdrop,
+  announceHikariVersion,
+} from "../../components/assistant/Mascot";
 import { useAssistantRuntime } from "../../components/assistant/useAssistantRuntime";
 import { listSessions, type SessionSummary } from "../../api/assistant";
 import { hikari, getHikariTitle } from "../../lib/hikari";
@@ -116,13 +114,25 @@ const AssistantPage = () => {
   const [query, setQuery] = useState("");
   const [sessionsOpen, setSessionsOpen] = useState(false);
 
-  const { runtime, hydrateSession, reset, setPendingContext, pendingContextLabel } = useAssistantRuntime({
+  const {
+    runtime,
+    hydrateSession,
+    reset,
+    setPendingContext,
+    pendingContextLabel,
+  } = useAssistantRuntime({
     onSessionIdChange: setSessionId,
     onSessionsRefresh: () => void refreshSessions(),
     onError: (message) => toast.error(message),
   });
 
-  const runtimeApi: AssistantRuntimeApi = { runtime, hydrateSession, reset, setPendingContext, pendingContextLabel };
+  const runtimeApi: AssistantRuntimeApi = {
+    runtime,
+    hydrateSession,
+    reset,
+    setPendingContext,
+    pendingContextLabel,
+  };
 
   const refreshSessions = useCallback(async () => {
     setSessionsLoading(true);
@@ -136,7 +146,11 @@ const AssistantPage = () => {
   }, [refreshSessions]);
 
   useEffect(() => {
-    void announceHikariVersion(["Flexible report filters", "Faster multi-step answers", "Follow-up suggestions"]);
+    void announceHikariVersion([
+      "Flexible report filters",
+      "Faster multi-step answers",
+      "Follow-up suggestions",
+    ]);
   }, []);
 
   const filteredSessions = useMemo(() => {
@@ -165,7 +179,7 @@ const AssistantPage = () => {
       {/* Page header — icon-only buttons (ChatGPT/Claude style) so it stays
           a single slim row; history lives in the sheet below, not a
           persistent sidebar, so the thread gets the rest of the height. */}
-      <div className='flex shrink-0 items-center justify-between gap-2 bg-white px-3 py-2 shadow-sm dark:bg-slate-800 md:rounded-none'>
+      <div className='flex shrink-0 items-center justify-between gap-2 bg-white px-3 py-2 shadow-sm dark:bg-background md:rounded-none'>
         <div className='flex min-w-0 items-center gap-1'>
           <TooltipIconButton
             tooltip='History'
@@ -175,12 +189,18 @@ const AssistantPage = () => {
             onClick={() => setSessionsOpen(true)}>
             <History className='h-4 w-4' />
           </TooltipIconButton>
-          <h1 className={`flex min-w-0 items-center gap-2 truncate text-sm font-semibold ${hikari.heading}`}>
+          <h1
+            className={`flex min-w-0 items-center gap-2 truncate text-sm font-semibold ${hikari.heading}`}>
             <Mascot size={28} label='' />
             {getHikariTitle()}
           </h1>
         </div>
-        <TooltipIconButton tooltip='New chat' variant='ghost' size='icon' className='h-8 w-8' onClick={newChat}>
+        <TooltipIconButton
+          tooltip='New chat'
+          variant='ghost'
+          size='icon'
+          className='h-8 w-8'
+          onClick={newChat}>
           <Plus className='h-4 w-4' />
         </TooltipIconButton>
       </div>

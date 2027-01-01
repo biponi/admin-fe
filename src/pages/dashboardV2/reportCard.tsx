@@ -77,7 +77,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
     : 0;
 
   return (
-    <div className='bg-[#EFEDEB] rounded-3xl p-4 sm:p-5 flex flex-col gap-3 justify-between hover:bg-[#EAE7E4] transition-colors duration-200'>
+    <div className='bg-[#EFEDEB] dark:bg-[#1A1A1A] rounded-3xl p-4 sm:p-5 flex flex-col gap-3 justify-between hover:bg-[#EAE7E4] dark:hover:bg-[#262626] transition-colors duration-200'>
       <div className='flex items-start justify-between gap-3'>
         <div className='min-w-0'>
           <p className={labelClass}>{title}</p>
@@ -91,7 +91,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
               {suffix}
             </span>
             {hasPrevious && (
-              <span className='text-xs text-[#9A9A98] shrink-0'>
+              <span className='text-xs text-[#9A9A98] dark:text-[#A6A6A6] shrink-0'>
                 vs {prefix}
                 {previousValue!.toLocaleString()}
                 {suffix}
@@ -99,7 +99,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
             )}
           </div>
           {subtitle && !compact && (
-            <p className='text-[11px] text-[#9A9A98] mt-1 truncate'>
+            <p className='text-[11px] text-[#9A9A98] dark:text-[#A6A6A6] mt-1 truncate'>
               {subtitle}
             </p>
           )}
@@ -107,7 +107,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
         <div
           className={`${iconCircleClass} ${
             compact ? "h-9 w-9" : ""
-          } shrink-0 text-[#E1573F]`}>
+          } shrink-0 text-[#E1573F] dark:text-[#F2785E]`}>
           <Icon className={compact ? "h-4 w-4" : "h-5 w-5"} strokeWidth={1.5} />
         </div>
       </div>
@@ -117,7 +117,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className={`${pillClass} inline-flex items-center gap-1 px-3 h-7 text-xs font-medium text-[#1A1A1A] hover:bg-[#F7D9D2]/50 transition-colors`}>
+                className={`${pillClass} inline-flex items-center gap-1 px-3 h-7 text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAFA] hover:bg-[#F7D9D2]/50 dark:hover:bg-[#2E1912]/50 transition-colors`}>
                 {PERIOD_LABELS[period]}
                 <ChevronDown className='h-3 w-3' />
               </button>
@@ -128,7 +128,9 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
                   key={p}
                   onClick={() => onPeriodChange(p)}
                   className={
-                    p === period ? "bg-[#F7D9D2]/60 focus:bg-[#F7D9D2]" : ""
+                    p === period
+                      ? "bg-[#F7D9D2]/60 focus:bg-[#F7D9D2] dark:bg-[#2E1912]/60 dark:focus:bg-[#2E1912]"
+                      : ""
                   }>
                   {PERIOD_LABELS[p]}
                 </DropdownMenuItem>
@@ -137,7 +139,7 @@ const PillStatCard: React.FC<PillStatCardProps> = ({
           </DropdownMenu>
         ) : (
           <span
-            className={`${pillClass} inline-flex items-center px-3 h-7 text-xs font-medium text-[#9A9A98]`}>
+            className={`${pillClass} inline-flex items-center px-3 h-7 text-xs font-medium text-[#9A9A98] dark:text-[#A6A6A6]`}>
             This period
           </span>
         )}

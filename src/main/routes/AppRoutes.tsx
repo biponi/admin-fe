@@ -13,10 +13,10 @@ export const AppRoutes = () => {
     <LayoutWrapper>
       <Routes>
         {/* Redirect from login if authenticated */}
-        <Route path='/login' element={<Navigate to='/dashboard' replace />} />
+        <Route path='/login' element={<Navigate to='/home' replace />} />
 
         {/* Default redirect */}
-        <Route path='/' element={<Navigate to='/dashboard' replace />} />
+        <Route path='/' element={<Navigate to='/home' replace />} />
 
         {/* Public routes */}
         {publicRoutes}
@@ -25,7 +25,7 @@ export const AppRoutes = () => {
         {ProtectedRoutes()}
 
         {/* Fallback */}
-        <Route path='*' element={<Navigate to='/dashboard' replace />} />
+        <Route path='*' element={<Navigate to='/home' replace />} />
       </Routes>
     </LayoutWrapper>
   );

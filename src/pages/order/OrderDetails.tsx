@@ -180,9 +180,9 @@ const OrderDetails = () => {
     return (
       <MainView title='Order Not Found'>
         <div className='flex flex-col items-center justify-center h-96'>
-          <AlertCircle className='h-16 w-16 text-gray-400 mb-4' />
+          <AlertCircle className='h-16 w-16 text-muted-foreground mb-4' />
           <h2 className='text-2xl font-semibold mb-2'>Order Not Found</h2>
-          <p className='text-gray-500 mb-6'>
+          <p className='text-muted-foreground mb-6'>
             The order youre looking for doesnt exist.
           </p>
           <Button onClick={() => navigate("/order")}>
@@ -730,7 +730,7 @@ const OrderDetails = () => {
                   </Badge>
                 )}
               </div>
-              <div className='text-sm text-gray-500'>
+              <div className='text-sm text-muted-foreground'>
                 {format(
                   new Date(order.timestamps.createdAt),
                   "MMM dd, yyyy HH:mm",
@@ -815,18 +815,18 @@ const OrderDetails = () => {
                 </CardHeader>
                 <CardContent className='space-y-3'>
                   <div className='flex items-center'>
-                    <User className='mr-3 h-4 w-4 text-gray-500' />
+                    <User className='mr-3 h-4 w-4 text-muted-foreground' />
                     <span className='font-medium'>{order.customer.name}</span>
                   </div>
                   {order.customer.phoneNumber && (
                     <div className='flex items-center'>
-                      <Phone className='mr-3 h-4 w-4 text-gray-500' />
+                      <Phone className='mr-3 h-4 w-4 text-muted-foreground' />
                       <span>{order.customer.phoneNumber}</span>
                     </div>
                   )}
                   {order.customer.email && (
                     <div className='flex items-center'>
-                      <Mail className='mr-3 h-4 w-4 text-gray-500' />
+                      <Mail className='mr-3 h-4 w-4 text-muted-foreground' />
                       <span>{order.customer.email}</span>
                     </div>
                   )}
@@ -843,15 +843,15 @@ const OrderDetails = () => {
                 </CardHeader>
                 <CardContent className='space-y-3'>
                   <div>
-                    <p className='text-sm text-gray-500'>District</p>
+                    <p className='text-sm text-muted-foreground'>District</p>
                     <p className='font-medium'>{order.shipping.division}</p>
                   </div>
                   <div>
-                    <p className='text-sm text-gray-500'>Area</p>
+                    <p className='text-sm text-muted-foreground'>Area</p>
                     <p className='font-medium'>{order.shipping.district}</p>
                   </div>
                   <div>
-                    <p className='text-sm text-gray-500'>Address</p>
+                    <p className='text-sm text-muted-foreground'>Address</p>
                     <p className='font-medium'>{order.shipping.address}</p>
                   </div>
                 </CardContent>
@@ -872,7 +872,7 @@ const OrderDetails = () => {
                     <CardContent className='space-y-3'>
                       {order.courier.provider && (
                         <div>
-                          <p className='text-sm text-gray-500'>Provider</p>
+                          <p className='text-sm text-muted-foreground'>Provider</p>
                           <p className='font-medium'>
                             {order.courier.provider}
                           </p>
@@ -880,7 +880,7 @@ const OrderDetails = () => {
                       )}
                       {order.courier.consignmentId && (
                         <div>
-                          <p className='text-sm text-gray-500'>
+                          <p className='text-sm text-muted-foreground'>
                             Consignment ID
                           </p>
                           <p className='font-medium'>
@@ -890,7 +890,7 @@ const OrderDetails = () => {
                       )}
                       {order.courier.trackingCode && (
                         <div>
-                          <p className='text-sm text-gray-500'>Tracking Code</p>
+                          <p className='text-sm text-muted-foreground'>Tracking Code</p>
                           <p className='font-medium'>
                             {order.courier.trackingCode}
                           </p>
@@ -898,7 +898,7 @@ const OrderDetails = () => {
                       )}
                       {order.estimatedDeliveryDate && (
                         <div>
-                          <p className='text-sm text-gray-500'>
+                          <p className='text-sm text-muted-foreground'>
                             Estimated Delivery
                           </p>
                           <p className='font-medium'>
@@ -959,7 +959,7 @@ const OrderDetails = () => {
                               )}
                               <div>
                                 <p className='font-medium'>{product.name}</p>
-                                <p className='text-sm text-gray-500'>
+                                <p className='text-sm text-muted-foreground'>
                                   ID: {product.productId}
                                 </p>
                               </div>
@@ -976,7 +976,7 @@ const OrderDetails = () => {
                               )}
                             </div>
                           ) : (
-                            <span className='text-gray-400'>-</span>
+                            <span className='text-muted-foreground'>-</span>
                           )}
                         </TableCell>
                         <TableCell className='text-right'>
@@ -1010,7 +1010,7 @@ const OrderDetails = () => {
                 </CardHeader>
                 <CardContent className='space-y-4'>
                   <div className='flex justify-between'>
-                    <span className='text-gray-600'>Subtotal</span>
+                    <span className='text-muted-foreground'>Subtotal</span>
                     <span className='font-medium'>
                       ৳{order.totalPrice.toLocaleString()}
                     </span>
@@ -1024,7 +1024,7 @@ const OrderDetails = () => {
                     </div>
                   )}
                   <div className='flex justify-between'>
-                    <span className='text-gray-600'>Delivery Charge</span>
+                    <span className='text-muted-foreground'>Delivery Charge</span>
                     <span className='font-medium'>
                       ৳{order.deliveryCharge.toLocaleString()}
                     </span>
@@ -1054,7 +1054,7 @@ const OrderDetails = () => {
                 </CardHeader>
                 <CardContent className='space-y-4'>
                   <div className='flex justify-between'>
-                    <span className='text-gray-600'>Total Amount</span>
+                    <span className='text-muted-foreground'>Total Amount</span>
                     <span className='font-medium'>
                       ৳
                       {(
@@ -1144,7 +1144,7 @@ const OrderDetails = () => {
                 <div className='space-y-4'>
                   <div className='flex items-center justify-between pb-4 border-b'>
                     <div>
-                      <p className='text-sm text-gray-500'>Order Created</p>
+                      <p className='text-sm text-muted-foreground'>Order Created</p>
                       <p className='font-medium'>
                         {format(
                           new Date(order.timestamps.createdAt),
@@ -1157,7 +1157,7 @@ const OrderDetails = () => {
                   {order.timestamps.updatedAt && (
                     <div className='flex items-center justify-between pb-4 border-b'>
                       <div>
-                        <p className='text-sm text-gray-500'>Last Updated</p>
+                        <p className='text-sm text-muted-foreground'>Last Updated</p>
                         <p className='font-medium'>
                           {format(
                             new Date(order.timestamps.updatedAt),
@@ -1171,7 +1171,7 @@ const OrderDetails = () => {
                   {order.courier?.createdAt && (
                     <div className='flex items-center justify-between pb-4 border-b'>
                       <div>
-                        <p className='text-sm text-gray-500'>
+                        <p className='text-sm text-muted-foreground'>
                           Courier Assigned
                         </p>
                         <p className='font-medium'>
@@ -1187,7 +1187,7 @@ const OrderDetails = () => {
                   {order.isReturn && order.returnedAt && (
                     <div className='flex items-center justify-between'>
                       <div>
-                        <p className='text-sm text-gray-500'>Order Returned</p>
+                        <p className='text-sm text-muted-foreground'>Order Returned</p>
                         <p className='font-medium'>
                           {format(
                             new Date(order.returnedAt),
@@ -1225,12 +1225,12 @@ const OrderDetails = () => {
                         <div className='flex-1'>
                           <p className='font-medium'>{event.status}</p>
                           {event.remarks && (
-                            <p className='text-sm text-gray-500'>
+                            <p className='text-sm text-muted-foreground'>
                               {event.remarks}
                             </p>
                           )}
                           {event.timestamp && (
-                            <p className='text-xs text-gray-400 mt-1'>
+                            <p className='text-xs text-muted-foreground mt-1'>
                               {format(
                                 new Date(event.timestamp),
                                 "MMM dd, yyyy HH:mm",
@@ -1279,19 +1279,19 @@ const OrderDetails = () => {
                 <CardContent className='space-y-4'>
                   {order.returnReason && (
                     <div>
-                      <p className='text-sm text-gray-500'>Return Reason</p>
+                      <p className='text-sm text-muted-foreground'>Return Reason</p>
                       <p className='font-medium'>{order.returnReason}</p>
                     </div>
                   )}
                   {order.returnReasonDetails && (
                     <div>
-                      <p className='text-sm text-gray-500'>Details</p>
+                      <p className='text-sm text-muted-foreground'>Details</p>
                       <p className='font-medium'>{order.returnReasonDetails}</p>
                     </div>
                   )}
                   {order.returnedAt && (
                     <div>
-                      <p className='text-sm text-gray-500'>Returned At</p>
+                      <p className='text-sm text-muted-foreground'>Returned At</p>
                       <p className='font-medium'>
                         {format(
                           new Date(order.returnedAt),
@@ -1312,7 +1312,7 @@ const OrderDetails = () => {
               <CardContent className='space-y-3'>
                 <div className='grid grid-cols-2 gap-4'>
                   <div>
-                    <p className='text-sm text-gray-500'>Created At</p>
+                    <p className='text-sm text-muted-foreground'>Created At</p>
                     <p className='font-medium'>
                       {format(
                         new Date(order.timestamps.createdAt),
@@ -1321,7 +1321,7 @@ const OrderDetails = () => {
                     </p>
                   </div>
                   <div>
-                    <p className='text-sm text-gray-500'>Updated At</p>
+                    <p className='text-sm text-muted-foreground'>Updated At</p>
                     <p className='font-medium'>
                       {format(
                         new Date(order.timestamps.updatedAt),
@@ -1332,12 +1332,12 @@ const OrderDetails = () => {
                 </div>
                 <Separator />
                 <div>
-                  <p className='text-sm text-gray-500'>Order ID</p>
+                  <p className='text-sm text-muted-foreground'>Order ID</p>
                   <p className='font-mono text-sm'>{order.id || order._id}</p>
                 </div>
                 {order.active !== undefined && (
                   <div>
-                    <p className='text-sm text-gray-500'>Status</p>
+                    <p className='text-sm text-muted-foreground'>Status</p>
                     <Badge variant={order.active ? "default" : "secondary"}>
                       {order.active ? "Active" : "Inactive"}
                     </Badge>

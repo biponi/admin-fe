@@ -49,7 +49,9 @@ const Navbar = () => {
         <nav className='grid gap-1 p-2'>
           {navItems
             .filter(
-              (nav) => nav.active && hasRequiredPermission(nav.id, "view")
+              (nav) =>
+                nav.active &&
+                (nav.id === "home" || hasRequiredPermission(nav.id, "view"))
             )
             .map((item) => (
               <Tooltip key={item.link}>
@@ -151,7 +153,9 @@ const Navbar = () => {
             <nav className='grid gap-3 p-4 text-lg font-medium mb-4'>
               {navItems
                 .filter(
-                  (nav) => nav.active && hasRequiredPermission(nav.id, "view")
+                  (nav) =>
+                    nav.active &&
+                    (nav.id === "home" || hasRequiredPermission(nav.id, "view"))
                 )
                 .map((item) => (
                   <DrawerClose key={item.link} asChild>

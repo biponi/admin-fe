@@ -24,7 +24,7 @@ const SignIn = () => {
           alt={`${BRAND_CONFIG.name} background`}
           className='absolute inset-0 h-full w-full object-cover'
         />
-        <div className='absolute inset-0 bg-black/40' />
+        <div className='absolute inset-0 bg-black/40 dark:bg-black/70' />
         <div className='relative z-10 flex flex-col items-center gap-3'>
           <img
             src={BrandLogo}
@@ -47,7 +47,7 @@ const SignIn = () => {
           alt={`${BRAND_CONFIG.name} background`}
           className='absolute inset-0 h-full w-full object-cover'
         />
-        <div className='absolute inset-0 bg-black/40 border-r-4 border-gray-200 backdrop-blur-[2px]' />
+        <div className='absolute inset-0 bg-black/40 border-r-4 border-white/10 backdrop-blur-[2px]' />
         <div className='relative z-10 flex h-full flex-col justify-between p-10 text-white'>
           <div className='flex items-center gap-3'>
             <img

@@ -52,19 +52,19 @@ interface Store {
 
 // ─── Skeleton ───────────────────────────────────────────────────────────────
 const StoreCardSkeleton: React.FC = () => (
-  <div className='rounded-2xl border border-slate-100 bg-white p-4 space-y-3 animate-pulse'>
+  <div className='rounded-2xl border border-border bg-background p-4 space-y-3 animate-pulse'>
     <div className='flex items-center gap-3'>
-      <div className='w-10 h-10 rounded-xl bg-slate-100 shrink-0' />
+      <div className='w-10 h-10 rounded-xl bg-muted shrink-0' />
       <div className='flex-1 space-y-1.5'>
-        <div className='h-4 w-28 bg-slate-100 rounded' />
-        <div className='h-3 w-16 bg-slate-100 rounded' />
+        <div className='h-4 w-28 bg-muted rounded' />
+        <div className='h-3 w-16 bg-muted rounded' />
       </div>
     </div>
-    <div className='h-3.5 w-full bg-slate-100 rounded' />
-    <div className='h-3.5 w-3/4 bg-slate-100 rounded' />
+    <div className='h-3.5 w-full bg-muted rounded' />
+    <div className='h-3.5 w-3/4 bg-muted rounded' />
     <div className='flex gap-2 pt-1'>
-      <div className='h-8 flex-1 bg-slate-100 rounded-lg' />
-      <div className='h-8 flex-1 bg-slate-100 rounded-lg' />
+      <div className='h-8 flex-1 bg-muted rounded-lg' />
+      <div className='h-8 flex-1 bg-muted rounded-lg' />
     </div>
   </div>
 );
@@ -147,7 +147,7 @@ const ReserveStoresList: React.FC = () => {
   };
 
   return (
-    <div className='min-h-screen bg-slate-50/60'>
+    <div className='min-h-screen bg-muted/60 dark:bg-background'>
       <MobilePage
         title='Reserve Stores'
         icon={<StoreIcon className='h-5 w-5 text-primary' />}
@@ -167,21 +167,21 @@ const ReserveStoresList: React.FC = () => {
           {/* Mobile search */}
           {stores.length > 0 && (
             <div className='mobile:block hidden relative'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground' />
               <input
                 type='text'
                 placeholder='Search stores…'
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className='pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-white w-full
+                className='pl-9 pr-8 py-2 text-sm rounded-xl border border-border bg-background w-full
                          focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 outline-none
-                         placeholder:text-slate-400 transition-all'
+                         placeholder:text-muted-foreground transition-all'
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
                   className='absolute right-2.5 top-1/2 -translate-y-1/2'>
-                  <XCircle className='w-3.5 h-3.5 text-slate-400 hover:text-slate-600 transition-colors' />
+                  <XCircle className='w-3.5 h-3.5 text-muted-foreground/70 hover:text-muted-foreground transition-colors' />
                 </button>
               )}
             </div>
@@ -194,7 +194,7 @@ const ReserveStoresList: React.FC = () => {
               subtitle='Manage reserve store locations & stock'
               count={
                 isLoading ? undefined : (
-                  <span className='rounded-md px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums'>
+                  <span className='rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
                     {stores.length} store{stores.length !== 1 ? "s" : ""} total
                   </span>
                 )
@@ -204,21 +204,21 @@ const ReserveStoresList: React.FC = () => {
                   {/* Search */}
                   {stores.length > 0 && (
                     <div className='relative'>
-                      <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400' />
+                      <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground' />
                       <input
                         type='text'
                         placeholder='Search stores…'
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className='pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-white
+                        className='pl-9 pr-8 py-2 text-sm rounded-xl border border-border bg-background
                                  focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50 outline-none
-                                 placeholder:text-slate-400 transition-all w-48'
+                                 placeholder:text-muted-foreground transition-all w-48'
                       />
                       {searchQuery && (
                         <button
                           onClick={() => setSearchQuery("")}
                           className='absolute right-2.5 top-1/2 -translate-y-1/2'>
-                          <XCircle className='w-3.5 h-3.5 text-slate-400 hover:text-slate-600 transition-colors' />
+                          <XCircle className='w-3.5 h-3.5 text-muted-foreground/70 hover:text-muted-foreground transition-colors' />
                         </button>
                       )}
                     </div>
@@ -248,15 +248,15 @@ const ReserveStoresList: React.FC = () => {
             </div>
           ) : stores.length === 0 ? (
             /* Empty state */
-            <div className='flex flex-col items-center justify-center py-20 gap-3 rounded-2xl border border-dashed border-slate-200 bg-slate-50/50'>
-              <div className='w-14 h-14 rounded-2xl bg-white border border-slate-100 shadow-sm flex items-center justify-center'>
-                <Package className='w-6 h-6 text-slate-300' />
+            <div className='flex flex-col items-center justify-center py-20 gap-3 rounded-2xl border border-dashed border-border bg-muted/50'>
+              <div className='w-14 h-14 rounded-2xl bg-background border border-border shadow-sm flex items-center justify-center'>
+                <Package className='w-6 h-6 text-muted-foreground' />
               </div>
               <div className='text-center'>
-                <p className='text-sm font-semibold text-slate-700'>
+                <p className='text-sm font-semibold text-foreground'>
                   No stores yet
                 </p>
-                <p className='text-xs text-slate-500 mt-1 max-w-xs'>
+                <p className='text-xs text-muted-foreground mt-1 max-w-xs'>
                   Create your first reserve store to start managing inventory
                   across locations.
                 </p>
@@ -273,9 +273,9 @@ const ReserveStoresList: React.FC = () => {
             </div>
           ) : filteredStores.length === 0 ? (
             /* Search no results */
-            <div className='flex flex-col items-center justify-center py-16 gap-2 rounded-2xl border border-dashed border-slate-200 bg-slate-50/50'>
-              <Search className='w-6 h-6 text-slate-300' />
-              <p className='text-sm font-semibold text-slate-600'>
+            <div className='flex flex-col items-center justify-center py-16 gap-2 rounded-2xl border border-dashed border-border bg-muted/50'>
+              <Search className='w-6 h-6 text-muted-foreground' />
+              <p className='text-sm font-semibold text-muted-foreground'>
                 No stores match "{searchQuery}"
               </p>
               <button
@@ -312,17 +312,17 @@ const ReserveStoresList: React.FC = () => {
 
           {/* ─── Create store dialog ─── */}
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogContent className='max-w-sm p-0 gap-0 rounded-2xl border-slate-100 overflow-hidden'>
-              <DialogHeader className='px-5 pt-5 pb-4 border-b border-slate-100'>
+            <DialogContent className='max-w-sm p-0 gap-0 rounded-2xl border-border overflow-hidden'>
+              <DialogHeader className='px-5 pt-5 pb-4 border-b border-border'>
                 <div className='flex items-center gap-3'>
                   <div className='w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0'>
                     <Building2 className='w-4 h-4 text-indigo-600' />
                   </div>
                   <div>
-                    <DialogTitle className='text-sm font-semibold text-slate-900 leading-none'>
+                    <DialogTitle className='text-sm font-semibold text-foreground leading-none'>
                       New reserve store
                     </DialogTitle>
-                    <DialogDescription className='text-xs text-slate-500 mt-0.5'>
+                    <DialogDescription className='text-xs text-muted-foreground mt-0.5'>
                       Fill in the details below to create a new location.
                     </DialogDescription>
                   </div>
@@ -331,7 +331,7 @@ const ReserveStoresList: React.FC = () => {
 
               <div className='px-5 py-5 space-y-4'>
                 <div className='space-y-1.5'>
-                  <label className='text-xs font-semibold text-slate-600'>
+                  <label className='text-xs font-semibold text-muted-foreground'>
                     Store name <span className='text-red-400'>*</span>
                   </label>
                   <input
@@ -341,13 +341,13 @@ const ReserveStoresList: React.FC = () => {
                       setNewStore({ ...newStore, name: e.target.value })
                     }
                     disabled={isCreating}
-                    className='w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50
-                           focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
-                           outline-none placeholder:text-slate-400 transition-all disabled:opacity-50'
+                    className='w-full px-3 py-2 text-sm rounded-xl border border-border bg-muted
+                           focus:bg-background focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
+                           outline-none placeholder:text-muted-foreground transition-all disabled:opacity-50'
                   />
                 </div>
                 <div className='space-y-1.5'>
-                  <label className='text-xs font-semibold text-slate-600'>
+                  <label className='text-xs font-semibold text-muted-foreground'>
                     Location <span className='text-red-400'>*</span>
                   </label>
                   <input
@@ -358,9 +358,9 @@ const ReserveStoresList: React.FC = () => {
                     }
                     disabled={isCreating}
                     onKeyDown={(e) => e.key === "Enter" && handleCreateStore()}
-                    className='w-full px-3 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50
-                           focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
-                           outline-none placeholder:text-slate-400 transition-all disabled:opacity-50'
+                    className='w-full px-3 py-2 text-sm rounded-xl border border-border bg-muted
+                           focus:bg-background focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
+                           outline-none placeholder:text-muted-foreground transition-all disabled:opacity-50'
                   />
                 </div>
               </div>
@@ -372,8 +372,8 @@ const ReserveStoresList: React.FC = () => {
                     setNewStore({ name: "", location: "" });
                   }}
                   disabled={isCreating}
-                  className='flex-1 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50
-                         text-sm font-medium text-slate-600 transition-colors disabled:opacity-50'>
+                  className='flex-1 h-9 rounded-xl border border-border bg-background hover:bg-muted
+                         text-sm font-medium text-muted-foreground transition-colors disabled:opacity-50'>
                   Cancel
                 </button>
                 <button
@@ -430,8 +430,8 @@ const StoreCard: React.FC<StoreCardProps> = ({
   return (
     <div
       className={cn(
-        "group flex flex-col rounded-2xl border bg-white overflow-hidden transition-shadow duration-200",
-        "border-slate-100 shadow-sm hover:shadow-md",
+        "group flex flex-col rounded-2xl border bg-background overflow-hidden transition-shadow duration-200",
+        "border-border shadow-sm hover:shadow-md",
       )}>
       {/* Card body */}
       <div className='p-4 flex-1 space-y-3'>
@@ -441,10 +441,10 @@ const StoreCard: React.FC<StoreCardProps> = ({
             <Building2 className='w-4 h-4 text-indigo-600' />
           </div>
           <div className='flex-1 min-w-0'>
-            <p className='text-sm font-semibold text-slate-900 truncate leading-snug'>
+            <p className='text-sm font-semibold text-foreground truncate leading-snug'>
               {store.name}
             </p>
-            <p className='text-[11px] text-slate-400 font-mono mt-0.5'>
+            <p className='text-[11px] text-muted-foreground font-mono mt-0.5'>
               #{store.id}
             </p>
           </div>
@@ -452,9 +452,9 @@ const StoreCard: React.FC<StoreCardProps> = ({
 
         {/* Location */}
         <div className='flex items-start gap-2'>
-          <MapPin className='w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5' />
+          <MapPin className='w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5' />
           <p
-            className='text-xs text-slate-600 leading-relaxed line-clamp-2'
+            className='text-xs text-muted-foreground leading-relaxed line-clamp-2'
             title={store.location}>
             {store.location}
           </p>
@@ -468,8 +468,8 @@ const StoreCard: React.FC<StoreCardProps> = ({
             <button
               onClick={() => onView(store.slug)}
               className='flex items-center justify-center gap-1.5 flex-1 h-8 rounded-lg
-                         border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200
-                         text-xs font-medium text-slate-600 hover:text-indigo-600 transition-all duration-150'>
+                         border border-border bg-background hover:bg-indigo-50 hover:border-indigo-200
+                         text-xs font-medium text-muted-foreground hover:text-indigo-600 transition-all duration-150'>
               <Eye className='w-3.5 h-3.5' />
               View
             </button>
@@ -481,8 +481,8 @@ const StoreCard: React.FC<StoreCardProps> = ({
                 <button
                   disabled={isDeleting}
                   className='flex items-center justify-center gap-1.5 flex-1 h-8 rounded-lg
-                             border border-slate-200 bg-white hover:bg-red-50 hover:border-red-200
-                             text-xs font-medium text-slate-600 hover:text-red-600 transition-all duration-150
+                             border border-border bg-background hover:bg-red-50 hover:border-red-200
+                             text-xs font-medium text-muted-foreground hover:text-red-600 transition-all duration-150
                              disabled:opacity-50 disabled:cursor-not-allowed'>
                   {isDeleting ? (
                     <ButtonLoadingText text='Deleting…' />
@@ -495,33 +495,33 @@ const StoreCard: React.FC<StoreCardProps> = ({
                 </button>
               </AlertDialogTrigger>
 
-              <AlertDialogContent className='max-w-sm rounded-2xl border-slate-100 p-0 gap-0 overflow-hidden'>
-                <AlertDialogHeader className='px-5 pt-5 pb-4 border-b border-slate-100'>
+              <AlertDialogContent className='max-w-sm rounded-2xl border-border p-0 gap-0 overflow-hidden'>
+                <AlertDialogHeader className='px-5 pt-5 pb-4 border-b border-border'>
                   <div className='flex items-center gap-3'>
                     <div className='w-9 h-9 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center shrink-0'>
                       <Trash2 className='w-4 h-4 text-red-600' />
                     </div>
                     <div>
-                      <AlertDialogTitle className='text-sm font-semibold text-slate-900 leading-none'>
+                      <AlertDialogTitle className='text-sm font-semibold text-foreground leading-none'>
                         Delete store
                       </AlertDialogTitle>
-                      <p className='text-xs text-slate-500 mt-0.5'>
+                      <p className='text-xs text-muted-foreground mt-0.5'>
                         This cannot be undone
                       </p>
                     </div>
                   </div>
                 </AlertDialogHeader>
 
-                <AlertDialogDescription className='px-5 py-4 text-sm text-slate-600 leading-relaxed'>
+                <AlertDialogDescription className='px-5 py-4 text-sm text-muted-foreground leading-relaxed'>
                   You're about to permanently delete{" "}
-                  <span className='font-semibold text-slate-900'>
+                  <span className='font-semibold text-foreground'>
                     "{store.name}"
                   </span>{" "}
                   and all its associated data. Are you sure?
                 </AlertDialogDescription>
 
                 <AlertDialogFooter className='px-5 pb-5 flex gap-2'>
-                  <AlertDialogCancel className='flex-1 h-9 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors'>
+                  <AlertDialogCancel className='flex-1 h-9 rounded-xl border border-border bg-background text-sm font-medium text-muted-foreground hover:bg-muted transition-colors'>
                     Cancel
                   </AlertDialogCancel>
                   <AlertDialogAction

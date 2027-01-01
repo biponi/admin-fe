@@ -148,8 +148,8 @@ const MobileCategoryEmpty: React.FC<MobileCategoryEmptyProps> = ({
 
       {/* Content */}
       <div className="space-y-4 max-w-sm mx-auto">
-        <h3 className="text-2xl font-bold text-gray-900">{config.title}</h3>
-        <p className="text-gray-600 leading-relaxed">
+        <h3 className="text-2xl font-bold text-foreground">{config.title}</h3>
+        <p className="text-muted-foreground leading-relaxed">
           {config.description}
         </p>
       </div>
@@ -173,7 +173,7 @@ const MobileCategoryEmpty: React.FC<MobileCategoryEmptyProps> = ({
         {/* Secondary Actions */}
         {type === "no-categories" && !hasCreatePermission && (
           <div className="pt-4">
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Categories will appear here once they are created. Contact your administrator if you need to create categories.
             </p>
           </div>
@@ -184,7 +184,7 @@ const MobileCategoryEmpty: React.FC<MobileCategoryEmptyProps> = ({
             <Button
               variant="outline"
               onClick={() => onRetry?.()}
-              className="h-10 rounded-xl border-2 hover:bg-gray-50"
+              className="h-10 rounded-xl border-2 hover:bg-muted"
             >
               <RefreshCw className="h-4 w-4 mr-1" />
               Refresh

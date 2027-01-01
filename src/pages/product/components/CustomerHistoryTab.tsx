@@ -117,16 +117,16 @@ const CustomerHistoryTab = ({
     <div className='space-y-6'>
       {/* Summary Cards */}
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Customers
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {orderHistory?.summary.uniqueCustomers || 0}
               </p>
-              <p className='text-xs text-slate-500'>unique buyers</p>
+              <p className='text-xs text-muted-foreground'>unique buyers</p>
             </div>
             <div className='bg-indigo-100 p-2.5 rounded-lg'>
               <Users className='h-5 w-5 text-indigo-600' strokeWidth={2.5} />
@@ -134,17 +134,17 @@ const CustomerHistoryTab = ({
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Quantity
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {orderHistory?.summary.totalQuantitySold?.toLocaleString() ||
                   0}
               </p>
-              <p className='text-xs text-slate-500'>units sold</p>
+              <p className='text-xs text-muted-foreground'>units sold</p>
             </div>
             <div className='bg-emerald-100 p-2.5 rounded-lg'>
               <Package className='h-5 w-5 text-emerald-600' strokeWidth={2.5} />
@@ -155,18 +155,18 @@ const CustomerHistoryTab = ({
 
       {/* Search Section */}
       <div className='relative'>
-        <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none' />
+        <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none' />
         <input
           type='text'
           placeholder='Search by name, phone, email...'
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className='w-full pl-10 pr-10 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm'
+          className='w-full pl-10 pr-10 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm'
         />
         {searchQuery && (
           <button
             onClick={() => setSearchQuery("")}
-            className='absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors'>
+            className='absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground/70 hover:text-muted-foreground transition-colors'>
             <X className='h-4 w-4' />
           </button>
         )}
@@ -174,7 +174,7 @@ const CustomerHistoryTab = ({
 
       {/* Bulk Actions Panel (Desktop - Sticky) */}
       {!isMobile && selectedCustomers.size > 0 && (
-        <div className='rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden z-20 sticky top-4'>
+        <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden z-20 sticky top-4'>
           <div className='bg-indigo-600 text-white p-3'>
             <div className='flex items-center justify-between'>
               <div className='text-sm font-semibold flex items-center gap-2'>
@@ -193,7 +193,7 @@ const CustomerHistoryTab = ({
               </Button>
             </div>
           </div>
-          <div className='p-3 bg-slate-50'>
+          <div className='p-3 bg-muted'>
             <div className='space-y-2'>
               {hasRequiredPermission("BulkCommunication", "create") && (
                 <Button
@@ -204,9 +204,9 @@ const CustomerHistoryTab = ({
                   Send Bulk SMS/Email
                 </Button>
               )}
-              <p className='text-xs text-slate-600 text-center'>
+              <p className='text-xs text-muted-foreground text-center'>
                 Send to{" "}
-                <span className='font-semibold text-slate-700'>
+                <span className='font-semibold text-foreground'>
                   {selectedCustomers.size}
                 </span>{" "}
                 selected customer{selectedCustomers.size !== 1 ? "s" : ""}
@@ -220,7 +220,7 @@ const CustomerHistoryTab = ({
       {isMobile ? (
         <div className='space-y-4 pb-20'>
           {/* Select All Card */}
-          <div className='bg-white rounded-lg border border-slate-100'>
+          <div className='bg-background rounded-lg border border-border'>
             <div className='p-3'>
               <div className='flex items-center justify-between'>
                 <div className='flex items-center gap-3'>
@@ -231,7 +231,7 @@ const CustomerHistoryTab = ({
                     }
                     onCheckedChange={handleSelectAll}
                   />
-                  <span className='text-sm font-medium text-slate-700'>
+                  <span className='text-sm font-medium text-foreground'>
                     Select All ({filteredCustomers.length})
                   </span>
                 </div>
@@ -247,10 +247,10 @@ const CustomerHistoryTab = ({
           {filteredCustomers.map((customer) => (
             <div
               key={customer.customerPhone}
-              className={`group border transition-all duration-200 hover:shadow-sm bg-white rounded-lg ${
+              className={`group border transition-all duration-200 hover:shadow-sm bg-background rounded-lg ${
                 selectedCustomers.has(customer.customerPhone)
                   ? "border-indigo-300 bg-indigo-50/50"
-                  : "border-slate-100 hover:border-slate-200"
+                  : "border-border/60 hover:border-border"
               }`}>
               <div className='p-3'>
                 <div className='space-y-3'>
@@ -264,10 +264,10 @@ const CustomerHistoryTab = ({
                     />
                     <div className='flex-1 space-y-1'>
                       <div className='flex items-center gap-2'>
-                        <div className='bg-slate-100 p-1.5 rounded'>
-                          <User className='h-3.5 w-3.5 text-slate-600' />
+                        <div className='bg-muted p-1.5 rounded'>
+                          <User className='h-3.5 w-3.5 text-muted-foreground' />
                         </div>
-                        <span className='font-semibold text-slate-800'>
+                        <span className='font-semibold text-foreground'>
                           {customer.customerName}
                         </span>
                       </div>
@@ -276,22 +276,22 @@ const CustomerHistoryTab = ({
 
                   {/* Contact Info */}
                   <div className='space-y-2'>
-                    <div className='flex items-center gap-2 text-sm bg-slate-50 px-3 py-2 rounded border border-slate-100'>
-                      <Phone className='h-4 w-4 text-slate-600 flex-shrink-0' />
-                      <span className='text-slate-700 font-medium'>
+                    <div className='flex items-center gap-2 text-sm bg-muted px-3 py-2 rounded border border-border'>
+                      <Phone className='h-4 w-4 text-muted-foreground flex-shrink-0' />
+                      <span className='text-foreground font-medium'>
                         {customer.customerPhone}
                       </span>
                     </div>
-                    <div className='flex items-center gap-2 text-sm bg-slate-50 px-3 py-2 rounded border border-slate-100'>
-                      <Mail className='h-4 w-4 text-slate-600 flex-shrink-0' />
-                      <span className='text-slate-700 font-medium truncate'>
+                    <div className='flex items-center gap-2 text-sm bg-muted px-3 py-2 rounded border border-border'>
+                      <Mail className='h-4 w-4 text-muted-foreground flex-shrink-0' />
+                      <span className='text-foreground font-medium truncate'>
                         {customer.customerEmail}
                       </span>
                     </div>
                     {customer.customerAddress && (
-                      <div className='flex items-start gap-2 text-sm bg-slate-50 px-3 py-2 rounded border border-slate-100'>
-                        <MapPin className='h-4 w-4 text-slate-600 flex-shrink-0 mt-0.5' />
-                        <span className='text-slate-700 font-medium'>
+                      <div className='flex items-start gap-2 text-sm bg-muted px-3 py-2 rounded border border-border'>
+                        <MapPin className='h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5' />
+                        <span className='text-foreground font-medium'>
                           {customer.customerAddress}
                         </span>
                       </div>
@@ -299,20 +299,20 @@ const CustomerHistoryTab = ({
                   </div>
 
                   {/* Stats Grid */}
-                  <div className='grid grid-cols-2 gap-3 pt-2 border-t border-slate-100'>
-                    <div className='bg-white p-3 rounded border border-slate-100'>
-                      <p className='text-xs text-slate-500 font-semibold mb-1'>
+                  <div className='grid grid-cols-2 gap-3 pt-2 border-t border-border'>
+                    <div className='bg-background p-3 rounded border border-border'>
+                      <p className='text-xs text-muted-foreground font-semibold mb-1'>
                         Quantity
                       </p>
-                      <p className='text-lg font-semibold text-slate-800'>
+                      <p className='text-lg font-semibold text-foreground'>
                         {customer.totalQuantity}
                       </p>
                     </div>
-                    <div className='bg-white p-3 rounded border border-slate-100'>
-                      <p className='text-xs text-slate-500 font-semibold mb-1'>
+                    <div className='bg-background p-3 rounded border border-border'>
+                      <p className='text-xs text-muted-foreground font-semibold mb-1'>
                         Orders
                       </p>
-                      <p className='text-lg font-semibold text-slate-800'>
+                      <p className='text-lg font-semibold text-foreground'>
                         {customer.totalOrders}
                       </p>
                     </div>
@@ -323,9 +323,9 @@ const CustomerHistoryTab = ({
           ))}
 
           {filteredCustomers.length === 0 && (
-            <div className='bg-white rounded-lg border border-dashed border-slate-200'>
+            <div className='bg-background rounded-lg border border-dashed border-border'>
               <div className='py-12 text-center'>
-                <div className='flex flex-col items-center gap-2 text-slate-400'>
+                <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                   <Users className='h-8 w-8 opacity-40' />
                   <p className='text-sm font-medium'>
                     {searchQuery
@@ -345,11 +345,11 @@ const CustomerHistoryTab = ({
           )}
         </div>
       ) : (
-        <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+        <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
           <div className='overflow-x-auto'>
             <Table>
               <TableHeader>
-                <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
+                <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
                   <TableHead className='w-12 py-3'>
                     <Checkbox
                       checked={
@@ -359,22 +359,22 @@ const CustomerHistoryTab = ({
                       onCheckedChange={handleSelectAll}
                     />
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Customer Name
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Phone
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Email
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Address
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                     Quantity
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                     Total Orders
                   </TableHead>
                 </TableRow>
@@ -383,10 +383,10 @@ const CustomerHistoryTab = ({
                 {filteredCustomers.map((customer) => (
                   <TableRow
                     key={customer.customerPhone}
-                    className={`transition-colors border-b border-slate-50 ${
+                    className={`transition-colors border-b border-border ${
                       selectedCustomers.has(customer.customerPhone)
                         ? "bg-indigo-50 hover:bg-indigo-50/80"
-                        : "hover:bg-slate-50/60"
+                        : "hover:bg-muted/60"
                     }`}>
                     <TableCell className='py-3'>
                       <Checkbox
@@ -398,26 +398,26 @@ const CustomerHistoryTab = ({
                         }
                       />
                     </TableCell>
-                    <TableCell className='py-3 font-medium text-slate-800'>
+                    <TableCell className='py-3 font-medium text-foreground'>
                       <div className='flex items-center gap-2'>
-                        <div className='bg-slate-100 p-1 rounded'>
-                          <User className='h-3 w-3 text-slate-600' />
+                        <div className='bg-muted p-1 rounded'>
+                          <User className='h-3 w-3 text-muted-foreground' />
                         </div>
                         {customer.customerName}
                       </div>
                     </TableCell>
                     <TableCell className='py-3'>
                       <div className='flex items-center gap-2'>
-                        <Phone className='h-4 w-4 text-slate-500' />
-                        <span className='text-sm text-slate-700'>
+                        <Phone className='h-4 w-4 text-muted-foreground' />
+                        <span className='text-sm text-foreground'>
                           {customer.customerPhone}
                         </span>
                       </div>
                     </TableCell>
                     <TableCell className='py-3'>
                       <div className='flex items-center gap-2'>
-                        <Mail className='h-4 w-4 text-slate-500' />
-                        <span className='text-sm text-slate-700'>
+                        <Mail className='h-4 w-4 text-muted-foreground' />
+                        <span className='text-sm text-foreground'>
                           {customer.customerEmail}
                         </span>
                       </div>
@@ -425,19 +425,19 @@ const CustomerHistoryTab = ({
                     <TableCell className='py-3'>
                       {customer.customerAddress ? (
                         <div className='flex items-start gap-2'>
-                          <MapPin className='h-4 w-4 text-slate-500 flex-shrink-0 mt-0.5' />
-                          <span className='text-sm text-slate-600 line-clamp-2'>
+                          <MapPin className='h-4 w-4 text-muted-foreground flex-shrink-0 mt-0.5' />
+                          <span className='text-sm text-muted-foreground line-clamp-2'>
                             {customer.customerAddress}
                           </span>
                         </div>
                       ) : (
-                        <span className='text-sm text-slate-400'>N/A</span>
+                        <span className='text-sm text-muted-foreground'>N/A</span>
                       )}
                     </TableCell>
-                    <TableCell className='py-3 text-right text-sm font-medium text-slate-700'>
+                    <TableCell className='py-3 text-right text-sm font-medium text-foreground'>
                       {customer.totalQuantity}
                     </TableCell>
-                    <TableCell className='py-3 text-right text-sm font-medium text-slate-700'>
+                    <TableCell className='py-3 text-right text-sm font-medium text-foreground'>
                       {customer.totalOrders}
                     </TableCell>
                   </TableRow>
@@ -445,7 +445,7 @@ const CustomerHistoryTab = ({
                 {filteredCustomers.length === 0 && (
                   <TableRow>
                     <TableCell colSpan={7} className='text-center py-16'>
-                      <div className='flex flex-col items-center gap-2 text-slate-400'>
+                      <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                         <Users className='h-8 w-8 opacity-40' />
                         <p className='text-sm font-medium'>
                           {searchQuery
@@ -468,11 +468,11 @@ const CustomerHistoryTab = ({
           </div>
 
           {/* Pagination */}
-          <div className='border-t border-slate-100 bg-slate-50/50 p-3'>
+          <div className='border-t border-border bg-muted/50 p-3'>
             <div className='flex flex-col sm:flex-row items-center justify-between gap-3'>
-              <div className='text-xs text-slate-500 order-2 sm:order-1'>
+              <div className='text-xs text-muted-foreground order-2 sm:order-1'>
                 Showing{" "}
-                <span className='font-medium text-slate-700'>
+                <span className='font-medium text-foreground'>
                   {filteredCustomers.length}
                 </span>{" "}
                 customer{filteredCustomers.length !== 1 ? "s" : ""}
@@ -483,10 +483,10 @@ const CustomerHistoryTab = ({
                   onClick={() =>
                     fetchOrderHistory({ page: (orderParams.page || 1) - 1 })
                   }
-                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
+                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
                   Previous
                 </button>
-                <span className='px-3 py-1.5 text-xs text-slate-500 font-medium'>
+                <span className='px-3 py-1.5 text-xs text-muted-foreground font-medium'>
                   Page {orderHistory?.pagination.currentPage}
                 </span>
                 <button
@@ -494,7 +494,7 @@ const CustomerHistoryTab = ({
                   onClick={() =>
                     fetchOrderHistory({ page: (orderParams.page || 1) + 1 })
                   }
-                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
+                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
                   Next
                 </button>
               </div>
@@ -506,11 +506,11 @@ const CustomerHistoryTab = ({
       {/* Mobile Floating Bulk Action Button */}
       {isMobile && selectedCustomers.size > 0 && (
         <div className='fixed bottom-4 left-4 right-4 z-50 md:hidden'>
-          <div className='rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden'>
+          <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
             <div className='p-3 bg-indigo-600'>
               <Button
                 onClick={handleBulkAction}
-                className='w-full bg-white text-indigo-600 hover:bg-slate-100 shadow-sm transition-colors font-semibold'
+                className='w-full bg-background text-indigo-600 hover:bg-muted shadow-sm transition-colors font-semibold'
                 size='sm'>
                 <Send className='mr-2 h-4 w-4' strokeWidth={2.5} />
                 Send Bulk SMS/Email ({selectedCustomers.size})

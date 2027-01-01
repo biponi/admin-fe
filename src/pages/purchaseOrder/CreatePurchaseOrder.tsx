@@ -111,7 +111,7 @@ const MobileProductCard: React.FC<ProductRowProps> = ({
               className='w-full h-full object-cover'
             />
           ) : (
-            <Package className='h-6 w-6 text-slate-400' />
+            <Package className='h-6 w-6 text-slate-400 dark:text-slate-500' />
           )}
         </div>
         <div className='flex-1 min-w-0'>
@@ -119,7 +119,7 @@ const MobileProductCard: React.FC<ProductRowProps> = ({
             {product.name}
           </p>
           <div className='flex items-center gap-2 mt-1'>
-            <span className='text-[11px] font-mono text-slate-400'>
+            <span className='text-[11px] font-mono text-slate-400 dark:text-slate-500'>
               {product.sku}
             </span>
             <VariantLabel product={product} />
@@ -163,7 +163,7 @@ const MobileProductCard: React.FC<ProductRowProps> = ({
 
         {/* Price input */}
         <div className='flex-1 relative'>
-          <span className='absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400'>
+          <span className='absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 dark:text-slate-500'>
             ৳
           </span>
           <input
@@ -180,7 +180,7 @@ const MobileProductCard: React.FC<ProductRowProps> = ({
         {/* Line total */}
         {lineTotal > 0 && (
           <div className='text-right shrink-0 flex items-center justify-between '>
-            <p className='text-xs font-medium text-slate-400 mb-0.5'>Total</p>
+            <p className='text-xs font-medium text-slate-400 dark:text-slate-500 mb-0.5'>Total</p>
             <p className='text-sm font-bold text-slate-900 dark:text-white tabular-nums'>
               ৳{fmtPrice(lineTotal)}
             </p>
@@ -209,7 +209,7 @@ const ProductRow: React.FC<ProductRowProps> = ({
     <TableRow className='group hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors'>
       <TableCell>
         <div className='flex items-center gap-3'>
-          <div className='h-9 w-9 rounded-lg overflow-hidden border bg-slate-50 shrink-0 flex items-center justify-center'>
+          <div className='h-9 w-9 rounded-lg overflow-hidden border bg-slate-50 dark:bg-slate-800 shrink-0 flex items-center justify-center'>
             {product.image ? (
               <img
                 src={product.image}
@@ -217,14 +217,14 @@ const ProductRow: React.FC<ProductRowProps> = ({
                 className='w-full h-full object-cover'
               />
             ) : (
-              <Package className='h-4 w-4 text-slate-400' />
+              <Package className='h-4 w-4 text-slate-400 dark:text-slate-500' />
             )}
           </div>
           <div className='min-w-0'>
             <p className='text-sm font-medium leading-tight truncate max-w-[180px]'>
               {product.name}
             </p>
-            <p className='text-xs text-slate-400 font-mono mt-0.5'>
+            <p className='text-xs text-slate-400 dark:text-slate-500 font-mono mt-0.5'>
               {product.sku}
             </p>
           </div>
@@ -261,7 +261,7 @@ const ProductRow: React.FC<ProductRowProps> = ({
       </TableCell>
       <TableCell>
         <div className='relative'>
-          <span className='absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400'>
+          <span className='absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500'>
             ৳
           </span>
           <Input
@@ -287,7 +287,7 @@ const ProductRow: React.FC<ProductRowProps> = ({
           variant='ghost'
           size='icon'
           onClick={() => onRemove(index)}
-          className='h-7 w-7 opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all'>
+          className='h-7 w-7 opacity-0 group-hover:opacity-100 text-slate-400 dark:text-slate-500 hover:text-red-500 hover:bg-red-50 transition-all'>
           <Trash2 className='h-3.5 w-3.5' />
         </Button>
       </TableCell>
@@ -354,7 +354,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
             )}>
             Add Products
           </DialogTitle>
-          <p className='text-xs text-slate-400 mt-0.5'>
+          <p className='text-xs text-slate-400 dark:text-slate-500 mt-0.5'>
             Search by name, SKU, or ID
           </p>
         </div>
@@ -368,7 +368,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
       {/* Search input */}
       <div className='px-5 py-3 border-b'>
         <div className='relative'>
-          <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400' />
+          <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500' />
           <input
             placeholder='Search products…'
             value={searchQuery}
@@ -381,7 +381,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
           />
           {searchQuery && (
             <button
-              className='absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700'
+              className='absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:text-slate-300'
               onClick={() => setSearchQuery("")}>
               <X className='h-4 w-4' />
             </button>
@@ -393,7 +393,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
       {categories.length > 0 && (
         <div className='px-5 py-2 border-b bg-slate-50/50 dark:bg-slate-900/50'>
           <div className='flex items-center gap-2'>
-            <label className='text-xs text-slate-500 font-medium'>
+            <label className='text-xs text-slate-500 dark:text-slate-400 font-medium'>
               Category:
             </label>
             <Select
@@ -430,7 +430,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
           ) : products.length > 0 ? (
             <>
               <div className='flex items-center justify-between pb-2'>
-                <p className='text-xs text-slate-400 font-medium'>
+                <p className='text-xs text-slate-400 dark:text-slate-500 font-medium'>
                   {products.length} result{products.length !== 1 ? "s" : ""}
                 </p>
                 {selectedProducts.length > 0 && (
@@ -470,7 +470,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
                           className='w-full h-full object-cover'
                         />
                       ) : (
-                        <Package className='h-5 w-5 text-slate-400' />
+                        <Package className='h-5 w-5 text-slate-400 dark:text-slate-500' />
                       )}
                     </div>
 
@@ -483,7 +483,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
                         {product.name}
                       </p>
                       <div className='flex items-center gap-2 mt-1 flex-wrap'>
-                        <span className='text-[11px] text-slate-400 font-mono'>
+                        <span className='text-[11px] text-slate-400 dark:text-slate-500 font-mono'>
                           {product.sku}
                         </span>
                         {product.variant && <VariantLabel product={product} />}
@@ -502,7 +502,7 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
                         </div>
                       ) : (
                         <div className='h-9 w-9 rounded-full border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center'>
-                          <Plus className='h-4 w-4 text-slate-400' />
+                          <Plus className='h-4 w-4 text-slate-400 dark:text-slate-500' />
                         </div>
                       )}
                     </div>
@@ -513,13 +513,13 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
           ) : searchQuery ? (
             <div className='flex flex-col items-center justify-center py-20 gap-4 text-center'>
               <div className='h-16 w-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center'>
-                <Package className='h-8 w-8 text-slate-400' />
+                <Package className='h-8 w-8 text-slate-400 dark:text-slate-500' />
               </div>
               <div>
                 <p className='text-base font-semibold text-slate-900 dark:text-white'>
                   No results found
                 </p>
-                <p className='text-sm text-slate-400 mt-1'>
+                <p className='text-sm text-slate-400 dark:text-slate-500 mt-1'>
                   Nothing matched "{searchQuery}"
                 </p>
               </div>
@@ -532,13 +532,13 @@ const ProductSearchDialog: React.FC<SearchDialogProps> = ({
           ) : (
             <div className='flex flex-col items-center justify-center py-20 gap-4 text-center'>
               <div className='h-16 w-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center'>
-                <Search className='h-8 w-8 text-slate-400' />
+                <Search className='h-8 w-8 text-slate-400 dark:text-slate-500' />
               </div>
               <div>
                 <p className='text-base font-semibold text-slate-900 dark:text-white'>
                   Search products
                 </p>
-                <p className='text-sm text-slate-400 mt-1 max-w-xs'>
+                <p className='text-sm text-slate-400 dark:text-slate-500 mt-1 max-w-xs'>
                   Type a product name, SKU, or ID to find items
                 </p>
               </div>
@@ -780,7 +780,7 @@ const CreatePurchaseOrder: React.FC = () => {
                   <h1 className='text-base font-bold text-slate-900 dark:text-white leading-tight'>
                     Create Purchase Order
                   </h1>
-                  <p className='text-xs text-slate-400'>
+                  <p className='text-xs text-slate-400 dark:text-slate-500'>
                     Inventory · Purchase Orders
                   </p>
                 </div>
@@ -799,7 +799,7 @@ const CreatePurchaseOrder: React.FC = () => {
                   <p className='text-xl font-bold text-slate-900 dark:text-white'>
                     {selectedProducts.length}
                   </p>
-                  <p className='text-[10px] text-slate-400 font-medium mt-0.5'>
+                  <p className='text-[10px] text-slate-400 dark:text-slate-500 font-medium mt-0.5'>
                     Products
                   </p>
                 </div>
@@ -807,7 +807,7 @@ const CreatePurchaseOrder: React.FC = () => {
                   <p className='text-xl font-bold text-slate-900 dark:text-white'>
                     {totalItems}
                   </p>
-                  <p className='text-[10px] text-slate-400 font-medium mt-0.5'>
+                  <p className='text-[10px] text-slate-400 dark:text-slate-500 font-medium mt-0.5'>
                     Items
                   </p>
                 </div>
@@ -839,7 +839,7 @@ const CreatePurchaseOrder: React.FC = () => {
                     <p className='text-lg font-bold text-slate-900 dark:text-white'>
                       Start your order
                     </p>
-                    <p className='text-sm text-slate-400 mt-1 max-w-[220px]'>
+                    <p className='text-sm text-slate-400 dark:text-slate-500 mt-1 max-w-[220px]'>
                       Tap the + button to search and add products
                     </p>
                   </div>
@@ -905,7 +905,7 @@ const CreatePurchaseOrder: React.FC = () => {
                 {/* Order summary */}
                 <div className='flex items-center justify-between mb-2 px-1'>
                   <div>
-                    <p className='text-xs text-slate-400'>
+                    <p className='text-xs text-slate-400 dark:text-slate-500'>
                       {totalItems} item{totalItems !== 1 ? "s" : ""} ·{" "}
                       {selectedProducts.length} product
                       {selectedProducts.length !== 1 ? "s" : ""}
@@ -915,7 +915,7 @@ const CreatePurchaseOrder: React.FC = () => {
                     </p>
                   </div>
                   <div className='text-right'>
-                    <p className='text-[10px] text-slate-400 uppercase tracking-wide font-medium'>
+                    <p className='text-[10px] text-slate-400 dark:text-slate-500 uppercase tracking-wide font-medium'>
                       Grand Total
                     </p>
                     <p className='text-xs text-green-600 dark:text-green-400 font-medium mt-0.5'>
@@ -1036,7 +1036,7 @@ const CreatePurchaseOrder: React.FC = () => {
                       ? "bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800"
                       : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800",
                   )}>
-                  <p className='text-xs text-slate-400 mb-0.5'>{s.label}</p>
+                  <p className='text-xs text-slate-400 dark:text-slate-500 mb-0.5'>{s.label}</p>
                   <p
                     className={cn(
                       "text-lg font-bold tabular-nums",
@@ -1055,7 +1055,7 @@ const CreatePurchaseOrder: React.FC = () => {
           <div className='rounded-xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden'>
             <div className='flex items-center justify-between px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/20'>
               <div className='flex items-center gap-2'>
-                <ShoppingCart className='h-4 w-4 text-slate-400' />
+                <ShoppingCart className='h-4 w-4 text-slate-400 dark:text-slate-500' />
                 <span className='text-sm font-semibold text-slate-700 dark:text-slate-300'>
                   Order Items
                 </span>
@@ -1083,7 +1083,7 @@ const CreatePurchaseOrder: React.FC = () => {
                   <p className='text-sm font-semibold text-slate-900 dark:text-white'>
                     No products added yet
                   </p>
-                  <p className='text-xs text-slate-400 mt-1 max-w-xs'>
+                  <p className='text-xs text-slate-400 dark:text-slate-500 mt-1 max-w-xs'>
                     Search for products to add them to your purchase order
                   </p>
                 </div>
@@ -1099,19 +1099,19 @@ const CreatePurchaseOrder: React.FC = () => {
               <Table>
                 <TableHeader>
                   <TableRow className='bg-slate-50/50 dark:bg-slate-800/20 hover:bg-slate-50/50 dark:hover:bg-slate-800/20'>
-                    <TableHead className='text-xs font-semibold text-slate-500 w-[280px]'>
+                    <TableHead className='text-xs font-semibold text-slate-500 dark:text-slate-400 w-[280px]'>
                       Product
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500'>
+                    <TableHead className='text-xs font-semibold text-slate-500 dark:text-slate-400'>
                       Variant
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500'>
+                    <TableHead className='text-xs font-semibold text-slate-500 dark:text-slate-400'>
                       Quantity
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500'>
+                    <TableHead className='text-xs font-semibold text-slate-500 dark:text-slate-400'>
                       Unit price
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 text-right'>
+                    <TableHead className='text-xs font-semibold text-slate-500 dark:text-slate-400 text-right'>
                       Total
                     </TableHead>
                     <TableHead className='w-10' />
@@ -1135,7 +1135,7 @@ const CreatePurchaseOrder: React.FC = () => {
                 <Separator />
                 <div className='px-5 py-4 flex justify-end'>
                   <div className='space-y-2 min-w-[240px]'>
-                    <div className='flex justify-between text-xs text-slate-400'>
+                    <div className='flex justify-between text-xs text-slate-400 dark:text-slate-500'>
                       <span>Subtotal ({totalItems} items)</span>
                       <span className='tabular-nums'>
                         ৳{fmtPrice(grandTotal)}

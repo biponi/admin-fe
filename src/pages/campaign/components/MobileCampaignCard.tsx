@@ -111,7 +111,7 @@ const MobileCampaignCard: React.FC<Props> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
+    <div className="bg-background rounded-2xl border border-border shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between p-4 pb-3">
         <div className="flex items-center gap-3">
@@ -119,7 +119,7 @@ const MobileCampaignCard: React.FC<Props> = ({
             {index + 1}
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-gray-900 truncate text-base">
+            <h3 className="font-semibold text-foreground truncate text-base">
               {campaign.title}
             </h3>
             <div className="flex items-center gap-2 mt-1">
@@ -153,7 +153,7 @@ const MobileCampaignCard: React.FC<Props> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-9 w-9 p-0 hover:bg-gray-100 rounded-full">
+                className="h-9 w-9 p-0 hover:bg-muted rounded-full">
                 <MoreVertical className="h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -184,7 +184,7 @@ const MobileCampaignCard: React.FC<Props> = ({
       {/* Campaign Image */}
       {campaign.image && (
         <div className="px-4 pb-3">
-          <div className="aspect-video bg-gray-100 rounded-xl overflow-hidden">
+          <div className="aspect-video bg-muted rounded-xl overflow-hidden">
             <img
               src={campaign.image}
               alt={campaign.title}
@@ -266,12 +266,12 @@ const MobileCampaignCard: React.FC<Props> = ({
 
       {/* Date Range */}
       <div className="px-4 pb-4">
-        <div className="p-3 bg-gray-50 rounded-xl space-y-2">
+        <div className="p-3 bg-muted rounded-xl space-y-2">
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 text-green-600" />
             <div className="flex-1">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wide">Start</p>
-              <p className="text-xs font-semibold text-gray-700">
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wide">Start</p>
+              <p className="text-xs font-semibold text-foreground">
                 {formatDate(campaign.startDate)} at {formatTime(campaign.startDate)}
               </p>
             </div>
@@ -279,8 +279,8 @@ const MobileCampaignCard: React.FC<Props> = ({
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 text-red-600" />
             <div className="flex-1">
-              <p className="text-[10px] text-gray-500 uppercase tracking-wide">End</p>
-              <p className="text-xs font-semibold text-gray-700">
+              <p className="text-[10px] text-muted-foreground uppercase tracking-wide">End</p>
+              <p className="text-xs font-semibold text-foreground">
                 {formatDate(campaign.endDate)} at {formatTime(campaign.endDate)}
               </p>
             </div>

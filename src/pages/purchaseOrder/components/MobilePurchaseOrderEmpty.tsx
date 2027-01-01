@@ -19,10 +19,10 @@ const MobilePurchaseOrderEmpty: React.FC<Props> = ({ onCreateOrder }) => {
 
       {/* Message */}
       <div className="text-center space-y-2 mb-6">
-        <h3 className="text-lg font-semibold text-slate-900">
+        <h3 className="text-lg font-semibold text-foreground">
           No purchase orders yet
         </h3>
-        <p className="text-sm text-slate-500 max-w-xs">
+        <p className="text-sm text-muted-foreground max-w-xs">
           Create your first purchase order to start tracking your inventory
           purchases and manage suppliers
         </p>

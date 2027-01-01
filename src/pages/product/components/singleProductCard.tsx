@@ -196,7 +196,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
           {/* Search bar */}
           {hasVars && enrichedVariations.length > 3 && (
             <div className='relative'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 pointer-events-none' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-400 dark:text-zinc-600 pointer-events-none' />
               <input
                 type='text'
                 placeholder='Search variants…'
@@ -231,7 +231,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
               </p>
             </div>
           ) : filtered.length === 0 ? (
-            <div className='flex flex-col items-center justify-center py-10 text-zinc-400'>
+            <div className='flex flex-col items-center justify-center py-10 text-zinc-400 dark:text-zinc-600'>
               <Search className='w-6 h-6 mb-2 opacity-40' />
               <p className='text-sm'>No variants match "{query}"</p>
             </div>
@@ -510,7 +510,7 @@ const SingleProductCardItem: React.FC<Props> = ({
                 <span className={`text-sm font-bold leading-none ${color}`}>
                   {value}
                 </span>
-                <span className='text-[9px] text-zinc-400 font-medium leading-none'>
+                <span className='text-[9px] text-zinc-400 dark:text-zinc-600 font-medium leading-none'>
                   {label}
                 </span>
               </button>
@@ -522,7 +522,7 @@ const SingleProductCardItem: React.FC<Props> = ({
             <button
               onClick={handleVariantClick}
               className='flex items-center gap-2 mt-0.5 group/strip hover:bg-zinc-50 dark:hover:bg-zinc-800 -mx-1 px-1 py-1 rounded-xl transition-colors'>
-              <span className='text-[10px] text-zinc-400 font-medium shrink-0'>
+              <span className='text-[10px] text-zinc-400 dark:text-zinc-600 font-medium shrink-0'>
                 Variants
               </span>
               <div className='flex gap-1 overflow-hidden flex-1'>

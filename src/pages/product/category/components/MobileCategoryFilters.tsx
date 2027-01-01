@@ -81,7 +81,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
           <SheetTrigger asChild>
             <Button
               variant='outline'
-              className='flex-1 h-11 bg-white border-gray-200 rounded-xl hover:bg-gray-50 transition-colors relative'>
+              className='flex-1 h-11 bg-background border-border rounded-xl hover:bg-muted transition-colors relative'>
               <div className='flex items-center gap-2 min-w-0'>
                 <div
                   className={cn(
@@ -99,7 +99,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                 {currentTab.count > 0 && (
                   <Badge
                     variant='secondary'
-                    className='ml-1 px-1.5 py-0.5 text-xs bg-gray-100'>
+                    className='ml-1 px-1.5 py-0.5 text-xs bg-muted'>
                     {currentTab.count}
                   </Badge>
                 )}
@@ -129,7 +129,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
               <div className='space-y-6'>
                 {/* Status Filter */}
                 <div>
-                  <h3 className='font-semibold text-gray-900 mb-4 flex items-center gap-2'>
+                  <h3 className='font-semibold text-foreground mb-4 flex items-center gap-2'>
                     <Filter className='h-4 w-4' />
                     Category Status
                   </h3>
@@ -145,7 +145,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                           "h-12 flex items-center justify-between px-4 transition-all duration-200 rounded-xl",
                           selectedTab === key
                             ? "bg-primary text-white shadow-lg"
-                            : "bg-white hover:bg-gray-50 border-gray-200"
+                            : "bg-background hover:bg-muted border-border"
                         )}>
                         <div className='flex items-center gap-3'>
                           <Icon className='h-4 w-4' />
@@ -159,7 +159,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                             "px-2 py-1",
                             selectedTab === key
                               ? "bg-white/20 text-white border-0"
-                              : "bg-gray-100 text-gray-700"
+                              : "bg-muted text-foreground"
                           )}>
                           {count}
                         </Badge>
@@ -170,7 +170,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
 
                 {/* View Mode Filter */}
                 <div>
-                  <h3 className='font-semibold text-gray-900 mb-4 flex items-center gap-2'>
+                  <h3 className='font-semibold text-foreground mb-4 flex items-center gap-2'>
                     <Eye className='h-4 w-4' />
                     View Mode
                   </h3>
@@ -182,7 +182,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                         "h-12 flex flex-col items-center gap-1 transition-all duration-200 rounded-xl",
                         viewMode === "flat"
                           ? "bg-primary text-white shadow-lg"
-                          : "bg-white hover:bg-gray-50 border-gray-200"
+                          : "bg-background hover:bg-muted border-border"
                       )}>
                       <Grid3X3 className='h-4 w-4' />
                       <span className='text-xs font-medium'>Flat View</span>
@@ -194,7 +194,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                         "h-12 flex flex-col items-center gap-1 transition-all duration-200 rounded-xl",
                         viewMode === "tree"
                           ? "bg-primary text-white shadow-lg"
-                          : "bg-white hover:bg-gray-50 border-gray-200"
+                          : "bg-background hover:bg-muted border-border"
                       )}>
                       <TreePine className='h-4 w-4' />
                       <span className='text-xs font-medium'>Tree View</span>
@@ -205,7 +205,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                 {/* Level Filter */}
                 {uniqueLevels.length > 0 && (
                   <div>
-                    <h3 className='font-semibold text-gray-900 mb-4 flex items-center gap-2'>
+                    <h3 className='font-semibold text-foreground mb-4 flex items-center gap-2'>
                       <Layers className='h-4 w-4' />
                       Category Level
                     </h3>
@@ -217,7 +217,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                           "h-10 transition-all duration-200 rounded-xl",
                           levelFilter === "all"
                             ? "bg-primary text-white shadow-lg"
-                            : "bg-white hover:bg-gray-50 border-gray-200"
+                            : "bg-background hover:bg-muted border-border"
                         )}>
                         All Levels
                       </Button>
@@ -234,7 +234,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
                             "h-10 transition-all duration-200 rounded-xl",
                             levelFilter === level.toString()
                               ? "bg-primary text-white shadow-lg"
-                              : "bg-white hover:bg-gray-50 border-gray-200"
+                              : "bg-background hover:bg-muted border-border"
                           )}>
                           Level {level}
                         </Button>
@@ -245,22 +245,22 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
 
                 {/* Quick Stats */}
                 <div className='bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4'>
-                  <h3 className='font-semibold text-gray-900 mb-3 flex items-center gap-2'>
+                  <h3 className='font-semibold text-foreground mb-3 flex items-center gap-2'>
                     <FolderTree className='h-4 w-4' />
                     Quick Stats
                   </h3>
                   <div className='grid grid-cols-2 gap-3'>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-primary'>
                         {totalCategories}
                       </div>
-                      <div className='text-xs text-gray-600'>Total</div>
+                      <div className='text-xs text-muted-foreground'>Total</div>
                     </div>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-green-600'>
                         {activeCount}
                       </div>
-                      <div className='text-xs text-gray-600'>Active</div>
+                      <div className='text-xs text-muted-foreground'>Active</div>
                     </div>
                   </div>
                 </div>
@@ -282,7 +282,7 @@ const MobileCategoryFilters: React.FC<MobileCategoryFiltersProps> = ({
       {/* Active Filters */}
       {getActiveFiltersCount() > 0 && (
         <div className='flex items-center gap-2 flex-wrap'>
-          <span className='text-xs font-medium text-gray-600'>
+          <span className='text-xs font-medium text-muted-foreground'>
             Active filters:
           </span>
 

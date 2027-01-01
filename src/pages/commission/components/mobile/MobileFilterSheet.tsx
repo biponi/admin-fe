@@ -139,15 +139,15 @@ export function MobileFilterSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="cmz-dialog max-h-[88vh]">
-        <DrawerHeader className="flex flex-row items-start justify-between border-b border-zinc-200 pb-3">
+        <DrawerHeader className="flex flex-row items-start justify-between border-b border-border pb-3">
           <div>
-            <DrawerTitle className="text-base font-semibold text-zinc-900">Filters</DrawerTitle>
-            <DrawerDescription className="text-xs text-zinc-400">
+            <DrawerTitle className="text-base font-semibold text-foreground">Filters</DrawerTitle>
+            <DrawerDescription className="text-xs text-muted-foreground">
               Tap a field to narrow the results
             </DrawerDescription>
           </div>
           <DrawerClose asChild>
-            <button className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-500">
+            <button className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border bg-background text-muted-foreground">
               <X size={15} />
             </button>
           </DrawerClose>
@@ -160,33 +160,33 @@ export function MobileFilterSheet({
             return (
               <div
                 key={column.key}
-                className={`rounded-xl border ${active ? "border-zinc-900" : "border-zinc-200"}`}
+                className={`rounded-xl border ${active ? "border-primary" : "border-border"}`}
               >
                 <button
                   className="flex w-full items-center justify-between px-3.5 py-3 text-left"
                   onClick={() => setExpanded(isOpen ? null : column.key)}
                 >
-                  <span className="flex items-center gap-2 text-[13.5px] font-medium text-zinc-700">
+                  <span className="flex items-center gap-2 text-[13.5px] font-medium text-foreground">
                     {column.label}
-                    {active && <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" />}
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-primary" />}
                   </span>
-                  <span className="text-[12px] text-zinc-400">{isOpen ? "Hide" : "Edit"}</span>
+                  <span className="text-[12px] text-muted-foreground">{isOpen ? "Hide" : "Edit"}</span>
                 </button>
-                {isOpen && <div className="border-t border-zinc-200 px-1 pb-1">{renderBody(column)}</div>}
+                {isOpen && <div className="border-t border-border px-1 pb-1">{renderBody(column)}</div>}
               </div>
             );
           })}
         </div>
 
-        <DrawerFooter className="flex-row gap-2 border-t border-zinc-200 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <DrawerFooter className="flex-row gap-2 border-t border-border pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <button
-            className="h-11 flex-1 rounded-xl border border-zinc-200 text-[13px] font-semibold text-zinc-600 active:bg-zinc-50"
+            className="h-11 flex-1 rounded-xl border border-border text-[13px] font-semibold text-muted-foreground active:bg-muted"
             onClick={onClearAll}
           >
             Clear all
           </button>
           <DrawerClose asChild>
-            <button className="h-11 flex-1 rounded-xl bg-zinc-900 text-[13px] font-semibold text-white active:bg-zinc-800">
+            <button className="h-11 flex-1 rounded-xl bg-primary text-[13px] font-semibold text-primary-foreground active:bg-primary/90">
               Done
             </button>
           </DrawerClose>

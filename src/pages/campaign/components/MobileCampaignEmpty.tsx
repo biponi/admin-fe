@@ -23,10 +23,10 @@ const MobileCampaignEmpty: React.FC<Props> = ({
 
       {/* Message */}
       <div className="text-center space-y-2 mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">
+        <h3 className="text-lg font-semibold text-foreground">
           {searchValue ? "No campaigns found" : "No campaigns yet"}
         </h3>
-        <p className="text-sm text-gray-500 max-w-xs">
+        <p className="text-sm text-muted-foreground max-w-xs">
           {searchValue
             ? "Try adjusting your search terms"
             : "Create your first campaign to offer special discounts to your customers"}

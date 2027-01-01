@@ -192,7 +192,7 @@ const CreateSMSCampaign = () => {
       back
       onBack={() => navigate("/bulk-communication/sms")}
     >
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60'>
         <div className='max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-4 md:space-y-6'>
         {/* Page header */}
         <div className='hidden md:block'>
@@ -204,7 +204,7 @@ const CreateSMSCampaign = () => {
               <button
                 type='button'
                 onClick={() => navigate("/bulk-communication/sms")}
-                className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-sm'>
+                className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 shadow-sm'>
                 <ArrowLeft className='h-4 w-4' />
                 Back
               </button>
@@ -216,15 +216,15 @@ const CreateSMSCampaign = () => {
             {/* ── Left / Main ── */}
             <div className='lg:col-span-2 space-y-5'>
               {/* Campaign info */}
-              <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-5'>
-                <h2 className='text-sm font-semibold text-slate-700'>
+              <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-5'>
+                <h2 className='text-sm font-semibold text-foreground'>
                   Campaign details
                 </h2>
 
                 <div className='space-y-1.5'>
                   <Label
                     htmlFor='campaignName'
-                    className='text-xs font-medium text-slate-600'>
+                    className='text-xs font-medium text-muted-foreground'>
                     Campaign name <span className='text-rose-500'>*</span>
                   </Label>
                   <Input
@@ -233,14 +233,14 @@ const CreateSMSCampaign = () => {
                     value={campaignName}
                     onChange={(e) => setCampaignName(e.target.value)}
                     required
-                    className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                    className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                   />
                 </div>
 
                 <div className='space-y-1.5'>
                   <Label
                     htmlFor='message'
-                    className='text-xs font-medium text-slate-600'>
+                    className='text-xs font-medium text-muted-foreground'>
                     Message <span className='text-rose-500'>*</span>
                   </Label>
                   <Textarea
@@ -251,11 +251,11 @@ const CreateSMSCampaign = () => {
                     rows={5}
                     maxLength={160}
                     required
-                    className='text-sm border-slate-200 resize-none focus-visible:ring-indigo-500'
+                    className='text-sm border-border resize-none focus-visible:ring-indigo-500'
                   />
                   {/* Character meter */}
                   <div className='space-y-1.5'>
-                    <div className='h-1 bg-slate-100 rounded-full overflow-hidden'>
+                    <div className='h-1 bg-muted rounded-full overflow-hidden'>
                       <div
                         className={`h-full rounded-full transition-all duration-200 ${
                           charOverLimit
@@ -268,7 +268,7 @@ const CreateSMSCampaign = () => {
                       />
                     </div>
                     <div className='flex justify-between'>
-                      <p className='text-xs text-slate-400'>
+                      <p className='text-xs text-muted-foreground'>
                         Standard SMS — 160 character limit
                       </p>
                       <span
@@ -277,7 +277,7 @@ const CreateSMSCampaign = () => {
                             ? "text-rose-600"
                             : charPct > 80
                               ? "text-amber-600"
-                              : "text-slate-500"
+                              : "text-muted-foreground"
                         }`}>
                         {charCount}/160
                       </span>
@@ -287,9 +287,9 @@ const CreateSMSCampaign = () => {
               </div>
 
               {/* Recipients */}
-              <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-4'>
+              <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-4'>
                 <div className='flex items-center justify-between'>
-                  <h2 className='text-sm font-semibold text-slate-700'>
+                  <h2 className='text-sm font-semibold text-foreground'>
                     Recipients
                   </h2>
                   {recipients.length > 0 && (
@@ -312,7 +312,7 @@ const CreateSMSCampaign = () => {
                         handleBulkImport();
                       }
                     }}
-                    className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 font-mono mobile:min-w-full'
+                    className='h-9 text-sm border-border focus-visible:ring-indigo-500 font-mono mobile:min-w-full'
                   />
                   <button
                     type='button'
@@ -324,7 +324,7 @@ const CreateSMSCampaign = () => {
                   <button
                     type='button'
                     onClick={handleBulkImport}
-                    className='h-9 px-3 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shrink-0'>
+                    className='h-9 px-3 text-sm font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors shrink-0'>
                     Bulk import
                   </button>
                 </div>
@@ -333,7 +333,7 @@ const CreateSMSCampaign = () => {
                 {recipients.length > 0 && (
                   <div className='space-y-2'>
                     <div className='flex items-center justify-between'>
-                      <span className='text-xs font-medium text-slate-500'>
+                      <span className='text-xs font-medium text-muted-foreground'>
                         Added numbers
                       </span>
                       <button
@@ -343,18 +343,18 @@ const CreateSMSCampaign = () => {
                         Clear all
                       </button>
                     </div>
-                    <div className='max-h-52 overflow-y-auto rounded-lg border border-slate-100 divide-y divide-slate-50'>
+                    <div className='max-h-52 overflow-y-auto rounded-lg border border-border divide-y divide-border'>
                       {recipients.map((phone, index) => (
                         <div
                           key={index}
-                          className='flex items-center justify-between px-3 py-2 hover:bg-slate-50 transition-colors'>
-                          <span className='text-sm font-mono text-slate-700'>
+                          className='flex items-center justify-between px-3 py-2 hover:bg-muted transition-colors'>
+                          <span className='text-sm font-mono text-foreground'>
                             {phone}
                           </span>
                           <button
                             type='button'
                             onClick={() => handleRemoveRecipient(phone)}
-                            className='text-slate-300 hover:text-rose-500 transition-colors p-0.5 rounded'>
+                            className='text-muted-foreground hover:text-rose-500 transition-colors p-0.5 rounded'>
                             <X className='h-3.5 w-3.5' />
                           </button>
                         </div>
@@ -364,7 +364,7 @@ const CreateSMSCampaign = () => {
                 )}
 
                 {recipients.length === 0 && (
-                  <div className='flex flex-col items-center justify-center py-8 text-slate-300 border border-dashed border-slate-200 rounded-xl'>
+                  <div className='flex flex-col items-center justify-center py-8 text-muted-foreground border border-dashed border-border rounded-xl'>
                     <Users className='h-7 w-7 mb-2' />
                     <p className='text-xs'>No recipients yet</p>
                   </div>
@@ -375,21 +375,21 @@ const CreateSMSCampaign = () => {
             {/* ── Right / Sidebar ── */}
             <div className='space-y-4'>
               {/* Schedule toggle */}
-              <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-4'>
-                <h2 className='text-sm font-semibold text-slate-700 flex items-center gap-2'>
-                  <Clock className='h-4 w-4 text-slate-400' />
+              <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-4'>
+                <h2 className='text-sm font-semibold text-foreground flex items-center gap-2'>
+                  <Clock className='h-4 w-4 text-muted-foreground' />
                   Delivery
                 </h2>
 
                 {/* Send now / Schedule toggle */}
-                <div className='grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl'>
+                <div className='grid grid-cols-2 gap-2 p-1 bg-muted rounded-xl'>
                   <button
                     type='button'
                     onClick={() => setIsScheduling(false)}
                     className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${
                       !isScheduling
-                        ? "bg-white text-indigo-700 shadow-sm"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-background text-indigo-700 shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}>
                     <Zap className='h-3.5 w-3.5' />
                     Send now
@@ -399,8 +399,8 @@ const CreateSMSCampaign = () => {
                     onClick={() => setIsScheduling(true)}
                     className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${
                       isScheduling
-                        ? "bg-white text-indigo-700 shadow-sm"
-                        : "text-slate-500 hover:text-slate-700"
+                        ? "bg-background text-indigo-700 shadow-sm"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}>
                     <CalendarClock className='h-3.5 w-3.5' />
                     Schedule
@@ -411,7 +411,7 @@ const CreateSMSCampaign = () => {
                   <div className='space-y-1.5'>
                     <Label
                       htmlFor='scheduledFor'
-                      className='text-xs font-medium text-slate-600'>
+                      className='text-xs font-medium text-muted-foreground'>
                       Date & time <span className='text-rose-500'>*</span>
                     </Label>
                     <Input
@@ -420,9 +420,9 @@ const CreateSMSCampaign = () => {
                       value={scheduledFor}
                       onChange={(e) => setScheduledFor(e.target.value)}
                       min={new Date().toISOString().slice(0, 16)}
-                      className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                      className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                     />
-                    <p className='text-xs text-slate-400'>
+                    <p className='text-xs text-muted-foreground'>
                       Timezone: Asia/Dhaka
                     </p>
                   </div>
@@ -430,8 +430,8 @@ const CreateSMSCampaign = () => {
               </div>
 
               {/* Summary */}
-              <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-3'>
-                <h2 className='text-sm font-semibold text-slate-700'>
+              <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-3'>
+                <h2 className='text-sm font-semibold text-foreground'>
                   Summary
                 </h2>
                 <dl className='space-y-2.5'>
@@ -445,7 +445,7 @@ const CreateSMSCampaign = () => {
                       value: (
                         <span
                           className={
-                            charOverLimit ? "text-rose-600" : "text-slate-800"
+                            charOverLimit ? "text-rose-600" : "text-foreground"
                           }>
                           {charCount} / 160
                         </span>
@@ -464,7 +464,7 @@ const CreateSMSCampaign = () => {
                             })}
                           </span>
                         ) : (
-                          <span className='text-slate-400 text-xs italic'>
+                          <span className='text-muted-foreground text-xs italic'>
                             Not set
                           </span>
                         )
@@ -476,8 +476,8 @@ const CreateSMSCampaign = () => {
                     <div
                       key={label}
                       className='flex items-center justify-between'>
-                      <dt className='text-xs text-slate-500'>{label}</dt>
-                      <dd className='text-xs font-semibold text-slate-800'>
+                      <dt className='text-xs text-muted-foreground'>{label}</dt>
+                      <dd className='text-xs font-semibold text-foreground'>
                         {value}
                       </dd>
                     </div>

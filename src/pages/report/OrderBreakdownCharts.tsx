@@ -220,16 +220,16 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
     color?: string;
     bgColor?: string;
   }> = ({ icon: Icon, label, count, percentage, color, bgColor }) => (
-    <div className='flex items-center justify-between p-2 rounded-lg bg-slate-50/50 hover:bg-slate-100/50 transition-colors group'>
+    <div className='flex items-center justify-between p-2 rounded-lg bg-muted/50 hover:bg-muted/50 transition-colors group'>
       <div className='flex items-center gap-2'>
         <div className={`p-1.5 rounded-md ${bgColor}`}>
           <Icon className={`w-3.5 h-3.5 ${color}`} />
         </div>
-        <span className='text-xs font-medium text-slate-600'>{label}</span>
+        <span className='text-xs font-medium text-muted-foreground'>{label}</span>
       </div>
       <div className='flex items-center gap-2'>
-        <span className='text-sm font-bold text-slate-900'>{count}</span>
-        <span className='text-xs text-slate-400 font-medium'>
+        <span className='text-sm font-bold text-foreground'>{count}</span>
+        <span className='text-xs text-muted-foreground font-medium'>
           {percentage}%
         </span>
       </div>
@@ -265,7 +265,7 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
     };
 
     return (
-      <div className='group relative bg-white rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-slate-100'>
+      <div className='group relative bg-background rounded-xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-border'>
         {/* Gradient Header */}
         <div
           className='h-2 w-full'
@@ -290,7 +290,7 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
                 {item.createdBy.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h3 className='text-lg font-bold text-slate-900 capitalize'>
+                <h3 className='text-lg font-bold text-foreground capitalize'>
                   {item.createdBy}
                 </h3>
                 <div className='flex items-center gap-2 mt-1'>
@@ -300,7 +300,7 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
                       {item.percentageOfTotal.toFixed(1)}%
                     </span>
                   </div>
-                  <span className='text-xs text-slate-400'>
+                  <span className='text-xs text-muted-foreground'>
                     of total orders
                   </span>
                 </div>
@@ -315,7 +315,7 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
                   {item.totalOrders.toLocaleString()}
                 </span>
               </div>
-              <span className='text-xs text-slate-500 mt-1 block'>orders</span>
+              <span className='text-xs text-muted-foreground mt-1 block'>orders</span>
             </div>
           </div>
 
@@ -329,11 +329,11 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
                 {formatCurrency(item.revenue)}
               </p>
             </div>
-            <div className='p-4 bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl border border-slate-200'>
-              <p className='text-xs font-medium text-slate-600 mb-1'>
+            <div className='p-4 bg-muted rounded-xl border border-border'>
+              <p className='text-xs font-medium text-muted-foreground mb-1'>
                 Subtotal
               </p>
-              <p className='text-2xl font-bold text-slate-700'>
+              <p className='text-2xl font-bold text-foreground'>
                 {formatCurrency(item.subtotal)}
               </p>
             </div>
@@ -342,10 +342,10 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
           {/* Status Breakdown */}
           <div>
             <div className='flex items-center justify-between mb-3'>
-              <h4 className='text-sm font-semibold text-slate-700'>
+              <h4 className='text-sm font-semibold text-foreground'>
                 Status Distribution
               </h4>
-              <div className='h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent ml-3' />
+              <div className='h-px flex-1 bg-gradient-to-r from-border to-transparent ml-3' />
             </div>
             <div className='grid grid-cols-2 gap-2'>
               {Object.entries(statusConfig).map(([key, config]) => (
@@ -365,16 +365,16 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
           </div>
 
           {/* Progress Bar */}
-          <div className='mt-6 pt-4 border-t border-slate-100'>
+          <div className='mt-6 pt-4 border-t border-border'>
             <div className='flex items-center justify-between text-xs mb-2'>
-              <span className='text-slate-500 font-medium'>
+              <span className='text-muted-foreground font-medium'>
                 Completion Rate
               </span>
-              <span className='text-slate-900 font-bold'>
+              <span className='text-foreground font-bold'>
                 {item.statusDistribution.completed.percentage.toFixed(1)}%
               </span>
             </div>
-            <div className='w-full h-2 bg-slate-100 rounded-full overflow-hidden'>
+            <div className='w-full h-2 bg-muted rounded-full overflow-hidden'>
               <div
                 className='h-full bg-gradient-to-r from-emerald-400 to-emerald-600 rounded-full transition-all duration-500'
                 style={{
@@ -386,7 +386,7 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
         </div>
 
         {/* Hover Effect Overlay */}
-        <div className='absolute inset-0 bg-gradient-to-br from-transparent to-slate-50/50 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none' />
+        <div className='absolute inset-0 bg-gradient-to-br from-transparent to-muted/50 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none' />
       </div>
     );
   };
@@ -396,23 +396,23 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
       <StatusBreakdownChart chartData={chartData} duration={duration} />
 
       {/* Main Card with Pie Charts */}
-      <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden md:col-span-2'>
+      <div className='bg-background rounded-xl border border-border shadow-sm overflow-hidden md:col-span-2'>
         {/* Header */}
-        <div className='p-5 border-b border-slate-100'>
+        <div className='p-5 border-b border-border'>
           <div className='flex flex-col md:flex-row items-start justify-between'>
             <div>
-              <h3 className='text-lg font-semibold text-slate-900 flex items-center gap-2'>
+              <h3 className='text-lg font-semibold text-foreground flex items-center gap-2'>
                 <PieChartIcon className='h-5 w-5' />
                 Order Source Chart
               </h3>
-              <p className='text-sm text-slate-500 mt-1'>{duration}</p>
+              <p className='text-sm text-muted-foreground mt-1'>{duration}</p>
             </div>
             <div className='flex gap-2'>
               <Select
                 value={selectedCreator}
                 onValueChange={setSelectedCreator}>
                 <SelectTrigger
-                  className='h-8 w-[160px] rounded-lg border-slate-200'
+                  className='h-8 w-[160px] rounded-lg border-border'
                   aria-label='Select creator'>
                   <SelectValue placeholder='Select creator' />
                 </SelectTrigger>
@@ -462,14 +462,14 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
         {/* Content - Pie Charts */}
         <div className='p-5 grid grid-cols-1 md:grid-cols-2 gap-4'>
           {/* Orders Pie Chart */}
-          <div className='bg-slate-50 rounded-lg p-4' data-chart='orders-pie'>
+          <div className='bg-muted rounded-lg p-4' data-chart='orders-pie'>
             <ChartStyle id='orders-pie' config={chartConfig} />
             <div className='mb-4'>
-              <h4 className='text-sm font-semibold text-slate-900 flex items-center gap-2'>
+              <h4 className='text-sm font-semibold text-foreground flex items-center gap-2'>
                 <ShoppingCart className='h-5 w-5' />
                 Orders Distribution
               </h4>
-              <p className='text-xs text-slate-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 Orders breakdown by creator
               </p>
             </div>
@@ -536,14 +536,14 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
           </div>
 
           {/* Revenue Pie Chart */}
-          <div className='bg-slate-50 rounded-lg p-4' data-chart='revenue-pie'>
+          <div className='bg-muted rounded-lg p-4' data-chart='revenue-pie'>
             <ChartStyle id='revenue-pie' config={chartConfig} />
             <div className='mb-4'>
-              <h4 className='text-sm font-semibold text-slate-900 flex items-center gap-2'>
+              <h4 className='text-sm font-semibold text-foreground flex items-center gap-2'>
                 <DollarSign className='h-5 w-5' />
                 Potential Revenue Distribution
               </h4>
-              <p className='text-xs text-slate-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 Revenue breakdown by creator
               </p>
             </div>
@@ -612,14 +612,14 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
       </div>
 
       {/* Status Distribution Bar Chart - Full Width */}
-      <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden md:col-span-3'>
+      <div className='bg-background rounded-xl border border-border shadow-sm overflow-hidden md:col-span-3'>
         {/* Header */}
-        <div className='p-5 border-b border-slate-100'>
-          <h3 className='text-lg font-semibold text-slate-900 flex items-center gap-2'>
+        <div className='p-5 border-b border-border'>
+          <h3 className='text-lg font-semibold text-foreground flex items-center gap-2'>
             <TrendingUp className='h-5 w-5' />
             Order Status Distribution
           </h3>
-          <p className='text-sm text-slate-500 mt-1'>
+          <p className='text-sm text-muted-foreground mt-1'>
             Breakdown of order statuses by each creator
           </p>
         </div>
@@ -679,26 +679,26 @@ const OrderBreakdownCharts: React.FC<OrderBreakdownChartsProps> = ({
           </ChartContainer>
 
           {/* Summary Stats */}
-          <div className='mt-4 grid grid-cols-3 gap-4 border-t border-slate-200 pt-4'>
+          <div className='mt-4 grid grid-cols-3 gap-4 border-t border-border pt-4'>
             <div className='text-center'>
-              <p className='text-xs text-slate-500'>Total Orders</p>
-              <p className='text-lg font-bold text-slate-900'>
+              <p className='text-xs text-muted-foreground'>Total Orders</p>
+              <p className='text-lg font-bold text-foreground'>
                 {data
                   .reduce((sum, item) => sum + item.totalOrders, 0)
                   .toLocaleString()}
               </p>
             </div>
             <div className='text-center'>
-              <p className='text-xs text-slate-500'>Total Revenue</p>
-              <p className='text-lg font-bold text-slate-900'>
+              <p className='text-xs text-muted-foreground'>Total Revenue</p>
+              <p className='text-lg font-bold text-foreground'>
                 {formatCurrency(
                   data.reduce((sum, item) => sum + item.revenue, 0),
                 )}
               </p>
             </div>
             <div className='text-center'>
-              <p className='text-xs text-slate-500'>Avg Order Value</p>
-              <p className='text-lg font-bold text-slate-900'>
+              <p className='text-xs text-muted-foreground'>Avg Order Value</p>
+              <p className='text-lg font-bold text-foreground'>
                 {formatCurrency(
                   data.reduce((sum, item) => sum + item.revenue, 0) /
                     data.reduce((sum, item) => sum + item.totalOrders, 0),

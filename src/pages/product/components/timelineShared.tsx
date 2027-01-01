@@ -109,7 +109,7 @@ export const ACTION_SOLID: Record<string, string> = {
 
 export const changePillClass = (change?: number | null) => {
   if (change === null || change === undefined || change === 0)
-    return "bg-slate-100 text-slate-600 border-slate-200";
+    return "bg-muted text-muted-foreground border-border";
   return change > 0
     ? "bg-emerald-50 text-emerald-700 border-emerald-200"
     : "bg-rose-50 text-rose-700 border-rose-200";
@@ -150,13 +150,13 @@ export const groupByDay = (items: TimelineEvent[]) => {
 
 export const TimelineEmptyState = () => (
   <div className='flex flex-col items-center justify-center py-16 px-6 text-center'>
-    <div className='h-14 w-14 rounded-full bg-slate-100 flex items-center justify-center mb-4'>
-      <History className='h-6 w-6 text-slate-400' />
+    <div className='h-14 w-14 rounded-full bg-muted flex items-center justify-center mb-4'>
+      <History className='h-6 w-6 text-muted-foreground' />
     </div>
-    <p className='text-sm font-medium text-slate-700'>
+    <p className='text-sm font-medium text-foreground'>
       No timeline events found
     </p>
-    <p className='mt-1 text-xs text-slate-500'>
+    <p className='mt-1 text-xs text-muted-foreground'>
       Events appear as soon as stock moves (purchases, sales, returns,
       adjustments).
     </p>

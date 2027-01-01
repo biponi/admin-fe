@@ -59,7 +59,7 @@ export function MobileSearchSheet({
         <div className="flex-1 overflow-y-auto py-6 space-y-6">
           {/* Search Input */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               placeholder="Search orders, customers..."
               value={localValue}
@@ -77,7 +77,7 @@ export function MobileSearchSheet({
                 onClick={() => setLocalValue("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
-                <XCircle className="h-5 w-5 text-gray-400" />
+                <XCircle className="h-5 w-5 text-muted-foreground" />
               </button>
             )}
           </div>
@@ -105,7 +105,7 @@ export function MobileSearchSheet({
           {/* Recent Searches */}
           {mockRecentSearches.length > 0 && !localValue && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-gray-900">
+              <h3 className="text-sm font-semibold text-foreground">
                 Recent Searches
               </h3>
               <div className="space-y-2">
@@ -113,9 +113,9 @@ export function MobileSearchSheet({
                   <button
                     key={index}
                     onClick={() => handleRecentSearch(term)}
-                    className="w-full flex items-center gap-3 p-3 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors text-left"
+                    className="w-full flex items-center gap-3 p-3 rounded-xl bg-muted/60 hover:bg-muted transition-colors text-left"
                   >
-                    <Clock className="h-4 w-4 text-gray-400" />
+                    <Clock className="h-4 w-4 text-muted-foreground" />
                     <span className="flex-1 text-sm">{term}</span>
                   </button>
                 ))}
@@ -123,7 +123,7 @@ export function MobileSearchSheet({
               <Button
                 variant="ghost"
                 size="sm"
-                className="w-full text-gray-600"
+                className="w-full text-muted-foreground"
               >
                 Clear Recent Searches
               </Button>
@@ -148,7 +148,7 @@ export function MobileSearchSheet({
         {searchValue && (
           <div className="border-t pt-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-600">Active search:</span>
+              <span className="text-sm text-muted-foreground">Active search:</span>
               <Badge className="bg-blue-100 text-blue-700 border-0">
                 "{searchValue}"
               </Badge>

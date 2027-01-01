@@ -23,6 +23,7 @@ import { Skeleton } from "../../components/ui/skeleton";
 import { cn } from "../../lib/utils";
 import { claude } from "../../lib/claude";
 import { statusColors } from "../../lib/claudeChart";
+import { useChartColors } from "../../hooks/use-chart-colors";
 import { formatFraudDate } from "../../components/fraud/fraudTheme";
 import type {
   BkashEventType,
@@ -38,8 +39,12 @@ import type {
 type Tone = keyof typeof statusColors | "accent";
 
 const ACCENT_TONE = { text: "#9A4B2E", bg: "#FAF0EA", border: "#F0D5C8" };
-const toneColor = (tone: Tone) =>
-  tone === "accent" ? ACCENT_TONE : statusColors[tone];
+const ACCENT_TONE_DARK = { text: "#E08A63", bg: "#2A1F16", border: "#47351F" };
+const toneColor = (
+  tone: Tone,
+  tones: Record<keyof typeof statusColors, { text: string; bg: string; border: string }>,
+  isDark: boolean,
+) => (tone === "accent" ? (isDark ? ACCENT_TONE_DARK : ACCENT_TONE) : tones[tone]);
 
 export const EVENT_TONE: Record<BkashEventType, { label: string; tone: Tone; icon: LucideIcon }> = {
   payment_initiated: { label: "Initiated", tone: "neutral", icon: CreditCard },
@@ -58,8 +63,9 @@ export const EVENT_TONE: Record<BkashEventType, { label: string; tone: Tone; ico
 };
 
 export const EventBadge = ({ eventType }: { eventType: BkashEventType }) => {
+  const { statusColors: tones, isDark } = useChartColors();
   const event = EVENT_TONE[eventType] || EVENT_TONE.callback_received;
-  const c = toneColor(event.tone);
+  const c = toneColor(event.tone, tones, isDark);
   const Icon = event.icon;
   return (
     <span
@@ -92,8 +98,9 @@ export const STATUS_TONE: Record<
 };
 
 export const StatusBadge = ({ status }: { status: BkashPaymentStatus }) => {
+  const { statusColors: tones, isDark } = useChartColors();
   const statusTone = STATUS_TONE[status] || STATUS_TONE.initiated;
-  const c = toneColor(statusTone.tone);
+  const c = toneColor(statusTone.tone, tones, isDark);
   const Icon = statusTone.icon;
   return (
     <span
@@ -123,7 +130,7 @@ const TransactionTable = ({
     return (
       <div className='space-y-2 px-3 py-3'>
         {[...Array(5)].map((_, i) => (
-          <Skeleton key={i} className='h-11 w-full rounded-md bg-[#F5F1EA]' />
+          <Skeleton key={i} className='h-11 w-full rounded-md bg-[#F5F1EA] dark:bg-[#262626]' />
         ))}
       </div>
     );
@@ -135,8 +142,8 @@ const TransactionTable = ({
         <div className={cn(claude.iconTile, "mb-3")}>
           <CreditCard className='w-4 h-4' />
         </div>
-        <div className='text-sm font-semibold text-[#141413]'>{emptyMessage}</div>
-        <p className='mt-1 text-[11px] text-[#8A877D]'>
+        <div className='text-sm font-semibold text-[#141413] dark:text-[#FAFAFA]'>{emptyMessage}</div>
+        <p className='mt-1 text-[11px] text-[#8A877D] dark:text-[#808080]'>
           Each row is one bKash payment, grouped by paymentID.
         </p>
       </div>
@@ -144,13 +151,13 @@ const TransactionTable = ({
   }
 
   const th = cn(
-    "h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8A877D]",
+    "h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8A877D] dark:text-[#808080]",
   );
 
   return (
     <Table>
       <TableHeader>
-        <TableRow className='hover:bg-transparent border-[#E8E4DC]'>
+        <TableRow className='hover:bg-transparent border-[#E8E4DC] dark:border-[#292929]'>
           <TableHead className={th}>Status</TableHead>
           <TableHead className={th}>Payment / TrxID</TableHead>
           <TableHead className={th}>Order</TableHead>
@@ -163,7 +170,7 @@ const TransactionTable = ({
       </TableHeader>
       <TableBody>
         {transactions.map((tx) => (
-          <TableRow key={tx.paymentId} className='border-[#E8E4DC] hover:bg-[#F5F1EA]'>
+          <TableRow key={tx.paymentId} className='border-[#E8E4DC] dark:border-[#292929] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
             <TableCell className='px-3 py-2.5'>
               {tx.lastErrorMessage ? (
                 <span
@@ -176,35 +183,35 @@ const TransactionTable = ({
               )}
             </TableCell>
             <TableCell className='px-3 py-2.5'>
-              <div className='text-[11px] font-mono text-[#141413] truncate max-w-[180px]'>
+              <div className='text-[11px] font-mono text-[#141413] dark:text-[#FAFAFA] truncate max-w-[180px]'>
                 {tx.paymentId || "—"}
               </div>
-              <div className='text-[10px] font-mono text-[#8A877D] truncate max-w-[180px]'>
+              <div className='text-[10px] font-mono text-[#8A877D] dark:text-[#808080] truncate max-w-[180px]'>
                 {tx.trxID || ""}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5'>
-              <div className='text-[11px] text-[#57554D] tabular-nums'>
+              <div className='text-[11px] text-[#57554D] dark:text-[#A6A6A6] tabular-nums'>
                 {tx.orderNumber ? `#${tx.orderNumber}` : tx.orderId || "—"}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden md:table-cell'>
-              <div className='text-[11px] font-semibold text-[#141413] tabular-nums'>
+              <div className='text-[11px] font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                 {tx.amount != null ? `৳${tx.amount}` : "—"}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden lg:table-cell'>
-              <span className='text-[11px] text-[#57554D] tabular-nums'>
+              <span className='text-[11px] text-[#57554D] dark:text-[#A6A6A6] tabular-nums'>
                 {tx.mobileNumber || "—"}
               </span>
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden lg:table-cell'>
-              <span className='text-[11px] text-[#8A877D] tabular-nums whitespace-nowrap'>
+              <span className='text-[11px] text-[#8A877D] dark:text-[#808080] tabular-nums whitespace-nowrap'>
                 {tx.eventCount} {tx.eventCount === 1 ? "event" : "events"}
               </span>
             </TableCell>
             <TableCell className='px-3 py-2.5'>
-              <span className='text-[11px] text-[#8A877D] whitespace-nowrap'>
+              <span className='text-[11px] text-[#8A877D] dark:text-[#808080] whitespace-nowrap'>
                 {formatFraudDate(tx.lastEventAt)}
               </span>
             </TableCell>
@@ -235,7 +242,7 @@ export const TablePagination = ({
   totalPages: number;
   onChange: (page: number) => void;
 }) => (
-  <div className='flex items-center justify-between px-3 py-2 border-t border-[#E8E4DC] bg-[#FAF9F6]'>
+  <div className='flex items-center justify-between px-3 py-2 border-t border-[#E8E4DC] dark:border-[#292929] bg-[#FAF9F6] dark:bg-[#121212]'>
     <span className={claude.microLabel}>
       Page {page + 1} of {Math.max(1, totalPages)}
     </span>

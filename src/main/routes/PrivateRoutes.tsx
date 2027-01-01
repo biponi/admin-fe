@@ -3,7 +3,8 @@ import { useSettings } from "../../contexts/SettingsContext";
 import ProtectedRoute from "../../ProtectedRoute";
 import MainView from "../../coreComponents/mainView";
 import LegacyMainView from "../../coreComponents/legacyMainView";
-import DashboardPage from "../../pages/dashboardV2";
+import DashboardAnalyticsPage from "../../pages/dashboardV2/DashboardPage";
+import AgentView from "../../pages/dashboardV2/agentView";
 import PurchaseOrders from "../../pages/purchaseOrder/purchaseOrders";
 import CreatePurchaseOrder from "../../pages/purchaseOrder/CreatePurchaseOrder";
 import UpdatePurchaseOrder from "../../pages/purchaseOrder/UpdatePurchaseOrder";
@@ -135,10 +136,18 @@ export const ProtectedRoutes = () => {
         }
       />
       <Route
-        path='/dashboard'
+        path='/home'
         element={
           <ProtectedRoute page='all'>
-            <DashboardPage />
+            <AgentView />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path='/dashboard'
+        element={
+          <ProtectedRoute page='Dashboard' requiredAction='view'>
+            <DashboardAnalyticsPage />
           </ProtectedRoute>
         }
       />

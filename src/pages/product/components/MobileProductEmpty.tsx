@@ -149,8 +149,8 @@ const MobileProductEmpty: React.FC<MobileProductEmptyProps> = ({
 
       {/* Content */}
       <div className="space-y-4 max-w-sm mx-auto">
-        <h3 className="text-2xl font-bold text-gray-900">{config.title}</h3>
-        <p className="text-gray-600 leading-relaxed">
+        <h3 className="text-2xl font-bold text-foreground">{config.title}</h3>
+        <p className="text-muted-foreground leading-relaxed">
           {config.description}
         </p>
       </div>
@@ -174,7 +174,7 @@ const MobileProductEmpty: React.FC<MobileProductEmptyProps> = ({
         {/* Secondary Actions */}
         {type === "no-products" && !hasCreatePermission && (
           <div className="pt-4">
-            <p className="text-xs text-gray-500 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Products will appear here once they are added to your inventory. Contact your administrator if you need to add products.
             </p>
           </div>
@@ -185,7 +185,7 @@ const MobileProductEmpty: React.FC<MobileProductEmptyProps> = ({
             <Button
               variant="outline"
               onClick={() => onRetry?.()}
-              className="h-10 rounded-xl border-2 hover:bg-gray-50"
+              className="h-10 rounded-xl border-2 hover:bg-muted"
             >
               <RefreshCw className="h-4 w-4 mr-1" />
               Refresh Products
@@ -210,13 +210,13 @@ const MobileProductEmpty: React.FC<MobileProductEmptyProps> = ({
       {/* Feature Highlights */}
       {type === "no-products" && hasCreatePermission && (
         <div className="mt-6 grid grid-cols-2 gap-3 w-full max-w-sm">
-          <div className="bg-white border border-gray-100 rounded-xl p-3 text-center">
+          <div className="bg-background border border-border rounded-xl p-3 text-center">
             <TrendingUp className="h-6 w-6 text-green-500 mx-auto mb-1" />
-            <p className="text-xs font-medium text-gray-700">Track Sales</p>
+            <p className="text-xs font-medium text-foreground">Track Sales</p>
           </div>
-          <div className="bg-white border border-gray-100 rounded-xl p-3 text-center">
+          <div className="bg-background border border-border rounded-xl p-3 text-center">
             <Package className="h-6 w-6 text-blue-500 mx-auto mb-1" />
-            <p className="text-xs font-medium text-gray-700">Manage Stock</p>
+            <p className="text-xs font-medium text-foreground">Manage Stock</p>
           </div>
         </div>
       )}

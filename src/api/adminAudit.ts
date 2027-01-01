@@ -140,6 +140,26 @@ export interface ActivityTrend {
   productAdjustments: number;
 }
 
+export interface OrderPerformanceTrendPoint {
+  date: string;
+  created: number;
+  cancelled: number;
+  active: number;
+  modified: number;
+}
+
+export interface OrderPerformanceSummary {
+  created: number;
+  cancelled: number;
+  active: number;
+  modified: number;
+}
+
+export interface OrderPerformance {
+  summary: OrderPerformanceSummary;
+  trend: OrderPerformanceTrendPoint[];
+}
+
 export interface UserPerformanceDetailResponse {
   user: {
     id: string;
@@ -164,6 +184,7 @@ export interface UserPerformanceDetailResponse {
     typeBreakdown: AdjustmentTypeBreakdown[];
   };
   activityTrend: ActivityTrend[];
+  orderPerformance: OrderPerformance;
 }
 
 // ===== Top Performers Types =====

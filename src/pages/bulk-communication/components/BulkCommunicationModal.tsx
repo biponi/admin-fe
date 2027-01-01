@@ -336,7 +336,7 @@ const BulkCommunicationModal = ({
                   maxLength={160}
                 />
                 <div className="flex justify-between mt-1">
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-muted-foreground">
                     Recipients: {smsRecipients.length}
                   </span>
                   <Badge variant={smsMessage.length > 160 ? 'destructive' : 'secondary'}>
@@ -368,7 +368,7 @@ const BulkCommunicationModal = ({
                     onChange={(e) => setSmsScheduledFor(e.target.value)}
                     min={new Date().toISOString().slice(0, 16)}
                   />
-                  <p className="text-xs text-gray-500 mt-1">Timezone: Asia/Dhaka</p>
+                  <p className="text-xs text-muted-foreground mt-1">Timezone: Asia/Dhaka</p>
                 </div>
               )}
 
@@ -460,7 +460,7 @@ const BulkCommunicationModal = ({
                     onChange={(e) => setEmailScheduledFor(e.target.value)}
                     min={new Date().toISOString().slice(0, 16)}
                   />
-                  <p className="text-xs text-gray-500 mt-1">Timezone: Asia/Dhaka</p>
+                  <p className="text-xs text-muted-foreground mt-1">Timezone: Asia/Dhaka</p>
                 </div>
               )}
 

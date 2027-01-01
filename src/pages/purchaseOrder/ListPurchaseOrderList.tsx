@@ -129,14 +129,14 @@ const Pagination: React.FC<{
           size='sm'
           disabled={currentPage <= 1 || isLoading}
           onClick={() => onPageChange(currentPage - 1)}
-          className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+          className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
           Previous
         </Button>
 
         {getVisiblePages().map((page, index) => (
           <React.Fragment key={index}>
             {page === "..." ? (
-              <span className='px-2 text-slate-400'>...</span>
+              <span className='px-2 text-muted-foreground'>...</span>
             ) : (
               <Button
                 variant='outline'
@@ -146,7 +146,7 @@ const Pagination: React.FC<{
                 className={
                   currentPage === page
                     ? "rounded-md border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
-                    : "rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400"
+                    : "rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border"
                 }>
                 {page}
               </Button>
@@ -159,7 +159,7 @@ const Pagination: React.FC<{
           size='sm'
           disabled={currentPage >= totalPages || isLoading}
           onClick={() => onPageChange(currentPage + 1)}
-          className='rounded-md border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+          className='rounded-md border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
           Next
         </Button>
       </div>
@@ -170,33 +170,33 @@ const Pagination: React.FC<{
 // Loading Skeleton Component
 // Loading Skeleton Component — mirrors the table silhouette (chip + rows)
 const PurchaseOrderSkeleton: React.FC = () => (
-  <div className='rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+  <div className='rounded-xl border border-border bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
     {[...Array(6)].map((_, index) => (
       <div
         key={index}
-        className='flex items-center gap-4 border-b border-slate-200/70 px-4 py-4 last:border-b-0'>
-        <Skeleton className='h-10 w-10 rounded-md bg-slate-100' />
+        className='flex items-center gap-4 border-b border-border/70 px-4 py-4 last:border-b-0'>
+        <Skeleton className='h-10 w-10 rounded-md bg-muted' />
         <div className='flex gap-2'>
-          <Skeleton className='h-10 w-40 rounded-lg bg-slate-100' />
-          <Skeleton className='h-10 w-40 rounded-lg bg-slate-100' />
+          <Skeleton className='h-10 w-40 rounded-lg bg-muted' />
+          <Skeleton className='h-10 w-40 rounded-lg bg-muted' />
         </div>
         <div className='flex items-center gap-2'>
-          <Skeleton className='h-9 w-9 rounded-lg bg-slate-100' />
+          <Skeleton className='h-9 w-9 rounded-lg bg-muted' />
           <div className='space-y-1.5'>
-            <Skeleton className='h-3.5 w-20 bg-slate-100' />
-            <Skeleton className='h-2.5 w-14 bg-slate-100' />
+            <Skeleton className='h-3.5 w-20 bg-muted' />
+            <Skeleton className='h-2.5 w-14 bg-muted' />
           </div>
         </div>
         <div className='ml-auto flex items-center gap-2'>
-          <Skeleton className='h-9 w-9 rounded-lg bg-slate-100' />
+          <Skeleton className='h-9 w-9 rounded-lg bg-muted' />
           <div className='space-y-1.5'>
-            <Skeleton className='h-3.5 w-24 bg-slate-100' />
-            <Skeleton className='h-2.5 w-14 bg-slate-100' />
+            <Skeleton className='h-3.5 w-24 bg-muted' />
+            <Skeleton className='h-2.5 w-14 bg-muted' />
           </div>
         </div>
         <div className='flex gap-1.5'>
-          <Skeleton className='h-8 w-8 rounded-md bg-slate-100' />
-          <Skeleton className='h-8 w-8 rounded-md bg-slate-100' />
+          <Skeleton className='h-8 w-8 rounded-md bg-muted' />
+          <Skeleton className='h-8 w-8 rounded-md bg-muted' />
         </div>
       </div>
     ))}
@@ -347,13 +347,13 @@ const ListPurchaseOrders: React.FC = () => {
           <Button
             variant='ghost'
             size='sm'
-            className='h-7 rounded-md  px-2.5 text-[11px] font-medium text-slate-500 hover:border-zinc-400 hover:text-foreground transition-colors duration-200'>
+            className='h-7 rounded-md  px-2.5 text-[11px] font-medium text-muted-foreground hover:border-border hover:text-foreground transition-colors duration-200'>
             +{remainingProducts.length} more
           </Button>
         </PopoverTrigger>
-        <PopoverContent className='w-96 rounded-lg border border-slate-200 p-0'>
+        <PopoverContent className='w-96 rounded-lg border border-border p-0'>
           <div className='space-y-0'>
-            <div className='px-4 py-3 border-b border-slate-200/70 bg-muted/50'>
+            <div className='px-4 py-3 border-b border-border/70 bg-muted/50'>
               <h4 className='font-semibold text-sm text-foreground flex items-center gap-2'>
                 <span className='flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground'>
                   <Package className='h-3.5 w-3.5 text-white' />
@@ -365,21 +365,21 @@ const ListPurchaseOrders: React.FC = () => {
               {remainingProducts.map((product, index) => (
                 <div
                   key={index}
-                  className='flex items-center gap-3 p-3 rounded-lg bg-white border border-slate-200 hover:border-zinc-400 transition-colors duration-200'>
+                  className='flex items-center gap-3 p-3 rounded-lg bg-background border border-border/60 hover:border-border transition-colors duration-200'>
                   {product.image || product.thumbnail ? (
                     <div className='relative shrink-0'>
                       <img
                         src={product.image || product.thumbnail}
                         alt={product.title}
-                        className='h-10 w-10 rounded-lg object-cover border border-slate-200'
+                        className='h-10 w-10 rounded-lg object-cover border border-border'
                       />
                       <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                         {product.quantity}
                       </div>
                     </div>
                   ) : (
-                    <div className='h-10 w-10 rounded-lg bg-muted flex items-center justify-center border border-slate-200 relative shrink-0'>
-                      <Package className='h-5 w-5 text-slate-400' />
+                    <div className='h-10 w-10 rounded-lg bg-muted flex items-center justify-center border border-border relative shrink-0'>
+                      <Package className='h-5 w-5 text-muted-foreground' />
                       <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                         {product.quantity}
                       </div>
@@ -396,13 +396,13 @@ const ListPurchaseOrders: React.FC = () => {
                         product.title.split(" ").slice(1).join(" ") && (
                           <Badge
                             variant='secondary'
-                            className='rounded-md border border-slate-200 bg-muted text-[10px] px-2 py-0.5 font-medium text-slate-500'>
+                            className='rounded-md border border-border bg-muted text-[10px] px-2 py-0.5 font-medium text-muted-foreground'>
                             {product.title.split(" ").slice(1).join(" ")}
                           </Badge>
                         )}
                       <Badge
                         variant='outline'
-                        className='rounded-md text-[10px] px-2 py-0.5 text-slate-500 font-medium'>
+                        className='rounded-md text-[10px] px-2 py-0.5 text-muted-foreground font-medium'>
                         Qty: {product.quantity}
                       </Badge>
                     </div>
@@ -417,15 +417,15 @@ const ListPurchaseOrders: React.FC = () => {
   };
 
   const EmptyState = () => (
-    <Card className='w-full rounded-xl border border-dashed border-slate-200 bg-white shadow-none'>
+    <Card className='w-full rounded-xl border border-dashed border-border bg-background shadow-none'>
       <CardContent className='flex flex-col items-center justify-center py-16'>
         <div className='rounded-xl bg-muted ring-1 ring-border p-4 mb-4'>
-          <Bird className='w-8 h-8 text-slate-400' />
+          <Bird className='w-8 h-8 text-muted-foreground' />
         </div>
         <h3 className='text-base font-semibold text-foreground mb-2'>
           No Purchase Orders Found
         </h3>
-        <p className='text-[13px] text-slate-500 text-center mb-6 max-w-md'>
+        <p className='text-[13px] text-muted-foreground text-center mb-6 max-w-md'>
           You haven't created any purchase orders yet. Get started by creating
           your first purchase order.
         </p>
@@ -458,13 +458,13 @@ const ListPurchaseOrders: React.FC = () => {
                 <h1 className='text-[18px] font-semibold text-foreground tracking-tight leading-tight'>
                   Purchase Orders
                 </h1>
-                <p className='text-[13px] text-slate-400 mt-0.5'>
+                <p className='text-[13px] text-muted-foreground mt-0.5'>
                   Manage your purchase orders and track inventory
                 </p>
               </div>
             </div>
             <div className='flex items-center gap-3'>
-              <span className='rounded-md  px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums'>
+              <span className='rounded-md  px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
                 {totalDocs} total
               </span>
               {hasRequiredPermission("purchaseorder", "create") && (
@@ -536,27 +536,27 @@ const ListPurchaseOrders: React.FC = () => {
             ) : allPurchaseOrders.length === 0 ? (
               <EmptyState />
             ) : (
-              <Card className='rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+              <Card className='rounded-xl border border-border bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
                 <Table>
                   <TableHeader>
-                    <TableRow className='bg-muted/50 border-b border-slate-200 hover:bg-muted/50'>
-                      <TableHead className='w-40 text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>
+                    <TableRow className='bg-muted/50 border-b border-border hover:bg-muted/50'>
+                      <TableHead className='w-40 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider'>
                         Order Number
                       </TableHead>
-                      <TableHead className='text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>
+                      <TableHead className='text-[10px] font-semibold text-muted-foreground uppercase tracking-wider'>
                         Products
                       </TableHead>
-                      <TableHead className='w-36 text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>
+                      <TableHead className='w-36 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider'>
                         Total Amount
                       </TableHead>
-                      <TableHead className='w-44 text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>
+                      <TableHead className='w-44 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider'>
                         Created Date
                       </TableHead>
                       {hasSomePermissionsForPage("purchaseorder", [
                         "edit",
                         "delete",
                       ]) && (
-                        <TableHead className='w-28 text-center text-[10px] font-semibold text-slate-400 uppercase tracking-wider'>
+                        <TableHead className='w-28 text-center text-[10px] font-semibold text-muted-foreground uppercase tracking-wider'>
                           Actions
                         </TableHead>
                       )}
@@ -566,14 +566,14 @@ const ListPurchaseOrders: React.FC = () => {
                     {allPurchaseOrders.map((order, index) => (
                       <TableRow
                         key={order.id}
-                        className='group hover:bg-muted/50 transition-colors duration-200 border-b border-slate-200/70'>
+                        className='group hover:bg-muted/50 transition-colors duration-200 border-b border-border/70'>
                         <TableCell className='py-4 px-4'>
                           <div className='flex flex-col justify-start items-start gap-0'>
                             <div className='h-10 w-10  flex items-center justify-center text-primary font-mono font-semibold text-sm'>
                               #{order.purchaseNumber}
                             </div>
                             <div className='hidden lg:block'>
-                              <p className='text-[10px] text-slate-400 font-mono'>
+                              <p className='text-[10px] text-muted-foreground font-mono'>
                                 ID: {order.id.slice(-8)}
                               </p>
                             </div>
@@ -598,15 +598,15 @@ const ListPurchaseOrders: React.FC = () => {
                                                 product.thumbnail
                                               }
                                               alt={product.title}
-                                              className='h-12 w-12 rounded-lg object-cover border border-slate-200'
+                                              className='h-12 w-12 rounded-lg object-cover border border-border'
                                             />
                                             <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                                               {product.quantity}
                                             </div>
                                           </div>
                                         ) : (
-                                          <div className='h-10 w-10 rounded-lg bg-muted flex items-center justify-center border border-slate-200 relative'>
-                                            <Package className='h-5 w-5 text-slate-400' />
+                                          <div className='h-10 w-10 rounded-lg bg-muted flex items-center justify-center border border-border relative'>
+                                            <Package className='h-5 w-5 text-muted-foreground' />
                                             <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                                               {product.quantity}
                                             </div>
@@ -626,7 +626,7 @@ const ListPurchaseOrders: React.FC = () => {
                                                 .join(" ") && (
                                                 <Badge
                                                   variant='default'
-                                                  className='rounded-md hover:bg-transparent border-0 bg-transparent shadow-none italic text-[10px] pr-2 pl-0 py-0.5 font-medium text-slate-500'>
+                                                  className='rounded-md hover:bg-transparent border-0 bg-transparent shadow-none italic text-[10px] pr-2 pl-0 py-0.5 font-medium text-muted-foreground'>
                                                   {product.title
                                                     .split(" ")
                                                     .slice(1)
@@ -645,7 +645,7 @@ const ListPurchaseOrders: React.FC = () => {
                                 {order.products?.map((product, index) => (
                                   <div
                                     key={index}
-                                    className='group/product flex items-center gap-2 px-3 py-2 rounded-lg  bg-white hover:border-zinc-400 transition-colors duration-200'>
+                                    className='group/product flex items-center gap-2 px-3 py-2 rounded-lg  bg-background hover:border-border transition-colors duration-200'>
                                     {product.image || product.thumbnail ? (
                                       <div className='relative'>
                                         <img
@@ -653,15 +653,15 @@ const ListPurchaseOrders: React.FC = () => {
                                             product.image || product.thumbnail
                                           }
                                           alt={product.title}
-                                          className='h-12 w-12 rounded-lg object-cover border border-slate-200'
+                                          className='h-12 w-12 rounded-lg object-cover border border-border'
                                         />
                                         <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                                           {product.quantity}
                                         </div>
                                       </div>
                                     ) : (
-                                      <div className='h-12 w-12  flex items-center justify-center border border-slate-200 relative'>
-                                        <Package className='h-5 w-5 text-slate-400' />
+                                      <div className='h-12 w-12  flex items-center justify-center border border-border relative'>
+                                        <Package className='h-5 w-5 text-muted-foreground' />
                                         <div className='absolute -top-1 -right-1 h-4 w-4 rounded-full bg-primary flex items-center justify-center text-[10px] text-primary-foreground font-semibold tabular-nums'>
                                           {product.quantity}
                                         </div>
@@ -681,7 +681,7 @@ const ListPurchaseOrders: React.FC = () => {
                                             .join(" ") && (
                                             <Badge
                                               variant='secondary'
-                                              className='rounded-md hover:bg-transparent shadow-none border-0 italic bg-transparent text-[10px] px-2 py-0.5 font-medium text-slate-500'>
+                                              className='rounded-md hover:bg-transparent shadow-none border-0 italic bg-transparent text-[10px] px-2 py-0.5 font-medium text-muted-foreground'>
                                               {product.title
                                                 .split(" ")
                                                 .slice(1)
@@ -722,7 +722,7 @@ const ListPurchaseOrders: React.FC = () => {
                                   },
                                 )}
                               </p>
-                              <p className='text-[10px] text-slate-400 font-mono tabular-nums'>
+                              <p className='text-[10px] text-muted-foreground font-mono tabular-nums'>
                                 {new Date(order.createdAt).toLocaleTimeString(
                                   "en-US",
                                   {
@@ -752,7 +752,7 @@ const ListPurchaseOrders: React.FC = () => {
                                       `/purchase-order/update/${order.id}`,
                                     )
                                   }
-                                  className='h-8 w-8 p-0 rounded-md hover:bg-accent hover:text-foreground text-slate-400 transition-colors duration-200'
+                                  className='h-8 w-8 p-0 rounded-md hover:bg-accent hover:text-foreground text-muted-foreground transition-colors duration-200'
                                   title='Edit Purchase Order'>
                                   <Edit className='w-4 h-4' />
                                 </Button>
@@ -768,7 +768,7 @@ const ListPurchaseOrders: React.FC = () => {
                                       variant='ghost'
                                       size='sm'
                                       disabled={isRestoring === order.id}
-                                      className='h-8 w-8 p-0 rounded-md hover:bg-blue-50 hover:text-blue-700 text-slate-400 transition-colors duration-200'
+                                      className='h-8 w-8 p-0 rounded-md hover:bg-blue-50 hover:text-blue-700 text-muted-foreground transition-colors duration-200'
                                       title='Restore Purchase Order'>
                                       <ArchiveRestore className='w-4 h-4' />
                                     </Button>
@@ -808,7 +808,7 @@ const ListPurchaseOrders: React.FC = () => {
                                   size='sm'
                                   disabled={isDeleting === order.id}
                                   onClick={() => handleDelete(order.id)}
-                                  className='h-8 w-8 p-0 rounded-md hover:bg-rose-50 hover:text-rose-600 text-slate-400 transition-colors duration-200'
+                                  className='h-8 w-8 p-0 rounded-md hover:bg-rose-50 hover:text-rose-600 text-muted-foreground transition-colors duration-200'
                                   title='Delete Purchase Order'>
                                   <Trash2 className='w-4 h-4 ' />
                                 </Button>

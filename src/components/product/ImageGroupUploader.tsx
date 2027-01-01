@@ -1,10 +1,6 @@
 import React, { useRef, useState } from "react";
-import { Button } from "../ui/button";
 import { Input } from "../ui/input";
-import { Label } from "../ui/label";
-import { Badge } from "../ui/badge";
-import { Card, CardContent } from "../ui/card";
-import { X, Upload, Image as ImageIcon, GripVertical } from "lucide-react";
+import { Expand, GripVertical, Plus, X } from "lucide-react";
 import { toast } from "sonner";
 import { ImageViewerDialog } from "./ImageViewerDialog";
 
@@ -141,28 +137,8 @@ export const ImageGroupUploader: React.FC<ImageGroupUploaderProps> = ({
   const allImageUrls = previewUrls.filter((url) => url);
 
   return (
-    <div className='space-y-3'>
-      <div className='flex items-center justify-between'>
-        <Label className='text-sm font-medium'>
-          Group Images
-          <Badge variant='secondary' className='ml-2'>
-            {images.length}/{maxImages}
-          </Badge>
-        </Label>
-
-        {!disabled && images.length < maxImages && (
-          <Button
-            type='button'
-            variant='outline'
-            size='sm'
-            onClick={handleUploadButtonClick}
-            disabled={disabled}>
-            <Upload className='h-4 w-4 mr-2' />
-            Add Images
-          </Button>
-        )}
-      </div>
-
+    <div className='space-y-2'>
+      <div className='grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-8'>
       <Input
         ref={fileInputRef}
         type='file'
@@ -172,88 +148,70 @@ export const ImageGroupUploader: React.FC<ImageGroupUploaderProps> = ({
         disabled={disabled || images.length >= maxImages}
         className='hidden'
       />
+        {previewUrls.map((previewUrl, index) => (
+          <div
+            key={index}
+            draggable={!disabled && !!onReorder}
+            onDragStart={() => handleDragStart(index)}
+            onDragOver={handleDragOver}
+            onDrop={(e) => handleDrop(e, index)}
+            className={`relative aspect-square overflow-hidden rounded-lg border border-border bg-muted ${
+              !disabled && onReorder ? "cursor-move" : ""
+            }`}>
+            <img
+              src={previewUrl}
+              alt={`${groupName} ${index + 1}`}
+              className='h-full w-full object-cover'
+              onDoubleClick={() => handleImageDoubleClick(index)}
+              onTouchEnd={() => handleImageTouchEnd(index)}
+              title='Double-click to view full size'
+            />
+            {!disabled && onReorder && (
+              <GripVertical className='pointer-events-none absolute left-1 top-1 h-4 w-4 text-white drop-shadow-md' />
+            )}
+            {getImageType(images[index]) === "new" && (
+              <span className='absolute bottom-1 left-1 rounded bg-indigo-600 px-1.5 py-0.5 text-[11px] font-medium leading-none text-white'>
+                New
+              </span>
+            )}
+            <button
+              type='button'
+              onClick={() => handleImageDoubleClick(index)}
+              aria-label={`View ${groupName} photo ${index + 1}`}
+              title='View full size'
+              className='absolute bottom-1 right-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'>
+              <Expand className='h-3 w-3' />
+            </button>
+            {!disabled && (
+              <button
+                type='button'
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemoveImage(index);
+                }}
+                aria-label={`Remove ${groupName} photo ${index + 1}`}
+                title='Remove image'
+                className='absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white'>
+                <X className='h-3.5 w-3.5' />
+              </button>
+            )}
+          </div>
+        ))}
 
-      {previewUrls.length === 0 ? (
-        <Card>
-          <CardContent className='flex flex-col items-center justify-center py-8 px-4'>
-            <ImageIcon className='h-12 w-12 text-muted-foreground mb-3' />
-            <p className='text-sm text-muted-foreground text-center'>
-              No images uploaded for this group
-            </p>
-            <p className='text-xs text-muted-foreground mt-1'>
-              Upload up to {maxImages} images
-            </p>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4'>
-          {previewUrls.map((previewUrl, index) => (
-            <div
-              key={index}
-              draggable={!disabled && onReorder}
-              onDragStart={() => handleDragStart(index)}
-              onDragOver={handleDragOver}
-              onDrop={(e) => handleDrop(e, index)}
-              className='group relative aspect-square rounded-md border border-border h-24 sm:h-32 cursor-move'>
-              <img
-                src={previewUrl}
-                alt={`${groupName} ${index + 1}`}
-                className='w-full h-24 sm:h-32 object-cover cursor-pointer hover:scale-105 transition-transform'
-                onDoubleClick={() => handleImageDoubleClick(index)}
-                onTouchEnd={() => handleImageTouchEnd(index)}
-                title='Double-click to view full size'
-              />
+        {!disabled && images.length < maxImages && (
+          <button
+            type='button'
+            onClick={handleUploadButtonClick}
+            className='flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border text-muted-foreground transition-colors hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:bg-indigo-950/30 dark:hover:text-indigo-400'>
+            <Plus className='h-5 w-5' />
+            <span className='text-xs font-medium'>Add photos</span>
+          </button>
+        )}
+      </div>
 
-              {/* Drag handle */}
-              {!disabled && onReorder && (
-                <div className='absolute top-1 left-8 opacity-0 group-hover:opacity-100 transition-opacity z-10'>
-                  <GripVertical className='h-4 w-4 text-white drop-shadow-md' />
-                </div>
-              )}
-
-              {/* Image number badge - top left */}
-              <Badge
-                variant='secondary'
-                className='absolute top-1 left-1 text-xs shadow-sm z-10'>
-                {index + 1}
-              </Badge>
-
-              {/* Image type badge - bottom left */}
-              {getImageType(images[index]) === "new" && (
-                <Badge
-                  variant='default'
-                  className='absolute bottom-1 left-1 text-xs shadow-sm z-10'>
-                  New
-                </Badge>
-              )}
-
-              {/* Remove button - top right, always visible */}
-              {!disabled && (
-                <Button
-                  type='button'
-                  variant='destructive'
-                  size='icon'
-                  className='absolute top-1 right-1 z-20 h-6 w-6 bg-black/60 hover:bg-red-600 text-white border border-white/20 backdrop-blur-sm shadow-sm'
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleRemoveImage(index);
-                  }}
-                  title='Remove image'>
-                  <X className='h-3.5 w-3.5' />
-                </Button>
-              )}
-
-              {/* Hover overlay */}
-              <div className='absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity rounded-md pointer-events-none' />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Helper text */}
       <p className='text-xs text-muted-foreground'>
-        Accepted formats: PNG, JPG, JPEG, WebP. Max size: 10MB per file.
-        {onReorder && !disabled && " Drag images to reorder."}
+        {images.length} of {maxImages} photos. PNG, JPG or WebP, up to 10MB each.
+        {onReorder && !disabled && " Drag to reorder."}
       </p>
 
       {/* Image viewer dialog/drawer */}

@@ -16,9 +16,11 @@ import useLoginAuth from "../pages/auth/hooks/useLoginAuth";
 import useRoleCheck from "../pages/auth/hooks/useRoleCheck";
 import { SidebarWeatherBackdrop } from "./weather/SidebarWeatherBackdrop";
 import { WeatherScene } from "./weather/weather-scene";
+import { SpookySidebarScene } from "./weather/SpookySidebarScene";
 import { SidebarWeatherInfo } from "./weather/sidebar-weather-info";
 import { useSettings } from "../contexts/SettingsContext";
 import { useWeatherContext } from "../contexts/WeatherContext";
+import { useIsDarkMode } from "../hooks/use-dark-mode";
 import {
   mapRainIntensity,
   mapSceneWeather,
@@ -31,6 +33,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const pathName = useLocation().pathname;
   const { sidebarWeatherStyle } = useSettings();
   const { period, condition, weatherCode, windSpeed } = useWeatherContext();
+  const isDark = useIsDarkMode();
 
   const animated = sidebarWeatherStyle === "animated";
   const sceneWeather = mapSceneWeather(condition);
@@ -38,7 +41,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const windLevel = mapWindLevel(windSpeed, sceneWeather);
 
   const filteredNavItems = navItems
-    .filter((nav) => nav.active && hasRequiredPermission(nav.id, "view"))
+    .filter(
+      (nav) =>
+        nav.active && (nav.id === "home" || hasRequiredPermission(nav.id, "view")),
+    )
     .map((item) => ({
       title: item.title,
       url: item.link,
@@ -51,8 +57,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar collapsible='icon' {...props}>
       {/* Weather-themed sidebar background. Two selectable styles (settings
           panel): the default crossfading image theme, or the animated CSS
-          scene. Both render nothing until weather data loads. */}
-      {animated && sceneWeather ? (
+          scene. Both render nothing until weather data loads. Dark mode
+          always swaps in the spooky night scene instead — keeps the sidebar
+          fully dark rather than showing a bright weather photo/scene. */}
+      {isDark ? (
+        <SpookySidebarScene />
+      ) : animated && sceneWeather ? (
         <WeatherScene
           timeOfDay={period}
           weather={sceneWeather}
@@ -64,12 +74,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       )}
 
       {/* Subtle modern geometric background art pattern (image theme only —
-          the animated scene has its own sky) */}
-      {!animated && (
+          the animated scene and the spooky scene both have their own sky) */}
+      {!isDark && !animated && (
         <>
           <div
             aria-hidden='true'
-            className='pointer-events-none absolute inset-0 z-0 opacity-[0.035] dark:opacity-[0.06] [background-image:radial-gradient(hsl(var(--sidebar-foreground))_1px,transparent_1px)] [background-size:16px_16px]'
+            className='pointer-events-none absolute inset-0 z-0 opacity-[0.035] [background-image:radial-gradient(hsl(var(--sidebar-foreground))_1px,transparent_1px)] [background-size:16px_16px]'
           />
           {/* Gentle ambient gradient glow in the top corner */}
           <div

@@ -12,6 +12,7 @@ import { Skeleton } from "../../components/ui/skeleton";
 import { cn } from "../../lib/utils";
 import { claude } from "../../lib/claude";
 import { statusColors } from "../../lib/claudeChart";
+import { useChartColors } from "../../hooks/use-chart-colors";
 import { formatFraudDate } from "../../components/fraud/fraudTheme";
 import type { PendingOrder, PendingOrderStatus } from "../../api/pendingOrder";
 import type { SortKey, SortState } from "./exportUtils";
@@ -19,8 +20,12 @@ import type { SortKey, SortState } from "./exportUtils";
 type Tone = keyof typeof statusColors | "accent";
 
 const ACCENT_TONE = { text: "#9A4B2E", bg: "#FAF0EA", border: "#F0D5C8" };
-const toneColor = (tone: Tone) =>
-  tone === "accent" ? ACCENT_TONE : statusColors[tone];
+const ACCENT_TONE_DARK = { text: "#E08A63", bg: "#2A1F16", border: "#47351F" };
+const toneColor = (
+  tone: Tone,
+  tones: Record<keyof typeof statusColors, { text: string; bg: string; border: string }>,
+  isDark: boolean,
+) => (tone === "accent" ? (isDark ? ACCENT_TONE_DARK : ACCENT_TONE) : tones[tone]);
 
 export const STATUS_TONE: Record<
   PendingOrderStatus,
@@ -34,8 +39,9 @@ export const STATUS_TONE: Record<
 };
 
 export const StatusBadge = ({ status }: { status: PendingOrderStatus }) => {
+  const { statusColors: tones, isDark } = useChartColors();
   const statusConfig = STATUS_TONE[status] || STATUS_TONE.cancelled;
-  const c = toneColor(statusConfig.tone);
+  const c = toneColor(statusConfig.tone, tones, isDark);
   const Icon = statusConfig.icon;
   return (
     <span
@@ -85,8 +91,8 @@ const SortableHead = ({
           )
         }
         className={cn(
-          "inline-flex items-center gap-1 hover:text-[#141413] transition-colors",
-          active && "text-[#141413]",
+          "inline-flex items-center gap-1 hover:text-[#141413] hover:dark:text-[#FAFAFA] transition-colors",
+          active && "text-[#141413] dark:text-[#FAFAFA]",
         )}>
         {label}
         <Icon className='h-3 w-3' />
@@ -107,7 +113,7 @@ const PendingOrderTable = ({
     return (
       <div className='space-y-2 px-3 py-3'>
         {[...Array(5)].map((_, i) => (
-          <Skeleton key={i} className='h-11 w-full rounded-md bg-[#F5F1EA]' />
+          <Skeleton key={i} className='h-11 w-full rounded-md bg-[#F5F1EA] dark:bg-[#262626]' />
         ))}
       </div>
     );
@@ -119,8 +125,8 @@ const PendingOrderTable = ({
         <div className={cn(claude.iconTile, "mb-3")}>
           <ShoppingBag className='w-4 h-4' />
         </div>
-        <div className='text-sm font-semibold text-[#141413]'>{emptyMessage}</div>
-        <p className='mt-1 text-[11px] text-[#8A877D]'>
+        <div className='text-sm font-semibold text-[#141413] dark:text-[#FAFAFA]'>{emptyMessage}</div>
+        <p className='mt-1 text-[11px] text-[#8A877D] dark:text-[#808080]'>
           Orders appear here the moment a customer starts bKash checkout.
         </p>
       </div>
@@ -128,13 +134,13 @@ const PendingOrderTable = ({
   }
 
   const th = cn(
-    "h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8A877D]",
+    "h-9 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#8A877D] dark:text-[#808080]",
   );
 
   return (
     <Table>
-      <TableHeader className='sticky top-0 z-10 bg-white'>
-        <TableRow className='hover:bg-transparent border-[#E8E4DC]'>
+      <TableHeader className='sticky top-0 z-10 bg-white dark:bg-[#121212]'>
+        <TableRow className='hover:bg-transparent border-[#E8E4DC] dark:border-[#292929]'>
           <SortableHead label='Order' sortKey='order' sort={sort} onSortChange={onSortChange} className={th} />
           <SortableHead
             label='Customer'
@@ -160,20 +166,20 @@ const PendingOrderTable = ({
         {orders.map((order) => (
           <TableRow
             key={order.id}
-            className='border-[#E8E4DC] hover:bg-[#F5F1EA]'>
+            className='border-[#E8E4DC] dark:border-[#292929] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
             <TableCell className='px-3 py-2.5'>
-              <div className='text-[11px] font-mono text-[#141413] truncate max-w-[140px]'>
+              <div className='text-[11px] font-mono text-[#141413] dark:text-[#FAFAFA] truncate max-w-[140px]'>
                 {order.tempOrderNumber}
               </div>
-              <div className='text-[10px] text-[#8A877D] tabular-nums'>
+              <div className='text-[10px] text-[#8A877D] dark:text-[#808080] tabular-nums'>
                 id: {order.id}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5'>
-              <div className='text-[12px] font-medium text-[#141413] truncate max-w-[150px]'>
+              <div className='text-[12px] font-medium text-[#141413] dark:text-[#FAFAFA] truncate max-w-[150px]'>
                 {order.customer?.name || "Unknown"}
               </div>
-              <div className='text-[11px] text-[#8A877D] tabular-nums'>
+              <div className='text-[11px] text-[#8A877D] dark:text-[#808080] tabular-nums'>
                 {order.customer?.phoneNumber}
               </div>
             </TableCell>
@@ -181,23 +187,23 @@ const PendingOrderTable = ({
               <StatusBadge status={order.status} />
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden md:table-cell'>
-              <div className='text-[11px] text-[#57554D]'>
+              <div className='text-[11px] text-[#57554D] dark:text-[#A6A6A6]'>
                 {order.products?.length ?? 0} item
                 {(order.products?.length ?? 0) === 1 ? "" : "s"}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden md:table-cell text-right'>
-              <div className='text-[11px] font-semibold text-[#141413] tabular-nums'>
+              <div className='text-[11px] font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                 ৳{order.totalPrice ?? 0}
               </div>
             </TableCell>
             <TableCell className='px-3 py-2.5 hidden lg:table-cell'>
-              <span className='text-[10px] font-mono text-[#8A877D] truncate max-w-[160px] block'>
+              <span className='text-[10px] font-mono text-[#8A877D] dark:text-[#808080] truncate max-w-[160px] block'>
                 {order.paymentId || "—"}
               </span>
             </TableCell>
             <TableCell className='px-3 py-2.5'>
-              <span className='text-[11px] text-[#8A877D] whitespace-nowrap'>
+              <span className='text-[11px] text-[#8A877D] dark:text-[#808080] whitespace-nowrap'>
                 {formatFraudDate(order.createdAt)}
               </span>
             </TableCell>

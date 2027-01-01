@@ -71,10 +71,10 @@ export function MobileProductBottomNav({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2 sm:hidden">
-      <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white/95 shadow-[0_16px_40px_rgba(20,20,19,0.16)] backdrop-blur-md">
+      <div className="mx-auto max-w-md rounded-2xl border border-border bg-white/95 shadow-[0_16px_40px_rgba(20,20,19,0.16)] backdrop-blur-md">
         {/* Active filter chips — see & clear filters without opening sheets */}
         {activeFilters.length > 0 && (
-          <div className="flex items-center gap-1.5 overflow-x-auto border-b border-slate-200/80 px-2.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1.5 overflow-x-auto border-b border-border/80 px-2.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {activeFilters.map((filter) => (
               <button
                 key={filter.key}
@@ -83,7 +83,7 @@ export function MobileProductBottomNav({
                   "flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition active:scale-95",
                   isInactiveView
                     ? "border-orange-200 bg-orange-50 text-orange-700"
-                    : "border-slate-200 bg-white text-[#141413]",
+                    : "border-border bg-background text-[#141413]",
                 )}
               >
                 <span className="max-w-[140px] truncate">{filter.label}</span>
@@ -106,8 +106,8 @@ export function MobileProductBottomNav({
                 className={cn(
                   "relative h-14 flex-col gap-1 rounded-xl px-1 py-1.5 transition-all active:scale-[0.97]",
                   item.isActive
-                    ? "bg-white hover:bg-white"
-                    : "text-slate-500 hover:bg-slate-100 hover:text-[#141413]",
+                    ? "bg-background/60 hover:bg-background"
+                    : "text-muted-foreground hover:bg-muted hover:text-[#141413]",
                 )}
               >
                 <span className="flex flex-col items-center gap-1">
@@ -120,7 +120,7 @@ export function MobileProductBottomNav({
                         ? isInactiveView
                           ? "bg-orange-500 text-white"
                           : "bg-[#141413] text-white"
-                        : "text-slate-500",
+                        : "text-muted-foreground",
                     )}
                   >
                     <Icon
@@ -135,7 +135,7 @@ export function MobileProductBottomNav({
                         ? isInactiveView
                           ? "text-orange-600"
                           : "text-[#141413]"
-                        : "text-slate-500",
+                        : "text-muted-foreground",
                     )}
                   >
                     {item.label}

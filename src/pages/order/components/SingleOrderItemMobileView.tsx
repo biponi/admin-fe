@@ -95,7 +95,7 @@ const SingleItemMobileView: React.FC<Props> = ({
           ]) &&
             !status.includes("return") && (
               <input
-                className='border-gray-200 rounded-lg text-primary'
+                className='border-border rounded-lg text-primary'
                 type='checkbox'
                 checked={isBulkAdded}
                 onChange={(e) => {
@@ -135,28 +135,28 @@ const SingleItemMobileView: React.FC<Props> = ({
         {/* Customer Details */}
         <div className='mb-4'>
           <p className='font-medium'>{customerName}</p>
-          <p className='text-sm text-gray-600'>{CustomerPhoneNumber}</p>
+          <p className='text-sm text-muted-foreground'>{CustomerPhoneNumber}</p>
         </div>
 
         {/* Price Details */}
         <div className='grid grid-cols-3 gap-4 mb-4'>
           <div>
-            <p className='text-sm text-gray-600'>Total Price</p>
+            <p className='text-sm text-muted-foreground'>Total Price</p>
             <p className='font-medium'>{totalPrice}</p>
           </div>
           <div>
-            <p className='text-sm text-gray-600'>Paid</p>
+            <p className='text-sm text-muted-foreground'>Paid</p>
             <p className='font-medium'>{paid}</p>
           </div>
           <div>
-            <p className='text-sm text-gray-600'>Remaining</p>
+            <p className='text-sm text-muted-foreground'>Remaining</p>
             <p className='font-medium'>{remaining}</p>
           </div>
         </div>
 
         {/* Updated At and Details */}
         <div className='flex justify-between items-center'>
-          <p className='text-sm text-gray-600'>
+          <p className='text-sm text-muted-foreground'>
             Updated: {dayjs(updatedAt).format("DD-MM-YYYY HH:mm:ss")}
           </p>
         </div>

@@ -80,23 +80,23 @@ const InventorySection: React.FC<{ inventory: InventoryData; formatCurrency: (v:
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-slate-900">Inventory Analytics</h2>
+      <h2 className="text-lg font-semibold text-foreground">Inventory Analytics</h2>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {summaryCards.map((card, i) => (
-          <div key={i} className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className="text-xs text-slate-500 mb-1">{card.label}</p>
+          <div key={i} className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
             <p className={`text-lg font-bold ${card.color}`}>{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Inventory Aging</CardTitle>
-              <p className="text-xs text-slate-500">Stock distribution by age</p>
+              <CardTitle className="text-base font-semibold text-foreground">Inventory Aging</CardTitle>
+              <p className="text-xs text-muted-foreground">Stock distribution by age</p>
             </div>
             <InfoPopover title="Inventory Aging" description="How long products have been sitting in stock, grouped into age brackets." formula="0-30 days = Recently purchased | 31-60 days = Moderate age | 61-90 days = Getting old | 90+ days = Aging stock. Shows product count and stock value per bracket. Uses discounted selling prices." />
           </CardHeader>
@@ -105,11 +105,11 @@ const InventorySection: React.FC<{ inventory: InventoryData; formatCurrency: (v:
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Dead Stock</CardTitle>
-              <p className="text-xs text-slate-500">Products with no recent sales</p>
+              <CardTitle className="text-base font-semibold text-foreground">Dead Stock</CardTitle>
+              <p className="text-xs text-muted-foreground">Products with no recent sales</p>
             </div>
             <InfoPopover title="Dead Stock" description="Products gathering dust — in stock but haven't sold in 90+ days." formula="Identifies products with zero sales in the last 90 days. Shows current stock level and estimated value. Consider discounting, bundling, or discontinuing these items." />
           </CardHeader>
@@ -117,7 +117,7 @@ const InventorySection: React.FC<{ inventory: InventoryData; formatCurrency: (v:
             {deadStockData.length > 0 ? (
               <div style={{ height: 280 }}><ChartComponents.Bar data={deadStockChartData} options={{ indexAxis: "y" as const, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { ...defaultTooltipStyle, callbacks: { label: (ctx: any) => ` Stock: ${ctx.raw}` } } }, scales: { x: defaultScaleOptions.x, y: { ...defaultScaleOptions.y, grid: { display: false } } } }} /></div>
             ) : (
-              <p className="text-sm text-slate-500 text-center py-8">No dead stock detected</p>
+              <p className="text-sm text-muted-foreground text-center py-8">No dead stock detected</p>
             )}
           </CardContent>
         </Card>
@@ -190,23 +190,23 @@ const ShippingSection: React.FC<{ shipping: ShippingData; formatCurrency: (v: nu
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-slate-900">Shipping Analytics</h2>
+      <h2 className="text-lg font-semibold text-foreground">Shipping Analytics</h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {summaryCards.map((card, i) => (
-          <div key={i} className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className="text-xs text-slate-500 mb-1">{card.label}</p>
+          <div key={i} className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
             <p className={`text-xl font-bold ${card.color}`}>{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Shipping Providers</CardTitle>
-              <p className="text-xs text-slate-500">Shipment distribution by courier</p>
+              <CardTitle className="text-base font-semibold text-foreground">Shipping Providers</CardTitle>
+              <p className="text-xs text-muted-foreground">Shipment distribution by courier</p>
             </div>
             <InfoPopover title="Shipping Providers" description="How shipments are distributed across your courier services." formula="Shipments = Orders assigned to each courier | Delivered = Successfully delivered | Delivery rate = Delivered as percentage of total shipments per courier" />
           </CardHeader>
@@ -215,11 +215,11 @@ const ShippingSection: React.FC<{ shipping: ShippingData; formatCurrency: (v: nu
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Courier Performance</CardTitle>
-              <p className="text-xs text-slate-500">Delivery success by provider</p>
+              <CardTitle className="text-base font-semibold text-foreground">Courier Performance</CardTitle>
+              <p className="text-xs text-muted-foreground">Delivery success by provider</p>
             </div>
             <InfoPopover title="Courier Performance" description="How each courier is performing — deliveries, failures, and returns." formula="Delivered = Successfully delivered shipments | Failed = Cancelled, returned, or unknown status | Sorted by total orders handled" />
           </CardHeader>
@@ -234,7 +234,7 @@ const ShippingSection: React.FC<{ shipping: ShippingData; formatCurrency: (v: nu
 
 const EmptyState = () => (
   <div className="flex items-center justify-center py-20">
-    <p className="text-slate-500">No inventory or shipping data available.</p>
+    <p className="text-muted-foreground">No inventory or shipping data available.</p>
   </div>
 );
 

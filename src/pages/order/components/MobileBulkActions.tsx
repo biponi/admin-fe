@@ -99,17 +99,17 @@ const MobileBulkActions: React.FC<MobileBulkActionsProps> = ({
   return (
     <div className="fixed bottom-20 left-0 right-0 z-40 px-4 sm:hidden">
       {/* Selection Bar */}
-      <div className="bg-white border border-gray-200 rounded-2xl shadow-lg backdrop-blur-lg bg-white/95 p-4 mb-4">
+      <div className="bg-background border border-border rounded-2xl shadow-lg backdrop-blur-lg bg-white/95 p-4 mb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 bg-primary/10 rounded-full flex items-center justify-center">
               <Check className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="font-semibold text-gray-900">
+              <p className="font-semibold text-foreground">
                 {selectedCount} Selected
               </p>
-              <p className="text-xs text-gray-600">
+              <p className="text-xs text-muted-foreground">
                 {selectedCount} of {totalCount} orders
               </p>
             </div>
@@ -120,7 +120,7 @@ const MobileBulkActions: React.FC<MobileBulkActionsProps> = ({
               variant="ghost"
               size="sm"
               onClick={selectedCount === totalCount ? onClearSelection : onSelectAll}
-              className="h-8 px-3 text-xs bg-gray-100 hover:bg-gray-200 rounded-lg"
+              className="h-8 px-3 text-xs bg-muted/60 hover:bg-muted rounded-lg"
             >
               {selectedCount === totalCount ? (
                 <>
@@ -162,7 +162,7 @@ const MobileBulkActions: React.FC<MobileBulkActionsProps> = ({
                   {/* Document Actions */}
                   {hasRequiredPermission("order", "documents") && (
                     <div>
-                      <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                      <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
                         <FileText className="h-4 w-4" />
                         Generate Documents
                       </h3>
@@ -195,7 +195,7 @@ const MobileBulkActions: React.FC<MobileBulkActionsProps> = ({
 
                   {/* Status Change Actions */}
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
                       <Settings className="h-4 w-4" />
                       Change Status
                     </h3>
@@ -279,7 +279,7 @@ const MobileBulkActions: React.FC<MobileBulkActionsProps> = ({
 
         {/* Progress Bar */}
         <div className="mt-3">
-          <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+          <div className="h-2 bg-muted rounded-full overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-primary to-primary/80 transition-all duration-300"
               style={{ width: `${(selectedCount / totalCount) * 100}%` }}

@@ -83,7 +83,7 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
   const hasMoreProducts = remainingProducts.length > 0;
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden'>
+    <div className='bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden'>
       {/* Header */}
       <div className='flex items-center justify-between p-4 pb-3'>
         <div className='flex items-center gap-3'>
@@ -91,12 +91,12 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
             <Hash className='h-5 w-5' />
           </div>
           <div className='flex-1 min-w-0'>
-            <h3 className='font-bold text-slate-900 text-lg'>
+            <h3 className='font-bold text-foreground text-lg'>
               #{purchaseNumber}
             </h3>
             <div className='flex items-center gap-1 mt-1'>
-              <Calendar className='h-3 w-3 text-slate-500' />
-              <span className='text-xs text-slate-600'>
+              <Calendar className='h-3 w-3 text-muted-foreground' />
+              <span className='text-xs text-muted-foreground'>
                 {formatDate(createdAt)}
               </span>
             </div>
@@ -109,7 +109,7 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
               <Button
                 variant='ghost'
                 size='sm'
-                className='h-9 w-9 p-0 hover:bg-slate-100 rounded-full'>
+                className='h-9 w-9 p-0 hover:bg-muted rounded-full'>
                 <MoreVertical className='h-4 w-4' />
               </Button>
             </DropdownMenuTrigger>
@@ -151,7 +151,7 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
         <div className='mb-3'>
           <div className='flex items-center gap-2 mb-2'>
             <Package className='h-4 w-4 text-indigo-600' />
-            <span className='font-semibold text-sm text-slate-900'>
+            <span className='font-semibold text-sm text-foreground'>
               Products
             </span>
             <Badge variant='secondary' className='text-xs font-medium'>
@@ -164,20 +164,20 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
             {displayProducts.map((product, index) => (
               <div
                 key={`${product.productId}-${index}`}
-                className='flex items-center justify-between p-2.5 bg-slate-50 rounded-lg border border-slate-100'>
+                className='flex items-center justify-between p-2.5 bg-muted rounded-lg border border-border'>
                 <div className='flex items-center gap-2 flex-1 min-w-0'>
                   {product.image || product.thumbnail ? (
                     <img
                       src={product.image || product.thumbnail}
                       alt={product.title}
-                      className='h-10 w-10 rounded-lg object-cover border border-slate-200 flex-shrink-0'
+                      className='h-10 w-10 rounded-lg object-cover border border-border flex-shrink-0'
                     />
                   ) : (
                     <div className='h-10 w-10 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0'>
                       <Package className='h-5 w-5 text-indigo-600' />
                     </div>
                   )}
-                  <span className='text-sm font-medium text-slate-900 truncate'>
+                  <span className='text-sm font-medium text-foreground truncate'>
                     {product.title}
                   </span>
                 </div>
@@ -229,13 +229,13 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
                         {products.map((product, index) => (
                           <div
                             key={`${product.productId}-${index}`}
-                            className='flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 transition-all'>
+                            className='flex items-center justify-between p-3 bg-background rounded-xl border border-border hover:border-indigo-300 hover:bg-indigo-50/30 transition-all'>
                             <div className='flex items-center gap-3 flex-1 min-w-0'>
                               {product.image || product.thumbnail ? (
                                 <img
                                   src={product.image || product.thumbnail}
                                   alt={product.title}
-                                  className='h-12 w-12 rounded-lg object-cover border border-slate-200 flex-shrink-0'
+                                  className='h-12 w-12 rounded-lg object-cover border border-border flex-shrink-0'
                                 />
                               ) : (
                                 <div className='h-12 w-12 rounded-lg bg-indigo-100 flex items-center justify-center flex-shrink-0'>
@@ -243,17 +243,17 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
                                 </div>
                               )}
                               <div className='flex-1 min-w-0'>
-                                <p className='text-sm font-semibold text-slate-900 truncate'>
+                                <p className='text-sm font-semibold text-foreground truncate'>
                                   {product.title}
                                 </p>
-                                <p className='text-xs text-slate-500'>
+                                <p className='text-xs text-muted-foreground'>
                                   Product ID: {product.productId}
                                 </p>
                               </div>
                             </div>
                             <div className='flex items-center gap-2 flex-shrink-0'>
                               <div className='text-right'>
-                                <p className='text-xs text-slate-500'>
+                                <p className='text-xs text-muted-foreground'>
                                   Quantity
                                 </p>
                                 <Badge
@@ -307,13 +307,13 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
           </div>
 
           {/* Product Count */}
-          <div className='flex items-center gap-2 p-3 bg-slate-50 rounded-xl border border-slate-100'>
-            <div className='h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center'>
-              <Package className='h-4 w-4 text-slate-600' />
+          <div className='flex items-center gap-2 p-3 bg-muted rounded-xl border border-border'>
+            <div className='h-8 w-8 rounded-lg bg-muted flex items-center justify-center'>
+              <Package className='h-4 w-4 text-muted-foreground' />
             </div>
             <div className='flex-1'>
-              <p className='text-xs font-medium text-slate-700'>Items</p>
-              <p className='font-bold text-sm text-slate-900'>
+              <p className='text-xs font-medium text-foreground'>Items</p>
+              <p className='font-bold text-sm text-foreground'>
                 {products.length}
               </p>
             </div>
@@ -323,8 +323,8 @@ const MobilePurchaseOrderCard: React.FC<Props> = ({
 
       {/* Footer */}
       <div className='px-4 pb-4'>
-        <div className='flex items-center justify-between pt-2 border-t border-slate-100'>
-          <div className='flex items-center gap-1 text-xs text-slate-500'>
+        <div className='flex items-center justify-between pt-2 border-t border-border'>
+          <div className='flex items-center gap-1 text-xs text-muted-foreground'>
             <Calendar className='h-3 w-3' />
             <span>Created {dayjs(createdAt).fromNow()}</span>
           </div>

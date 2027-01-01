@@ -154,13 +154,13 @@ export function CustomerSearchDropdown({
         ref={triggerRef}
         type='button'
         onClick={() => setIsOpen(!isOpen)}
-        className='w-full flex items-center justify-between px-3 py-2.5 text-left bg-white border border-gray-200 rounded-lg hover:border-blue-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all'>
+        className='w-full flex items-center justify-between px-3 py-2.5 text-left bg-background border border-border rounded-lg hover:border-blue-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all'>
         <div className='flex items-center gap-2 flex-1 min-w-0'>
-          <Search className='h-4 w-4 text-gray-400 shrink-0' />
-          <span className='text-sm text-gray-700 truncate'>{displayText}</span>
+          <Search className='h-4 w-4 text-muted-foreground shrink-0' />
+          <span className='text-sm text-foreground truncate'>{displayText}</span>
         </div>
         <ChevronDown
-          className={`h-4 w-4 text-gray-400 shrink-0 transition-transform ${
+          className={`h-4 w-4 text-muted-foreground shrink-0 transition-transform ${
             isOpen ? "rotate-180" : ""
           }`}
         />
@@ -171,16 +171,16 @@ export function CustomerSearchDropdown({
         createPortal(
           <div
             ref={dropdownRef}
-            className='fixed z-[100] pointer-events-auto bg-white border border-gray-200 rounded-lg shadow-lg max-h-80 overflow-hidden'
+            className='fixed z-[100] pointer-events-auto bg-background border border-border rounded-lg shadow-lg max-h-80 overflow-hidden'
             style={{
               top: `${dropdownPosition.top}px`,
               left: `${dropdownPosition.left}px`,
               width: `${dropdownPosition.width}px`,
             }}>
             {/* Search Input */}
-            <div className='p-3 border-b border-gray-100'>
+            <div className='p-3 border-b border-border'>
               <div className='relative'>
-                <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400' />
+                <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground' />
                 <input
                   ref={inputRef}
                   type='text'
@@ -188,7 +188,7 @@ export function CustomerSearchDropdown({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={handleKeyDown}
                   placeholder='Type to search...'
-                  className='w-full pl-10 pr-4 py-2 text-sm border border-gray-200 rounded-lg focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 touch-action-manipulation'
+                  className='w-full pl-10 pr-4 py-2 text-sm border border-border rounded-lg focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 touch-action-manipulation'
                   style={{ touchAction: 'manipulation' }}
                   autoFocus
                 />
@@ -205,9 +205,9 @@ export function CustomerSearchDropdown({
                 />
               ) : customers.length === 0 ? (
                 <div className='flex flex-col items-center justify-center py-8 text-center px-4'>
-                  <User className='h-10 w-10 text-gray-300 mb-2' />
-                  <p className='text-sm text-gray-500'>No customers found</p>
-                  <p className='text-xs text-gray-400 mt-1'>
+                  <User className='h-10 w-10 text-muted-foreground mb-2' />
+                  <p className='text-sm text-muted-foreground'>No customers found</p>
+                  <p className='text-xs text-muted-foreground mt-1'>
                     Try a different search term
                   </p>
                 </div>
@@ -220,22 +220,22 @@ export function CustomerSearchDropdown({
                       className={`px-3 py-2.5 cursor-pointer transition-colors ${
                         index === selectedIndex
                           ? "bg-blue-50 border-l-4 border-blue-600"
-                          : "hover:bg-gray-50"
+                          : "hover:bg-muted"
                       }`}>
                       <div className='flex items-center gap-3'>
                         <div className='h-9 w-9 rounded-full bg-gradient-to-br from-blue-100 to-purple-100 flex items-center justify-center shrink-0'>
                           <User className='h-4 w-4 text-blue-600' />
                         </div>
                         <div className='flex-1 min-w-0'>
-                          <p className='text-sm font-medium text-gray-900 truncate'>
+                          <p className='text-sm font-medium text-foreground truncate'>
                             {customerItem.customer.name}
                           </p>
-                          <p className='text-xs text-gray-500 flex items-center gap-1'>
+                          <p className='text-xs text-muted-foreground flex items-center gap-1'>
                             <Phone className='h-3 w-3' />
                             {customerItem.customer.mobile}
                           </p>
                           {customerItem.orderCount !== undefined && (
-                            <p className='text-xs text-gray-400 mt-0.5'>
+                            <p className='text-xs text-muted-foreground mt-0.5'>
                               {customerItem.orderCount} order
                               {customerItem.orderCount !== 1 ? "s" : ""}
                             </p>
@@ -250,8 +250,8 @@ export function CustomerSearchDropdown({
 
             {/* Footer */}
             {customers.length > 0 && (
-              <div className='px-3 py-2 bg-gray-50 border-t border-gray-100'>
-                <p className='text-xs text-gray-500'>
+              <div className='px-3 py-2 bg-muted border-t border-border'>
+                <p className='text-xs text-muted-foreground'>
                   {customers.length} customer{customers.length !== 1 ? "s" : ""}{" "}
                   found
                 </p>

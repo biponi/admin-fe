@@ -262,8 +262,8 @@ const QuantityTimelineBoard = ({
   return (
     <div className='flex h-full min-h-0 flex-col'>
       {/* toolbar */}
-      <div className='flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5'>
-        <div className='flex items-center gap-2 text-xs text-slate-500'>
+      <div className='flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-2.5'>
+        <div className='flex items-center gap-2 text-xs text-muted-foreground'>
           <CalendarRange className='h-4 w-4 text-indigo-600' />
           <span>
             {columns.length} {granularity}
@@ -279,7 +279,7 @@ const QuantityTimelineBoard = ({
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
               autoScroll
                 ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
-                : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                : "border-border text-foreground hover:bg-muted"
             }`}>
             {autoScroll ? (
               <Pause className='h-3.5 w-3.5' />
@@ -288,7 +288,7 @@ const QuantityTimelineBoard = ({
             )}
             Auto-scroll
           </button>
-          <div className='flex items-center rounded-lg border border-slate-200 p-0.5'>
+          <div className='flex items-center rounded-lg border border-border p-0.5'>
             {zoomOptions.map((opt) => (
               <button
                 key={opt.value}
@@ -297,7 +297,7 @@ const QuantityTimelineBoard = ({
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   zoom === opt.value
                     ? "bg-indigo-600 text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-100"
+                    : "text-muted-foreground hover:bg-muted"
                 }`}>
                 {opt.label}
               </button>
@@ -307,7 +307,7 @@ const QuantityTimelineBoard = ({
             type='button'
             onClick={scrollToToday}
             disabled={!todayInRange}
-            className='inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-transparent'>
+            className='inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-40 disabled:hover:bg-transparent'>
             <LocateFixed className='h-3.5 w-3.5' />
             Today
           </button>
@@ -328,21 +328,21 @@ const QuantityTimelineBoard = ({
           className='relative'
           style={{ width: LEFT_W + canvasWidth, minWidth: "100%" }}>
           {/* header */}
-          <div className='flex border-b border-slate-200 bg-white'>
+          <div className='flex border-b border-border bg-background'>
             <div
-              className='sticky left-0 z-20 shrink-0 border-r border-slate-200 bg-white'
+              className='sticky left-0 z-20 shrink-0 border-r border-border bg-background'
               style={{ width: LEFT_W }}>
-              <div className='flex h-7 items-end px-3 pb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400'>
+              <div className='flex h-7 items-end px-3 pb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground'>
                 Event
               </div>
             </div>
             <div className='relative' style={{ width: canvasWidth }}>
               {/* month row */}
-              <div className='flex h-7 border-b border-slate-100'>
+              <div className='flex h-7 border-b border-border'>
                 {monthCells.map((cell) => (
                   <div
                     key={cell.key}
-                    className='flex items-center overflow-hidden border-l border-slate-100 px-2 text-[11px] font-semibold text-slate-500'
+                    className='flex items-center overflow-hidden border-l border-border px-2 text-[11px] font-semibold text-muted-foreground'
                     style={{ width: cell.span * COL_W[granularity] }}>
                     {cell.label}
                   </div>
@@ -353,10 +353,10 @@ const QuantityTimelineBoard = ({
                 {columns.map((col, i) => (
                   <div
                     key={i}
-                    className={`flex shrink-0 items-center justify-center border-l border-slate-100 text-[10px] font-medium ${
+                    className={`flex shrink-0 items-center justify-center border-l border-border text-[10px] font-medium ${
                       col.weekend
-                        ? "bg-slate-50 text-slate-400"
-                        : "text-slate-500"
+                        ? "bg-muted text-muted-foreground"
+                        : "text-muted-foreground"
                     }`}
                     style={{ width: COL_W[granularity] }}>
                     {col.label}
@@ -393,16 +393,16 @@ const QuantityTimelineBoard = ({
             {rows.map((entry) => {
               if (entry.kind === "band") {
                 return (
-                  <div key={entry.key} className='flex bg-slate-50/80'>
+                  <div key={entry.key} className='flex bg-muted/80'>
                     <div
-                      className='sticky left-0 z-10 shrink-0 border-r border-slate-200 bg-slate-50 px-3 py-1.5'
+                      className='sticky left-0 z-10 shrink-0 border-r border-border bg-muted px-3 py-1.5'
                       style={{ width: LEFT_W }}>
-                      <span className='text-[11px] font-semibold text-slate-600'>
+                      <span className='text-[11px] font-semibold text-muted-foreground'>
                         {entry.label}
                       </span>
                     </div>
                     <div
-                      className='border-l border-slate-200 py-1.5'
+                      className='border-l border-border py-1.5'
                       style={{
                         width: canvasWidth,
                         backgroundImage:
@@ -455,32 +455,32 @@ const QuantityTimelineBoard = ({
                       onSelect(event);
                     }
                   }}
-                  className='group flex cursor-pointer border-b border-slate-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500'>
+                  className='group flex cursor-pointer border-b border-border focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500'>
                   {/* left pane */}
                   <div
-                    className='sticky left-0 z-50 flex h-11 shrink-0 items-center gap-2 border-r border-slate-200 bg-white px-3 group-hover:bg-slate-50'
+                    className='sticky left-0 z-50 flex h-11 shrink-0 items-center gap-2 border-r border-border bg-background px-3 group-hover:bg-muted'
                     style={{ width: LEFT_W }}>
                     <span
                       className={`h-2.5 w-2.5 shrink-0 rounded-full ring-2 ring-white ${nodeColor}`}
                     />
                     <div className='min-w-0 flex-1'>
-                      <p className='truncate text-xs font-semibold text-slate-800'>
+                      <p className='truncate text-xs font-semibold text-foreground'>
                         {event.label}
                       </p>
-                      <p className='truncate text-[11px] text-slate-500'>
+                      <p className='truncate text-[11px] text-muted-foreground'>
                         {event.reference.display ||
                           event.reason ||
                           "Internal event"}
                       </p>
                     </div>
-                    <span className='shrink-0 text-[10px] font-bold text-slate-500'>
+                    <span className='shrink-0 text-[10px] font-bold text-muted-foreground'>
                       {format(new Date(start), "dd MMM, HH:mm")}
                     </span>
                   </div>
 
                   {/* canvas */}
                   <div
-                    className='relative h-11 group-hover:bg-slate-50/60'
+                    className='relative h-11 group-hover:bg-muted/60'
                     style={{
                       width: canvasWidth,
                       backgroundImage:

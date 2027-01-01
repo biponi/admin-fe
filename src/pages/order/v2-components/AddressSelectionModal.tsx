@@ -82,7 +82,7 @@ export function AddressSelectionModal({
                       ${
                         selectedAddressIndex === index.toString()
                           ? 'border-purple-500 bg-purple-50 shadow-sm'
-                          : 'border-gray-200 bg-white hover:border-purple-300'
+                          : 'border-border bg-background hover:border-purple-300'
                       }
                     `}
                   >
@@ -92,7 +92,7 @@ export function AddressSelectionModal({
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <Home className="h-4 w-4 text-purple-600" />
-                            <p className="font-semibold text-sm text-gray-900">
+                            <p className="font-semibold text-sm text-foreground">
                               {address.address}
                             </p>
                           </div>
@@ -135,12 +135,12 @@ export function AddressSelectionModal({
                         ${
                           selectedAddressIndex === index.toString()
                             ? 'border-purple-600 bg-purple-600'
-                            : 'border-gray-300 bg-white peer-checked:border-purple-600'
+                            : 'border-border bg-background peer-checked:border-purple-600'
                         }
                       `}
                       >
                         {selectedAddressIndex === index.toString() && (
-                          <div className="h-2.5 w-2.5 rounded-full bg-white" />
+                          <div className="h-2.5 w-2.5 rounded-full bg-background" />
                         )}
                       </div>
                     </div>

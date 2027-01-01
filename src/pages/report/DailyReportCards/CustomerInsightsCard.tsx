@@ -72,15 +72,15 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
       : "0";
 
   return (
-    <Card className='border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+    <Card className='border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
       <CardHeader>
         <div className='flex items-center justify-between'>
           <div>
-            <CardTitle className='flex items-center gap-2 text-[15px] font-semibold text-slate-900'>
+            <CardTitle className='flex items-center gap-2 text-[15px] font-semibold text-foreground'>
               <Users className='h-4 w-4' />
               Customer Insights
             </CardTitle>
-            <CardDescription className='text-[12px] text-slate-400'>
+            <CardDescription className='text-[12px] text-muted-foreground'>
               Total Customers: {data.totalCustomers}
             </CardDescription>
           </div>
@@ -89,7 +89,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               variant='outline'
               size='sm'
               onClick={() => onDownload("csv", "customer-insights")}
-              className='h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150'>
+              className='h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150'>
               <Download className='h-3.5 w-3.5' />
               Export CSV
             </Button>
@@ -101,7 +101,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
           {/* Customer Distribution Pie Chart */}
           <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
             <div className='h-[250px]'>
-              <h4 className='text-[13px] font-semibold text-slate-900 mb-4 text-center'>
+              <h4 className='text-[13px] font-semibold text-foreground mb-4 text-center'>
                 Customer Type Distribution
               </h4>
               <ResponsiveContainer width='100%' height='100%'>
@@ -129,16 +129,16 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
 
             {/* Customer Metrics */}
             <div className='space-y-4'>
-              <h4 className='text-[13px] font-semibold text-slate-900'>
+              <h4 className='text-[13px] font-semibold text-foreground'>
                 Customer Metrics
               </h4>
 
               {/* Total Customers */}
-              <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
+              <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
                 <div className='absolute left-0 top-0 bottom-0 w-[3px] my-2.5 rounded-full bg-indigo-500' />
                 <div className='flex items-center gap-2 mb-2'>
                   <Users className='h-4 w-4 text-indigo-600' />
-                  <p className='text-[12px] font-medium text-slate-900'>
+                  <p className='text-[12px] font-medium text-foreground'>
                     Total Customers
                   </p>
                 </div>
@@ -148,11 +148,11 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               </div>
 
               {/* New Customers */}
-              <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
+              <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
                 <div className='absolute left-0 top-0 bottom-0 w-[3px] my-2.5 rounded-full bg-emerald-500' />
                 <div className='flex items-center gap-2 mb-2'>
                   <UserPlus className='h-4 w-4 text-emerald-600' />
-                  <p className='text-[12px] font-medium text-slate-900'>
+                  <p className='text-[12px] font-medium text-foreground'>
                     New Customers
                   </p>
                 </div>
@@ -167,11 +167,11 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               </div>
 
               {/* Returning Customers */}
-              <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
+              <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4 relative overflow-hidden'>
                 <div className='absolute left-0 top-0 bottom-0 w-[3px] my-2.5 rounded-full bg-blue-500' />
                 <div className='flex items-center gap-2 mb-2'>
                   <Repeat className='h-4 w-4 text-blue-600' />
-                  <p className='text-[12px] font-medium text-slate-900'>
+                  <p className='text-[12px] font-medium text-foreground'>
                     Returning Customers
                   </p>
                 </div>
@@ -188,8 +188,8 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
           </div>
 
           {/* Customer Acquisition Insights */}
-          <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4'>
-            <h4 className='text-[13px] font-semibold text-slate-900 mb-3'>
+          <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-4'>
+            <h4 className='text-[13px] font-semibold text-foreground mb-3'>
               Acquisition Insights
             </h4>
             <div className='grid grid-cols-3 gap-4'>
@@ -197,7 +197,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
                 <p className='text-[22px] font-semibold text-emerald-600 leading-none'>
                   {newCustomerPercentage}%
                 </p>
-                <p className='text-[11px] text-slate-500 mt-1'>
+                <p className='text-[11px] text-muted-foreground mt-1'>
                   New Customer Rate
                 </p>
               </div>
@@ -205,7 +205,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
                 <p className='text-[22px] font-semibold text-blue-600 leading-none'>
                   {returningCustomerPercentage}%
                 </p>
-                <p className='text-[11px] text-slate-500 mt-1'>
+                <p className='text-[11px] text-muted-foreground mt-1'>
                   Retention Rate
                 </p>
               </div>
@@ -215,7 +215,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
                     ? (data.totalCustomers / data.newCustomers).toFixed(1)
                     : "0"}
                 </p>
-                <p className='text-[11px] text-slate-500 mt-1'>
+                <p className='text-[11px] text-muted-foreground mt-1'>
                   Ratio (Total/New)
                 </p>
               </div>

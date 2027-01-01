@@ -76,23 +76,23 @@ const StatTile = ({
   <div
     className={cn(
       claude.card,
-      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] transition-colors",
+      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] hover:dark:border-[#333333] transition-colors",
     )}>
     <div
       className={cn(
         claude.iconTile,
         "shrink-0 border-0",
-        tone === "good" && "bg-[#EBF7EE] text-[#1A7F37]",
-        tone === "bad" && "bg-[#FBEFF3] text-[#B3365B]",
+        tone === "good" && "bg-[#EBF7EE] dark:bg-[#0F2A1A] text-[#1A7F37] dark:text-[#4ADE80]",
+        tone === "bad" && "bg-[#FBEFF3] dark:bg-[#2A1016] text-[#B3365B] dark:text-[#FB7185]",
       )}>
       {icon}
     </div>
     <div className='min-w-0'>
-      <p className='text-xl font-semibold text-[#141413] leading-none tabular-nums truncate'>
+      <p className='text-xl font-semibold text-[#141413] dark:text-[#FAFAFA] leading-none tabular-nums truncate'>
         {value}
       </p>
-      <p className='text-xs text-[#8A877D] mt-1 truncate'>{label}</p>
-      {sub ? <p className='text-[10px] text-[#8A877D] truncate'>{sub}</p> : null}
+      <p className='text-xs text-[#8A877D] dark:text-[#808080] mt-1 truncate'>{label}</p>
+      {sub ? <p className='text-[10px] text-[#8A877D] dark:text-[#808080] truncate'>{sub}</p> : null}
     </div>
   </div>
 );
@@ -216,7 +216,7 @@ const PendingOrdersPage = () => {
         icon={<ShoppingBag className='w-5 h-5 text-white' />}
         title='Pending Orders'
         subtitle='Pre-payment orders awaiting bKash checkout completion'
-        count={<span className='text-[13px] text-[#8A877D]'>{total} orders</span>}
+        count={<span className='text-[13px] text-[#8A877D] dark:text-[#808080]'>{total} orders</span>}
         actions={
           <Button
             size='sm'
@@ -246,7 +246,7 @@ const PendingOrdersPage = () => {
           />
         </div>
 
-        <p className='text-[11px] text-[#8A877D]'>
+        <p className='text-[11px] text-[#8A877D] dark:text-[#808080]'>
           Orders awaiting payment are auto-deleted ~8 minutes after creation
           (TTL). Terminal statuses — converted, cancelled, payment failed — are
           kept permanently as history.
@@ -281,7 +281,7 @@ const PendingOrdersPage = () => {
               <button
                 aria-label='Clear search'
                 onClick={() => setSearchQuery("")}
-                className='absolute right-2 top-1/2 -translate-y-1/2 text-[#8A877D] hover:text-[#141413]'>
+                className='absolute right-2 top-1/2 -translate-y-1/2 text-[#8A877D] dark:text-[#808080] hover:text-[#141413] hover:dark:text-[#FAFAFA]'>
                 <X className='h-3.5 w-3.5' />
               </button>
             )}
@@ -303,13 +303,13 @@ const PendingOrdersPage = () => {
             <PopoverContent align='end' className={cn(claude.card, "w-48 p-1")}>
               <button
                 onClick={() => handleExport("csv")}
-                className='flex w-full items-center gap-2 rounded-md px-2 py-2 text-[12px] text-[#141413] hover:bg-[#F5F1EA]'>
+                className='flex w-full items-center gap-2 rounded-md px-2 py-2 text-[12px] text-[#141413] dark:text-[#FAFAFA] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
                 <FileSpreadsheet className='h-3.5 w-3.5' />
                 Export as CSV
               </button>
               <button
                 onClick={() => handleExport("pdf")}
-                className='flex w-full items-center gap-2 rounded-md px-2 py-2 text-[12px] text-[#141413] hover:bg-[#F5F1EA]'>
+                className='flex w-full items-center gap-2 rounded-md px-2 py-2 text-[12px] text-[#141413] dark:text-[#FAFAFA] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
                 <FileText className='h-3.5 w-3.5' />
                 Export as PDF
               </button>
@@ -331,7 +331,7 @@ const PendingOrdersPage = () => {
         {(status !== "all" || searchQuery.trim() || sortText) && (
           <div className='flex flex-wrap items-center gap-1.5'>
             {status !== "all" && statusLabel && (
-              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] py-1 pl-3 pr-1 text-[11px] text-[#57554D]'>
+              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] dark:bg-[#262626] py-1 pl-3 pr-1 text-[11px] text-[#57554D] dark:text-[#A6A6A6]'>
                 Status: {statusLabel}
                 <button
                   onClick={() => setStatus("all")}
@@ -341,7 +341,7 @@ const PendingOrdersPage = () => {
               </span>
             )}
             {searchQuery.trim() && (
-              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] py-1 pl-3 pr-1 text-[11px] text-[#57554D]'>
+              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] dark:bg-[#262626] py-1 pl-3 pr-1 text-[11px] text-[#57554D] dark:text-[#A6A6A6]'>
                 Search: "{searchQuery.trim()}"
                 <button
                   onClick={() => setSearchQuery("")}
@@ -351,7 +351,7 @@ const PendingOrdersPage = () => {
               </span>
             )}
             {sortText && (
-              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] py-1 pl-3 pr-1 text-[11px] text-[#57554D]'>
+              <span className='flex items-center gap-1 rounded-full bg-[#F5F1EA] dark:bg-[#262626] py-1 pl-3 pr-1 text-[11px] text-[#57554D] dark:text-[#A6A6A6]'>
                 {sortText}
                 <button
                   onClick={() => setSort(null)}

@@ -126,23 +126,23 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {summaryData.slice(0, 4).map((s, i) => (
-          <div key={i} className="bg-white rounded-xl border border-slate-100 shadow-sm p-4">
+          <div key={i} className="bg-background rounded-xl border border-border shadow-sm p-4">
             <div className="flex items-center gap-2 mb-2">
               <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }} />
-              <p className="text-xs text-slate-500 font-medium">{s.status}</p>
+              <p className="text-xs text-muted-foreground font-medium">{s.status}</p>
             </div>
-            <p className="text-xl font-bold text-slate-900">{formatNumber(s.count)}</p>
-            <p className="text-xs text-slate-500 mt-1">{formatCurrency(s.revenue)}</p>
+            <p className="text-xl font-bold text-foreground">{formatNumber(s.count)}</p>
+            <p className="text-xs text-muted-foreground mt-1">{formatCurrency(s.revenue)}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Status Distribution</CardTitle>
-              <p className="text-xs text-slate-500">Orders by status</p>
+              <CardTitle className="text-base font-semibold text-foreground">Status Distribution</CardTitle>
+              <p className="text-xs text-muted-foreground">Orders by status</p>
             </div>
               <InfoPopover title="Order Status Distribution (Polar Area)" description="Shows how orders are split across different statuses. Bigger slices mean more orders in that status." formula="Counts active orders (not deleted) by their current status: completed, pending, processing, shipped, cancelled, returned, etc." />
           </CardHeader>
@@ -151,11 +151,11 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-2 border-slate-100 shadow-sm">
+        <Card className="lg:col-span-2 border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Daily Order Trend</CardTitle>
-              <p className="text-xs text-slate-500">Order volume with status breakdown</p>
+              <CardTitle className="text-base font-semibold text-foreground">Daily Order Trend</CardTitle>
+              <p className="text-xs text-muted-foreground">Order volume with status breakdown</p>
             </div>
             <InfoPopover title="Daily Order Trend" description="Stacked area showing daily order volumes split by completed, cancelled, and returned orders." formula="Total orders placed each day, with breakdown by status. Also shows gross revenue (before discounts) and net revenue (after discounts) per day." />
           </CardHeader>
@@ -166,11 +166,11 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Order Radar View</CardTitle>
-              <p className="text-xs text-slate-500">Order volume radar distribution</p>
+              <CardTitle className="text-base font-semibold text-foreground">Order Radar View</CardTitle>
+              <p className="text-xs text-muted-foreground">Order volume radar distribution</p>
             </div>
             <InfoPopover title="Order Volume Radar" description="Visual comparison of how many orders are in each status. Larger area = more orders overall." formula="Each point represents the order count for that status. Useful for quickly spotting which statuses dominate." />
           </CardHeader>
@@ -179,11 +179,11 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Top Cancelled Products</CardTitle>
-              <p className="text-xs text-slate-500">Products with most cancellations</p>
+              <CardTitle className="text-base font-semibold text-foreground">Top Cancelled Products</CardTitle>
+              <p className="text-xs text-muted-foreground">Products with most cancellations</p>
             </div>
             <InfoPopover title="Top Cancelled Products" description="Products that get cancelled or returned the most. High numbers may indicate quality or description issues." formula="Cancellations = Number of cancelled/returned orders containing each product | Lost revenue = Total value of those cancelled orders" />
           </CardHeader>
@@ -193,21 +193,21 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
         </Card>
       </div>
 
-      <Card className="border-slate-100 shadow-sm">
+      <Card className="border-border shadow-sm">
         <CardHeader className="pb-2 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-base font-semibold text-slate-900">Fulfillment Lifecycle</CardTitle>
-            <p className="text-xs text-slate-500">Order processing time metrics</p>
+            <CardTitle className="text-base font-semibold text-foreground">Fulfillment Lifecycle</CardTitle>
+            <p className="text-xs text-muted-foreground">Order processing time metrics</p>
           </div>
           <InfoPopover title="Fulfillment Lifecycle" description="How long it takes from order placement to delivery. Shows average, fastest, and slowest times." formula="Measured in hours from when the order was created to when it was delivered. Only includes delivered/shipped orders." />
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-3 gap-4">
             {lifecycleData.map((item, i) => (
-              <div key={i} className="bg-slate-50 rounded-lg p-4 text-center">
-                <p className="text-sm text-slate-500">{item.label}</p>
-                <p className="text-2xl font-bold text-slate-900 mt-1">{item.value.toFixed(1)}</p>
-                <p className="text-xs text-slate-400">{item.unit}</p>
+              <div key={i} className="bg-muted rounded-lg p-4 text-center">
+                <p className="text-sm text-muted-foreground">{item.label}</p>
+                <p className="text-2xl font-bold text-foreground mt-1">{item.value.toFixed(1)}</p>
+                <p className="text-xs text-muted-foreground">{item.unit}</p>
               </div>
             ))}
           </div>
@@ -219,7 +219,7 @@ const OrdersTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
 
 const EmptyState = () => (
   <div className="flex items-center justify-center py-20">
-    <p className="text-slate-500">No order data available.</p>
+    <p className="text-muted-foreground">No order data available.</p>
   </div>
 );
 

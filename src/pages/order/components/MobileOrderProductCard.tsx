@@ -87,17 +87,17 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
   return (
     <div
       className={cn(
-        "bg-white rounded-xl border transition-all duration-200",
+        "bg-background rounded-xl border transition-all duration-200",
         isSelected
           ? "border-primary shadow-lg ring-2 ring-primary/20"
-          : "border-gray-200 shadow-sm hover:shadow-md"
+          : "border-border shadow-sm hover:shadow-md"
       )}>
       {/* Main Content */}
       <div className='p-3'>
         {/* Header Row */}
         <div className='flex items-start gap-3 mb-2'>
           {/* Product Image */}
-          <div className='w-12 h-12 bg-gray-100 rounded-lg flex-shrink-0 overflow-hidden'>
+          <div className='w-12 h-12 bg-muted rounded-lg flex-shrink-0 overflow-hidden'>
             {product.thumbnail ? (
               <img
                 src={product.thumbnail}
@@ -113,22 +113,22 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
             ) : null}
             <div
               className={cn(
-                "w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200",
+                "w-full h-full flex items-center justify-center bg-muted",
                 product.thumbnail ? "hidden" : "flex"
               )}>
-              <Package className='h-5 w-5 text-gray-400' />
+              <Package className='h-5 w-5 text-muted-foreground' />
             </div>
           </div>
 
           {/* Product Info */}
           <div className='flex-1 min-w-0'>
-            <h3 className=' uppercase font-semibold text-gray-900 text-sm leading-tight line-clamp-2 mb-1'>
+            <h3 className=' uppercase font-semibold text-foreground text-sm leading-tight line-clamp-2 mb-1'>
               {product.name}
             </h3>
             <div className='flex items-center gap-2 mb-1'>
               <Badge
                 variant='outline'
-                className='text-xs px-1.5 py-0.5 bg-gray-50 hidden'>
+                className='text-xs px-1.5 py-0.5 bg-muted hidden'>
                 {product.sku}
               </Badge>
               <Badge
@@ -139,13 +139,13 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
             </div>
             <div className='flex items-center justify-between'>
               <div>
-                <span className='text-lg font-bold text-gray-900'>
+                <span className='text-lg font-bold text-foreground'>
                   ৳
                   {hasVariants && variant
                     ? variant.unitPrice
                     : product.unitPrice}
                 </span>
-                <div className='text-xs text-gray-500'>
+                <div className='text-xs text-muted-foreground'>
                   Stock:{" "}
                   {hasVariants && variant ? variant.quantity : product.quantity}
                 </div>
@@ -168,11 +168,11 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
 
         {/* Details Section */}
         {showDetails && (
-          <div className='mt-3 pt-3 border-t border-gray-100 space-y-3'>
+          <div className='mt-3 pt-3 border-t border-border space-y-3'>
             {/* Variants Selection - Match desktop structure */}
             {hasVariants && (
               <div>
-                <label className='text-xs font-medium text-gray-700 mb-1 block'>
+                <label className='text-xs font-medium text-foreground mb-1 block'>
                   Select Variant
                 </label>
                 <Select
@@ -199,11 +199,11 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
                           <span className='font-medium'>{variant.color}</span>
                           {variant.size && (
                             <>
-                              <span className='text-gray-400'>•</span>
+                              <span className='text-muted-foreground'>•</span>
                               <span>{variant.size}</span>
                             </>
                           )}
-                          <span className='text-gray-500'>
+                          <span className='text-muted-foreground'>
                             ({variant.quantity} left)
                           </span>
                         </div>
@@ -216,7 +216,7 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
 
             {/* Quantity Selection */}
             <div>
-              <label className='text-xs font-medium text-gray-700 mb-1 block'>
+              <label className='text-xs font-medium text-foreground mb-1 block'>
                 Quantity
               </label>
               <div className='flex items-center gap-2'>
@@ -255,8 +255,8 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
             </div>
 
             {/* Total Price */}
-            <div className='flex items-center justify-between pt-2 border-t border-gray-100'>
-              <span className='text-xs text-gray-600'>Total:</span>
+            <div className='flex items-center justify-between pt-2 border-t border-border'>
+              <span className='text-xs text-muted-foreground'>Total:</span>
               <span className='font-bold text-primary'>
                 ৳
                 {(
@@ -270,7 +270,7 @@ const MobileOrderProductCard: React.FC<MobileOrderProductCardProps> = ({
         )}
 
         {/* Action Button */}
-        <div className='mt-3 pt-3 border-t border-gray-100'>
+        <div className='mt-3 pt-3 border-t border-border'>
           <Button
             onClick={handleAddToOrder}
             disabled={

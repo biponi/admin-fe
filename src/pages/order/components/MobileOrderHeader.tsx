@@ -69,17 +69,17 @@ const MobileOrderHeader: React.FC<MobileOrderHeaderProps> = ({
   ];
 
   return (
-    <div className='bg-gradient-to-br from-gray-50 to-white'>
+    <div className='bg-background'>
       {/* Header Section - Quick Actions Style */}
       <div className='pb-1'>
-        <div className='bg-white rounded-lg border border-gray-100 px-4 py-2 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border px-4 py-2 shadow-sm'>
           <div className='flex items-center gap-3'>
             <div className='h-10 w-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center shadow-lg'>
               <ShoppingBag className='h-6 w-6 text-white' />
             </div>
             <div className='flex-1'>
-              <h3 className='text-xl font-bold text-gray-900'>Orders</h3>
-              <p className='text-sm text-gray-600'>
+              <h3 className='text-xl font-bold text-foreground'>Orders</h3>
+              <p className='text-sm text-muted-foreground'>
                 Manage your business orders
               </p>
             </div>

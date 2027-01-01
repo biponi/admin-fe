@@ -100,20 +100,20 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
     <div
       ref={panelRef}
       className={cn(
-        "w-96 bg-white rounded-xl shadow-xl border border-slate-200 z-[9999] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200",
+        "w-96 bg-background rounded-xl shadow-xl border border-border z-[9999] overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200",
         fixedPosition ? "fixed" : "absolute right-0 top-12"
       )}
       style={fixedPosition ? { top: fixedPosition.top, right: fixedPosition.right } : undefined}>
       {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 py-3 border-b border-slate-200">
-        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#141413] shrink-0">
-          <Bell className="h-4 w-4 text-white" />
+      <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border">
+        <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-foreground shrink-0">
+          <Bell className="h-4 w-4 text-background" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-[#141413] leading-tight">
+          <h3 className="text-sm font-semibold text-foreground leading-tight">
             Notifications
           </h3>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-muted-foreground">
             {unreadCount > 0
               ? `${unreadCount} unread`
               : "You're all caught up"}
@@ -125,7 +125,7 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
               onClick={markAllAsRead}
               variant="ghost"
               size="sm"
-              className="h-7 px-2 text-[11px] rounded-md text-slate-500 hover:text-[#141413] gap-1">
+              className="h-7 px-2 text-[11px] rounded-md text-muted-foreground hover:text-foreground gap-1">
               <CheckCheck className="h-3 w-3" />
               Mark all read
             </Button>
@@ -134,7 +134,7 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
             variant="ghost"
             size="sm"
             onClick={onClose}
-            className="h-7 w-7 p-0 rounded-md text-slate-400 hover:text-[#141413]"
+            className="h-7 w-7 p-0 rounded-md text-muted-foreground hover:text-foreground"
             aria-label="Close">
             <X className="h-4 w-4" />
           </Button>
@@ -145,17 +145,17 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="max-h-96 overflow-y-auto bg-white">
+        className="max-h-96 overflow-y-auto bg-background">
         {notifications.length === 0 && !loading && (
           <div className="flex flex-col items-center justify-center py-12 gap-3">
-            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100">
-              <Inbox className="h-5 w-5 text-slate-400" />
+            <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-muted">
+              <Inbox className="h-5 w-5 text-muted-foreground" />
             </div>
             <div className="text-center">
-              <p className="text-[13px] font-medium text-[#141413]">
+              <p className="text-[13px] font-medium text-foreground">
                 No notifications yet
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-muted-foreground mt-0.5">
                 We'll notify you when something arrives
               </p>
             </div>
@@ -172,13 +172,13 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
               key={notification._id}
               onClick={() => handleNotificationClick(notification)}
               className={cn(
-                "group relative flex items-start gap-3 px-4 py-3 border-b border-slate-100 cursor-pointer transition-colors last:border-b-0",
-                isUnread ? "bg-white" : "bg-white hover:bg-slate-50"
+                "group relative flex items-start gap-3 px-4 py-3 border-b border-border cursor-pointer transition-colors last:border-b-0",
+                isUnread ? "bg-muted/40" : "bg-background hover:bg-muted"
               )}>
               {/* Topic icon tile */}
               <div
                 className={cn(
-                  "flex items-center justify-center w-9 h-9 rounded-lg border border-slate-100 shrink-0",
+                  "flex items-center justify-center w-9 h-9 rounded-lg border border-border shrink-0",
                   tile
                 )}>
                 <TopicIcon className="h-4 w-4" />
@@ -191,8 +191,8 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
                     className={cn(
                       "text-[13px] truncate",
                       isUnread
-                        ? "font-semibold text-[#141413]"
-                        : "font-medium text-slate-600"
+                        ? "font-semibold text-foreground"
+                        : "font-medium text-muted-foreground"
                     )}>
                     {notification.subject}
                   </p>
@@ -209,7 +209,7 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
                     )}
                 </div>
 
-                <p className="text-[12px] text-slate-500 mt-0.5 line-clamp-2 leading-relaxed">
+                <p className="text-[12px] text-muted-foreground mt-0.5 line-clamp-2 leading-relaxed">
                   {notification.message}
                 </p>
 
@@ -217,15 +217,15 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
                   {isUnread && (
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                   )}
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-muted-foreground">
                     {formatDistanceToNow(new Date(notification.createdAt), {
                       addSuffix: true,
                     })}
                   </span>
                   {notification.actionUrl && notification.actionText && (
                     <>
-                      <span className="text-[11px] text-slate-300">·</span>
-                      <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#141413] group-hover:gap-1 transition-all">
+                      <span className="text-[11px] text-muted-foreground/60">·</span>
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-foreground group-hover:gap-1 transition-all">
                         {notification.actionText}
                         <ArrowRight className="h-3 w-3" />
                       </span>
@@ -244,7 +244,7 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
                       e.stopPropagation();
                       markAsRead(notification._id);
                     }}
-                    className="p-1.5 rounded-md text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 transition-colors"
+                    className="p-1.5 rounded-md text-muted-foreground hover:text-emerald-600 hover:bg-emerald-50 dark:hover:text-[#4ADE80] dark:hover:bg-[#0F2A1A] transition-colors"
                     aria-label="Mark as read"
                     title="Mark as read">
                     <Check className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
                     e.stopPropagation();
                     deleteNotification(notification._id);
                   }}
-                  className="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="p-1.5 rounded-md text-muted-foreground hover:text-rose-600 hover:bg-rose-50 dark:hover:text-[#FB7185] dark:hover:bg-[#2A1016] transition-colors"
                   aria-label="Delete"
                   title="Delete">
                   <Trash2 className="h-3.5 w-3.5" />
@@ -269,21 +269,21 @@ const NotificationPanel: React.FC<NotificationPanelProps> = ({
           <InlineLoader
             domain='chat'
             text='Loading Notifications'
-            className='px-4 py-3 text-[11px] text-slate-400'
+            className='px-4 py-3 text-[11px] text-muted-foreground'
           />
         )}
       </div>
 
       {/* Footer */}
       {notifications.length > 0 && (
-        <div className="px-4 py-3 border-t border-slate-200 bg-white">
+        <div className="px-4 py-3 border-t border-border bg-background">
           <Button
             onClick={() => {
               window.location.href = "/notifications";
               onClose();
             }}
             size="sm"
-            className="w-full h-8 bg-[#141413] hover:bg-[#2a2a2a] text-white rounded-md text-[12px] font-medium">
+            className="w-full h-8 bg-foreground text-background hover:bg-foreground/90 rounded-md text-[12px] font-medium">
             View all notifications
           </Button>
         </div>

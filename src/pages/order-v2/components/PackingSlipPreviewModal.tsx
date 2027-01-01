@@ -121,7 +121,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='max-w-[95vw] w-[95vw] h-[95vh] p-0 gap-0'>
         {/* Compact Header */}
-        <div className='h-[5vh] flex items-center justify-between px-3 py-2 border-b bg-white shadow-sm'>
+        <div className='h-[5vh] flex items-center justify-between px-3 py-2 border-b bg-background shadow-sm'>
           <div className='flex items-center gap-2'>
             <Package className="h-4 w-4 text-orange-600" />
             <Badge
@@ -129,10 +129,10 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
               className='bg-orange-100 text-orange-700 text-xs'>
               {currentIndex + 1}/{pdfUrls.length}
             </Badge>
-            <span className='text-sm font-medium text-gray-700'>
+            <span className='text-sm font-medium text-foreground'>
               Order #{currentPdf?.orderNumber}
             </span>
-            <span className='text-xs text-gray-500'>
+            <span className='text-xs text-muted-foreground'>
               Packing Slip
             </span>
           </div>
@@ -159,7 +159,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
                   title='Next packing slip'>
                   <ChevronRight className='h-4 w-4' />
                 </Button>
-                <div className='w-px h-5 bg-gray-300 mx-1' />
+                <div className='w-px h-5 bg-border mx-1' />
               </>
             )}
 
@@ -196,7 +196,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
               ZIP
             </Button>
 
-            <div className='w-px h-5 bg-gray-300 mx-1' />
+            <div className='w-px h-5 bg-border mx-1' />
 
             <Button
               variant='ghost'
@@ -210,7 +210,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
         </div>
 
         {/* Preview Area - Maximum space */}
-        <div className='h-[85vh] flex-1 relative bg-gray-100 overflow-hidden'>
+        <div className='h-[85vh] flex-1 relative bg-muted/50 overflow-hidden'>
           <AnimatePresence mode='wait'>
             <motion.div
               key={currentIndex}
@@ -220,7 +220,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
               transition={{ duration: 0.15 }}
               className='h-full'>
               {isLoading && (
-                <div className='absolute inset-0 flex items-center justify-center bg-white/90 z-10'>
+                <div className='absolute inset-0 flex items-center justify-center bg-background/90 z-10'>
                   <InlineLoader domain='orders' text='Loading Preview' />
                 </div>
               )}
@@ -237,7 +237,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
 
         {/* Minimal Footer Navigation - Only show if multiple packing slips */}
         {pdfUrls.length > 1 && (
-          <div className='px-3 py-2 border-t bg-white'>
+          <div className='px-3 py-2 border-t bg-background'>
             <div className='flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-thin'>
               {pdfUrls.map((pdf, index) => (
                 <button
@@ -250,7 +250,7 @@ export const PackingSlipPreviewModal: React.FC<PackingSlipPreviewModalProps> = (
                     "flex-shrink-0 px-2.5 py-1 rounded text-xs font-medium transition-all",
                     currentIndex === index
                       ? "bg-orange-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      : "bg-muted/50 text-foreground hover:bg-muted"
                   )}
                   title={`Order #${pdf.orderNumber}`}>
                   #{pdf.orderNumber}

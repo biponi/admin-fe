@@ -365,7 +365,7 @@ export function UserComponent() {
   const renderCreateUserForm = () => (
     <div className='space-y-4 py-2'>
       <div className='space-y-2'>
-        <Label htmlFor='name' className='text-sm font-medium text-slate-600'>
+        <Label htmlFor='name' className='text-sm font-medium text-muted-foreground'>
           Full Name
         </Label>
         <Input
@@ -374,12 +374,12 @@ export function UserComponent() {
           name='name'
           value={newUser.name}
           onChange={handleInputChange}
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
-        <Label htmlFor='email' className='text-sm font-medium text-slate-600'>
+        <Label htmlFor='email' className='text-sm font-medium text-muted-foreground'>
           Email Address
         </Label>
         <Input
@@ -389,12 +389,12 @@ export function UserComponent() {
           name='email'
           value={newUser.email}
           onChange={handleInputChange}
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
-        <Label htmlFor='mobile' className='text-sm font-medium text-slate-600'>
+        <Label htmlFor='mobile' className='text-sm font-medium text-muted-foreground'>
           Mobile Number
         </Label>
         <Input
@@ -403,14 +403,14 @@ export function UserComponent() {
           name='mobile_number'
           value={newUser.mobile_number}
           onChange={handleInputChange}
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
         <Label
           htmlFor='password'
-          className='text-sm font-medium text-slate-600'>
+          className='text-sm font-medium text-muted-foreground'>
           Password
         </Label>
         <Input
@@ -420,16 +420,16 @@ export function UserComponent() {
           type='password'
           value={newUser.password}
           onChange={handleInputChange}
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
-        <Label className='text-sm font-medium text-slate-600'>User Role</Label>
+        <Label className='text-sm font-medium text-muted-foreground'>User Role</Label>
         <Select
           value={`${newUser.role}`}
           onValueChange={handleNewUserRoleChange}>
-          <SelectTrigger className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'>
+          <SelectTrigger className='h-10 rounded-md border border-border/60 focus:border-border'>
             <SelectValue placeholder='Select a role' />
           </SelectTrigger>
           <SelectContent>
@@ -455,7 +455,7 @@ export function UserComponent() {
                   <Users className='h-5 w-5 text-white' />
                 </div>
                 <div className='flex-1'>
-                  <DrawerTitle className='text-xl font-semibold text-slate-900'>
+                  <DrawerTitle className='text-xl font-semibold text-foreground'>
                     Create New User
                   </DrawerTitle>
                   <DrawerDescription className='text-sm mt-1'>
@@ -483,7 +483,7 @@ export function UserComponent() {
                 <Button
                   variant='outline'
                   disabled={isCreating}
-                  className='h-11 w-full border border-slate-200'>
+                  className='h-11 w-full border border-border'>
                   Cancel
                 </Button>
               </DrawerClose>
@@ -517,7 +517,7 @@ export function UserComponent() {
               variant='outline'
               onClick={() => setIsCreateModalOpen(false)}
               disabled={isCreating}
-              className='h-10 border border-slate-200'>
+              className='h-10 border border-border'>
               Cancel
             </Button>
             <Button
@@ -544,7 +544,7 @@ export function UserComponent() {
       <div className='space-y-2'>
         <Label
           htmlFor='edit-email'
-          className='text-sm font-medium text-slate-600'>
+          className='text-sm font-medium text-muted-foreground'>
           Email Address
         </Label>
         <Input
@@ -553,14 +553,14 @@ export function UserComponent() {
           placeholder='user@example.com'
           value={editData.email || ""}
           onChange={(e) => setEditData({ ...editData, email: e.target.value })}
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
         <Label
           htmlFor='edit-mobile'
-          className='text-sm font-medium text-slate-600'>
+          className='text-sm font-medium text-muted-foreground'>
           Mobile Number
         </Label>
         <Input
@@ -570,14 +570,14 @@ export function UserComponent() {
           onChange={(e) =>
             setEditData({ ...editData, mobile_number: e.target.value })
           }
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
       </div>
 
       <div className='space-y-2'>
         <Label
           htmlFor='edit-password'
-          className='text-sm font-medium text-slate-600'>
+          className='text-sm font-medium text-muted-foreground'>
           New Password (Optional)
         </Label>
         <Input
@@ -588,9 +588,9 @@ export function UserComponent() {
           onChange={(e) =>
             setEditData({ ...editData, password: e.target.value })
           }
-          className='h-10 rounded-md border border-slate-200 focus:border-zinc-400'
+          className='h-10 rounded-md border border-border/60 focus:border-border'
         />
-        <p className='text-xs text-slate-500'>
+        <p className='text-xs text-muted-foreground'>
           Only enter a password if you want to change it
         </p>
       </div>
@@ -640,7 +640,7 @@ export function UserComponent() {
                 <Button
                   variant='outline'
                   disabled={loadingUserId !== null}
-                  className='h-11 w-full border border-slate-200'>
+                  className='h-11 w-full border border-border'>
                   Cancel
                 </Button>
               </DrawerClose>
@@ -671,7 +671,7 @@ export function UserComponent() {
             <Button
               variant='outline'
               onClick={() => setIsEditModalOpen(false)}
-              className='h-10 border border-slate-200'>
+              className='h-10 border border-border'>
               Cancel
             </Button>
             <Button
@@ -697,7 +697,7 @@ export function UserComponent() {
             title='Users'
             subtitle='Manage and organize your team members efficiently'
             count={
-              <span className='text-base font-semibold text-slate-500 tabular-nums'>
+              <span className='text-base font-semibold text-muted-foreground tabular-nums'>
                 {users.length} total
               </span>
             }
@@ -737,13 +737,13 @@ export function UserComponent() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className='flex items-center gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
+                className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
                 <div className='w-2 h-2 rounded-full bg-primary/50' />
                 <div className='min-w-0'>
                   <p className='text-lg font-semibold text-foreground tabular-nums leading-none'>
                     {stat.value}
                   </p>
-                  <p className='text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-1 truncate'>
+                  <p className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mt-1 truncate'>
                     {stat.label}
                   </p>
                 </div>
@@ -753,45 +753,45 @@ export function UserComponent() {
 
           {/* Search Bar */}
           <div className='relative max-w-2xl'>
-            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400' />
+            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground' />
             <Input
               placeholder='Search by name, email, mobile, or role...'
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className='pl-10 h-10 bg-white border border-slate-200 focus:border-zinc-400 rounded-md text-sm shadow-sm'
+              className='pl-10 h-10 bg-background border border-border/60 focus:border-border rounded-md text-sm shadow-sm'
             />
           </div>
 
           {/* Tabs */}
-          <div className='bg-white rounded-xl border border-slate-200 shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+          <div className='bg-background rounded-xl border border-border shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
             <Tabs
               value={activeTab}
               onValueChange={setActiveTab}
               className='w-full'>
               {/* Tab Bar */}
-              <div className='border-b border-slate-200'>
+              <div className='border-b border-border'>
                 <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start'>
                   <TabsTrigger
                     value='all'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                     <Users className='h-4 w-4' />
                     All Users ({users.length})
                   </TabsTrigger>
                   <TabsTrigger
                     value='admins'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                     <Crown className='h-4 w-4' />
                     Admins ({stats.adminCount})
                   </TabsTrigger>
                   <TabsTrigger
                     value='managers'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                     <Shield className='h-4 w-4' />
                     Managers ({stats.managerCount})
                   </TabsTrigger>
                   <TabsTrigger
                     value='regular'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                     <UserCheck className='h-4 w-4' />
                     Regular ({stats.regularCount})
                   </TabsTrigger>
@@ -805,14 +805,14 @@ export function UserComponent() {
                 {isLoading ? (
                   <InlineLoader domain='users' text='Loading Users' />
                 ) : filteredUsers.length === 0 ? (
-                  <div className='py-20 px-4 text-center bg-white'>
+                  <div className='py-20 px-4 text-center bg-background'>
                     <div className='mx-auto h-20 w-20 rounded-xl bg-muted ring-1 ring-border flex items-center justify-center mb-6'>
-                      <Users className='h-10 w-10 text-slate-400' />
+                      <Users className='h-10 w-10 text-muted-foreground' />
                     </div>
                     <p className='text-base font-semibold text-foreground mb-2'>
                       No users found
                     </p>
-                    <p className='text-[13px] text-slate-500 mb-6 max-w-sm mx-auto'>
+                    <p className='text-[13px] text-muted-foreground mb-6 max-w-sm mx-auto'>
                       {searchQuery
                         ? "Try adjusting your search criteria to find what you're looking for"
                         : "Get started by creating your first user account"}
@@ -838,10 +838,10 @@ export function UserComponent() {
                         <Card
                           key={user.id}
                           className={cn(
-                            "group relative overflow-hidden transition-all duration-200 rounded-lg border border-slate-200 bg-slate-50/60 shadow-[0_1px_2px_rgba(20,20,19,0.04)] p-0",
+                            "group relative overflow-hidden transition-all duration-200 rounded-lg border border-border bg-muted/60 shadow-[0_1px_2px_rgba(20,20,19,0.04)] p-0",
                             isCardLoading
                               ? "opacity-50 pointer-events-none"
-                              : "hover:border-zinc-400",
+                              : "hover:border-border",
                           )}>
                           {isCardLoading && (
                             <div className='absolute inset-0 bg-white/80 backdrop-blur-sm z-10 flex items-center justify-center'>
@@ -850,7 +850,7 @@ export function UserComponent() {
                           )}
 
                           {/* Header strip: avatar + identity + role badge */}
-                          <div className='flex items-center gap-3 border-b border-slate-200 bg-white px-4 py-3'>
+                          <div className='flex items-center gap-3 border-b border-border bg-background px-4 py-3'>
                             {user.avatar ? (
                               <Avatar className='h-9 w-9 rounded-md border border-border'>
                                 <AvatarImage
@@ -870,7 +870,7 @@ export function UserComponent() {
                               <h3 className='truncate text-[13px] font-semibold text-foreground leading-tight uppercase'>
                                 {user.name}
                               </h3>
-                              <p className='truncate text-[11px] text-slate-400 mt-0.5'>
+                              <p className='truncate text-[11px] text-muted-foreground mt-0.5'>
                                 {user.email}
                               </p>
                             </div>
@@ -889,11 +889,11 @@ export function UserComponent() {
                           {/* Body: contact rows + role select */}
                           <div className='px-4 py-3 space-y-2.5'>
                             <div className='flex items-center justify-between gap-3'>
-                              <span className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+                              <span className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
                                 Mobile
                               </span>
                               <span className='flex items-center gap-1.5 text-[13px] text-foreground tabular-nums'>
-                                <Phone className='h-3 w-3 text-slate-400' />
+                                <Phone className='h-3 w-3 text-muted-foreground' />
                                 {user.mobile_number}
                               </span>
                             </div>
@@ -905,7 +905,7 @@ export function UserComponent() {
                               disabled={
                                 user.role.includes("admin") || isCardLoading
                               }>
-                              <SelectTrigger className='h-8 rounded-md border border-slate-200 bg-white text-[11px]'>
+                              <SelectTrigger className='h-8 rounded-md border border-border bg-background text-[11px]'>
                                 <SelectValue placeholder='Change Role' />
                               </SelectTrigger>
                               <SelectContent>
@@ -925,7 +925,7 @@ export function UserComponent() {
                             "edit",
                             "delete",
                           ]) && (
-                            <div className='flex items-center justify-end gap-2 border-t border-slate-200 bg-white px-3 py-2'>
+                            <div className='flex items-center justify-end gap-2 border-t border-border bg-background px-3 py-2'>
                               {hasRequiredPermission("user", "edit") && (
                                 <Button
                                   variant='outline'
@@ -934,7 +934,7 @@ export function UserComponent() {
                                   disabled={
                                     user.role.includes("admin") || isCardLoading
                                   }
-                                  className='h-7 rounded-md border-slate-300 px-2.5 text-[11px] text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+                                  className='h-7 rounded-md border-border/60 px-2.5 text-[11px] text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
                                   <Edit className='h-3 w-3 mr-1' />
                                   Edit
                                 </Button>
@@ -950,7 +950,7 @@ export function UserComponent() {
                                   disabled={
                                     user.role.includes("admin") || isCardLoading
                                   }
-                                  className='h-7 rounded-md border-slate-300 px-2.5 text-[11px] text-slate-600 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200'>
+                                  className='h-7 rounded-md border-border px-2.5 text-[11px] text-muted-foreground hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200'>
                                   <Trash className='h-3 w-3 mr-1' />
                                   Delete
                                 </Button>
@@ -1030,7 +1030,7 @@ export function UserComponent() {
           </div>
 
           {/* Content */}
-          <div className='space-y-3 pb-4 pt-2 bg-white'>
+          <div className='space-y-3 pb-4 pt-2 bg-background'>
             {/* Stat strip */}
             <MobileStatRow className='px-4'>
               {/* <MobileStatTile label='Users' value={stats.total} /> */}
@@ -1313,13 +1313,13 @@ export function UserComponent() {
                 </AlertDialogTitle>
               </div>
             </div>
-            <AlertDialogDescription className='text-sm text-slate-600 pl-1'>
+            <AlertDialogDescription className='text-sm text-muted-foreground pl-1'>
               Are you sure you want to delete this user? This action cannot be
               undone and will permanently remove the user from the system.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className='gap-2 sm:gap-0'>
-            <AlertDialogCancel className='h-10 border border-slate-200'>
+            <AlertDialogCancel className='h-10 border border-border'>
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction

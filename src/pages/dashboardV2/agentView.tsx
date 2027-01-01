@@ -6,6 +6,7 @@ import useRoleCheck from "../auth/hooks/useRoleCheck";
 import { ChevronRight, Activity, LayoutGrid } from "lucide-react";
 import MainView from "@/coreComponents/mainView";
 import { PageLoader } from "@/components/loaders";
+import { useIsDarkMode } from "@/hooks/use-dark-mode";
 
 interface PageCard {
   title: string;
@@ -20,9 +21,15 @@ const AgentView: React.FC = () => {
   const { hasRequiredPermission } = useRoleCheck();
   const pathName = useLocation().pathname;
   const navigate = useNavigate();
+  const isDark = useIsDarkMode();
 
   const filteredNavItems: PageCard[] = navItems
-    .filter((nav) => nav.active && hasRequiredPermission(nav.id, "view"))
+    .filter(
+      (nav) =>
+        nav.active &&
+        nav.id !== "home" &&
+        hasRequiredPermission(nav.id, "view"),
+    )
     .map((item) => ({
       title: item.title,
       url: item.link,
@@ -41,7 +48,9 @@ const AgentView: React.FC = () => {
 
   return (
     <MainView title='Dashboard'>
-      <div className='rounded-none md:rounded-2xl' style={styles.root}>
+      <div
+        className='rounded-none md:rounded-2xl'
+        style={style("root", isDark)}>
         {/* Ambient blobs */}
         <div style={{ ...styles.blob, ...styles.blob1 }} />
         <div style={{ ...styles.blob, ...styles.blob2 }} />
@@ -51,17 +60,19 @@ const AgentView: React.FC = () => {
           {/* ── Header ── */}
           <div style={styles.headerRow}>
             <div style={styles.headerLeft}>
-              <div className='hidden md:block' style={styles.headerIconWrap}>
+              <div
+                className='hidden md:block'
+                style={style("headerIconWrap", isDark)}>
                 <Activity size={20} color='#6366f1' />
               </div>
               <div>
-                <h1 style={styles.headerTitle}>
+                <h1 style={style("headerTitle", isDark)}>
                   Welcome back,{" "}
-                  <span className='font-bold text-2xl text-blue-600'>
+                  <span className='font-bold text-2xl text-blue-600 dark:text-blue-400'>
                     {user?.name || "Agent"}
                   </span>
                 </h1>
-                <p style={styles.headerSub}>
+                <p style={style("headerSub", isDark)}>
                   Access your available modules and manage your tasks
                 </p>
               </div>
@@ -75,12 +86,14 @@ const AgentView: React.FC = () => {
               dotColor='rgba(99,102,241,0.7)'
               value={filteredNavItems.length}
               label='Available modules'
+              isDark={isDark}
             />
             <StatPill
               color='#059669'
               dotColor='rgba(16,185,129,0.7)'
               value={filteredNavItems.filter((i) => i.isActive).length}
               label='Currently active'
+              isDark={isDark}
             />
             <StatPill
               color='#7c3aed'
@@ -89,17 +102,18 @@ const AgentView: React.FC = () => {
               label='Your access level'
               truncate
               classNames=' col-span-2 md:col-span-1'
+              isDark={isDark}
             />
           </div>
 
           {/* ── Cards ── */}
           {filteredNavItems.length === 0 ? (
-            <div style={styles.emptyCard}>
+            <div style={style("emptyCard", isDark)}>
               <div style={styles.emptyIconWrap}>
                 <LayoutGrid size={28} color='rgba(99,102,241,0.35)' />
               </div>
-              <h3 style={styles.emptyTitle}>No modules available</h3>
-              <p style={styles.emptySub}>
+              <h3 style={style("emptyTitle", isDark)}>No modules available</h3>
+              <p style={style("emptySub", isDark)}>
                 You don't have access to any modules yet. Contact your
                 administrator to get the necessary permissions.
               </p>
@@ -111,6 +125,7 @@ const AgentView: React.FC = () => {
                   key={item.id}
                   item={item}
                   onClick={() => navigate(item.url)}
+                  isDark={isDark}
                 />
               ))}
             </div>
@@ -132,8 +147,9 @@ const StatPill: React.FC<{
   label: string;
   truncate?: boolean;
   classNames?: string;
-}> = ({ color, dotColor, value, label, truncate, classNames = "" }) => (
-  <div className={classNames} style={styles.statPill}>
+  isDark: boolean;
+}> = ({ color, dotColor, value, label, truncate, classNames = "", isDark }) => (
+  <div className={classNames} style={style("statPill", isDark)}>
     <div style={{ ...styles.statDot, background: dotColor }} />
     <div style={{ minWidth: 0 }}>
       <p
@@ -150,7 +166,7 @@ const StatPill: React.FC<{
         }}>
         {value}
       </p>
-      <p style={styles.statLabel}>{label}</p>
+      <p style={style("statLabel", isDark)}>{label}</p>
     </div>
   </div>
 );
@@ -158,24 +174,22 @@ const StatPill: React.FC<{
 const ModuleCard: React.FC<{
   item: PageCard;
   onClick: () => void;
-}> = ({ item, onClick }) => {
+  isDark: boolean;
+}> = ({ item, onClick, isDark }) => {
   const [hovered, setHovered] = React.useState(false);
 
   return (
     <div
       style={{
-        ...styles.moduleCard,
+        ...style("moduleCard", isDark),
         ...(item.isActive ? styles.moduleCardActive : {}),
-        ...(hovered ? styles.moduleCardHovered : {}),
+        ...(hovered ? style("moduleCardHovered", isDark) : {}),
       }}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}>
       {/* Active pulse dot */}
       {item.isActive && <div style={styles.activeDot} />}
-
-      {/* Glass shimmer edge */}
-      <div style={styles.cardShimmer} />
 
       {/* Icon */}
       <div
@@ -184,14 +198,14 @@ const ModuleCard: React.FC<{
           ...(hovered ? styles.moduleIconWrapHovered : {}),
         }}>
         {React.cloneElement(item.icon as React.ReactElement, {
-          style: { width: 22, height: 22, color: "#6366f1" },
+          style: { width: 22, height: 22, color: "#71717a" },
         })}
       </div>
 
       {/* Content */}
       <div style={styles.moduleContent}>
-        <h3 style={styles.moduleTitle}>{item.title}</h3>
-        <p style={styles.moduleSub}>
+        <h3 style={style("moduleTitle", isDark)}>{item.title}</h3>
+        <p style={style("moduleSub", isDark)}>
           Manage {item.title.toLowerCase()} tasks and data
         </p>
       </div>
@@ -202,7 +216,7 @@ const ModuleCard: React.FC<{
           ...styles.arrowWrap,
           ...(hovered ? styles.arrowWrapVisible : {}),
         }}>
-        <ChevronRight size={16} color='#818cf8' />
+        <ChevronRight size={16} color='#a1a1aa' />
       </div>
     </div>
   );
@@ -377,12 +391,11 @@ const styles: Record<string, React.CSSProperties> = {
     position: "relative",
     padding: "1.25rem",
     background: "rgba(255,255,255,0.55)",
-    border: "1px solid rgba(255,255,255,0.82)",
-    borderRadius: 20,
+    border: "0px solid rgba(255,255,255,0.82)",
+    borderRadius: 16,
     backdropFilter: "blur(18px) saturate(1.6)",
     WebkitBackdropFilter: "blur(18px) saturate(1.6)",
-    boxShadow:
-      "0 2px 12px rgba(99,102,241,0.07), inset 0 1px 0 rgba(255,255,255,0.85)",
+    boxShadow: "0 2px 12px rgba(113,113,122,0.07)",
     cursor: "pointer",
     overflow: "hidden",
     transition: "transform 0.2s, box-shadow 0.2s, background 0.2s",
@@ -391,26 +404,14 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 12,
   },
   moduleCardActive: {
-    border: "1px solid rgba(99,102,241,0.35)",
+    border: "1px solid rgba(113,113,122,0.35)",
     boxShadow:
-      "0 4px 20px rgba(99,102,241,0.14), 0 0 0 3px rgba(99,102,241,0.08), inset 0 1px 0 rgba(255,255,255,0.9)",
+      "0 4px 20px rgba(113,113,122,0.14), 0 0 0 3px rgba(113,113,122,0.08)",
   },
   moduleCardHovered: {
     transform: "translateY(-3px) scale(1.01)",
     background: "rgba(255,255,255,0.75)",
-    boxShadow:
-      "0 8px 28px rgba(99,102,241,0.14), inset 0 1px 0 rgba(255,255,255,0.95)",
-  },
-
-  cardShimmer: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    height: 1,
-    background:
-      "linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent)",
-    borderRadius: "20px 20px 0 0",
+    boxShadow: "0 8px 28px rgba(113,113,122,0.14)",
   },
 
   activeDot: {
@@ -420,8 +421,8 @@ const styles: Record<string, React.CSSProperties> = {
     width: 8,
     height: 8,
     borderRadius: "50%",
-    background: "#6366f1",
-    boxShadow: "0 0 0 3px rgba(99,102,241,0.2)",
+    background: "#71717a",
+    boxShadow: "0 0 0 3px rgba(113,113,122,0.2)",
     animation: "pulse 2s infinite",
   },
 
@@ -429,8 +430,8 @@ const styles: Record<string, React.CSSProperties> = {
     width: 46,
     height: 46,
     borderRadius: 14,
-    background: "rgba(99,102,241,0.09)",
-    border: "1px solid rgba(99,102,241,0.14)",
+    background: "rgba(113,113,122,0.09)",
+    border: "1px solid rgba(113,113,122,0.14)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -438,7 +439,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexShrink: 0,
   },
   moduleIconWrapHovered: {
-    background: "rgba(99,102,241,0.15)",
+    background: "rgba(113,113,122,0.15)",
     transform: "scale(1.08)",
   },
 
@@ -474,5 +475,47 @@ const styles: Record<string, React.CSSProperties> = {
     transform: "translateX(0)",
   },
 };
+
+/* Dark-mode overrides — these are plain inline styles (glassmorphism cards
+   can't read Tailwind `dark:` classes), so pick the variant in JS instead.
+   Background tracks the app's own dark theme background (hsl(0 0% 7%) /
+   #121212), not a tinted gradient — only accent colors (indigo/emerald/
+   violet) keep their hue. */
+const darkStyles: Partial<Record<keyof typeof styles, React.CSSProperties>> = {
+  root: {
+    background: "#121212",
+  },
+  headerIconWrap: {
+    background: "rgba(255,255,255,0.06)",
+    border: "0px solid rgba(255,255,255,0.1)",
+  },
+  headerTitle: { color: "#FAFAFA" },
+  headerSub: { color: "#A6A6A6" },
+  statPill: {
+    background: "rgba(255,255,255,0.05)",
+    border: "0px solid rgba(255,255,255,0.08)",
+  },
+  statLabel: { color: "#A6A6A6" },
+  emptyCard: {
+    background: "rgba(255,255,255,0.04)",
+    border: "0px solid rgba(255,255,255,0.08)",
+  },
+  emptyTitle: { color: "#FAFAFA" },
+  emptySub: { color: "#A6A6A6" },
+  moduleCard: {
+    background: "rgba(255,255,255,0.04)",
+    border: "0px solid rgba(255,255,255,0.08)",
+  },
+  moduleCardHovered: {
+    background: "rgba(255,255,255,0.08)",
+  },
+  moduleTitle: { color: "#FAFAFA" },
+  moduleSub: { color: "#A6A6A6" },
+};
+
+function style(key: keyof typeof styles, isDark: boolean): React.CSSProperties {
+  const override = darkStyles[key];
+  return isDark && override ? { ...styles[key], ...override } : styles[key];
+}
 
 export default AgentView;

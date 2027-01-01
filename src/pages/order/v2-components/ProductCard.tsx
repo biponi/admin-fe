@@ -63,7 +63,7 @@ export function ProductCard({
       `}
       onClick={handleCardClick}>
       {/* Image */}
-      <div className='relative aspect-square w-full overflow-hidden bg-gray-50 md:p-1.5'>
+      <div className='relative aspect-square w-full overflow-hidden bg-muted md:p-1.5'>
         <img
           src={getImageUrl()}
           alt={product.name}
@@ -122,7 +122,9 @@ export function ProductCard({
           <div className='flex items-baseline gap-1.5 min-w-0'>
             <span
               className={`text-sm font-semibold leading-none tabular-nums ${
-                hasDiscount ? "text-emerald-700" : "text-foreground"
+                hasDiscount
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-foreground"
               }`}>
               ৳{displayPrice}
             </span>

@@ -95,7 +95,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                           "flex items-center justify-center w-10 h-10 rounded-full shadow-lg transition-all",
                           item.bgColor,
                           item.color,
-                          "border border-gray-200"
+                          "border border-border"
                         )}>
                         <item.icon className='h-5 w-5' />
                       </motion.button>
@@ -108,7 +108,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
                       <div className='flex items-center gap-2'>
                         <p className='font-medium'>{item.label}</p>
                         {item.shortcut && (
-                          <kbd className='inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold bg-gray-100 border border-gray-300 rounded'>
+                          <kbd className='inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-semibold bg-muted border border-border rounded'>
                             {item.shortcut}
                           </kbd>
                         )}
@@ -155,7 +155,7 @@ export const FloatingHelpButton: React.FC<FloatingHelpButtonProps> = ({
             </p>
             <p className='text-xs text-muted-foreground'>
               Press{" "}
-              <kbd className='px-1 py-0.5 bg-gray-200 rounded text-xs'>?</kbd>{" "}
+              <kbd className='px-1 py-0.5 bg-muted rounded text-xs'>?</kbd>{" "}
               for shortcuts
             </p>
           </TooltipContent>

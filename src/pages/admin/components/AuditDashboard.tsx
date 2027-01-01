@@ -97,7 +97,9 @@ export const AuditDashboard: React.FC = () => {
   if (!dashboardData) {
     return (
       <div className={claude.panel + " rounded-xl p-4"}>
-        <p className='text-sm text-[#57554D]'>No data available</p>
+        <p className='text-sm text-[#57554D] dark:text-[#A6A6A6]'>
+          No data available
+        </p>
       </div>
     );
   }
@@ -259,7 +261,7 @@ export const AuditDashboard: React.FC = () => {
                   <MobileListCard
                     key={action.id}
                     leading={
-                      <div className='grid h-9 w-9 place-items-center rounded-lg bg-[#D97757]/10 text-[#D97757]'>
+                      <div className='grid h-9 w-9 place-items-center rounded-lg bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
                         <ShoppingCart className='h-4 w-4' />
                       </div>
                     }
@@ -272,7 +274,7 @@ export const AuditDashboard: React.FC = () => {
                     }
                     badge={
                       <Badge
-                        className='bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]'
+                        className='bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]'
                         variant='outline'
                         onClick={() => {
                           if (action?.reason)
@@ -377,9 +379,11 @@ export const AuditDashboard: React.FC = () => {
               onChange={(e) =>
                 setDateRange({ ...dateRange, startDate: e.target.value })
               }
-              className='px-3 py-2 text-[13px] border border-[#E8E4DC] rounded-md bg-white text-[#141413] focus:outline-none focus:border-[#D97757]'
+              className='px-3 py-2 text-[13px] border border-[#E8E4DC] dark:border-[#292929] rounded-md bg-white dark:bg-background text-[#141413] dark:text-[#FAFAFA] focus:outline-none focus:border-[#D97757] focus:dark:border-[#E08A63]'
             />
-            <span className='text-[13px] text-[#8A877D]'>to</span>
+            <span className='text-[13px] text-[#8A877D] dark:text-[#808080]'>
+              to
+            </span>
             <input
               type='datetime-local'
               value={dayjs(dateRange.endDate).format("YYYY-MM-DDTHH:mm")}
@@ -389,7 +393,7 @@ export const AuditDashboard: React.FC = () => {
                   .toISOString();
                 setDateRange({ ...dateRange, endDate: endOfDay });
               }}
-              className='px-3 py-2 text-[13px] border border-[#E8E4DC] rounded-md bg-white text-[#141413] focus:outline-none focus:border-[#D97757]'
+              className='px-3 py-2 text-[13px] border border-[#E8E4DC] dark:border-[#292929] rounded-md bg-white dark:bg-background text-[#141413] dark:text-[#FAFAFA] focus:outline-none focus:border-[#D97757] focus:dark:border-[#E08A63]'
             />
           </div>
         }
@@ -403,7 +407,7 @@ export const AuditDashboard: React.FC = () => {
             value: (
               dashboardData.orderAudits?.totalAudits || 0
             ).toLocaleString(),
-            accent: "text-[#141413]",
+            accent: "text-[#141413] dark:text-[#FAFAFA]",
             icon: ShoppingCart,
           },
           {
@@ -411,13 +415,13 @@ export const AuditDashboard: React.FC = () => {
             value: (
               dashboardData.productAdjustments?.totalAdjustments || 0
             ).toLocaleString(),
-            accent: "text-[#141413]",
+            accent: "text-[#141413] dark:text-[#FAFAFA]",
             icon: Package,
           },
           {
             label: "Active Users",
             value: dashboardData.orderAudits?.uniqueUsersCount || 0,
-            accent: "text-[#141413]",
+            accent: "text-[#141413] dark:text-[#FAFAFA]",
             icon: Users,
           },
           {
@@ -453,7 +457,7 @@ export const AuditDashboard: React.FC = () => {
                 <div className={claude.iconTile}>
                   <Icon className='h-4 w-4' />
                 </div>
-                <div className='w-2 h-2 rounded-full bg-[#D97757]/50' />
+                <div className='w-2 h-2 rounded-full bg-[#D97757]/50 dark:bg-[#E08A63]/50' />
               </div>
               <p
                 className={`text-lg font-semibold ${stat.accent} tabular-nums leading-none mb-1`}>
@@ -472,14 +476,14 @@ export const AuditDashboard: React.FC = () => {
       <div className={claude.card + " overflow-hidden"}>
         <div
           className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
             <ShoppingCart className='h-3.5 w-3.5' />
           </span>
           <div>
-            <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+            <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
               Order Operations Breakdown
             </h3>
-            <p className='text-[11px] text-[#8A877D] mt-0.5'>
+            <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
               Distribution of order activities
             </p>
           </div>
@@ -492,16 +496,18 @@ export const AuditDashboard: React.FC = () => {
                 value: (
                   dashboardData.orderAudits?.operationCounts?.creates || 0
                 ).toLocaleString(),
-                color: "text-[#B85A3D]",
-                badge: "bg-[#D97757]/10 border-[#D97757]/30 text-[#9A4B2E]",
+                color: "text-[#B85A3D] dark:text-[#E08A63]",
+                badge:
+                  "bg-[#D97757]/10 dark:bg-[#E08A63]/10 border-[#D97757]/30 dark:border-[#E08A63]/30 text-[#9A4B2E] dark:text-[#E08A63]",
               },
               {
                 label: "Status Updates",
                 value: (
                   dashboardData.orderAudits?.operationCounts?.statusUpdates || 0
                 ).toLocaleString(),
-                color: "text-[#57554D]",
-                badge: "bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]",
+                color: "text-[#57554D] dark:text-[#A6A6A6]",
+                badge:
+                  "bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]",
               },
               {
                 label: "Payments",
@@ -509,21 +515,23 @@ export const AuditDashboard: React.FC = () => {
                   dashboardData.orderAudits?.operationCounts?.paymentUpdates ||
                   0
                 ).toLocaleString(),
-                color: "text-[#57554D]",
-                badge: "bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]",
+                color: "text-[#57554D] dark:text-[#A6A6A6]",
+                badge:
+                  "bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]",
               },
               {
                 label: "Bulk Actions",
                 value: (
                   dashboardData.orderAudits?.operationCounts?.bulkActions || 0
                 ).toLocaleString(),
-                color: "text-[#57554D]",
-                badge: "bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]",
+                color: "text-[#57554D] dark:text-[#A6A6A6]",
+                badge:
+                  "bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]",
               },
             ].map((op) => (
               <div
                 key={op.label}
-                className='flex items-center justify-between p-3 bg-[#FAF9F6] rounded-md border border-[#E8E4DC]'>
+                className='flex items-center justify-between p-3 bg-[#FAF9F6] dark:bg-[#121212] rounded-md border border-[#E8E4DC] dark:border-[#292929]'>
                 <div>
                   <p className={claude.microLabel + " mb-1"}>{op.label}</p>
                   <p
@@ -546,14 +554,14 @@ export const AuditDashboard: React.FC = () => {
         <div className={claude.card + " overflow-hidden"}>
           <div
             className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
               <ShoppingCart className='h-3.5 w-3.5' />
             </span>
             <div>
-              <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+              <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
                 Recent Order Actions
               </h3>
-              <p className='text-[11px] text-[#8A877D] mt-0.5'>
+              <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
                 Latest order activities
               </p>
             </div>
@@ -566,17 +574,17 @@ export const AuditDashboard: React.FC = () => {
                   .map((action) => (
                     <div
                       key={action.id}
-                      className='flex items-start gap-3 pb-4 border-b border-[#E8E4DC] last:border-0 last:pb-0'>
+                      className='flex items-start gap-3 pb-4 border-b border-[#E8E4DC] dark:border-[#292929] last:border-0 last:pb-0'>
                       <div className={claude.iconTile + " flex-shrink-0"}>
                         <ShoppingCart className='h-4 w-4' />
                       </div>
                       <div className='flex-1 space-y-1 min-w-0'>
                         <div className='flex items-center justify-between gap-2'>
-                          <p className='text-[13px] font-semibold text-[#141413] truncate'>
+                          <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] truncate'>
                             Order #{action.orderNumber}
                           </p>
                           <Badge
-                            className='cursor-pointer flex-shrink-0 bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]'
+                            className='cursor-pointer flex-shrink-0 bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]'
                             variant='outline'
                             onClick={() => {
                               if (action?.reason)
@@ -589,7 +597,7 @@ export const AuditDashboard: React.FC = () => {
                             {action.operation}
                           </Badge>
                         </div>
-                        <div className='flex items-center gap-2 text-[11px] text-[#8A877D]'>
+                        <div className='flex items-center gap-2 text-[11px] text-[#8A877D] dark:text-[#808080]'>
                           {action.performedBy.userAvatar ? (
                             <Avatar className='h-5 w-5'>
                               <AvatarImage
@@ -620,8 +628,10 @@ export const AuditDashboard: React.FC = () => {
               </div>
             ) : (
               <div className='text-center py-8'>
-                <ShoppingCart className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8]' />
-                <p className='text-sm text-[#57554D]'>No recent actions</p>
+                <ShoppingCart className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8] dark:text-[#333333]' />
+                <p className='text-sm text-[#57554D] dark:text-[#A6A6A6]'>
+                  No recent actions
+                </p>
               </div>
             )}
           </div>
@@ -631,14 +641,14 @@ export const AuditDashboard: React.FC = () => {
         <div className={claude.card + " overflow-hidden"}>
           <div
             className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
               <Package className='h-3.5 w-3.5' />
             </span>
             <div>
-              <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+              <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
                 Recent Stock Adjustments
               </h3>
-              <p className='text-[11px] text-[#8A877D] mt-0.5'>
+              <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
                 Latest inventory changes
               </p>
             </div>
@@ -651,13 +661,13 @@ export const AuditDashboard: React.FC = () => {
                   .map((adjustment) => (
                     <div
                       key={adjustment.id}
-                      className='flex items-start gap-3 pb-4 border-b border-[#E8E4DC] last:border-0 last:pb-0'>
+                      className='flex items-start gap-3 pb-4 border-b border-[#E8E4DC] dark:border-[#292929] last:border-0 last:pb-0'>
                       <div className={claude.iconTile + " flex-shrink-0"}>
                         <Package className='h-4 w-4' />
                       </div>
                       <div className='flex-1 space-y-1 min-w-0'>
                         <div className='flex items-center justify-between gap-2'>
-                          <p className='text-[13px] font-semibold text-[#141413] truncate'>
+                          <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] truncate'>
                             {adjustment.productName}
                           </p>
                           <Badge
@@ -679,7 +689,7 @@ export const AuditDashboard: React.FC = () => {
                             {adjustment.quantityChange}
                           </Badge>
                         </div>
-                        <div className='flex items-center gap-2 text-[11px] text-[#8A877D]'>
+                        <div className='flex items-center gap-2 text-[11px] text-[#8A877D] dark:text-[#808080]'>
                           {adjustment.adjustedBy.userAvatar ? (
                             <Avatar className='h-5 w-5'>
                               <AvatarImage
@@ -710,8 +720,10 @@ export const AuditDashboard: React.FC = () => {
               </div>
             ) : (
               <div className='text-center py-8'>
-                <Package className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8]' />
-                <p className='text-sm text-[#57554D]'>No recent adjustments</p>
+                <Package className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8] dark:text-[#333333]' />
+                <p className='text-sm text-[#57554D] dark:text-[#A6A6A6]'>
+                  No recent adjustments
+                </p>
               </div>
             )}
           </div>

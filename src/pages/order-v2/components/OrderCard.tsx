@@ -103,7 +103,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
       whileHover='hover'
       whileTap='tap'
       className={cn(
-        "group relative rounded-lg border bg-white shadow-sm transition-shadow hover:shadow-md",
+        "group relative rounded-lg border bg-background shadow-sm transition-shadow hover:shadow-md",
         hasHighRisk && "border-l-4 border-l-red-500",
         isSelected && "ring-2 ring-blue-500",
         className,
@@ -127,10 +127,10 @@ export const OrderCard: React.FC<OrderCardProps> = ({
           {/* Order Number & Status */}
           <div className='flex items-start justify-between gap-2 mb-2'>
             <div>
-              <h3 className='text-lg font-semibold text-gray-900'>
+              <h3 className='text-lg font-semibold text-foreground'>
                 {formatOrderNumber(order.orderNumber)}
               </h3>
-              <p className='text-sm text-gray-500'>
+              <p className='text-sm text-muted-foreground'>
                 {formatDate(order.timestamps.createdAt, "datetime")}
               </p>
             </div>
@@ -158,17 +158,17 @@ export const OrderCard: React.FC<OrderCardProps> = ({
 
           {/* Customer Info */}
           <div className='space-y-1.5'>
-            <div className='flex items-center gap-2 text-sm text-gray-700'>
-              <User className='h-4 w-4 text-gray-400' />
+            <div className='flex items-center gap-2 text-sm text-foreground'>
+              <User className='h-4 w-4 text-muted-foreground' />
               <span className='font-medium'>{order.customer.name}</span>
             </div>
-            <div className='flex items-center gap-2 text-sm text-gray-600'>
-              <Phone className='h-4 w-4 text-gray-400' />
+            <div className='flex items-center gap-2 text-sm text-muted-foreground'>
+              <Phone className='h-4 w-4 text-muted-foreground' />
               <span>{order.customer.phoneNumber}</span>
             </div>
             {variant !== "compact" && (
-              <div className='flex items-center gap-2 text-sm text-gray-600'>
-                <MapPin className='h-4 w-4 text-gray-400' />
+              <div className='flex items-center gap-2 text-sm text-muted-foreground'>
+                <MapPin className='h-4 w-4 text-muted-foreground' />
                 <span className='truncate'>{`${order.shipping.district}, ${order.shipping.division}`}</span>
               </div>
             )}
@@ -176,13 +176,13 @@ export const OrderCard: React.FC<OrderCardProps> = ({
 
           {/* Products Summary */}
           {variant !== "compact" && (
-            <div className='mt-3 flex items-center gap-2 text-sm text-gray-600'>
-              <Package className='h-4 w-4 text-gray-400' />
+            <div className='mt-3 flex items-center gap-2 text-sm text-muted-foreground'>
+              <Package className='h-4 w-4 text-muted-foreground' />
               <span>{order.products.length} item(s)</span>
               {order.courier?.provider && (
                 <>
-                  <span className='text-gray-300'>•</span>
-                  <Truck className='h-4 w-4 text-gray-400' />
+                  <span className='text-muted-foreground'>•</span>
+                  <Truck className='h-4 w-4 text-muted-foreground' />
                   <span className='capitalize'>{order.courier.provider}</span>
                 </>
               )}
@@ -192,11 +192,11 @@ export const OrderCard: React.FC<OrderCardProps> = ({
           {/* Payment Info */}
           <div className='mt-3 flex items-center justify-between gap-2'>
             <div className='flex flex-col'>
-              <span className='text-lg font-bold text-gray-900'>
+              <span className='text-lg font-bold text-foreground'>
                 {formatCurrency(order.totalPrice)}
               </span>
               {order.remaining > 0 && (
-                <span className='text-xs text-gray-500'>
+                <span className='text-xs text-muted-foreground'>
                   Due: {formatCurrency(order.remaining)}
                 </span>
               )}
@@ -214,7 +214,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                 compact
               />
               {order.fraudDetection.blocked ? <BlockedBadge /> : null}
-              <span className='text-xs text-gray-500'>
+              <span className='text-xs text-muted-foreground'>
                 Risk Score:{" "}
                 {order.fraudDetection.riskScore ?? order.customerRiskScore}%
               </span>
@@ -226,8 +226,8 @@ export const OrderCard: React.FC<OrderCardProps> = ({
         <div onClick={(e) => e.stopPropagation()}>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className='rounded-lg p-2 hover:bg-gray-100 transition-colors'>
-                <MoreVertical className='h-5 w-5 text-gray-400' />
+              <button className='rounded-lg p-2 hover:bg-muted transition-colors'>
+                <MoreVertical className='h-5 w-5 text-muted-foreground' />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end' className='w-48'>
@@ -286,17 +286,17 @@ export const OrderCard: React.FC<OrderCardProps> = ({
               animate='expanded'
               exit='collapsed'
               className='border-t overflow-hidden'>
-              <div className='p-4 bg-gray-50 space-y-3'>
+              <div className='p-4 bg-muted space-y-3'>
                 {/* Products List */}
                 <div>
-                  <h4 className='text-sm font-semibold text-gray-900 mb-2'>
+                  <h4 className='text-sm font-semibold text-foreground mb-2'>
                     Products
                   </h4>
                   <div className='space-y-2'>
                     {order.products.map((product, idx) => (
                       <div
                         key={idx}
-                        className='flex items-center justify-between text-sm bg-white rounded-lg p-2'>
+                        className='flex items-center justify-between text-sm bg-background rounded-lg p-2'>
                         <div className='flex items-center gap-2 flex-1 min-w-0'>
                           {product.thumbnail && (
                             <img
@@ -306,21 +306,21 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                             />
                           )}
                           <div className='flex-1 min-w-0'>
-                            <p className='font-medium text-gray-900 truncate'>
+                            <p className='font-medium text-foreground truncate'>
                               {product.name}
                             </p>
                             {product.sku && (
-                              <p className='text-[11px] text-gray-400 truncate'>
+                              <p className='text-[11px] text-muted-foreground truncate'>
                                 SKU: {product.sku}
                               </p>
                             )}
-                            <p className='text-xs text-gray-500'>
+                            <p className='text-xs text-muted-foreground'>
                               Qty: {product.quantity} ×{" "}
                               {formatCurrency(product.unitPrice)}
                             </p>
                           </div>
                         </div>
-                        <span className='font-semibold text-gray-900'>
+                        <span className='font-semibold text-foreground'>
                           {formatCurrency(product.totalPrice)}
                         </span>
                       </div>
@@ -330,10 +330,10 @@ export const OrderCard: React.FC<OrderCardProps> = ({
 
                 {/* Shipping Address */}
                 <div>
-                  <h4 className='text-sm font-semibold text-gray-900 mb-2'>
+                  <h4 className='text-sm font-semibold text-foreground mb-2'>
                     Shipping Address
                   </h4>
-                  <p className='text-sm text-gray-600'>
+                  <p className='text-sm text-muted-foreground'>
                     {order.shipping.address}
                     <br />
                     {order.shipping.district}, {order.shipping.division}
@@ -342,12 +342,12 @@ export const OrderCard: React.FC<OrderCardProps> = ({
 
                 {/* Payment Breakdown */}
                 <div>
-                  <h4 className='text-sm font-semibold text-gray-900 mb-2'>
+                  <h4 className='text-sm font-semibold text-foreground mb-2'>
                     Payment Details
                   </h4>
                   <div className='space-y-1 text-sm'>
                     <div className='flex justify-between'>
-                      <span className='text-gray-600'>Subtotal:</span>
+                      <span className='text-muted-foreground'>Subtotal:</span>
                       <span className='font-medium'>
                         {formatCurrency(
                           order.totalPrice -
@@ -363,7 +363,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                       </div>
                     )}
                     <div className='flex justify-between'>
-                      <span className='text-gray-600'>Delivery:</span>
+                      <span className='text-muted-foreground'>Delivery:</span>
                       <span className='font-medium'>
                         {formatCurrency(order.deliveryCharge)}
                       </span>
@@ -388,10 +388,10 @@ export const OrderCard: React.FC<OrderCardProps> = ({
                 {/* Notes */}
                 {order.notes && (
                   <div>
-                    <h4 className='text-sm font-semibold text-gray-900 mb-2'>
+                    <h4 className='text-sm font-semibold text-foreground mb-2'>
                       Notes
                     </h4>
-                    <p className='text-sm text-gray-600 italic'>
+                    <p className='text-sm text-muted-foreground italic'>
                       {order.notes}
                     </p>
                   </div>
@@ -409,7 +409,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({
             e.stopPropagation();
             setIsExpanded(!isExpanded);
           }}
-          className='w-full py-2 flex items-center justify-center gap-1 text-sm text-gray-500 hover:text-gray-700 hover:bg-gray-50 transition-colors border-t'>
+          className='w-full py-2 flex items-center justify-center gap-1 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border-t'>
           {isExpanded ? (
             <>
               <ChevronUp className='h-4 w-4' />

@@ -53,18 +53,18 @@ export const CombinedActivityCard: React.FC = () => {
     <div className={`${claude.card} overflow-hidden`}>
       <div
         className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-        <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+        <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
           <Activity className='h-3.5 w-3.5' />
         </span>
         <div>
-          <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+          <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
             Combined Activity
           </h3>
-          <p className='text-[11px] text-[#8A877D] mt-0.5'>
+          <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
             All users — last 90 days
           </p>
         </div>
-        <span className='ml-auto text-[13px] font-semibold tabular-nums text-[#141413]'>
+        <span className='ml-auto text-[13px] font-semibold tabular-nums text-[#141413] dark:text-[#FAFAFA]'>
           {total.toLocaleString()}
         </span>
       </div>

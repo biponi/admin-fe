@@ -89,16 +89,16 @@ const StatCell: React.FC<StatCellProps> = ({
   accentColor,
   delta,
 }) => (
-  <div className='relative flex-1 px-5 py-4 border-r border-slate-100 last:border-r-0'>
+  <div className='relative flex-1 px-5 py-4 border-r border-border last:border-r-0'>
     {/* Left accent bar */}
     <span
       className='absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full'
       style={{ background: accentColor }}
     />
-    <p className='text-[11px] font-medium tracking-widest uppercase text-slate-400 mb-1.5'>
+    <p className='text-[11px] font-medium tracking-widest uppercase text-muted-foreground mb-1.5'>
       {label}
     </p>
-    <p className='text-[22px] font-semibold text-slate-900 leading-none'>
+    <p className='text-[22px] font-semibold text-foreground leading-none'>
       {value}
     </p>
     {delta && (
@@ -126,7 +126,7 @@ interface RangePillProps {
 }
 
 const RangePill: React.FC<RangePillProps> = ({ label, value, color }) => (
-  <div className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.05)]'>
+  <div className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.05)]'>
     <span
       className='w-2 h-2 rounded-full flex-shrink-0'
       style={{ background: color }}
@@ -135,7 +135,7 @@ const RangePill: React.FC<RangePillProps> = ({ label, value, color }) => (
       <p className='text-base font-semibold leading-none' style={{ color }}>
         {value}
       </p>
-      <p className='text-[11px] text-slate-500 mt-1'>{label}</p>
+      <p className='text-[11px] text-muted-foreground mt-1'>{label}</p>
     </div>
   </div>
 );
@@ -152,17 +152,17 @@ const SegmentGroup: React.FC<SegmentGroupProps> = ({
   active,
   onChange,
 }) => (
-  <div className='inline-flex items-center rounded-lg border border-slate-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden'>
+  <div className='inline-flex items-center rounded-lg border border-border bg-background shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden'>
     {options.map((opt, i) => (
       <button
         key={opt.value}
         onClick={() => onChange(opt.value)}
         className={cn(
           "px-3 py-1.5 text-[13px] font-medium transition-all duration-150",
-          i < options.length - 1 && "border-r border-slate-200",
+          i < options.length - 1 && "border-r border-border",
           active === opt.value
             ? "bg-indigo-600 text-white shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)]"
-            : "text-slate-500 hover:text-slate-700 hover:bg-slate-50",
+            : "text-muted-foreground hover:text-foreground hover:bg-muted",
         )}>
         {opt.label}
       </button>
@@ -176,14 +176,16 @@ interface ExportBarProps {
 }
 
 const ExportBar: React.FC<ExportBarProps> = ({ onExport }) => (
-  <div className='flex items-center justify-between gap-4 bg-white rounded-xl border border-slate-100 px-5 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
-    <p className='text-[13px] text-slate-500'>Export today's full report</p>
+  <div className='flex items-center justify-between gap-4 bg-background rounded-xl border border-border px-5 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+    <p className='text-[13px] text-muted-foreground'>
+      Export today's full report
+    </p>
     <div className='flex items-center gap-2'>
       <Button
         variant='outline'
         size='sm'
         onClick={() => onExport("csv")}
-        className='h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50'>
+        className='h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted'>
         <FileSpreadsheet className='h-3.5 w-3.5' />
         CSV
       </Button>
@@ -862,12 +864,12 @@ const DailyReport = () => {
           actions={[
             {
               icon: <FileSpreadsheet className='h-4.5 w-4.5' />,
-              label: 'Export CSV (full report)',
+              label: "Export CSV (full report)",
               onClick: () => handleDownloadRequest("csv"),
             },
             {
               icon: <FileText className='h-4.5 w-4.5' />,
-              label: 'Export PDF',
+              label: "Export PDF",
               onClick: () => handleDownloadRequest("pdf"),
             },
             ...(canExport
@@ -909,9 +911,9 @@ const DailyReport = () => {
   return (
     <MainView title='Daily Reports'>
       <>
-        <div className='min-h-screen bg-slate-50/70'>
+        <div className='min-h-screen bg-muted/70 dark:bg-background'>
           {/* ── Top Bar ─────────────────────────────────────── */}
-          <div className='sticky top-0 z-10 bg-white border-b border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+          <div className='sticky top-0 z-10 bg-background border-b border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
             <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
               {/* Brand */}
               <PageHeader
@@ -921,7 +923,7 @@ const DailyReport = () => {
                 subtitle='Business performance metrics'
                 count={
                   reports.length > 0 ? (
-                    <span className='rounded-md px-2.5 py-1 text-sm font-semibold text-slate-500 tabular-nums'>
+                    <span className='rounded-md px-2.5 py-1 text-sm font-semibold text-muted-foreground tabular-nums'>
                       {reports.length} report{reports.length === 1 ? "" : "s"}
                     </span>
                   ) : undefined
@@ -964,7 +966,7 @@ const DailyReport = () => {
                       <Button
                         variant='outline'
                         size='sm'
-                        className='h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 shadow-[0_1px_2px_rgba(0,0,0,0.04)]'>
+                        className='h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 bg-background hover:bg-muted hover:border-border shadow-[0_1px_2px_rgba(0,0,0,0.04)]'>
                         <CalendarIcon className='h-3.5 w-3.5' />
                         {dateRange.from
                           ? format(dateRange.from, "LLL dd, y")
@@ -972,7 +974,7 @@ const DailyReport = () => {
                       </Button>
                     </PopoverTrigger>
                     <PopoverContent
-                      className='w-auto p-0 shadow-lg border-slate-200'
+                      className='w-auto p-0 shadow-lg border-border'
                       align='end'>
                       <Calendar
                         mode='single'
@@ -1050,9 +1052,9 @@ const DailyReport = () => {
 
             {/* Report meta strip */}
             {currentReport && (
-              <div className='flex flex-wrap items-center gap-x-5 gap-y-2 bg-white rounded-xl border border-slate-100 px-5 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
-                <div className='flex items-center gap-2 text-[13px] text-slate-500'>
-                  <Clock className='h-3.5 w-3.5 text-slate-400' />
+              <div className='flex flex-wrap items-center gap-x-5 gap-y-2 bg-background rounded-xl border border-border px-5 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+                <div className='flex items-center gap-2 text-[13px] text-muted-foreground'>
+                  <Clock className='h-3.5 w-3.5 text-muted-foreground' />
                   {format(new Date(currentReport.timestamp), "PPP p")}
                 </div>
 
@@ -1076,7 +1078,7 @@ const DailyReport = () => {
                 )}
 
                 {currentReport.processingTime && (
-                  <div className='flex items-center gap-1.5 text-[13px] text-slate-400'>
+                  <div className='flex items-center gap-1.5 text-[13px] text-muted-foreground'>
                     <Zap className='h-3.5 w-3.5' />
                     Generated in {currentReport.processingTime}
                   </div>
@@ -1086,7 +1088,7 @@ const DailyReport = () => {
 
             {/* ── Stats ribbon ──────────────────────────────── */}
             {currentReport && (
-              <div className='flex bg-white rounded-xl border border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden divide-x divide-slate-100'>
+              <div className='flex bg-background rounded-xl border border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)] overflow-hidden divide-x divide-border'>
                 <StatCell
                   label='Revenue'
                   value={`৳${currentReport.summary?.totalRevenue?.toLocaleString() ?? "—"}`}
@@ -1122,24 +1124,24 @@ const DailyReport = () => {
 
             {/* ── Loading state ─────────────────────────────── */}
             {isLoadingReports && (
-              <div className='bg-white rounded-xl border border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+              <div className='bg-background rounded-xl border border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
                 <PageLoader domain='analytics' text='Loading Report' />
               </div>
             )}
 
             {/* ── Empty state ───────────────────────────────── */}
             {!isLoadingReports && reports.length === 0 && (
-              <div className='flex flex-col items-center justify-center py-20 bg-white rounded-xl border border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)] text-center px-6'>
-                <div className='w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center mb-4'>
+              <div className='flex flex-col items-center justify-center py-20 bg-background rounded-xl border border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)] text-center px-6'>
+                <div className='w-14 h-14 rounded-2xl bg-muted border border-border flex items-center justify-center mb-4'>
                   <BarChart3
-                    className='h-6 w-6 text-slate-300'
+                    className='h-6 w-6 text-muted-foreground'
                     strokeWidth={1.5}
                   />
                 </div>
-                <p className='text-[15px] font-medium text-slate-700 mb-1'>
+                <p className='text-[15px] font-medium text-foreground mb-1'>
                   No reports found
                 </p>
-                <p className='text-[13px] text-slate-400'>
+                <p className='text-[13px] text-muted-foreground'>
                   Try selecting a different date or date range
                 </p>
               </div>

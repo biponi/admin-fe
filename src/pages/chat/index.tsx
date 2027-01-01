@@ -74,11 +74,11 @@ const MobileEmptyState: React.FC<{
   );
 
   return (
-    <div className='flex flex-col h-full bg-gray-50 relative'>
+    <div className='flex flex-col h-full bg-muted relative'>
       {/* Top Panel - Always visible header for mobile */}
-      <div className='bg-white border-b border-gray-200 p-4 md:hidden shadow-sm'>
+      <div className='bg-background border-b border-border p-4 md:hidden shadow-sm'>
         <div className='flex items-center justify-between'>
-          <h1 className='text-lg font-semibold text-gray-900'>Live Chat</h1>
+          <h1 className='text-lg font-semibold text-foreground'>Live Chat</h1>
           <Button
             onClick={(e) => {
               e.preventDefault();
@@ -107,10 +107,10 @@ const MobileEmptyState: React.FC<{
         <div className='w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6'>
           <MessageCircle className='w-10 h-10 text-blue-600' />
         </div>
-        <h3 className='text-xl font-semibold text-gray-900 mb-3'>
+        <h3 className='text-xl font-semibold text-foreground mb-3'>
           Welcome to Support Chat
         </h3>
-        <p className='text-gray-500 mb-8 leading-relaxed text-center max-w-sm'>
+        <p className='text-muted-foreground mb-8 leading-relaxed text-center max-w-sm'>
           {ticketsLoading
             ? "Loading conversations..."
             : tickets.length > 0
@@ -137,7 +137,7 @@ const MobileEmptyState: React.FC<{
           {!ticketsLoading && totalUnread > 0 && (
             <Badge
               variant='secondary'
-              className='ml-2 bg-white text-blue-600 px-2 py-1 text-xs'>
+              className='ml-2 bg-background text-blue-600 px-2 py-1 text-xs'>
               {totalUnread} unread
             </Badge>
           )}
@@ -147,7 +147,7 @@ const MobileEmptyState: React.FC<{
           <InlineLoader
             domain='chat'
             text='Loading Tickets'
-            className='mt-4 py-0 text-gray-500'
+            className='mt-4 py-0 text-muted-foreground'
           />
         )}
       </div>
@@ -195,12 +195,12 @@ const MobileDrawer: React.FC<{
       <SheetContent
         className='w-full sm:w-full p-0 z-50'
         style={{ zIndex: 1000 }}>
-        <SheetHeader className='p-4 border-b bg-white'>
+        <SheetHeader className='p-4 border-b bg-background'>
           <SheetHeader className='text-left text-lg font-semibold'>
             Support Tickets
           </SheetHeader>
         </SheetHeader>
-        <div className='h-[calc(100vh-80px)] overflow-hidden bg-white'>
+        <div className='h-[calc(100vh-80px)] overflow-hidden bg-background'>
           <ChatSidebar
             tickets={tickets}
             selectedTicket={selectedTicket}
@@ -377,7 +377,7 @@ const ChatInterface: React.FC<{
   };
 
   return (
-    <div className='flex flex-col h-[90vh] bg-white relative'>
+    <div className='flex flex-col h-[90vh] bg-background relative'>
       {/* Floating Action Button - Always visible on mobile */}
       <Button
         onClick={(e) => {
@@ -391,14 +391,14 @@ const ChatInterface: React.FC<{
       </Button>
 
       {/* Modern Header - WhatsApp Style for Mobile */}
-      <div className='flex items-center justify-between p-3 sm:p-4 border-b border-gray-100 bg-white relative'>
+      <div className='flex items-center justify-between p-3 sm:p-4 border-b border-border bg-background relative'>
         {/* Mobile Back/Menu Button */}
         <div className='flex items-center gap-3 md:hidden'>
           <Button
             onClick={onBackToList}
             variant='ghost'
             size='sm'
-            className='p-2 h-auto hover:bg-gray-100'>
+            className='p-2 h-auto hover:bg-muted'>
             <ArrowLeft className='w-5 h-5' />
           </Button>
           <Button
@@ -410,7 +410,7 @@ const ChatInterface: React.FC<{
             }}
             variant='ghost'
             size='sm'
-            className='p-2 h-auto hover:bg-gray-100 bg-blue-50 border border-blue-200 touch-manipulation'>
+            className='p-2 h-auto hover:bg-muted bg-blue-50 border border-blue-200 touch-manipulation'>
             <Menu className='w-5 h-5 text-blue-600' />
           </Button>
         </div>
@@ -422,10 +422,10 @@ const ChatInterface: React.FC<{
             </AvatarFallback>
           </Avatar>
           <div className='min-w-0 flex-1'>
-            <h2 className='font-medium text-gray-900 text-sm sm:text-base truncate'>
+            <h2 className='font-medium text-foreground text-sm sm:text-base truncate'>
               {ticket.customerInfo.name}
             </h2>
-            <div className='flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-500'>
+            <div className='flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-muted-foreground'>
               <Phone className='w-3 h-3 flex-shrink-0' />
               <span className='truncate'>
                 {ticket.customerInfo.phone || "N/A"}
@@ -452,7 +452,7 @@ const ChatInterface: React.FC<{
               }`}
             />
             {/* Connection text hidden on mobile */}
-            <span className='hidden sm:inline text-xs text-gray-500'>
+            <span className='hidden sm:inline text-xs text-muted-foreground'>
               {connectionStatus.connected
                 ? "Connected"
                 : connectionStatus.reconnectAttempts > 0
@@ -476,7 +476,7 @@ const ChatInterface: React.FC<{
                 value={ticket.status}
                 onChange={(e) => handleStatusChange(e.target.value)}
                 disabled={isUpdatingStatus}
-                className='text-sm border border-gray-200 rounded-lg px-3 py-1.5 bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50'>
+                className='text-sm border border-border rounded-lg px-3 py-1.5 bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50'>
                 <option value='open'>Open</option>
                 <option value='assigned'>Assigned</option>
                 <option value='pending'>Pending</option>
@@ -509,7 +509,7 @@ const ChatInterface: React.FC<{
       {/* Messages Area - Mobile Optimized */}
       <div
         ref={scrollAreaRef}
-        className='flex-1 overflow-y-auto max-h-[70vh] mobile:max-h-none p-2 sm:p-4 space-y-2 sm:space-y-4 bg-gray-50'>
+        className='flex-1 overflow-y-auto max-h-[70vh] mobile:max-h-none p-2 sm:p-4 space-y-2 sm:space-y-4 bg-muted'>
         {ticket.messages.map((msg, index) => {
           const isFromSameUser =
             index > 0 && ticket.messages[index - 1].sender === msg.sender;
@@ -523,7 +523,7 @@ const ChatInterface: React.FC<{
               {/* Avatar for non-agent messages - Smaller on mobile */}
               {msg.sender !== "agent" && !isFromSameUser && (
                 <Avatar className='w-6 h-6 sm:w-7 sm:h-7 mb-1 flex-shrink-0'>
-                  <AvatarFallback className='text-xs font-medium bg-gray-100 text-gray-600'>
+                  <AvatarFallback className='text-xs font-medium bg-muted text-muted-foreground'>
                     {getInitials(ticket.customerInfo.name)}
                   </AvatarFallback>
                 </Avatar>
@@ -543,7 +543,7 @@ const ChatInterface: React.FC<{
                   className={`rounded-2xl px-3 py-2 sm:px-4 ${
                     msg.sender === "agent"
                       ? "bg-blue-500 text-white rounded-br-md"
-                      : "bg-white border border-gray-200 text-gray-800 rounded-bl-md"
+                      : "bg-background border border-border text-foreground rounded-bl-md"
                   } ${isFromSameUser ? "mt-1" : ""}`}>
                   <p className='text-sm leading-relaxed whitespace-pre-wrap break-words'>
                     {msg.content}
@@ -555,7 +555,7 @@ const ChatInterface: React.FC<{
                   className={`flex items-center gap-1 mt-1 px-1 ${
                     msg.sender === "agent" ? "justify-end" : "justify-start"
                   }`}>
-                  <span className='text-xs text-gray-400'>
+                  <span className='text-xs text-muted-foreground'>
                     {formatMessageTime(msg.timestamp)}
                   </span>
                   {msg.sender === "agent" && (
@@ -590,7 +590,7 @@ const ChatInterface: React.FC<{
                 style={{ animationDelay: "300ms" }}
               />
             </div>
-            <span className='text-xs text-gray-500'>
+            <span className='text-xs text-muted-foreground'>
               {typingUsers[ticket.ticketId]?.name || "Customer"} is typing...
             </span>
           </div>
@@ -599,12 +599,12 @@ const ChatInterface: React.FC<{
 
       {/* Message Input - Mobile Optimized */}
       {canReply ? (
-        <div className='p-2 sm:p-4 border-t border-gray-100 bg-white'>
-          <div className='flex items-end gap-2 sm:gap-3 bg-gray-50 rounded-2xl p-2 sm:p-3'>
+        <div className='p-2 sm:p-4 border-t border-border bg-background'>
+          <div className='flex items-end gap-2 sm:gap-3 bg-muted rounded-2xl p-2 sm:p-3'>
             <Button
               variant='ghost'
               size='sm'
-              className='w-7 h-7 sm:w-8 sm:h-8 p-0 text-gray-400 hover:text-gray-600 flex-shrink-0'>
+              className='w-7 h-7 sm:w-8 sm:h-8 p-0 text-muted-foreground/70 hover:text-muted-foreground flex-shrink-0'>
               <Paperclip className='w-4 h-4' />
             </Button>
 
@@ -614,7 +614,7 @@ const ChatInterface: React.FC<{
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
                 placeholder='Type a message...'
-                className='min-h-[20px] max-h-[100px] sm:max-h-[120px] resize-none border-0 bg-transparent p-0 text-sm placeholder:text-gray-400 focus:ring-0 focus:outline-none'
+                className='min-h-[20px] max-h-[100px] sm:max-h-[120px] resize-none border-0 bg-transparent p-0 text-sm placeholder:text-muted-foreground focus:ring-0 focus:outline-none'
                 style={{ height: "auto" }}
               />
             </div>
@@ -622,7 +622,7 @@ const ChatInterface: React.FC<{
             <Button
               variant='ghost'
               size='sm'
-              className='hidden sm:flex w-8 h-8 p-0 text-gray-400 hover:text-gray-600'>
+              className='hidden sm:flex w-8 h-8 p-0 text-muted-foreground/70 hover:text-muted-foreground'>
               <Smile className='w-4 h-4' />
             </Button>
 
@@ -639,13 +639,13 @@ const ChatInterface: React.FC<{
             </Button>
           </div>
 
-          <p className='hidden sm:block text-xs text-gray-400 mt-2 ml-1'>
+          <p className='hidden sm:block text-xs text-muted-foreground mt-2 ml-1'>
             Press Enter to send • Shift+Enter for new line
           </p>
         </div>
       ) : (
-        <div className='p-2 sm:p-4 border-t border-gray-100 bg-gray-50'>
-          <div className='flex items-center justify-center gap-2 text-gray-500 py-2'>
+        <div className='p-2 sm:p-4 border-t border-border bg-muted'>
+          <div className='flex items-center justify-center gap-2 text-muted-foreground py-2'>
             <AlertCircle className='w-4 h-4 flex-shrink-0' />
             <span className='text-xs sm:text-sm text-center'>
               You don't have permission to reply to this conversation
@@ -865,13 +865,13 @@ const ChatPage: React.FC = () => {
 
   if (!canView) {
     return (
-      <div className='flex items-center justify-center h-full bg-gray-50'>
+      <div className='flex items-center justify-center h-full bg-muted'>
         <div className='text-center max-w-md mx-auto p-8'>
           <AlertCircle className='w-16 h-16 text-red-500 mx-auto mb-4' />
-          <h3 className='text-lg font-medium text-gray-900 mb-2'>
+          <h3 className='text-lg font-medium text-foreground mb-2'>
             Access Denied
           </h3>
-          <p className='text-gray-500'>
+          <p className='text-muted-foreground'>
             You don't have permission to access the chat system.
           </p>
         </div>
@@ -888,7 +888,7 @@ const ChatPage: React.FC = () => {
         subtitle='Customer support conversations'
         count={
           tickets.length > 0 ? (
-            <span className='rounded-md px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums'>
+            <span className='rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
               {tickets.length} ticket{tickets.length !== 1 ? "s" : ""}
             </span>
           ) : undefined

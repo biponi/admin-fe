@@ -1,31 +1,28 @@
 import React, { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader } from "../ui/card";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
-import { Badge } from "../ui/badge";
-import { Separator } from "../ui/separator";
 import { ImageGroupUploader } from "./ImageGroupUploader";
 import {
+  ArrowDown,
+  ArrowUp,
   ChevronDown,
-  ChevronUp,
+  Pencil,
   Trash2,
-  Edit2,
-  Check,
-  X,
   Palette,
   Ruler,
   Shirt,
   Scan,
   Sparkles,
   Tag,
-  ImageIcon,
-  Users,
 } from "lucide-react";
 import { IImageGroup, IVariation } from "@/pages/product/interface";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { validateImageGroup } from "@/utils/functions";
+import { swatchBackground } from "@/utils/colorLibrary";
+import { useColor } from "@/store/colorLibraryStore";
+import { ColorNameInput } from "./color/ColorNameInput";
 
 interface ImageGroupCardProps {
   group: IImageGroup;
@@ -41,25 +38,6 @@ interface ImageGroupCardProps {
   onEditModeEnd?: () => void;
 }
 
-const COLOR_PRESETS: Record<string, string> = {
-  red: "#ef4444",
-  blue: "#3b82f6",
-  green: "#10b981",
-  yellow: "#f59e0b",
-  purple: "#8b5cf6",
-  pink: "#ec4899",
-  black: "#000000",
-  white: "#ffffff",
-  gray: "#6b7280",
-  brown: "#92400e",
-  orange: "#f97316",
-  navy: "#1e3a8a",
-  beige: "#f5f5dc",
-  maroon: "#800000",
-  olive: "#808000",
-  teal: "#14b8a6",
-};
-
 const ATTRIBUTE_ICONS: Record<string, React.ReactNode> = {
   color: <Palette className='h-4 w-4' />,
   size: <Ruler className='h-4 w-4' />,
@@ -69,69 +47,19 @@ const ATTRIBUTE_ICONS: Record<string, React.ReactNode> = {
   style: <Sparkles className='h-4 w-4' />,
 };
 
-const ATTRIBUTE_COLORS: Record<
-  string,
-  { bg: string; text: string; border: string }
-> = {
-  color: {
-    bg: "bg-pink-50 dark:bg-pink-950/30",
-    text: "text-pink-700 dark:text-pink-300",
-    border: "border-pink-200 dark:border-pink-800",
-  },
-  size: {
-    bg: "bg-blue-50 dark:bg-blue-950/30",
-    text: "text-blue-700 dark:text-blue-300",
-    border: "border-blue-200 dark:border-blue-800",
-  },
-  material: {
-    bg: "bg-amber-50 dark:bg-amber-950/30",
-    text: "text-amber-700 dark:text-amber-300",
-    border: "border-amber-200 dark:border-amber-800",
-  },
-  pattern: {
-    bg: "bg-violet-50 dark:bg-violet-950/30",
-    text: "text-violet-700 dark:text-violet-300",
-    border: "border-violet-200 dark:border-violet-800",
-  },
-  fit: {
-    bg: "bg-teal-50 dark:bg-teal-950/30",
-    text: "text-teal-700 dark:text-teal-300",
-    border: "border-teal-200 dark:border-teal-800",
-  },
-  style: {
-    bg: "bg-indigo-50 dark:bg-indigo-950/30",
-    text: "text-indigo-700 dark:text-indigo-300",
-    border: "border-indigo-200 dark:border-indigo-800",
-  },
-};
-
-const DEFAULT_ATTR_STYLE = {
-  bg: "bg-muted/60",
-  text: "text-muted-foreground",
-  border: "border-border",
-};
-
-function getAttrStyle(attribute: string) {
-  return ATTRIBUTE_COLORS[attribute.toLowerCase()] ?? DEFAULT_ATTR_STYLE;
-}
-
 function getAttrIcon(attribute: string) {
   return (
     ATTRIBUTE_ICONS[attribute.toLowerCase()] ?? <Tag className='h-4 w-4' />
   );
 }
 
-function getColorHex(colorValue: string, fallback = "#6b7280") {
-  return COLOR_PRESETS[colorValue.toLowerCase()] ?? fallback;
-}
+// Older versions of this form saved this gray for every name they didn't know
+const AUTO_GRAY = "#6b7280";
+const savedHex = (group: IImageGroup) =>
+  group.colorHex?.toLowerCase() === AUTO_GRAY ? undefined : group.colorHex;
 
-function isLight(hex: string) {
-  const h = hex.replace("#", "");
-  const r = parseInt(h.substring(0, 2), 16);
-  const g = parseInt(h.substring(2, 4), 16);
-  const b = parseInt(h.substring(4, 6), 16);
-  return (r * 299 + g * 587 + b * 114) / 1000 > 128;
-}
+const iconButton =
+  "flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500";
 
 export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
   group,
@@ -149,19 +77,15 @@ export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
   const [isExpanded, setIsExpanded] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [editedLabel, setEditedLabel] = useState(group.displayLabel);
-  const [editedColorHex, setEditedColorHex] = useState(
-    group.colorHex || getColorHex(group.value),
-  );
   const [editedAttribute, setEditedAttribute] = useState(group.attribute);
   const [editedValue, setEditedValue] = useState(group.value);
 
   // Sync state when group prop changes (e.g., when a new group is added externally)
   useEffect(() => {
     setEditedLabel(group.displayLabel);
-    setEditedColorHex(group.colorHex || getColorHex(group.value));
     setEditedAttribute(group.attribute);
     setEditedValue(group.value);
-  }, [group.id, group.displayLabel, group.colorHex, group.attribute, group.value]);
+  }, [group.id, group.displayLabel, group.attribute, group.value]);
 
   // Auto-open edit mode when forceEditMode is true (for newly created groups)
   useEffect(() => {
@@ -176,11 +100,11 @@ export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
   const groupVariants = variations.filter((v) =>
     group.variantIds.includes(v.id),
   );
-  const attrStyle = getAttrStyle(currentAttribute);
+  // The color library decides; a color saved on the group is the fallback
+  const { swatch } = useColor(isEditing ? editedValue : group.value);
   const currentColor = isColorAttr
-    ? editedColorHex || getColorHex(group.value)
-    : "";
-  const colorIsDark = isColorAttr && !isLight(currentColor);
+    ? swatch?.hexes[0] || (isEditing ? undefined : savedHex(group))
+    : undefined;
 
   // Check if the group is incomplete (missing required fields or has placeholder values)
   const isGroupIncomplete = !validateImageGroup(group);
@@ -201,20 +125,17 @@ export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
       return;
     }
 
-    // Validate colorHex format if editing color attribute
-    const newIsColorAttr = editedAttribute === "color";
-    if (newIsColorAttr && editedColorHex && !/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/i.test(editedColorHex)) {
-      toast.error("Invalid color hex format. Use #RGB or #RRGGBB");
-      return;
-    }
-
     // Update the group with all edited fields
     onUpdate({
       ...group,
       attribute: editedAttribute.trim(),
       value: editedValue.trim(),
       displayLabel: editedLabel.trim(),
-      colorHex: newIsColorAttr ? editedColorHex : undefined,
+      // An old color code no longer fits once the value changes
+      colorHex:
+        editedAttribute.trim() === "color" && editedValue.trim() === group.value
+          ? savedHex(group)
+          : undefined,
     });
     setIsEditing(false);
 
@@ -228,7 +149,6 @@ export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
 
   const handleCancelEdit = () => {
     setEditedLabel(group.displayLabel);
-    setEditedColorHex(group.colorHex || getColorHex(group.value));
     setEditedAttribute(group.attribute);
     setEditedValue(group.value);
     setIsEditing(false);
@@ -270,334 +190,244 @@ export const ImageGroupCard: React.FC<ImageGroupCardProps> = ({
     return parts.length ? parts.join(" / ") : v.id;
   };
 
+  const fieldId = `image-group-${group.id}`;
+  const handleEditKeys = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") handleSaveEdit();
+    if (e.key === "Escape") handleCancelEdit();
+  };
+
   return (
-    <Card
+    <article
+      aria-label={`Image group ${group.displayLabel}`}
       className={cn(
-        "w-full transition-shadow duration-200",
-        "hover:shadow-md",
-        isEditing && "ring-2 ring-primary/20",
-        isGroupIncomplete && "ring-2 ring-amber-500/50 bg-amber-50/30",
+        "overflow-hidden rounded-xl border bg-background",
+        isGroupIncomplete
+          ? "border-amber-400 dark:border-amber-600"
+          : "border-border",
       )}>
-      {/* ── Card Header ── */}
-      <CardHeader className='p-0'>
-        <div className='flex items-stretch gap-0'>
-          {/* Left accent — color swatch or attribute icon */}
-          <div
-            className={cn(
-              "flex flex-col items-center justify-center gap-1.5 px-3 py-3 rounded-tl-lg",
-              isColorAttr ? "min-w-[52px]" : cn("min-w-[52px]", attrStyle.bg),
-              !isExpanded && "rounded-bl-lg",
-            )}
-            style={isColorAttr ? { backgroundColor: currentColor } : undefined}
-            title={isColorAttr ? `#${currentColor}` : group.attribute}>
-            {isColorAttr ? (
-              <div
-                className={cn(
-                  "text-[10px] font-mono px-1 rounded",
-                  colorIsDark
-                    ? "text-white/80 bg-black/20"
-                    : "text-black/60 bg-white/30",
-                )}>
-                {currentColor.toUpperCase()}
-              </div>
-            ) : (
-              <span className={attrStyle.text}>
-                {getAttrIcon(group.attribute)}
+      {/* ── Header: what the group is ── */}
+      <div className='flex items-center gap-3 p-3 md:px-4'>
+        <div
+          className={cn(
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border",
+            !currentColor && "bg-muted text-muted-foreground",
+          )}
+          style={
+            currentColor
+              ? { background: swatch ? swatchBackground(swatch) : currentColor }
+              : undefined
+          }
+          title={currentColor || group.attribute}>
+          {!currentColor && getAttrIcon(currentAttribute)}
+        </div>
+
+        <div className='min-w-0 flex-1'>
+          <div className='flex items-center gap-2'>
+            <h4 className='truncate text-sm font-semibold capitalize text-foreground'>
+              {group.displayLabel}
+            </h4>
+            {isGroupIncomplete && (
+              <span className='shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'>
+                Incomplete
               </span>
             )}
+          </div>
+          <div className='mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground'>
+            <span className='capitalize'>
+              {group.attribute || "No attribute"}: {group.value || "not set"}
+            </span>
+            <span>
+              {groupVariants.length} variant
+              {groupVariants.length !== 1 ? "s" : ""}
+            </span>
+            <span>
+              {group.images.length} photo{group.images.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+        </div>
 
-            {/* Move buttons stacked vertically */}
-            <div className='flex flex-col gap-0.5'>
+        <div className='flex shrink-0 items-center'>
+          {!disabled && !isEditing && (
+            <>
               <button
                 type='button'
                 onClick={onMoveUp}
-                disabled={!canMoveUp || disabled}
+                disabled={!canMoveUp}
+                aria-label='Move group up'
                 title='Move up'
-                className={cn(
-                  "rounded p-0.5 transition-colors",
-                  canMoveUp && !disabled
-                    ? isColorAttr
-                      ? "text-white/70 hover:text-white hover:bg-white/20"
-                      : cn(attrStyle.text, "hover:bg-black/5")
-                    : "opacity-20 cursor-not-allowed",
-                  isColorAttr ? "text-white/50" : attrStyle.text,
-                )}>
-                <ChevronUp className='h-3 w-3' />
+                className={cn(iconButton, "mobile:hidden")}>
+                <ArrowUp className='h-4 w-4' />
               </button>
               <button
                 type='button'
                 onClick={onMoveDown}
-                disabled={!canMoveDown || disabled}
+                disabled={!canMoveDown}
+                aria-label='Move group down'
                 title='Move down'
-                className={cn(
-                  "rounded p-0.5 transition-colors",
-                  canMoveDown && !disabled
-                    ? isColorAttr
-                      ? "text-white/70 hover:text-white hover:bg-white/20"
-                      : cn(attrStyle.text, "hover:bg-black/5")
-                    : "opacity-20 cursor-not-allowed",
-                  isColorAttr ? "text-white/50" : attrStyle.text,
-                )}>
-                <ChevronDown className='h-3 w-3' />
+                className={cn(iconButton, "mobile:hidden")}>
+                <ArrowDown className='h-4 w-4' />
               </button>
-            </div>
-          </div>
-
-          {/* Main header content */}
-          <div className='flex flex-1 items-center justify-between gap-2 px-3 py-3 min-w-0'>
-            {isEditing ? (
-              /* ── Edit mode ── */
-              <div className='flex-1 space-y-2 min-w-0'>
-                {/* Attribute and Value fields */}
-                <div className='flex items-center gap-2'>
-                  <Input
-                    value={editedAttribute}
-                    onChange={(e) => setEditedAttribute(e.target.value)}
-                    placeholder='Attribute (e.g., color, size, material)'
-                    className='text-sm h-8 flex-1 min-w-0'
-                    disabled={disabled}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleSaveEdit();
-                      if (e.key === "Escape") handleCancelEdit();
-                    }}
-                  />
-                  <Input
-                    value={editedValue}
-                    onChange={(e) => setEditedValue(e.target.value)}
-                    placeholder='Value (e.g., Red, Large, Cotton)'
-                    className='text-sm h-8 flex-1 min-w-0'
-                    disabled={disabled}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleSaveEdit();
-                      if (e.key === "Escape") handleCancelEdit();
-                    }}
-                  />
-                </div>
-                {/* Display Label field */}
-                <div className='flex items-center gap-2'>
-                  <Input
-                    value={editedLabel}
-                    onChange={(e) => setEditedLabel(e.target.value)}
-                    placeholder='Display label'
-                    className='text-sm h-8 flex-1 min-w-0'
-                    disabled={disabled}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleSaveEdit();
-                      if (e.key === "Escape") handleCancelEdit();
-                    }}
-                  />
-                </div>
-                {/* Color hex field (only for color attribute) */}
-                {editedAttribute === "color" && (
-                  <div className='flex items-center gap-2'>
-                    <input
-                      type='color'
-                      value={editedColorHex || "#6b7280"}
-                      onChange={(e) => setEditedColorHex(e.target.value)}
-                      className='h-8 w-10 rounded border border-border cursor-pointer p-0.5 bg-background'
-                      disabled={disabled}
-                    />
-                    <Input
-                      value={editedColorHex}
-                      onChange={(e) => setEditedColorHex(e.target.value)}
-                      placeholder='#HEX color'
-                      className='text-xs h-8 flex-1 font-mono'
-                      disabled={disabled}
-                    />
-                  </div>
-                )}
-              </div>
-            ) : (
-              /* ── View mode ── */
-              <div className='flex-1 min-w-0'>
-                <p className='text-sm font-semibold capitalize truncate leading-tight'>
-                  {group.displayLabel}
-                </p>
-                <div className='flex flex-wrap items-center gap-1.5 mt-1.5'>
-                  {/* Attribute badge */}
-                  <span
-                    className={cn(
-                      "inline-flex items-center gap-1 text-[11px] font-medium px-1.5 py-0.5 rounded border capitalize",
-                      attrStyle.bg,
-                      attrStyle.text,
-                      attrStyle.border,
-                    )}>
-                    {getAttrIcon(group.attribute)}
-                    {group.attribute}
-                  </span>
-
-                  {/* Value badge */}
-                  <Badge variant='secondary' className='text-[11px] capitalize'>
-                    {group.value || "—"}
-                  </Badge>
-
-                  {/* Incomplete warning badge */}
-                  {isGroupIncomplete && (
-                    <Badge variant="destructive" className="text-[10px] px-1.5">
-                      Incomplete
-                    </Badge>
-                  )}
-
-                  {/* Variant count */}
-                  <span className='inline-flex items-center gap-1 text-[11px] text-muted-foreground'>
-                    <Users className='h-3 w-3' />
-                    {groupVariants.length} variant
-                    {groupVariants.length !== 1 ? "s" : ""}
-                  </span>
-
-                  {/* Image count */}
-                  {group.images.length > 0 && (
-                    <span className='inline-flex items-center gap-1 text-[11px] text-muted-foreground'>
-                      <ImageIcon className='h-3 w-3' />
-                      {group.images.length} image
-                      {group.images.length !== 1 ? "s" : ""}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Action buttons */}
-            <div className='flex items-center gap-0.5 shrink-0'>
-              {isEditing ? (
-                <>
-                  <Button
-                    type='button'
-                    variant='ghost'
-                    size='icon'
-                    className='h-7 w-7 text-green-600 hover:text-green-700 hover:bg-green-50 dark:hover:bg-green-950/30'
-                    onClick={handleSaveEdit}
-                    title='Save changes'>
-                    <Check className='h-3.5 w-3.5' />
-                  </Button>
-                  <Button
-                    type='button'
-                    variant='ghost'
-                    size='icon'
-                    className='h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10'
-                    onClick={handleCancelEdit}
-                    title='Cancel'>
-                    <X className='h-3.5 w-3.5' />
-                  </Button>
-                </>
-              ) : (
-                <>
-                  {!disabled && (
-                    <>
-                      <Button
-                        type='button'
-                        variant='ghost'
-                        size='icon'
-                        className='h-7 w-7'
-                        onClick={() => setIsEditing(true)}
-                        title='Edit group'>
-                        <Edit2 className='h-3.5 w-3.5' />
-                      </Button>
-                      <Button
-                        type='button'
-                        variant='ghost'
-                        size='icon'
-                        className='h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10'
-                        onClick={onDelete}
-                        title='Delete group'>
-                        <Trash2 className='h-3.5 w-3.5' />
-                      </Button>
-                    </>
-                  )}
-                  <Button
-                    type='button'
-                    variant='ghost'
-                    size='icon'
-                    className='h-7 w-7'
-                    onClick={() => setIsExpanded((p) => !p)}
-                    title={isExpanded ? "Collapse" : "Expand"}>
-                    {isExpanded ? (
-                      <ChevronUp className='h-3.5 w-3.5' />
-                    ) : (
-                      <ChevronDown className='h-3.5 w-3.5' />
-                    )}
-                  </Button>
-                </>
+              <button
+                type='button'
+                onClick={() => setIsEditing(true)}
+                aria-label='Edit group'
+                title='Edit group'
+                className={iconButton}>
+                <Pencil className='h-4 w-4' />
+              </button>
+              <button
+                type='button'
+                onClick={onDelete}
+                aria-label='Delete group'
+                title='Delete group'
+                className={cn(
+                  iconButton,
+                  "hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/30 dark:hover:text-red-400",
+                )}>
+                <Trash2 className='h-4 w-4' />
+              </button>
+            </>
+          )}
+          <button
+            type='button'
+            onClick={() => setIsExpanded((p) => !p)}
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? "Collapse group" : "Expand group"}
+            title={isExpanded ? "Collapse" : "Expand"}
+            className={iconButton}>
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 transition-transform motion-reduce:transition-none",
+                isExpanded && "rotate-180",
               )}
-            </div>
-          </div>
+            />
+          </button>
         </div>
-      </CardHeader>
+      </div>
 
-      {/* ── Expanded body ── */}
-      {isExpanded && (
-        <>
-          <Separator />
-          <CardContent className='pt-4 pb-4 px-4 space-y-4'>
-            {/* Linked variants */}
-            {groupVariants.length > 0 && (
-              <div>
-                <Label className='text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2 block'>
-                  Linked variants
-                </Label>
-                <div className='flex flex-wrap gap-1.5'>
-                  {groupVariants.map((v) => (
-                    <Badge
-                      key={v.id}
-                      variant='outline'
-                      className='text-xs font-normal'>
-                      {variantLabel(v)}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {groupVariants.length === 0 && !disabled && (
-              <p className='text-xs text-muted-foreground italic'>
-                No variants linked to this group yet.
-              </p>
-            )}
-
-            {/* Image uploader */}
-            <div>
-              <Label className='text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2 block'>
-                Images
+      {/* ── Edit form ── */}
+      {isEditing && (
+        <div className='space-y-4 border-t border-border bg-muted/40 p-4'>
+          <div className='grid gap-4 sm:grid-cols-3'>
+            <div className='space-y-1.5'>
+              <Label htmlFor={`${fieldId}-attribute`} className='text-sm'>
+                Attribute
               </Label>
-              {isGroupIncomplete ? (
-                <div className="p-4 bg-amber-50 border border-amber-200 rounded-md">
-                  <p className="text-sm text-amber-800">
-                    <span className="font-semibold">Configuration required:</span> Please edit this group and set both
-                    the <span className="font-mono bg-amber-100 px-1 rounded">attribute</span> and
-                    <span className="font-mono bg-amber-100 px-1 rounded">value</span> fields before adding images.
-                  </p>
-                </div>
-              ) : (
-                <ImageGroupUploader
-                  groupId={group.id}
-                  groupName={group.displayLabel}
-                  images={group.images}
-                  maxImages={10}
-                  onImagesChange={handleImagesChange}
+              <Input
+                id={`${fieldId}-attribute`}
+                value={editedAttribute}
+                onChange={(e) => setEditedAttribute(e.target.value)}
+                placeholder='color, size, material'
+                className='h-9 text-sm'
+                disabled={disabled}
+                onKeyDown={handleEditKeys}
+              />
+            </div>
+            <div className='space-y-1.5'>
+              <Label htmlFor={`${fieldId}-value`} className='text-sm'>
+                Value
+              </Label>
+              {editedAttribute === "color" ? (
+                <ColorNameInput
+                  id={`${fieldId}-value`}
+                  aria-label='Color name'
+                  value={editedValue}
+                  onValueChange={setEditedValue}
+                  placeholder='Red'
+                  className='h-9 text-sm'
                   disabled={disabled}
+                  onKeyDown={handleEditKeys}
+                />
+              ) : (
+                <Input
+                  id={`${fieldId}-value`}
+                  value={editedValue}
+                  onChange={(e) => setEditedValue(e.target.value)}
+                  placeholder='Large, Cotton'
+                  className='h-9 text-sm'
+                  disabled={disabled}
+                  onKeyDown={handleEditKeys}
                 />
               )}
             </div>
-
-            {/* TODO: Implement variantOverrides UI
-               This section should allow users to specify per-variant image overrides.
-               Example implementation:
-               - Show a list of variants linked to this group
-               - For each variant, allow adding variant-specific images
-               - Store in group.variantOverrides array: { variantId: string, images: (File|string)[] }
-               - This allows certain variants to have custom images different from the group default
-            */}
-            {/* <div>
-              <Label className='text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2 block'>
-                Variant Image Overrides
+            <div className='space-y-1.5'>
+              <Label htmlFor={`${fieldId}-label`} className='text-sm'>
+                Display label
               </Label>
-              <p className='text-xs text-muted-foreground italic'>
-                Feature coming soon: Override images for specific variants
-              </p>
-            </div> */}
-          </CardContent>
-        </>
+              <Input
+                id={`${fieldId}-label`}
+                value={editedLabel}
+                onChange={(e) => setEditedLabel(e.target.value)}
+                placeholder='Cherry red'
+                className='h-9 text-sm'
+                disabled={disabled}
+                onKeyDown={handleEditKeys}
+              />
+            </div>
+          </div>
+          <div className='flex gap-2'>
+            <Button
+              type='button'
+              size='sm'
+              onClick={handleSaveEdit}
+              className='bg-indigo-600 text-white hover:bg-indigo-700'>
+              Save group
+            </Button>
+            <Button
+              type='button'
+              size='sm'
+              variant='ghost'
+              onClick={handleCancelEdit}>
+              Cancel
+            </Button>
+          </div>
+        </div>
       )}
-    </Card>
+
+      {/* ── Photos and the variants that use them ── */}
+      {isExpanded && (
+        <div className='space-y-4 border-t border-border p-4'>
+          {isGroupIncomplete ? (
+            <p className='text-sm text-amber-800 dark:text-amber-300'>
+              {isEditing
+                ? "Fill in the attribute and value, then save the group to add photos."
+                : "Edit this group and set its attribute and value to add photos."}
+            </p>
+          ) : (
+            <ImageGroupUploader
+              groupId={group.id}
+              groupName={group.displayLabel}
+              images={group.images}
+              maxImages={10}
+              onImagesChange={handleImagesChange}
+              disabled={disabled}
+            />
+          )}
+
+          {groupVariants.length > 0 ? (
+            <div className='flex flex-wrap items-center gap-1.5'>
+              <span className='mr-1 text-xs text-muted-foreground'>
+                Used by
+              </span>
+              {groupVariants.map((v) => (
+                <span
+                  key={v.id}
+                  className='rounded-md bg-muted px-2 py-1 text-xs text-foreground'>
+                  {variantLabel(v)}
+                </span>
+              ))}
+            </div>
+          ) : (
+            !disabled && (
+              <p className='text-xs text-muted-foreground'>
+                No variants are linked to this group yet.
+              </p>
+            )
+          )}
+          {/* TODO: Implement variantOverrides UI — per-variant image overrides
+              stored in group.variantOverrides: { variantId, images }[] */}
+        </div>
+      )}
+    </article>
   );
 };

@@ -109,10 +109,10 @@ function SectionLabel({
 }) {
   return (
     <div className='flex items-center gap-2.5 mb-4'>
-      <div className='p-1.5 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+      <div className='p-1.5 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757] dark:border-[#D97757]/30 dark:bg-[#D97757]/15 dark:text-[#E8946F]'>
         <Icon className='h-3.5 w-3.5' />
       </div>
-      <span className='text-[13px] font-semibold text-[#141413] tracking-tight'>
+      <span className='text-[13px] font-semibold text-foreground tracking-tight'>
         {label}
       </span>
     </div>
@@ -137,8 +137,8 @@ function RadioOptionCard({
       className={cn(
         "flex items-start gap-3 rounded-lg border p-4 transition-colors cursor-pointer",
         isSelected
-          ? "border-[#D97757] bg-[#D97757]/[0.05]"
-          : "border-[#E8E4DC] hover:border-[#D8D3C8] hover:bg-[#F5F1EA]",
+          ? "border-[#D97757] bg-[#D97757]/[0.05] dark:border-[#E8946F] dark:bg-[#D97757]/10"
+          : "border-border hover:border-muted-foreground/30 hover:bg-muted/50",
       )}>
       <RadioGroupItem value={value} id={id} className='mt-0.5 shrink-0' />
       <Label htmlFor={id} className='cursor-pointer flex-1 space-y-0'>
@@ -204,12 +204,12 @@ function SettingsContentBody() {
             currentValue={colorMode}
             id='color-mode-light'>
             <div className='flex items-center gap-2 mb-1'>
-              <Sun className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <Sun className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 Light
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Always use the light palette
             </p>
           </RadioOptionCard>
@@ -219,12 +219,12 @@ function SettingsContentBody() {
             currentValue={colorMode}
             id='color-mode-dark'>
             <div className='flex items-center gap-2 mb-1'>
-              <Moon className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <Moon className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 Dark
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Always use the dark palette
             </p>
           </RadioOptionCard>
@@ -234,12 +234,12 @@ function SettingsContentBody() {
             currentValue={colorMode}
             id='color-mode-system'>
             <div className='flex items-center gap-2 mb-1'>
-              <Monitor className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <Monitor className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 System
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Match your device's setting
             </p>
           </RadioOptionCard>
@@ -262,10 +262,10 @@ function SettingsContentBody() {
                   onClick={() => setTheme(option.value)}
                   className={cn(
                     "group relative flex flex-col items-center gap-2 p-3 rounded-lg transition-colors",
-                    " focus-visible:ring-[#D97757]/40",
+                    " focus-visible:ring-[#D97757]/40 dark:focus-visible:ring-[#E8946F]/40",
                     isSelected
-                      ? "border-[#D97757] ring-1 ring-[#D97757] bg-[#D97757]/[0.04]"
-                      : "border-[#E8E4DC] hover:border-[#D8D3C8] bg-transparent",
+                      ? "border-[#D97757] ring-1 ring-[#D97757] bg-[#D97757]/[0.04] dark:border-[#E8946F] dark:ring-[#E8946F] dark:bg-[#D97757]/10"
+                      : "border-border hover:border-muted-foreground/30 bg-transparent",
                   )}>
                   {/* Swatch */}
                   <div
@@ -288,8 +288,8 @@ function SettingsContentBody() {
                     className={cn(
                       "text-[11px] font-medium transition-colors",
                       isSelected
-                        ? "text-[#141413]"
-                        : "text-[#57554D] group-hover:text-[#141413]",
+                        ? "text-foreground"
+                        : "text-muted-foreground group-hover:text-foreground",
                     )}>
                     {option.label}
                   </span>
@@ -297,7 +297,7 @@ function SettingsContentBody() {
               );
             })}
           </div>
-          <p className='text-[11px] text-[#8A877D] mt-2.5 ml-0.5'>
+          <p className='text-[11px] text-muted-foreground mt-2.5 ml-0.5'>
             Accent colour for buttons and dashboard charts. The sidebar always
             shows the weather background with no colour overlay.
           </p>
@@ -325,12 +325,12 @@ function SettingsContentBody() {
               currentValue={sidebarWeatherStyle}
               id='weather-image'>
               <div className='flex items-center gap-2 mb-1'>
-                <ImageIcon className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-                <span className='font-medium text-sm text-[#141413]'>
+                <ImageIcon className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+                <span className='font-medium text-sm text-foreground'>
                   Image Theme
                 </span>
               </div>
-              <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+              <p className='text-[11px] text-muted-foreground leading-relaxed'>
                 Weather and time-of-day background photos in the sidebar and
                 header
               </p>
@@ -342,15 +342,15 @@ function SettingsContentBody() {
               currentValue={sidebarWeatherStyle}
               id='weather-animated'>
               <div className='flex items-center gap-2 mb-1'>
-                <CloudSun className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-                <span className='font-semibold text-sm text-[#141413]'>
+                <CloudSun className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+                <span className='font-semibold text-sm text-foreground'>
                   Animated Scene
                 </span>
-                <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white rounded-full'>
+                <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white dark:bg-[#C96A46] rounded-full'>
                   Default
                 </span>
               </div>
-              <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+              <p className='text-[11px] text-muted-foreground leading-relaxed'>
                 Live CSS weather animation · Sky, sun/moon, clouds, rain and
                 lightning in the sidebar and header
               </p>
@@ -374,15 +374,15 @@ function SettingsContentBody() {
           {/* V2 — Modern */}
           <RadioOptionCard value='v2' currentValue={orderView} id='order-v2'>
             <div className='flex items-center gap-2 mb-1'>
-              <Sparkles className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-              <span className='font-semibold text-sm text-[#141413]'>
+              <Sparkles className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+              <span className='font-semibold text-sm text-foreground'>
                 Modern View
               </span>
-              <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white rounded-full'>
+              <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white dark:bg-[#C96A46] rounded-full'>
                 Recommended
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Virtual scrolling · Keyboard shortcuts · Smooth animations ·
               Enhanced bulk actions
             </p>
@@ -391,12 +391,12 @@ function SettingsContentBody() {
           {/* V1 — Classic */}
           <RadioOptionCard value='v1' currentValue={orderView} id='order-v1'>
             <div className='flex items-center gap-2 mb-1'>
-              <ArrowLeft className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <ArrowLeft className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 Classic View
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Familiar layout · All V1 features available
             </p>
           </RadioOptionCard>
@@ -421,15 +421,15 @@ function SettingsContentBody() {
             currentValue={createOrderLayoutType}
             id='create-product-first'>
             <div className='flex items-center gap-2 mb-1'>
-              <Sparkles className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-              <span className='font-semibold text-sm text-[#141413]'>
+              <Sparkles className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+              <span className='font-semibold text-sm text-foreground'>
                 Product-First
               </span>
-              <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white rounded-full'>
+              <span className='ml-auto px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-[#B85A3D] text-white dark:bg-[#C96A46] rounded-full'>
                 New
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Side-by-side view · Grid products · No step navigation ·
               Mobile-friendly cart
             </p>
@@ -441,12 +441,12 @@ function SettingsContentBody() {
             currentValue={createOrderLayoutType}
             id='create-wizard'>
             <div className='flex items-center gap-2 mb-1'>
-              <Layers className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <Layers className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 Step-by-Step Wizard
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Products → Customer → Review · Guided workflow · Best for complex
               orders
             </p>
@@ -470,12 +470,12 @@ function SettingsContentBody() {
             currentValue={onekoEnabled ? "on" : "off"}
             id='oneko-on'>
             <div className='flex items-center gap-2 mb-1'>
-              <Cat className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-              <span className='font-semibold text-sm text-[#141413]'>
+              <Cat className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+              <span className='font-semibold text-sm text-foreground'>
                 Enabled
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               A little cat chases your cursor around the screen · sleeps and
               scratches walls when you stop moving
             </p>
@@ -487,12 +487,12 @@ function SettingsContentBody() {
             currentValue={onekoEnabled ? "on" : "off"}
             id='oneko-off'>
             <div className='flex items-center gap-2 mb-1'>
-              <Monitor className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-              <span className='font-medium text-sm text-[#141413]'>
+              <Monitor className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+              <span className='font-medium text-sm text-foreground'>
                 Disabled
               </span>
             </div>
-            <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+            <p className='text-[11px] text-muted-foreground leading-relaxed'>
               Keep the cat off the screen
             </p>
           </RadioOptionCard>
@@ -502,7 +502,7 @@ function SettingsContentBody() {
           <>
             {/* ── Which critter ── */}
             <div className='mt-5'>
-              <span className='text-[12px] font-medium text-[#57554D] mb-2 block'>
+              <span className='text-[12px] font-medium text-muted-foreground mb-2 block'>
                 Pick your critter
               </span>
               <div className='grid grid-cols-5 sm:grid-cols-10 gap-2'>
@@ -515,8 +515,8 @@ function SettingsContentBody() {
                       className={cn(
                         "group relative flex flex-col items-center gap-1.5 p-2.5 rounded-lg transition-colors",
                         isSelected
-                          ? "border-[#D97757] ring-1 ring-[#D97757] bg-[#D97757]/[0.04]"
-                          : "border-[#E8E4DC] hover:border-[#D8D3C8] bg-transparent",
+                          ? "border-[#D97757] ring-1 ring-[#D97757] bg-[#D97757]/[0.04] dark:border-[#E8946F] dark:ring-[#E8946F] dark:bg-[#D97757]/10"
+                          : "border-border hover:border-muted-foreground/30 bg-transparent",
                       )}>
                       {/* Pixel critter preview (idle sitting frame) */}
                       <span
@@ -534,8 +534,8 @@ function SettingsContentBody() {
                         className={cn(
                           "text-[10px] font-medium transition-colors",
                           isSelected
-                            ? "text-[#141413]"
-                            : "text-[#57554D] group-hover:text-[#141413]",
+                            ? "text-foreground"
+                            : "text-muted-foreground group-hover:text-foreground",
                         )}>
                         {option.label}
                       </span>
@@ -547,7 +547,7 @@ function SettingsContentBody() {
 
             {/* ── Speed ── */}
             <div className='mt-5'>
-              <span className='text-[12px] font-medium text-[#57554D] mb-2 block'>
+              <span className='text-[12px] font-medium text-muted-foreground mb-2 block'>
                 Speed
               </span>
               <RadioGroup
@@ -561,12 +561,12 @@ function SettingsContentBody() {
                     currentValue={onekoSpeed}
                     id={`oneko-speed-${option.value}`}>
                     <div className='flex items-center gap-2 mb-1'>
-                      <Gauge className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-                      <span className='font-semibold text-sm text-[#141413]'>
+                      <Gauge className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+                      <span className='font-semibold text-sm text-foreground'>
                         {option.label}
                       </span>
                     </div>
-                    <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+                    <p className='text-[11px] text-muted-foreground leading-relaxed'>
                       {option.description}
                     </p>
                   </RadioOptionCard>
@@ -576,7 +576,7 @@ function SettingsContentBody() {
 
             {/* ── Bring a friend ── */}
             <div className='mt-5'>
-              <span className='text-[12px] font-medium text-[#57554D] mb-2 block'>
+              <span className='text-[12px] font-medium text-muted-foreground mb-2 block'>
                 Company
               </span>
               <RadioGroup
@@ -588,12 +588,12 @@ function SettingsContentBody() {
                   currentValue={onekoFriend ? "on" : "off"}
                   id='oneko-friend-on'>
                   <div className='flex items-center gap-2 mb-1'>
-                    <Heart className='h-3.5 w-3.5 text-[#B85A3D] shrink-0' />
-                    <span className='font-semibold text-sm text-[#141413]'>
+                    <Heart className='h-3.5 w-3.5 text-[#B85A3D] dark:text-[#E8946F] shrink-0' />
+                    <span className='font-semibold text-sm text-foreground'>
                       Bring a friend
                     </span>
                   </div>
-                  <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+                  <p className='text-[11px] text-muted-foreground leading-relaxed'>
                     A second critter joins the chase from the other side of the
                     screen
                   </p>
@@ -604,12 +604,12 @@ function SettingsContentBody() {
                   currentValue={onekoFriend ? "on" : "off"}
                   id='oneko-friend-off'>
                   <div className='flex items-center gap-2 mb-1'>
-                    <Monitor className='h-3.5 w-3.5 text-[#57554D] shrink-0' />
-                    <span className='font-medium text-sm text-[#141413]'>
+                    <Monitor className='h-3.5 w-3.5 text-muted-foreground shrink-0' />
+                    <span className='font-medium text-sm text-foreground'>
                       Solo
                     </span>
                   </div>
-                  <p className='text-[11px] text-[#8A877D] leading-relaxed'>
+                  <p className='text-[11px] text-muted-foreground leading-relaxed'>
                     Just your critter chasing alone
                   </p>
                 </RadioOptionCard>
@@ -636,20 +636,20 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className='max-h-[85vh] p-0 flex flex-col rounded-t-2xl bg-[#FAF9F6] text-[#141413]'>
+        <DrawerContent className='max-h-[85vh] p-0 flex flex-col rounded-t-2xl bg-background text-foreground'>
           {/* Drawer Drag handle */}
-          <div className='mx-auto mt-2 h-1.5 w-12 rounded-full bg-[#D8D3C8]' />
+          <div className='mx-auto mt-2 h-1.5 w-12 rounded-full bg-border' />
 
-          <DrawerHeader className='px-5 pt-3 pb-3 border-b border-[#E8E4DC] text-left'>
+          <DrawerHeader className='px-5 pt-3 pb-3 border-b border-border text-left'>
             <div className='flex items-center gap-2.5'>
-              <div className='p-2 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+              <div className='p-2 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757] dark:border-[#D97757]/30 dark:bg-[#D97757]/15 dark:text-[#E8946F]'>
                 <Settings className='h-4 w-4' />
               </div>
               <div>
-                <DrawerTitle className='text-base font-semibold tracking-tight text-[#141413]'>
+                <DrawerTitle className='text-base font-semibold tracking-tight text-foreground'>
                   Preferences
                 </DrawerTitle>
-                <DrawerDescription className='text-xs text-[#8A877D]'>
+                <DrawerDescription className='text-xs text-muted-foreground'>
                   Customize your dashboard experience
                 </DrawerDescription>
               </div>
@@ -661,17 +661,17 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
             <SettingsContentBody />
           </div>
 
-          <DrawerFooter className='px-5 py-3 border-t border-[#E8E4DC] bg-[#FAF9F6] flex flex-row items-center justify-between gap-2'>
+          <DrawerFooter className='px-5 py-3 border-t border-border bg-background flex flex-row items-center justify-between gap-2'>
             <div className='flex items-center gap-1.5'>
-              <Monitor className='h-3.5 w-3.5 text-[#8A877D]' />
-              <span className='text-xs text-[#8A877D]'>
+              <Monitor className='h-3.5 w-3.5 text-muted-foreground' />
+              <span className='text-xs text-muted-foreground'>
                 Changes saved automatically
               </span>
             </div>
             <DrawerClose asChild>
               <Button
                 size='sm'
-                className='h-8 px-4 text-xs rounded-md bg-[#B85A3D] hover:bg-[#A34E34] text-white'>
+                className='h-8 px-4 text-xs rounded-md bg-[#B85A3D] hover:bg-[#A34E34] text-white dark:bg-[#C96A46] dark:hover:bg-[#B85A3D]'>
                 Done
               </Button>
             </DrawerClose>
@@ -684,18 +684,18 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
   // On Desktop: Render standard centered dialog modal
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className='max-w-2xl p-0 gap-0 overflow-hidden rounded-xl bg-[#FAF9F6] text-[#141413] border border-[#E8E4DC] shadow-lg'>
+      <DialogContent className='max-w-2xl p-0 gap-0 overflow-hidden rounded-xl bg-background text-foreground border border-border shadow-lg'>
         {/* ── Header ── */}
-        <DialogHeader className='px-6 pt-6 pb-5 border-b border-[#E8E4DC] bg-[#FAF9F6]'>
+        <DialogHeader className='px-6 pt-6 pb-5 border-b border-border bg-background'>
           <div className='flex items-center gap-3'>
-            <div className='p-2.5 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+            <div className='p-2.5 rounded-lg border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757] dark:border-[#D97757]/30 dark:bg-[#D97757]/15 dark:text-[#E8946F]'>
               <Settings className='h-5 w-5' />
             </div>
             <div>
-              <DialogTitle className='text-lg font-semibold tracking-tight text-[#141413]'>
+              <DialogTitle className='text-lg font-semibold tracking-tight text-foreground'>
                 Preferences
               </DialogTitle>
-              <DialogDescription className='text-xs text-[#8A877D] mt-0.5'>
+              <DialogDescription className='text-xs text-muted-foreground mt-0.5'>
                 Customize your dashboard experience
               </DialogDescription>
             </div>
@@ -710,17 +710,17 @@ export function SettingsPanel({ open, onOpenChange }: SettingsPanelProps) {
         </ScrollArea>
 
         {/* ── Footer ── */}
-        <div className='px-6 py-4 border-t border-[#E8E4DC] bg-[#FAF9F6] flex items-center justify-between gap-3'>
+        <div className='px-6 py-4 border-t border-border bg-background flex items-center justify-between gap-3'>
           <div className='flex items-center gap-1.5'>
-            <Monitor className='h-3.5 w-3.5 text-[#8A877D]' />
-            <span className='text-xs text-[#8A877D]'>
+            <Monitor className='h-3.5 w-3.5 text-muted-foreground' />
+            <span className='text-xs text-muted-foreground'>
               Changes are saved automatically
             </span>
           </div>
           <Button
             size='sm'
             className={cn(
-              "h-8 text-xs rounded-md bg-[#B85A3D] hover:bg-[#A34E34] text-white",
+              "h-8 text-xs rounded-md bg-[#B85A3D] hover:bg-[#A34E34] text-white dark:bg-[#C96A46] dark:hover:bg-[#B85A3D]",
             )}
             onClick={() => onOpenChange(false)}>
             Done

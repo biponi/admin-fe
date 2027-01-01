@@ -66,7 +66,7 @@ const UpdateOrderProducts = ({ orderId, initialProducts, allProducts }) => {
   };
 
   return (
-    <div className="p-6 bg-white rounded-md shadow">
+    <div className="p-6 bg-background rounded-md shadow">
       <h2 className="text-xl font-bold mb-4">Update Order Products</h2>
       {orderProducts.map((product, index) => (
         <div key={index} className="mb-4 border-b pb-4">

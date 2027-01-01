@@ -96,7 +96,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           isFocused && 'ring-2 ring-blue-500 ring-opacity-50 rounded-lg'
         )}
       >
-        <Search className="absolute left-3 h-5 w-5 text-gray-400" />
+        <Search className="absolute left-3 h-5 w-5 text-muted-foreground" />
         <Input
           ref={inputRef}
           type="text"
@@ -107,22 +107,22 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           placeholder={placeholder}
           className={cn(
             'pl-10 pr-10 h-11 text-base',
-            'border-gray-300 focus:border-blue-500 focus:ring-0'
+            'border-border focus:border-blue-500 focus:ring-0'
           )}
         />
         {value && (
           <button
             onClick={handleClear}
-            className="absolute right-3 p-1 rounded-full hover:bg-gray-100 transition-colors"
+            className="absolute right-3 p-1 rounded-full hover:bg-muted transition-colors"
             aria-label="Clear search"
           >
-            <X className="h-4 w-4 text-gray-400" />
+            <X className="h-4 w-4 text-muted-foreground" />
           </button>
         )}
 
         {/* Keyboard Hint */}
         {!isFocused && !value && (
-          <kbd className="absolute right-3 hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-gray-400 bg-gray-100 border border-gray-200 rounded">
+          <kbd className="absolute right-3 hidden sm:inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-muted-foreground bg-muted border border-border rounded">
             <span>⌘</span>
             <span>K</span>
           </kbd>
@@ -137,17 +137,17 @@ export const SearchBar: React.FC<SearchBarProps> = ({
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-200 rounded-lg shadow-lg z-50 overflow-hidden"
+            className="absolute top-full left-0 right-0 mt-2 bg-background border border-border rounded-lg shadow-lg z-50 overflow-hidden"
           >
-            <div className="p-3 border-b border-gray-100 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+            <div className="p-3 border-b border-border flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                 <Clock className="h-4 w-4" />
                 <span>Recent Searches</span>
               </div>
               {onClearRecent && (
                 <button
                   onClick={onClearRecent}
-                  className="text-xs text-gray-500 hover:text-gray-700 transition-colors"
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Clear all
                 </button>
@@ -159,10 +159,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                 <button
                   key={index}
                   onClick={() => handleSelectSuggestion(search)}
-                  className="w-full px-4 py-2.5 text-left hover:bg-gray-50 transition-colors flex items-center gap-3 group"
+                  className="w-full px-4 py-2.5 text-left hover:bg-muted transition-colors flex items-center gap-3 group"
                 >
-                  <Clock className="h-4 w-4 text-gray-400 group-hover:text-gray-600" />
-                  <span className="text-sm text-gray-700 group-hover:text-gray-900">
+                  <Clock className="h-4 w-4 text-muted-foreground group-hover:text-muted-foreground" />
+                  <span className="text-sm text-foreground group-hover:text-foreground">
                     {search}
                   </span>
                 </button>
@@ -174,7 +174,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
 
       {/* Search Stats (optional) */}
       {value && (
-        <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">
+        <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
           <TrendingUp className="h-3 w-3" />
           <span>Searching for: "{value}"</span>
         </div>

@@ -368,15 +368,15 @@ const ModificationHistory = () => {
               {/* Plain-language explanation — written so anyone can read it,
                   no product codes or raw arrays. */}
               {narrative.length > 0 && (
-                <div className='rounded-xl border border-slate-200 bg-white px-3.5 py-3'>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-2'>
+                <div className='rounded-xl border border-border bg-background px-3.5 py-3'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-2'>
                     What changed
                   </div>
                   <ul className='space-y-1.5'>
                     {narrative.map((line, i) => (
                       <li
                         key={i}
-                        className='flex items-start gap-2 text-sm text-slate-700 leading-relaxed'>
+                        className='flex items-start gap-2 text-sm text-foreground leading-relaxed'>
                         <span className='mt-2 h-1 w-1 rounded-full bg-indigo-400 shrink-0' />
                         {line}
                       </li>
@@ -385,25 +385,25 @@ const ModificationHistory = () => {
                 </div>
               )}
 
-              <div className='flex items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm'>
-                <span className='text-[11px] uppercase tracking-widest text-slate-400 font-medium'>
+              <div className='flex items-center gap-3 rounded-xl bg-muted px-3.5 py-2.5 text-sm'>
+                <span className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium'>
                   Order total
                 </span>
-                <span className='text-slate-400 line-through'>
+                <span className='text-muted-foreground line-through'>
                   ৳{oldTotalPrice}
                 </span>
-                <span className='text-slate-300'>→</span>
-                <span className='font-semibold text-slate-900'>
+                <span className='text-muted-foreground'>→</span>
+                <span className='font-semibold text-foreground'>
                   ৳{newTotalPrice}
                 </span>
-                <span className='text-[11px] text-slate-500 ml-1'>
+                <span className='text-[11px] text-muted-foreground ml-1'>
                   {format(modifiedDate, "MMM dd, yyyy · hh:mm a")}
                 </span>
               </div>
 
               {productDiff.length > 0 && (
                 <div>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-2'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-2'>
                     Product changes
                   </div>
                   <div className='space-y-1.5'>
@@ -419,19 +419,19 @@ const ModificationHistory = () => {
                               <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100'>
                                 <Repeat className='w-3 h-3 text-violet-700' />
                               </span>
-                              <span className='font-medium text-slate-900 truncate'>
+                              <span className='font-medium text-foreground truncate'>
                                 {d.name}
                               </span>
                               <span className='ml-auto text-[11px] font-semibold text-violet-700 bg-violet-100 rounded-full px-2 py-0.5'>
                                 Variant swapped
                               </span>
                             </div>
-                            <div className='mt-1.5 ml-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600'>
-                              <span className='rounded-md bg-white border border-slate-200 px-1.5 py-0.5'>
+                            <div className='mt-1.5 ml-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground'>
+                              <span className='rounded-md bg-background border border-border px-1.5 py-0.5'>
                                 {d.beforeVariation}
                               </span>
-                              <span className='text-slate-400'>→</span>
-                              <span className='rounded-md bg-white border border-violet-200 px-1.5 py-0.5 font-medium text-violet-700'>
+                              <span className='text-muted-foreground'>→</span>
+                              <span className='rounded-md bg-background border border-violet-200 px-1.5 py-0.5 font-medium text-violet-700'>
                                 {d.afterVariation}
                               </span>
                               {qtyChanged && (
@@ -456,18 +456,18 @@ const ModificationHistory = () => {
                             <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100'>
                               <Plus className='w-3 h-3 text-emerald-700' />
                             </span>
-                            <span className='font-medium text-slate-900 truncate'>
+                            <span className='font-medium text-foreground truncate'>
                               {d.product.name}
                             </span>
-                            <span className='text-slate-500'>
+                            <span className='text-muted-foreground'>
                               x{d.product.quantity}
                             </span>
                             {variationLabel(d.product) && (
-                              <span className='text-xs rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-slate-500'>
+                              <span className='text-xs rounded-md bg-background border border-border px-1.5 py-0.5 text-muted-foreground'>
                                 {variationLabel(d.product)}
                               </span>
                             )}
-                            <span className='ml-auto font-medium text-slate-600'>
+                            <span className='ml-auto font-medium text-muted-foreground'>
                               ৳{d.product.unitPrice}
                             </span>
                           </div>
@@ -481,18 +481,18 @@ const ModificationHistory = () => {
                             <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100'>
                               <MinusIcon className='w-3 h-3 text-red-700' />
                             </span>
-                            <span className='font-medium text-slate-500 truncate line-through decoration-slate-400'>
+                            <span className='font-medium text-muted-foreground truncate line-through decoration-muted-foreground'>
                               {d.product.name}
                             </span>
-                            <span className='text-slate-400'>
+                            <span className='text-muted-foreground'>
                               x{d.product.quantity}
                             </span>
                             {variationLabel(d.product) && (
-                              <span className='text-xs rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-slate-400'>
+                              <span className='text-xs rounded-md bg-background border border-border px-1.5 py-0.5 text-muted-foreground'>
                                 {variationLabel(d.product)}
                               </span>
                             )}
-                            <span className='ml-auto font-medium text-slate-500'>
+                            <span className='ml-auto font-medium text-muted-foreground'>
                               ৳{d.product.unitPrice}
                             </span>
                           </div>
@@ -505,19 +505,19 @@ const ModificationHistory = () => {
                           <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100'>
                             <Pencil className='w-3 h-3 text-amber-700' />
                           </span>
-                          <span className='font-medium text-slate-900 truncate'>
+                          <span className='font-medium text-foreground truncate'>
                             {d.name}
                           </span>
                           {d.variation && (
-                            <span className='text-xs rounded-md bg-white border border-slate-200 px-1.5 py-0.5 text-slate-500'>
+                            <span className='text-xs rounded-md bg-background border border-border px-1.5 py-0.5 text-muted-foreground'>
                               {d.variation}
                             </span>
                           )}
-                          <span className='ml-auto flex items-center gap-2 text-xs text-slate-600 font-medium'>
+                          <span className='ml-auto flex items-center gap-2 text-xs text-muted-foreground font-medium'>
                             <span>
                               qty {d.before.quantity} → {d.after.quantity}
                             </span>
-                            <span className='text-slate-300'>|</span>
+                            <span className='text-muted-foreground'>|</span>
                             <span>
                               ৳{d.before.unitPrice} → ৳{d.after.unitPrice}
                             </span>
@@ -531,22 +531,22 @@ const ModificationHistory = () => {
 
               {nonProductChanges.length > 0 && (
                 <div>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-2'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-2'>
                     Other changes
                   </div>
                   <div className='space-y-1.5'>
                     {nonProductChanges.map((change, idx) => (
                       <div
                         key={idx}
-                        className='flex items-center gap-2.5 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm'>
-                        <span className='font-medium text-slate-600 w-28 shrink-0 truncate'>
+                        className='flex items-center gap-2.5 rounded-xl border border-border px-3.5 py-2.5 text-sm'>
+                        <span className='font-medium text-muted-foreground w-28 shrink-0 truncate'>
                           {formatFieldName(change.field)}
                         </span>
-                        <span className='text-slate-400 truncate'>
+                        <span className='text-muted-foreground truncate'>
                           {formatFieldValue(change.oldValue)}
                         </span>
-                        <span className='text-slate-300 shrink-0'>→</span>
-                        <span className='text-slate-900 font-medium truncate'>
+                        <span className='text-muted-foreground shrink-0'>→</span>
+                        <span className='text-foreground font-medium truncate'>
                           {formatFieldValue(change.newValue)}
                         </span>
                       </div>
@@ -556,7 +556,7 @@ const ModificationHistory = () => {
               )}
 
               {productDiff.length === 0 && nonProductChanges.length === 0 && (
-                <p className='text-sm text-slate-400'>
+                <p className='text-sm text-muted-foreground'>
                   No detailed field changes recorded for this step.
                 </p>
               )}
@@ -583,7 +583,7 @@ const ModificationHistory = () => {
           title={
             <span className='flex items-center gap-x-2'>
               <span className='truncate'>{entry.performedBy.userName}</span>
-              <span className='text-[11px] font-normal text-slate-400 truncate'>
+              <span className='text-[11px] font-normal text-muted-foreground truncate'>
                 {formatDistanceToNow(modifiedDate, { addSuffix: true })}
               </span>
             </span>
@@ -608,13 +608,13 @@ const ModificationHistory = () => {
               )}
               <ChevronDown
                 className={`w-4 h-4 ${
-                  isOpen ? "rotate-180 text-indigo-600" : "text-slate-400"
+                  isOpen ? "rotate-180 text-indigo-600" : "text-muted-foreground"
                 }`}
               />
             </div>
           }>
           {isOpen && (
-            <div className='mt-3 space-y-4 border-t border-slate-100 pt-3'>
+            <div className='mt-3 space-y-4 border-t border-border pt-3'>
               {stepDetails}
             </div>
           )}
@@ -626,24 +626,24 @@ const ModificationHistory = () => {
       <li key={entry.id} className='relative pl-12'>
         {!isLast && (
           <span
-            className='absolute left-[19px] top-10 bottom-[-16px] w-px bg-slate-200'
+            className='absolute left-[19px] top-10 bottom-[-16px] w-px bg-muted'
             aria-hidden
           />
         )}
         <span
-          className={`absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-semibold ring-4 ring-slate-50 transition-colors ${
+          className={`absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-semibold ring-4 ring-border transition-colors ${
             isOpen
               ? "bg-indigo-600 text-white"
-              : "bg-white text-indigo-600 border border-slate-200"
+              : "bg-background text-indigo-600 border border-border"
           }`}>
           {stepNumber}
         </span>
 
         <div
-          className={`rounded-2xl border bg-white transition-shadow ${
+          className={`rounded-2xl border bg-background transition-shadow ${
             isOpen
               ? "border-indigo-200 shadow-md shadow-indigo-100/50"
-              : "border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300"
+              : "border-border/60 shadow-sm hover:shadow-md hover:border-border"
           }`}>
           <button
             type='button'
@@ -651,14 +651,14 @@ const ModificationHistory = () => {
             className='w-full flex items-center gap-3 px-4 py-3.5 text-left'>
             <div className='min-w-0 flex-1'>
               <div className='flex items-center flex-wrap gap-x-2 gap-y-0.5'>
-                <span className='text-sm font-semibold text-slate-900 tracking-tight truncate'>
+                <span className='text-sm font-semibold text-foreground tracking-tight truncate'>
                   {entry.performedBy.userName}
                 </span>
-                <span className='text-[11px] text-slate-400 truncate'>
+                <span className='text-[11px] text-muted-foreground truncate'>
                   {entry.performedBy.userEmail}
                 </span>
               </div>
-              <p className='text-xs text-slate-500 mt-0.5 truncate'>
+              <p className='text-xs text-muted-foreground mt-0.5 truncate'>
                 {summarizeStep(productDiff, nonProductChanges.length)}
               </p>
             </div>
@@ -679,11 +679,11 @@ const ModificationHistory = () => {
                   ৳{Math.abs(priceDiff)}
                 </span>
               )}
-              <span className='hidden md:block text-[11px] text-slate-400 w-24 text-right'>
+              <span className='hidden md:block text-[11px] text-muted-foreground w-24 text-right'>
                 {formatDistanceToNow(modifiedDate, { addSuffix: true })}
               </span>
               <ChevronDown
-                className={`w-4 h-4 text-slate-400 transition-transform ${
+                className={`w-4 h-4 text-muted-foreground transition-transform ${
                   isOpen ? "rotate-180 text-indigo-600" : ""
                 }`}
               />
@@ -691,7 +691,7 @@ const ModificationHistory = () => {
           </button>
 
           {isOpen && (
-            <div className='border-t border-slate-100 px-4 py-4 space-y-5'>
+            <div className='border-t border-border px-4 py-4 space-y-5'>
               {stepDetails}
             </div>
           )}
@@ -709,7 +709,7 @@ const ModificationHistory = () => {
       );
     }
     return (
-      <div className='min-h-screen bg-slate-50 flex items-center justify-center'>
+      <div className='min-h-screen bg-muted flex items-center justify-center'>
         <PageLoader domain='orders' text='Loading Modifications' />
       </div>
     );
@@ -717,7 +717,7 @@ const ModificationHistory = () => {
 
   if (!historyData) {
     return (
-      <div className='min-h-screen bg-slate-50 flex items-center justify-center px-4'>
+      <div className='min-h-screen bg-muted flex items-center justify-center px-4'>
         <div className='max-w-md w-full flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3'>
           <AlertCircle className='h-4 w-4 text-red-600 shrink-0' />
           <p className='text-sm text-red-800'>
@@ -735,32 +735,32 @@ const ModificationHistory = () => {
       subtitle={`Order #${modifications[0]?.orderNumber || "N/A"}`}
       back
       onBack={() => navigate("/order")}>
-      <div className='min-h-screen bg-slate-50'>
+      <div className='min-h-screen bg-muted'>
         {/* Top bar (desktop only — mobile uses the MobilePage sub app bar) */}
-        <div className='mobile:hidden sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200'>
+        <div className='mobile:hidden sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-border'>
           <div className='max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-4'>
             <Button
               variant='outline'
               onClick={() => navigate("/order")}
-              className='h-9 px-3 text-sm font-medium border-slate-200 rounded-lg shrink-0'>
+              className='h-9 px-3 text-sm font-medium border-border rounded-lg shrink-0'>
               <ArrowLeft className='w-4 h-4 mr-1.5' />
               Orders
             </Button>
-            <div className='h-6 w-px bg-slate-200 shrink-0' />
+            <div className='h-6 w-px bg-muted shrink-0' />
             <div className='flex items-center gap-2.5 min-w-0 flex-1'>
               <div className='h-9 w-9 bg-primary text-primary-foreground rounded-lg shadow-sm flex items-center justify-center shrink-0'>
                 <History className='w-4 h-4' />
               </div>
               <div className='min-w-0'>
-                <h1 className='text-sm font-semibold text-slate-900 truncate'>
+                <h1 className='text-sm font-semibold text-foreground truncate'>
                   Modification History
                 </h1>
-                <p className='text-[11px] text-slate-500 truncate'>
+                <p className='text-[11px] text-muted-foreground truncate'>
                   Order #{modifications[0]?.orderNumber || "N/A"}
                 </p>
               </div>
             </div>
-            <span className='shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold text-slate-500 tabular-nums'>
+            <span className='shrink-0 rounded-md px-2.5 py-1 text-sm font-semibold text-muted-foreground tabular-nums'>
               {total} {total === 1 ? "change" : "changes"}
             </span>
           </div>
@@ -778,16 +778,16 @@ const ModificationHistory = () => {
             <>
               {/* Compact stats row */}
               <div className='grid grid-cols-3 gap-2 mb-3'>
-                <div className='rounded-2xl border border-slate-200 bg-white px-3 py-2.5'>
-                  <div className='text-[10px] uppercase tracking-widest text-slate-400 font-medium'>
+                <div className='rounded-2xl border border-border bg-background px-3 py-2.5'>
+                  <div className='text-[10px] uppercase tracking-widest text-muted-foreground font-medium'>
                     Steps
                   </div>
-                  <div className='text-base font-semibold text-slate-900'>
+                  <div className='text-base font-semibold text-foreground'>
                     {total}
                   </div>
                 </div>
-                <div className='rounded-2xl border border-slate-200 bg-white px-3 py-2.5'>
-                  <div className='text-[10px] uppercase tracking-widest text-slate-400 font-medium'>
+                <div className='rounded-2xl border border-border bg-background px-3 py-2.5'>
+                  <div className='text-[10px] uppercase tracking-widest text-muted-foreground font-medium'>
                     Net
                   </div>
                   <div
@@ -796,17 +796,17 @@ const ModificationHistory = () => {
                         ? "text-emerald-600"
                         : netChange < 0
                           ? "text-red-600"
-                          : "text-slate-900"
+                          : "text-foreground"
                     }`}>
                     {netChange > 0 ? "+" : netChange < 0 ? "−" : ""}৳
                     {Math.abs(netChange)}
                   </div>
                 </div>
-                <div className='rounded-2xl border border-slate-200 bg-white px-3 py-2.5'>
-                  <div className='text-[10px] uppercase tracking-widest text-slate-400 font-medium'>
+                <div className='rounded-2xl border border-border bg-background px-3 py-2.5'>
+                  <div className='text-[10px] uppercase tracking-widest text-muted-foreground font-medium'>
                     Last
                   </div>
-                  <div className='text-base font-semibold text-slate-900 truncate'>
+                  <div className='text-base font-semibold text-foreground truncate'>
                     {lastModified
                       ? formatDistanceToNow(lastModified, { addSuffix: true })
                       : "—"}
@@ -818,7 +818,7 @@ const ModificationHistory = () => {
                 <button
                   type='button'
                   onClick={toggleAll}
-                  className='inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600 transition-colors'>
+                  className='inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-indigo-600 transition-colors'>
                   <ChevronsUpDown className='w-3.5 h-3.5' />
                   {allExpanded ? "Collapse all" : "Expand all"}
                 </button>
@@ -836,14 +836,14 @@ const ModificationHistory = () => {
         {/* ── Desktop timeline ── */}
         <div className='mobile:hidden max-w-3xl mx-auto px-4 sm:px-6 py-8'>
           {total === 0 ? (
-            <div className='rounded-2xl border-2 border-dashed border-slate-200 bg-white py-14 text-center'>
-              <div className='w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3'>
-                <History className='w-6 h-6 text-slate-400' />
+            <div className='rounded-2xl border-2 border-dashed border-border bg-background py-14 text-center'>
+              <div className='w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-3'>
+                <History className='w-6 h-6 text-muted-foreground' />
               </div>
-              <h3 className='text-base font-semibold text-slate-700 mb-1'>
+              <h3 className='text-base font-semibold text-foreground mb-1'>
                 No modifications yet
               </h3>
-              <p className='text-sm text-slate-500'>
+              <p className='text-sm text-muted-foreground'>
                 Changes to this order will appear here as steps.
               </p>
             </div>
@@ -851,16 +851,16 @@ const ModificationHistory = () => {
             <>
               {/* Stats strip */}
               <div className='grid grid-cols-3 gap-3 mb-6'>
-                <div className='rounded-xl border border-slate-200 bg-white px-4 py-3'>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-1'>
+                <div className='rounded-xl border border-border bg-background px-4 py-3'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-1'>
                     Steps
                   </div>
-                  <div className='text-lg font-semibold text-slate-900'>
+                  <div className='text-lg font-semibold text-foreground'>
                     {total}
                   </div>
                 </div>
-                <div className='rounded-xl border border-slate-200 bg-white px-4 py-3'>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-1'>
+                <div className='rounded-xl border border-border bg-background px-4 py-3'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-1'>
                     Net change
                   </div>
                   <div
@@ -869,17 +869,17 @@ const ModificationHistory = () => {
                         ? "text-emerald-600"
                         : netChange < 0
                           ? "text-red-600"
-                          : "text-slate-900"
+                          : "text-foreground"
                     }`}>
                     {netChange > 0 ? "+" : netChange < 0 ? "−" : ""}৳
                     {Math.abs(netChange)}
                   </div>
                 </div>
-                <div className='rounded-xl border border-slate-200 bg-white px-4 py-3'>
-                  <div className='text-[11px] uppercase tracking-widest text-slate-400 font-medium mb-1'>
+                <div className='rounded-xl border border-border bg-background px-4 py-3'>
+                  <div className='text-[11px] uppercase tracking-widest text-muted-foreground font-medium mb-1'>
                     Last modified
                   </div>
-                  <div className='text-lg font-semibold text-slate-900 truncate'>
+                  <div className='text-lg font-semibold text-foreground truncate'>
                     {lastModified
                       ? formatDistanceToNow(lastModified, { addSuffix: true })
                       : "—"}
@@ -891,7 +891,7 @@ const ModificationHistory = () => {
                 <button
                   type='button'
                   onClick={toggleAll}
-                  className='inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-indigo-600 transition-colors'>
+                  className='inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-indigo-600 transition-colors'>
                   <ChevronsUpDown className='w-3.5 h-3.5' />
                   {allExpanded ? "Collapse all" : "Expand all"}
                 </button>

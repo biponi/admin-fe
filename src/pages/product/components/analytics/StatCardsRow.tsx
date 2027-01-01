@@ -15,14 +15,14 @@ const StatCard = ({ stat }: { stat: AnalyticsStat }) => (
   <div
     className={cn(
       claude.card,
-      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] transition-colors",
+      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] dark:hover:border-[#333333] transition-colors",
     )}>
     <div className={cn(claude.iconTile, "shrink-0")}>{stat.icon}</div>
     <div className='min-w-0'>
-      <p className='text-xl font-semibold text-[#141413] leading-none tabular-nums truncate'>
+      <p className='text-xl font-semibold text-[#141413] dark:text-[#FAFAFA] leading-none tabular-nums truncate'>
         {formatStatValue(stat)}
       </p>
-      <p className='text-xs text-[#8A877D] mt-1 truncate'>{stat.label}</p>
+      <p className='text-xs text-[#8A877D] dark:text-[#808080] mt-1 truncate'>{stat.label}</p>
     </div>
   </div>
 );

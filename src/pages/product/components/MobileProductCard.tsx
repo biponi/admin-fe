@@ -135,10 +135,10 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         role='dialog'
         aria-modal='true'
         aria-label={`${eyebrow}: ${title}`}
-        className='fixed inset-x-0 bottom-0 z-[110] flex max-h-[90dvh] flex-col overflow-hidden rounded-t-[28px] bg-white shadow-[0_-12px_40px_-8px_rgba(15,23,42,0.25)] animate-in slide-in-from-bottom duration-300 ease-out'>
+        className='fixed inset-x-0 bottom-0 z-[110] flex max-h-[90dvh] flex-col overflow-hidden rounded-t-[28px] bg-background shadow-[0_-12px_40px_-8px_rgba(15,23,42,0.25)] animate-in slide-in-from-bottom duration-300 ease-out'>
         {/* Grab handle */}
         <div className='flex shrink-0 justify-center pb-1 pt-3'>
-          <div className='h-1.5 w-11 rounded-full bg-slate-200' />
+          <div className='h-1.5 w-11 rounded-full bg-muted' />
         </div>
 
         {/* Header */}
@@ -156,7 +156,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
               </h3>
 
               {subtitle && (
-                <p className='mt-1 text-[12.5px] font-medium text-slate-500'>
+                <p className='mt-1 text-[12.5px] font-medium text-muted-foreground'>
                   {subtitle}
                 </p>
               )}
@@ -165,7 +165,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
             <button
               onClick={onClose}
               aria-label='Close'
-              className='-mr-1 -mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition active:scale-90 active:bg-slate-200'>
+              className='-mr-1 -mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted/60 text-muted-foreground transition active:scale-90 active:bg-muted'>
               <X className='h-[18px] w-[18px]' strokeWidth={2.25} />
             </button>
           </div>
@@ -176,14 +176,14 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
         {/* Body — warm tint so white cards pop */}
         <div
           className={cn(
-            "flex-1 overflow-y-auto overscroll-contain border-t border-slate-200/70 bg-white",
+            "flex-1 overflow-y-auto overscroll-contain border-t border-border/70 bg-background",
             bodyClassName,
           )}>
           {children}
         </div>
 
         {/* Footer — respects iOS home indicator */}
-        <div className='relative shrink-0 border-t border-slate-200/70 bg-white px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3'>
+        <div className='relative shrink-0 border-t border-border/70 bg-background px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3'>
           <button
             onClick={onClose}
             className='h-12 w-full rounded-2xl bg-[#141413] text-[15px] font-semibold text-white shadow-lg shadow-slate-900/15 transition active:scale-[0.98] active:bg-black'>
@@ -388,7 +388,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
           )
         }
         leading={
-          <div className='h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50'>
+          <div className='h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-border bg-muted'>
             {productImage ? (
               <img
                 src={productImage}
@@ -400,7 +400,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
               />
             ) : (
               <div className='flex h-full w-full items-center justify-center'>
-                <Package className='h-4 w-4 text-slate-400' />
+                <Package className='h-4 w-4 text-muted-foreground' />
               </div>
             )}
           </div>
@@ -409,7 +409,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
           showControls && (
             <div className='mt-3 space-y-2'>
               <div className='relative'>
-                <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400' />
+                <Search className='pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground' />
                 <input
                   type='search'
                   inputMode='search'
@@ -417,13 +417,13 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   // 16px font prevents iOS zoom-on-focus
-                  className='h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-10 text-base text-[#141413] outline-none transition-colors placeholder:text-slate-400 focus:border-[#141413]'
+                  className='h-11 w-full rounded-xl border border-border bg-background pl-9 pr-10 text-base text-[#141413] outline-none transition-colors placeholder:text-muted-foreground focus:border-[#141413]'
                 />
                 {query && (
                   <button
                     onClick={() => setQuery("")}
                     aria-label='Clear search'
-                    className='absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-slate-400'>
+                    className='absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-muted-foreground'>
                     <X className='h-4 w-4' />
                   </button>
                 )}
@@ -440,7 +440,7 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
                         "h-8 shrink-0 rounded-full border px-3 text-[12px] font-medium transition-colors",
                         filter === f.key
                           ? "border-[#141413] bg-[#141413] text-white"
-                          : "border-slate-200 bg-white text-slate-600",
+                          : "border-border bg-background text-muted-foreground",
                       )}>
                       {f.label}
                     </button>
@@ -453,29 +453,29 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
         bodyClassName='p-3'>
         {!hasVars ? (
           <div className='flex flex-col items-center justify-center gap-3 py-14'>
-            <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100'>
-              <Layers className='h-5 w-5 text-slate-400' />
+            <div className='flex h-12 w-12 items-center justify-center rounded-2xl bg-muted'>
+              <Layers className='h-5 w-5 text-muted-foreground' />
             </div>
             <div className='text-center'>
               <p className='text-[14px] font-medium text-[#141413]'>
                 No variants for this product
               </p>
-              <p className='mt-0.5 text-[12px] text-slate-400'>
+              <p className='mt-0.5 text-[12px] text-muted-foreground'>
                 Add variants to offer different options
               </p>
             </div>
           </div>
         ) : filtered.length === 0 ? (
           <div className='flex flex-col items-center justify-center gap-2 py-12'>
-            <Search className='h-5 w-5 text-slate-300' />
-            <p className='text-[13px] text-slate-500'>No variants found</p>
+            <Search className='h-5 w-5 text-muted-foreground' />
+            <p className='text-[13px] text-muted-foreground'>No variants found</p>
             {(query || filter !== "all") && (
               <button
                 onClick={() => {
                   setQuery("");
                   setFilter("all");
                 }}
-                className='mt-1 h-9 rounded-full border border-slate-200 px-4 text-[12px] font-medium text-[#141413]'>
+                className='mt-1 h-9 rounded-full border border-border px-4 text-[12px] font-medium text-[#141413]'>
                 Clear filters
               </button>
             )}
@@ -490,13 +490,13 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
               return (
                 <div
                   key={`${variant.sku ?? variant.name}-${index}`}
-                  className='flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white'>
+                  className='flex flex-col overflow-hidden rounded-xl border border-border bg-background'>
                   {variant.image ? (
                     // Tap target works on touch (no hover dependency)
                     <button
                       onClick={() => openLightbox(variant)}
                       aria-label={`View ${variant.name} photo`}
-                      className='relative aspect-square w-full overflow-hidden bg-slate-50'>
+                      className='relative aspect-square w-full overflow-hidden bg-muted'>
                       <img
                         src={variant.image}
                         alt={variant.name}
@@ -511,20 +511,20 @@ const VariantDrawer: React.FC<VariantDrawerProps> = ({
                       </span>
                     </button>
                   ) : (
-                    <div className='flex aspect-square flex-col items-center justify-center gap-1 bg-slate-50'>
-                      <ImageOff className='h-5 w-5 text-slate-300' />
-                      <span className='text-[9px] font-semibold uppercase tracking-wider text-slate-400'>
+                    <div className='flex aspect-square flex-col items-center justify-center gap-1 bg-muted'>
+                      <ImageOff className='h-5 w-5 text-muted-foreground' />
+                      <span className='text-[9px] font-semibold uppercase tracking-wider text-muted-foreground'>
                         No image
                       </span>
                     </div>
                   )}
 
-                  <div className='flex flex-1 flex-col gap-1 border-t border-slate-100 p-2.5'>
+                  <div className='flex flex-1 flex-col gap-1 border-t border-border p-2.5'>
                     <p className='line-clamp-2 text-[12px] font-semibold leading-tight text-[#141413]'>
                       {variant.name}
                     </p>
                     {variant.sku && (
-                      <span className='truncate font-mono text-[10px] text-slate-400'>
+                      <span className='truncate font-mono text-[10px] text-muted-foreground'>
                         {variant.sku}
                       </span>
                     )}
@@ -643,9 +643,9 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
 
   return (
     <>
-      <article className='flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
+      <article className='flex flex-col overflow-hidden rounded-md border border-border bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
         {/* ── Media ── */}
-        <div className='relative aspect-square w-full overflow-hidden bg-slate-100 '>
+        <div className='relative aspect-square w-full overflow-hidden bg-muted '>
           {showImage ? (
             <button
               type='button'
@@ -664,9 +664,9 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
               />
             </button>
           ) : (
-            <div className='flex h-full w-full flex-col items-center justify-center gap-1.5 text-slate-300'>
+            <div className='flex h-full w-full flex-col items-center justify-center gap-1.5 text-muted-foreground'>
               <ImageOff className='h-8 w-8' />
-              <span className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
+              <span className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
                 No image
               </span>
             </div>
@@ -696,7 +696,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
                     variant='ghost'
                     size='sm'
                     aria-label='Product actions'
-                    className='h-9 w-5 rounded-sm bg-transparent border border-white p-0 text-white shadow-sm backdrop-blur-sm hover:bg-white'>
+                    className='h-9 w-5 rounded-sm bg-transparent border border-white p-0 text-white shadow-sm backdrop-blur-sm hover:bg-background'>
                     <MoreVertical className='h-5 w-4 text-lg ' />
                   </Button>
                 </DropdownMenuTrigger>
@@ -748,7 +748,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
               "absolute left-2 bottom-2 inline-flex h-6 items-center gap-1.5 rounded-full bg-transparent px-2 text-[10px]  font-semibold shadow-sm z-20",
               stockUi.pill,
             )}>
-            <div className='p-1 bg-white rounded-full items-start justify-center flex'>
+            <div className='p-1 bg-background rounded-full items-start justify-center flex'>
               <span
                 className={cn("h-1.5 w-1.5 rounded-full z-20", stockUi.dot)}
               />
@@ -776,7 +776,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
           </div>
 
           {/* Stats — one quiet strip instead of four cramped tiles */}
-          <dl className='grid grid-cols-3 divide-x divide-slate-200 rounded-lg bg-white py-1.5 ring-1 ring-slate-100'>
+          <dl className='grid grid-cols-3 divide-x divide-border rounded-lg bg-background py-1.5 ring-1 ring-border'>
             <div className='flex flex-col items-center gap-0.5'>
               <dd
                 className={cn(
@@ -785,7 +785,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
                 )}>
                 {quantity}
               </dd>
-              <dt className='text-[9px] font-semibold uppercase tracking-wider text-slate-400'>
+              <dt className='text-[9px] font-semibold uppercase tracking-wider text-muted-foreground'>
                 Stock
               </dt>
             </div>
@@ -793,7 +793,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
               <dd className='text-[13px] font-semibold leading-none text-[#141413]'>
                 {showSold ? totalSold : "--"}
               </dd>
-              <dt className='text-[9px] font-semibold uppercase tracking-wider text-slate-400'>
+              <dt className='text-[9px] font-semibold uppercase tracking-wider text-muted-foreground'>
                 Sold
               </dt>
             </div>
@@ -805,7 +805,7 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
                 )}>
                 {totalReturned}
               </dd>
-              <dt className='text-[9px] font-semibold uppercase tracking-wider text-slate-400'>
+              <dt className='text-[9px] font-semibold uppercase tracking-wider text-muted-foreground'>
                 Return
               </dt>
             </div>
@@ -816,30 +816,30 @@ const MobileProductCard: React.FC<MobileProductCardProps> = ({
             <button
               type='button'
               onClick={handleVariantClick}
-              className='mt-auto flex h-7 w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-2.5 text-[#141413] transition active:scale-[0.98] active:bg-slate-50'>
+              className='mt-auto flex h-7 w-full items-center justify-between rounded-lg border border-border bg-background px-2.5 text-[#141413] transition active:scale-[0.98] active:bg-muted'>
               <span className='flex items-center gap-1.5 text-[12px] font-semibold'>
                 <Layers className='h-3.5 w-3.5 text-violet-600' />
                 {variantCount} variant{variantCount !== 1 && "s"}
               </span>
-              <ChevronRight className='h-4 w-4 text-slate-400' />
+              <ChevronRight className='h-4 w-4 text-muted-foreground' />
             </button>
           ) : (
-            <div className='mt-auto flex h-11 w-full items-center rounded-lg border border-dashed border-slate-200 px-2.5 text-[11px] text-slate-400'>
+            <div className='mt-auto flex h-11 w-full items-center rounded-lg border border-dashed border-border px-2.5 text-[11px] text-muted-foreground'>
               <Package className='mr-1.5 h-3.5 w-3.5' />
               Single option
             </div>
           )}
 
           {/* Footer */}
-          <div className='flex items-center justify-between border-t border-slate-100 pt-1.5'>
+          <div className='flex items-center justify-between border-t border-border pt-1.5'>
             {/* Category (single line, +N overflow) */}
-            <div className='flex items-center gap-1 text-slate-500'>
-              <Tag className='h-3 w-3 shrink-0 text-slate-400' />
+            <div className='flex items-center gap-1 text-muted-foreground'>
+              <Tag className='h-3 w-3 shrink-0 text-muted-foreground' />
               <span className='truncate text-[10px] font-medium uppercase tracking-wide'>
                 {cats[0]}
               </span>
               {extraCats > 0 && (
-                <span className='shrink-0 rounded bg-slate-100 px-1 text-[10px] font-semibold text-slate-500'>
+                <span className='shrink-0 rounded bg-muted px-1 text-[10px] font-semibold text-muted-foreground'>
                   +{extraCats}
                 </span>
               )}

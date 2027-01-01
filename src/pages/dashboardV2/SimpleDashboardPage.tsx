@@ -392,8 +392,8 @@ const DashboardPage: React.FC = () => {
             {statusCounts.map((status) => (
               <span
                 key={status._id}
-                className='bg-white rounded-full px-3 h-7 inline-flex items-center gap-1.5 text-xs font-medium text-[#1A1A1A]'>
-                <span className='h-2 w-2 rounded-full bg-[#E1573F]' />
+                className='bg-background rounded-full px-3 h-7 inline-flex items-center gap-1.5 text-xs font-medium text-foreground'>
+                <span className='h-2 w-2 rounded-full bg-[#E1573F] dark:bg-[#F2785E]' />
                 <span className='capitalize'>{status._id}</span>
                 <span className='font-bold'>{status.count}</span>
               </span>
@@ -431,8 +431,8 @@ const DashboardPage: React.FC = () => {
   };
 
   return (
-    <div className='min-h-screen bg-[#E8E8E6] pb-6'>
-      <div className='bg-white p-3 sm:p-2 lg:p-6 mx-0 space-y-3 sm:space-y-4'>
+    <div className='min-h-screen bg-[#E8E8E6] dark:bg-background pb-6'>
+      <div className='bg-background p-3 sm:p-2 lg:p-6 mx-0 space-y-3 sm:space-y-4'>
         {/* Header */}
         <PageHeader
           icon={
@@ -460,7 +460,7 @@ const DashboardPage: React.FC = () => {
                 }}
               />
               <Button
-                className='bg-[#111111] hover:bg-[#1A1A1A] text-white rounded-full shadow-none h-9 sm:h-10 px-5 text-sm sm:text-base'
+                className='bg-foreground text-background hover:bg-foreground/90 rounded-full shadow-none h-9 sm:h-10 px-5 text-sm sm:text-base'
                 onClick={() => generateReport()}
                 disabled={loadingCSV}>
                 {loadingCSV ? (
@@ -483,7 +483,7 @@ const DashboardPage: React.FC = () => {
               {[...Array(8)].map((_, i) => (
                 <div
                   key={i}
-                  className='h-32 bg-[#EFEDEB] rounded-3xl animate-pulse'
+                  className='h-32 bg-[#EFEDEB] dark:bg-muted rounded-3xl animate-pulse'
                 />
               ))}
             </div>
@@ -491,7 +491,7 @@ const DashboardPage: React.FC = () => {
               {[...Array(3)].map((_, i) => (
                 <div
                   key={i}
-                  className='h-72 bg-[#EFEDEB] rounded-3xl animate-pulse'
+                  className='h-72 bg-[#EFEDEB] dark:bg-muted rounded-3xl animate-pulse'
                 />
               ))}
             </div>

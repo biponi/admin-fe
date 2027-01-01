@@ -80,9 +80,9 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
     <>
       <div
         className={cn(
-          "group flex flex-col rounded-2xl border bg-white overflow-hidden",
+          "group flex flex-col rounded-2xl border bg-background overflow-hidden",
           "shadow hover:shadow-md transition-shadow duration-200",
-          hasAlerts ? "border-red-200" : "border-gray-100",
+          hasAlerts ? "border-red-200" : "border-border",
         )}>
         {/* ─── Alert strip ─── */}
         {hasAlerts && (
@@ -118,13 +118,13 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
         <div className='px-4 pt-4 pb-3 flex items-start justify-between gap-3'>
           <div className='flex-1 min-w-0'>
             <div className='flex items-center gap-2'>
-              <span className='text-base font-bold text-gray-900 tabular-nums'>
+              <span className='text-base font-bold text-foreground tabular-nums'>
                 #{order.orderNumber}
               </span>
             </div>
             <div className='flex items-center gap-1.5 mt-1'>
-              <Calendar className='w-3 h-3 text-gray-400 shrink-0' />
-              <span className='text-[11px] text-gray-400'>
+              <Calendar className='w-3 h-3 text-muted-foreground shrink-0' />
+              <span className='text-[11px] text-muted-foreground'>
                 {formatDate(order.timestamps.createdAt)}
               </span>
             </div>
@@ -137,7 +137,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                 <p className='text-[10px] text-red-400 font-medium leading-none mb-0.5'>
                   Due
                 </p>
-                <p className='text-sm font-bold text-gray-900 tabular-nums'>
+                <p className='text-sm font-bold text-foreground tabular-nums'>
                   {formatCurrency(order.remaining)}
                 </p>
               </div>
@@ -145,16 +145,16 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
 
             <Popover>
               <PopoverTrigger asChild>
-                <button className='w-8 h-8 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 flex items-center justify-center transition-colors'>
-                  <CreditCard className='w-3.5 h-3.5 text-gray-500' />
+                <button className='w-8 h-8 rounded-lg border border-border bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors'>
+                  <CreditCard className='w-3.5 h-3.5 text-muted-foreground' />
                 </button>
               </PopoverTrigger>
               <PopoverContent
                 align='end'
-                className='w-72 p-0 overflow-hidden rounded-xl shadow-lg border-gray-100'>
-                <div className='px-4 py-3 border-b border-gray-100 flex items-center gap-2'>
-                  <CreditCard className='w-4 h-4 text-gray-500' />
-                  <span className='text-sm font-semibold text-gray-900'>
+                className='w-72 p-0 overflow-hidden rounded-xl shadow-lg border-border'>
+                <div className='px-4 py-3 border-b border-border flex items-center gap-2'>
+                  <CreditCard className='w-4 h-4 text-muted-foreground' />
+                  <span className='text-sm font-semibold text-foreground'>
                     Payment summary
                   </span>
                 </div>
@@ -181,14 +181,14 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                   ].map(({ label, value, icon, highlight }) => (
                     <div
                       key={label}
-                      className='flex items-center justify-between px-3 py-2 rounded-lg bg-gray-50 text-sm'>
-                      <span className='text-gray-500 flex items-center gap-1.5'>
+                      className='flex items-center justify-between px-3 py-2 rounded-lg bg-muted text-sm'>
+                      <span className='text-muted-foreground flex items-center gap-1.5'>
                         {icon}
                         {label}
                       </span>
                       <span
                         className={cn(
-                          "font-semibold text-gray-800",
+                          "font-semibold text-foreground",
                           highlight,
                         )}>
                         {value}
@@ -197,7 +197,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                   ))}
 
                   <div className='flex items-center justify-between px-3 py-2.5 rounded-lg bg-gray-900 text-sm mt-2'>
-                    <span className='text-gray-300 font-medium'>Total</span>
+                    <span className='text-muted-foreground font-medium'>Total</span>
                     <span className='font-bold text-white tabular-nums'>
                       {formatCurrency(totalAmount)}
                     </span>
@@ -227,12 +227,12 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
           </div>
         </div>
 
-        <div className='border-t border-gray-100 mx-4' />
+        <div className='border-t border-border mx-4' />
 
         {/* ─── Customer section ─── */}
         <div className='px-4 py-3 space-y-2'>
           <div className='flex items-center justify-between'>
-            <p className='text-[11px] font-semibold text-gray-400 uppercase tracking-wide'>
+            <p className='text-[11px] font-semibold text-muted-foreground uppercase tracking-wide'>
               Customer
             </p>
             <button
@@ -250,7 +250,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
               </span>
             </div>
             <div className='flex-1 min-w-0'>
-              <p className='text-sm font-semibold text-gray-900 leading-none'>
+              <p className='text-sm font-semibold text-foreground leading-none'>
                 {order.customer.name}
               </p>
               <a
@@ -263,8 +263,8 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
 
           {showFullDetails && (
             <div className='flex items-start gap-2'>
-              <MapPin className='w-3.5 h-3.5 text-gray-400 mt-0.5 shrink-0' />
-              <p className='text-xs text-gray-600 leading-relaxed'>
+              <MapPin className='w-3.5 h-3.5 text-muted-foreground mt-0.5 shrink-0' />
+              <p className='text-xs text-muted-foreground leading-relaxed'>
                 {order.shipping.address}
                 {showFullDetails &&
                   order.shipping.district &&
@@ -272,7 +272,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                 {showFullDetails &&
                   order.shipping.division &&
                   `, ${order.shipping.division}`}
-                {!showFullDetails && <span className='text-gray-400'> …</span>}
+                {!showFullDetails && <span className='text-muted-foreground'> …</span>}
               </p>
             </div>
           )}
@@ -284,8 +284,8 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 className='flex items-center gap-2'>
-                <Mail className='w-3.5 h-3.5 text-gray-400 shrink-0' />
-                <span className='text-xs text-gray-600'>
+                <Mail className='w-3.5 h-3.5 text-muted-foreground shrink-0' />
+                <span className='text-xs text-muted-foreground'>
                   {order.customer.email}
                 </span>
               </motion.div>
@@ -293,7 +293,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
           </AnimatePresence>
         </div>
 
-        <div className='border-t border-gray-100 mx-4' />
+        <div className='border-t border-border mx-4' />
 
         {/* ─── Products section ─── */}
         <div className='px-4 py-3'>
@@ -301,11 +301,11 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
             onClick={() => setProductsExpanded(!productsExpanded)}
             className='w-full flex items-center justify-between group/btn'>
             <div className='flex items-center gap-2'>
-              <Package className='w-3.5 h-3.5 text-gray-400' />
-              <span className='text-[11px] font-semibold text-gray-400 uppercase tracking-wide'>
+              <Package className='w-3.5 h-3.5 text-muted-foreground' />
+              <span className='text-[11px] font-semibold text-muted-foreground uppercase tracking-wide'>
                 Products
               </span>
-              <span className='text-[11px] font-bold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-full'>
+              <span className='text-[11px] font-bold text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full'>
                 {localOrder.products.length}
               </span>
             </div>
@@ -323,7 +323,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
               <motion.div
                 animate={{ rotate: productsExpanded ? 180 : 0 }}
                 transition={{ duration: 0.2 }}>
-                <ChevronDown className='w-4 h-4 text-gray-400' />
+                <ChevronDown className='w-4 h-4 text-muted-foreground' />
               </motion.div>
             </div>
           </button>
@@ -342,9 +342,9 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.04 }}
-                    className='flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 p-2.5'>
+                    className='flex items-center gap-3 rounded-xl border border-border bg-muted p-2.5'>
                     {/* Thumbnail */}
-                    <div className='w-10 h-10 rounded-lg overflow-hidden border border-gray-200 shrink-0 bg-white'>
+                    <div className='w-10 h-10 rounded-lg overflow-hidden border border-border shrink-0 bg-background'>
                       {product.thumbnail ? (
                         <img
                           src={product.thumbnail}
@@ -353,28 +353,28 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                         />
                       ) : (
                         <div className='w-full h-full flex items-center justify-center'>
-                          <Package className='w-4 h-4 text-gray-300' />
+                          <Package className='w-4 h-4 text-muted-foreground' />
                         </div>
                       )}
                     </div>
 
                     {/* Info */}
                     <div className='flex-1 min-w-0'>
-                      <p className='text-xs font-semibold text-gray-900 truncate leading-snug'>
+                      <p className='text-xs font-semibold text-foreground truncate leading-snug'>
                         {product.name}
                       </p>
                       <div className='flex items-center gap-1.5 mt-0.5 flex-wrap'>
                         {product.variation?.color && (
-                          <span className='text-[10px] text-gray-500 bg-white border border-gray-200 px-1.5 py-0.5 rounded capitalize'>
+                          <span className='text-[10px] text-muted-foreground bg-background border border-border px-1.5 py-0.5 rounded capitalize'>
                             {product.variation.color}
                           </span>
                         )}
                         {product.variation?.size && (
-                          <span className='text-[10px] text-gray-500 bg-white border border-gray-200 px-1.5 py-0.5 rounded'>
+                          <span className='text-[10px] text-muted-foreground bg-background border border-border px-1.5 py-0.5 rounded'>
                             {product.variation.size}
                           </span>
                         )}
-                        <span className='text-[10px] text-gray-400'>
+                        <span className='text-[10px] text-muted-foreground'>
                           ×{product.quantity}
                         </span>
                         {product.quantity <= 0 && (
@@ -386,7 +386,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
                     </div>
 
                     {/* Price */}
-                    <span className='text-xs font-bold text-gray-900 tabular-nums shrink-0'>
+                    <span className='text-xs font-bold text-foreground tabular-nums shrink-0'>
                       ৳{product.totalPrice.toFixed(0)}
                     </span>
                   </motion.div>
@@ -394,7 +394,7 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
 
                 {/* Product total */}
                 <div className='flex items-center justify-between px-2.5 py-2 rounded-lg bg-gray-900 mt-1'>
-                  <span className='text-[11px] font-medium text-gray-400'>
+                  <span className='text-[11px] font-medium text-muted-foreground'>
                     Order total
                   </span>
                   <span className='text-sm font-bold text-white tabular-nums'>
@@ -407,13 +407,13 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
         </div>
 
         {/* ─── Action footer ─── */}
-        <div className='px-4 py-3 mt-auto border-t border-gray-100 flex items-center gap-2'>
+        <div className='px-4 py-3 mt-auto border-t border-border flex items-center gap-2'>
           {canEdit && (
             <button
               onClick={() => setShowEditSheet(true)}
               className='flex items-center justify-center gap-1.5 flex-1 h-9 rounded-lg
-                         border border-gray-200 bg-white hover:bg-gray-50 text-xs font-semibold
-                         text-gray-600 transition-colors'>
+                         border border-border bg-background hover:bg-muted text-xs font-semibold
+                         text-muted-foreground transition-colors'>
               <Edit className='w-3.5 h-3.5' />
               <span className='hidden sm:inline'>Edit</span>
             </button>
@@ -458,22 +458,22 @@ export const OrderConfirmationCard: React.FC<OrderConfirmationCardProps> = ({
               exit={{ scale: 0.96, opacity: 0, y: 8 }}
               transition={{ duration: 0.18 }}
               onClick={(e) => e.stopPropagation()}
-              className='bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh]
-                         flex flex-col overflow-hidden border border-gray-100'>
+              className='bg-background rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh]
+                         flex flex-col overflow-hidden border border-border'>
               {/* Modal header */}
-              <div className='px-6 py-4 border-b border-gray-100 flex items-center justify-between'>
+              <div className='px-6 py-4 border-b border-border flex items-center justify-between'>
                 <div>
-                  <h2 className='text-base font-bold text-gray-900'>
+                  <h2 className='text-base font-bold text-foreground'>
                     Edit order
                   </h2>
-                  <p className='text-xs text-gray-400 mt-0.5'>
+                  <p className='text-xs text-muted-foreground mt-0.5'>
                     #{order.orderNumber}
                   </p>
                 </div>
                 <button
                   onClick={() => setShowEditSheet(false)}
-                  className='w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-50 flex items-center justify-center transition-colors'>
-                  <XCircle className='w-4 h-4 text-gray-500' />
+                  className='w-8 h-8 rounded-lg border border-border hover:bg-muted flex items-center justify-center transition-colors'>
+                  <XCircle className='w-4 h-4 text-muted-foreground' />
                 </button>
               </div>
               <div className='flex-1 overflow-y-auto p-6'>

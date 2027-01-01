@@ -1,18 +1,8 @@
 "use client";
+import { useMemo } from "react";
 import { Pie, PieChart } from "recharts";
 import { ChartConfig, ChartContainer } from "../../components/ui/chart";
-import { DASHBOARD_THEME, labelClass, pillClass } from "./dashboardTheme";
-
-const chartConfig = {
-  completed: {
-    label: "Completed",
-    color: DASHBOARD_THEME.accent,
-  },
-  remaining: {
-    label: "Remaining",
-    color: DASHBOARD_THEME.accentTint2,
-  },
-} satisfies ChartConfig;
+import { pillClass, useDashboardTheme } from "./dashboardTheme";
 
 interface DonutGaugeCardProps {
   /** 0–100 completion percentage. */
@@ -32,14 +22,23 @@ const DonutGaugeCard: React.FC<DonutGaugeCardProps> = ({
   centerLabel,
   chips = [],
 }) => {
+  const theme = useDashboardTheme();
   const clamped = Math.max(0, Math.min(100, Math.round(percent)));
   const data = [
-    { name: "completed", value: clamped, fill: DASHBOARD_THEME.accent },
-    { name: "remaining", value: 100 - clamped, fill: DASHBOARD_THEME.accentTint2 },
+    { name: "completed", value: clamped, fill: theme.accent },
+    { name: "remaining", value: 100 - clamped, fill: theme.accentTint2 },
   ];
+  const chartConfig = useMemo(
+    () =>
+      ({
+        completed: { label: "Completed", color: theme.accent },
+        remaining: { label: "Remaining", color: theme.accentTint2 },
+      }) satisfies ChartConfig,
+    [theme],
+  );
 
   return (
-    <div className='bg-[#EFEDEB] rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-between gap-3'>
+    <div className='bg-[#EFEDEB] dark:bg-[#1A1A1A] rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-between gap-3'>
       <div className='relative w-full max-w-[220px] aspect-square'>
         <ChartContainer
           config={chartConfig}
@@ -61,10 +60,10 @@ const DonutGaugeCard: React.FC<DonutGaugeCardProps> = ({
           </PieChart>
         </ChartContainer>
         <div className='absolute inset-0 flex flex-col items-center justify-center pointer-events-none'>
-          <span className='text-3xl font-bold text-[#1A1A1A] tracking-tight'>
+          <span className='text-3xl font-bold text-[#1A1A1A] dark:text-[#FAFAFA] tracking-tight'>
             {clamped}%
           </span>
-          <span className='text-[11px] text-[#9A9A98] mt-0.5'>{centerLabel}</span>
+          <span className='text-[11px] text-[#9A9A98] dark:text-[#A6A6A6] mt-0.5'>{centerLabel}</span>
         </div>
       </div>
 
@@ -73,8 +72,8 @@ const DonutGaugeCard: React.FC<DonutGaugeCardProps> = ({
           {chips.map((chip) => (
             <span
               key={chip.label}
-              className={`${pillClass} inline-flex items-center gap-1.5 px-3 h-7 text-xs font-medium text-[#1A1A1A]`}>
-              <span className='h-2 w-2 rounded-full bg-[#E1573F]' />
+              className={`${pillClass} inline-flex items-center gap-1.5 px-3 h-7 text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAFA]`}>
+              <span className='h-2 w-2 rounded-full bg-[#E1573F] dark:bg-[#F2785E]' />
               {chip.label} {chip.value}
             </span>
           ))}

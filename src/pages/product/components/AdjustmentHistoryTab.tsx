@@ -172,10 +172,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
     <div className='space-y-4'>
       {/* Summary Cards */}
       <div className='grid grid-cols-1 md:grid-cols-5 gap-4'>
-        <div className='bg-white rounded-lg border border-slate-100 p-6 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border p-6 shadow-sm'>
           <div className='flex items-center justify-between'>
             <div>
-              <p className='text-sm text-slate-500'>Total Adjustments</p>
+              <p className='text-sm text-muted-foreground'>Total Adjustments</p>
               <p className='text-2xl font-bold'>
                 {adjustmentHistory?.summary.totalAdjustments || 0}
               </p>
@@ -185,10 +185,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
             </div>
           </div>
         </div>
-        <div className='bg-white rounded-lg border border-slate-100 p-6 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border p-6 shadow-sm'>
           <div className='flex items-center justify-between'>
             <div>
-              <p className='text-sm text-slate-500'>Total Added</p>
+              <p className='text-sm text-muted-foreground'>Total Added</p>
               <p className='text-2xl font-bold text-green-600'>
                 +{adjustmentHistory?.summary.totalAdded || 0}
               </p>
@@ -198,10 +198,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
             </div>
           </div>
         </div>
-        <div className='bg-white rounded-lg border border-slate-100 p-6 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border p-6 shadow-sm'>
           <div className='flex items-center justify-between'>
             <div>
-              <p className='text-sm text-slate-500'>Total Removed</p>
+              <p className='text-sm text-muted-foreground'>Total Removed</p>
               <p className='text-2xl font-bold text-red-600'>
                 -{adjustmentHistory?.summary.totalRemoved || 0}
               </p>
@@ -211,10 +211,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
             </div>
           </div>
         </div>
-        <div className='bg-white rounded-lg border border-slate-100 p-6 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border p-6 shadow-sm'>
           <div className='flex items-center justify-between'>
             <div>
-              <p className='text-sm text-slate-500'>Net Change</p>
+              <p className='text-sm text-muted-foreground'>Net Change</p>
               <p
                 className={`text-2xl font-bold ${
                   (adjustmentHistory?.summary.netChange || 0) >= 0
@@ -230,10 +230,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
             </div>
           </div>
         </div>
-        <div className='bg-white rounded-lg border border-slate-100 p-6 shadow-sm'>
+        <div className='bg-background rounded-lg border border-border p-6 shadow-sm'>
           <div className='flex items-center justify-between'>
             <div>
-              <p className='text-sm text-slate-500'>Pending</p>
+              <p className='text-sm text-muted-foreground'>Pending</p>
               <p className='text-2xl font-bold'>
                 {adjustmentHistory?.summary.pendingApprovals || 0}
               </p>
@@ -246,17 +246,17 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
       </div>
 
       {/* Filter Section */}
-      <div className='bg-white rounded-lg border border-slate-100 shadow-sm'>
-        <div className='p-6 border-b border-slate-100'>
+      <div className='bg-background rounded-lg border border-border shadow-sm'>
+        <div className='p-6 border-b border-border'>
           <div className='flex items-center'>
-            <Filter className='mr-2 h-5 w-5 text-slate-700' />
-            <h3 className='text-lg font-semibold text-slate-900'>Filters</h3>
+            <Filter className='mr-2 h-5 w-5 text-foreground' />
+            <h3 className='text-lg font-semibold text-foreground'>Filters</h3>
           </div>
         </div>
         <div className='p-6'>
           <div className='grid grid-cols-1 md:grid-cols-6 gap-4'>
             <div>
-              <label className='text-sm font-medium text-slate-700'>Start Date</label>
+              <label className='text-sm font-medium text-foreground'>Start Date</label>
               <Input
                 type='date'
                 value={startDate}
@@ -265,7 +265,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
               />
             </div>
             <div>
-              <label className='text-sm font-medium text-slate-700'>End Date</label>
+              <label className='text-sm font-medium text-foreground'>End Date</label>
               <Input
                 type='date'
                 value={endDate}
@@ -274,7 +274,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
               />
             </div>
             <div>
-              <label className='text-sm font-medium text-slate-700'>Type</label>
+              <label className='text-sm font-medium text-foreground'>Type</label>
               <Select
                 value={adjustmentTypeFilter}
                 onValueChange={setAdjustmentTypeFilter}>
@@ -290,7 +290,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
               </Select>
             </div>
             <div>
-              <label className='text-sm font-medium text-slate-700'>Status</label>
+              <label className='text-sm font-medium text-foreground'>Status</label>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className='mt-1'>
                   <SelectValue placeholder='All statuses' />
@@ -305,7 +305,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
               </Select>
             </div>
             <div>
-              <label className='text-sm font-medium text-slate-700'>Sort By</label>
+              <label className='text-sm font-medium text-foreground'>Sort By</label>
               <Select value={sortBy} onValueChange={setSortBy}>
                 <SelectTrigger className='mt-1'>
                   <SelectValue placeholder='Sort by' />
@@ -324,7 +324,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
               <Button onClick={handleFilter} className='flex-1 bg-indigo-600 hover:bg-indigo-700'>
                 Apply Filters
               </Button>
-              <Button onClick={handleReset} variant='outline' className='border-slate-300 text-slate-700 hover:bg-slate-50'>
+              <Button onClick={handleReset} variant='outline' className='border-border text-foreground hover:bg-muted'>
                 <X className='h-4 w-4 mr-1' />
                 Reset
               </Button>
@@ -334,27 +334,27 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
       </div>
 
       {/* DataTable with Sticky Header */}
-      <div className='bg-white rounded-lg border border-slate-100 shadow-sm'>
+      <div className='bg-background rounded-lg border border-border shadow-sm'>
         <div className='max-h-[600px] overflow-y-auto'>
           <Table divClass='relative'>
-            <TableHeader className='sticky top-0 bg-white border-b border-slate-200 z-10'>
-              <TableRow className='bg-slate-50 hover:bg-slate-50'>
-                <TableHead className='text-slate-700 font-semibold'>Type</TableHead>
-                <TableHead className='text-slate-700 font-semibold'>Variant</TableHead>
-                <TableHead className='text-right text-slate-700 font-semibold'>Old Qty</TableHead>
-                <TableHead className='text-right text-slate-700 font-semibold'>New Qty</TableHead>
-                <TableHead className='text-right text-slate-700 font-semibold'>Change</TableHead>
-                <TableHead className='text-slate-700 font-semibold'>Reason</TableHead>
-                <TableHead className='text-slate-700 font-semibold'>Adjusted By</TableHead>
-                <TableHead className='text-slate-700 font-semibold'>Status</TableHead>
-                <TableHead className='text-slate-700 font-semibold'>Date</TableHead>
+            <TableHeader className='sticky top-0 bg-background border-b border-border z-10'>
+              <TableRow className='bg-muted/60 hover:bg-muted'>
+                <TableHead className='text-foreground font-semibold'>Type</TableHead>
+                <TableHead className='text-foreground font-semibold'>Variant</TableHead>
+                <TableHead className='text-right text-foreground font-semibold'>Old Qty</TableHead>
+                <TableHead className='text-right text-foreground font-semibold'>New Qty</TableHead>
+                <TableHead className='text-right text-foreground font-semibold'>Change</TableHead>
+                <TableHead className='text-foreground font-semibold'>Reason</TableHead>
+                <TableHead className='text-foreground font-semibold'>Adjusted By</TableHead>
+                <TableHead className='text-foreground font-semibold'>Status</TableHead>
+                <TableHead className='text-foreground font-semibold'>Date</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {adjustmentHistory?.adjustments?.map((adjustment) => (
                 <TableRow
                   key={adjustment.adjustmentId}
-                  className='cursor-pointer hover:bg-slate-50'
+                  className='cursor-pointer hover:bg-muted'
                   onClick={() => handleAdjustmentClick(adjustment)}>
                   <TableCell>
                     <Badge
@@ -383,7 +383,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                         )}
                       </span>
                     ) : (
-                      <span className='text-slate-400 text-sm'>Standard</span>
+                      <span className='text-muted-foreground text-sm'>Standard</span>
                     )}
                   </TableCell>
                   <TableCell className='text-right'>
@@ -398,7 +398,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                         ? "text-green-600"
                         : adjustment.quantityChange < 0
                           ? "text-red-600"
-                          : "text-slate-600"
+                          : "text-muted-foreground"
                     }`}>
                     {adjustment.quantityChange > 0 ? "+" : ""}
                     {adjustment.quantityChange}
@@ -413,7 +413,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                       <p className='font-medium'>
                         {adjustment.adjustedBy.userName}
                       </p>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-xs text-muted-foreground'>
                         {adjustment.adjustedBy.userType}
                       </p>
                     </div>
@@ -438,7 +438,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 <TableRow>
                   <TableCell
                     colSpan={9}
-                    className='text-center py-8 text-slate-500'>
+                    className='text-center py-8 text-muted-foreground'>
                     No adjustments found
                   </TableCell>
                 </TableRow>
@@ -448,9 +448,9 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
         </div>
 
         {/* Pagination */}
-        <div className='border-t border-slate-200 p-4'>
+        <div className='border-t border-border p-4'>
           <div className='flex items-center justify-between'>
-            <div className='text-sm text-slate-600'>
+            <div className='text-sm text-muted-foreground'>
               Showing{" "}
               {((adjustmentHistory?.pagination.currentPage || 1) - 1) *
                 (adjustmentParams.limit || 20) +
@@ -487,10 +487,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     page: (adjustmentParams.page || 1) - 1,
                   })
                 }
-                className='border-slate-300 text-slate-700 hover:bg-slate-50'>
+                className='border-border text-foreground hover:bg-muted'>
                 Previous
               </Button>
-              <span className='text-sm text-slate-700'>
+              <span className='text-sm text-foreground'>
                 Page {adjustmentHistory?.pagination.currentPage} of{" "}
                 {adjustmentHistory?.pagination.totalPages}
               </span>
@@ -503,7 +503,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     page: (adjustmentParams.page || 1) + 1,
                   })
                 }
-                className='border-slate-300 text-slate-700 hover:bg-slate-50'>
+                className='border-border text-foreground hover:bg-muted'>
                 Next
               </Button>
             </div>
@@ -534,21 +534,21 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                   <h3 className='font-semibold mb-2'>Adjustment Details</h3>
                   <div className='space-y-1 text-sm'>
                     <p>
-                      <span className='text-slate-500'>Type:</span>{" "}
-                      <Badge variant='outline' className='border-slate-300'>
+                      <span className='text-muted-foreground'>Type:</span>{" "}
+                      <Badge variant='outline' className='border-border'>
                         {selectedAdjustment?.adjustmentType}
                       </Badge>
                     </p>
                     <p>
-                      <span className='text-slate-500'>Old Quantity:</span>{" "}
+                      <span className='text-muted-foreground'>Old Quantity:</span>{" "}
                       {selectedAdjustment?.oldQuantity}
                     </p>
                     <p>
-                      <span className='text-slate-500'>New Quantity:</span>{" "}
+                      <span className='text-muted-foreground'>New Quantity:</span>{" "}
                       {selectedAdjustment?.newQuantity}
                     </p>
                     <p>
-                      <span className='text-slate-500'>Change:</span>{" "}
+                      <span className='text-muted-foreground'>Change:</span>{" "}
                       <span
                         className={`font-semibold ${
                           (selectedAdjustment?.quantityChange || 0) > 0
@@ -568,15 +568,15 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     <h3 className='font-semibold mb-2'>Variant Details</h3>
                     <div className='space-y-1 text-sm'>
                       <p>
-                        <span className='text-slate-500'>SKU:</span>{" "}
+                        <span className='text-muted-foreground'>SKU:</span>{" "}
                         {selectedAdjustment.variationDetails.sku || "N/A"}
                       </p>
                       <p>
-                        <span className='text-slate-500'>Color:</span>{" "}
+                        <span className='text-muted-foreground'>Color:</span>{" "}
                         {selectedAdjustment.variationDetails.color || "N/A"}
                       </p>
                       <p>
-                        <span className='text-slate-500'>Size:</span>{" "}
+                        <span className='text-muted-foreground'>Size:</span>{" "}
                         {selectedAdjustment.variationDetails.size || "N/A"}
                       </p>
                     </div>
@@ -586,18 +586,18 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                   <h3 className='font-semibold mb-2'>Reason & Notes</h3>
                   <div className='space-y-1 text-sm'>
                     <p>
-                      <span className='text-slate-500'>Reason:</span>{" "}
+                      <span className='text-muted-foreground'>Reason:</span>{" "}
                       {selectedAdjustment?.reason}
                     </p>
                     {selectedAdjustment?.notes && (
                       <p>
-                        <span className='text-slate-500'>Notes:</span>{" "}
+                        <span className='text-muted-foreground'>Notes:</span>{" "}
                         {selectedAdjustment.notes}
                       </p>
                     )}
                     {selectedAdjustment?.referenceNumber && (
                       <p>
-                        <span className='text-slate-500'>Reference:</span>{" "}
+                        <span className='text-muted-foreground'>Reference:</span>{" "}
                         {selectedAdjustment.referenceNumber}
                       </p>
                     )}
@@ -607,12 +607,12 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                   <h3 className='font-semibold mb-2'>User Information</h3>
                   <div className='space-y-1 text-sm'>
                     <p>
-                      <span className='text-slate-500'>Adjusted By:</span>{" "}
+                      <span className='text-muted-foreground'>Adjusted By:</span>{" "}
                       {selectedAdjustment?.adjustedBy.userName} (
                       {selectedAdjustment?.adjustedBy.userType})
                     </p>
                     <p>
-                      <span className='text-slate-500'>Email:</span>{" "}
+                      <span className='text-muted-foreground'>Email:</span>{" "}
                       {selectedAdjustment?.adjustedBy.userEmail}
                     </p>
                   </div>
@@ -621,8 +621,8 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                   <h3 className='font-semibold mb-2'>Status</h3>
                   <div className='space-y-1 text-sm'>
                     <p>
-                      <span className='text-slate-500'>Current Status:</span>{" "}
-                      <Badge variant='outline' className='border-slate-300'>
+                      <span className='text-muted-foreground'>Current Status:</span>{" "}
+                      <Badge variant='outline' className='border-border'>
                         {getStatusIcon(selectedAdjustment?.status)}
                         <span className='ml-1 capitalize'>
                           {selectedAdjustment?.status}
@@ -631,7 +631,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     </p>
                     {selectedAdjustment?.approvedBy && (
                       <p>
-                        <span className='text-slate-500'>Approved By:</span>{" "}
+                        <span className='text-muted-foreground'>Approved By:</span>{" "}
                         {selectedAdjustment.approvedBy.userName}
                       </p>
                     )}
@@ -641,7 +641,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                   <h3 className='font-semibold mb-2'>Timestamps</h3>
                   <div className='space-y-1 text-sm'>
                     <p>
-                      <span className='text-slate-500'>Created At:</span>{" "}
+                      <span className='text-muted-foreground'>Created At:</span>{" "}
                       {selectedAdjustment &&
                         format(
                           new Date(selectedAdjustment.createdAt),
@@ -650,7 +650,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     </p>
                     {selectedAdjustment?.approvedBy?.approvedAt && (
                       <p>
-                        <span className='text-slate-500'>Approved At:</span>{" "}
+                        <span className='text-muted-foreground'>Approved At:</span>{" "}
                         {format(
                           new Date(selectedAdjustment.approvedBy.approvedAt),
                           "MMM dd, yyyy HH:mm",
@@ -679,37 +679,37 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 </Badge>
                 <span className='ml-2'>Adjustment Details</span>
               </SheetTitle>
-              <SheetDescription className='text-slate-500'>
+              <SheetDescription className='text-muted-foreground'>
                 Full inventory adjustment information
               </SheetDescription>
             </SheetHeader>
             <ScrollArea className='h-[calc(100vh-200px)] mt-6'>
               <div className='space-y-6'>
                 <div>
-                  <h3 className='font-semibold mb-3 text-lg text-slate-900'>
+                  <h3 className='font-semibold mb-3 text-lg text-foreground'>
                     Adjustment Details
                   </h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>Type:</span>
-                      <Badge variant='outline' className='border-slate-300'>
+                      <span className='text-muted-foreground font-medium'>Type:</span>
+                      <Badge variant='outline' className='border-border'>
                         {selectedAdjustment?.adjustmentType}
                       </Badge>
                     </div>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Old Quantity:
                       </span>
                       <span>{selectedAdjustment?.oldQuantity}</span>
                     </div>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         New Quantity:
                       </span>
                       <span>{selectedAdjustment?.newQuantity}</span>
                     </div>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Quantity Change:
                       </span>
                       <span
@@ -729,18 +729,18 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
 
                 {selectedAdjustment?.variationDetails && (
                   <div>
-                    <h3 className='font-semibold mb-3 text-lg text-slate-900'>
+                    <h3 className='font-semibold mb-3 text-lg text-foreground'>
                       Variant Details
                     </h3>
-                    <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                    <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                       <div className='flex justify-between'>
-                        <span className='text-slate-600 font-medium'>SKU:</span>
+                        <span className='text-muted-foreground font-medium'>SKU:</span>
                         <span>
                           {selectedAdjustment.variationDetails.sku || "N/A"}
                         </span>
                       </div>
                       <div className='flex justify-between'>
-                        <span className='text-slate-600 font-medium'>
+                        <span className='text-muted-foreground font-medium'>
                           Color:
                         </span>
                         <span>
@@ -748,7 +748,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                         </span>
                       </div>
                       <div className='flex justify-between'>
-                        <span className='text-slate-600 font-medium'>Size:</span>
+                        <span className='text-muted-foreground font-medium'>Size:</span>
                         <span>
                           {selectedAdjustment.variationDetails.size || "N/A"}
                         </span>
@@ -758,16 +758,16 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 )}
 
                 <div>
-                  <h3 className='font-semibold mb-3 text-lg text-slate-900'>Reason & Notes</h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <h3 className='font-semibold mb-3 text-lg text-foreground'>Reason & Notes</h3>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <p>
-                      <span className='text-slate-600 font-medium'>Reason:</span>
+                      <span className='text-muted-foreground font-medium'>Reason:</span>
                     </p>
                     <p className='text-base'>{selectedAdjustment?.reason}</p>
                     {selectedAdjustment?.notes && (
                       <>
                         <p>
-                          <span className='text-slate-600 font-medium'>
+                          <span className='text-muted-foreground font-medium'>
                             Notes:
                           </span>
                         </p>
@@ -776,7 +776,7 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     )}
                     {selectedAdjustment?.referenceNumber && (
                       <div className='flex justify-between pt-2'>
-                        <span className='text-slate-600 font-medium'>
+                        <span className='text-muted-foreground font-medium'>
                           Reference Number:
                         </span>
                         <span className='font-mono'>
@@ -788,28 +788,28 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 </div>
 
                 <div>
-                  <h3 className='font-semibold mb-3 text-lg text-slate-900'>
+                  <h3 className='font-semibold mb-3 text-lg text-foreground'>
                     User Information
                   </h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Adjusted By:
                       </span>
                       <span>
                         {selectedAdjustment?.adjustedBy.userName}{" "}
-                        <span className='text-slate-500'>
+                        <span className='text-muted-foreground'>
                           ({selectedAdjustment?.adjustedBy.userType})
                         </span>
                       </span>
                     </div>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>Email:</span>
+                      <span className='text-muted-foreground font-medium'>Email:</span>
                       <span>{selectedAdjustment?.adjustedBy.userEmail}</span>
                     </div>
                     {selectedAdjustment?.ipAddress && (
                       <div className='flex justify-between'>
-                        <span className='text-slate-600 font-medium'>
+                        <span className='text-muted-foreground font-medium'>
                           IP Address:
                         </span>
                         <span className='font-mono'>
@@ -821,10 +821,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 </div>
 
                 <div>
-                  <h3 className='font-semibold mb-3 text-lg text-slate-900'>Status</h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <h3 className='font-semibold mb-3 text-lg text-foreground'>Status</h3>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex justify-between items-center'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Current Status:
                       </span>
                       <Badge>
@@ -837,13 +837,13 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                     {selectedAdjustment?.approvedBy && (
                       <>
                         <div className='flex justify-between'>
-                          <span className='text-slate-600 font-medium'>
+                          <span className='text-muted-foreground font-medium'>
                             Approved By:
                           </span>
                           <span>{selectedAdjustment.approvedBy.userName}</span>
                         </div>
                         <div className='flex justify-between'>
-                          <span className='text-slate-600 font-medium'>
+                          <span className='text-muted-foreground font-medium'>
                             Approved At:
                           </span>
                           <span>
@@ -861,10 +861,10 @@ const AdjustmentHistoryTab = ({ productId }: AdjustmentHistoryTabProps) => {
                 </div>
 
                 <div>
-                  <h3 className='font-semibold mb-3 text-lg text-slate-900'>Timestamps</h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <h3 className='font-semibold mb-3 text-lg text-foreground'>Timestamps</h3>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex justify-between'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Created At:
                       </span>
                       <span>

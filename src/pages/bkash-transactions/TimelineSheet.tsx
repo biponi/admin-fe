@@ -15,10 +15,10 @@ import { InlineLoader } from "@/components/loaders";
 
 const timelineDot = (eventType: string) =>
   eventType.includes("failed")
-    ? "bg-[#B3365B]"
+    ? "bg-[#B3365B] dark:bg-[#FB7185]"
     : eventType.includes("success") || eventType === "order_converted"
-      ? "bg-[#1A7F37]"
-      : "bg-[#D97757]";
+      ? "bg-[#1A7F37] dark:bg-[#4ADE80]"
+      : "bg-[#D97757] dark:bg-[#E08A63]";
 
 interface TimelineSheetProps {
   open: boolean;
@@ -48,12 +48,12 @@ const TimelineSheet = ({ open, onOpenChange, paymentId }: TimelineSheetProps) =>
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side='right'
-        className='w-full sm:max-w-[480px] overflow-y-auto bg-[#FAF9F6] border-l border-[#E8E4DC]'>
+        className='w-full sm:max-w-[480px] overflow-y-auto bg-[#FAF9F6] dark:bg-[#121212] border-l border-[#E8E4DC] dark:border-[#292929]'>
         <SheetHeader>
-          <SheetTitle className='text-left text-[15px] text-[#141413]'>
+          <SheetTitle className='text-left text-[15px] text-[#141413] dark:text-[#FAFAFA]'>
             Payment timeline
           </SheetTitle>
-          <SheetDescription className='text-left font-mono text-[11px] break-all text-[#8A877D]'>
+          <SheetDescription className='text-left font-mono text-[11px] break-all text-[#8A877D] dark:text-[#808080]'>
             {paymentId}
           </SheetDescription>
         </SheetHeader>
@@ -62,7 +62,7 @@ const TimelineSheet = ({ open, onOpenChange, paymentId }: TimelineSheetProps) =>
           {loading ? (
             <InlineLoader domain='analytics' text='Loading Timeline' />
           ) : events.length === 0 ? (
-            <div className='py-10 text-center text-[12px] text-[#8A877D]'>
+            <div className='py-10 text-center text-[12px] text-[#8A877D] dark:text-[#808080]'>
               No events logged for this paymentID.
             </div>
           ) : (
@@ -71,9 +71,9 @@ const TimelineSheet = ({ open, onOpenChange, paymentId }: TimelineSheetProps) =>
                 <div key={event.id} className='relative pl-6'>
                   {/* connector line */}
                   {i < events.length - 1 ? (
-                    <span className='absolute left-[7px] top-5 bottom-[-16px] w-px bg-[#E8E4DC]' />
+                    <span className='absolute left-[7px] top-5 bottom-[-16px] w-px bg-[#E8E4DC] dark:bg-[#292929]' />
                   ) : null}
-                  <span className='absolute left-0 top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#D8D3C8] bg-white'>
+                  <span className='absolute left-0 top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#D8D3C8] dark:border-[#333333] bg-white dark:bg-[#1A1A1A]'>
                     <span
                       className={cn(
                         "h-1.5 w-1.5 rounded-full",
@@ -84,16 +84,16 @@ const TimelineSheet = ({ open, onOpenChange, paymentId }: TimelineSheetProps) =>
 
                   <div className='flex items-center gap-2 flex-wrap'>
                     <EventBadge eventType={event.eventType} />
-                    <span className='text-[10px] text-[#8A877D] whitespace-nowrap'>
+                    <span className='text-[10px] text-[#8A877D] dark:text-[#808080] whitespace-nowrap'>
                       {formatFraudDate(event.timestamps?.createdAt)}
                     </span>
                   </div>
 
-                  <div className='mt-1 space-y-0.5 text-[11px] text-[#57554D]'>
+                  <div className='mt-1 space-y-0.5 text-[11px] text-[#57554D] dark:text-[#A6A6A6]'>
                     {event.amount != null ? (
                       <div>
                         Amount:{" "}
-                        <span className='font-semibold tabular-nums text-[#141413]'>
+                        <span className='font-semibold tabular-nums text-[#141413] dark:text-[#FAFAFA]'>
                           ৳{event.amount}
                         </span>
                       </div>
@@ -109,12 +109,12 @@ const TimelineSheet = ({ open, onOpenChange, paymentId }: TimelineSheetProps) =>
                       </div>
                     ) : null}
                     {event.errorMessage ? (
-                      <div className='text-[#B3365B] break-words'>
+                      <div className='text-[#B3365B] dark:text-[#FB7185] break-words'>
                         {event.errorMessage}
                       </div>
                     ) : null}
                     {event.context?.source ? (
-                      <div className='text-[10px] text-[#8A877D]'>
+                      <div className='text-[10px] text-[#8A877D] dark:text-[#808080]'>
                         via {event.context.source}
                       </div>
                     ) : null}

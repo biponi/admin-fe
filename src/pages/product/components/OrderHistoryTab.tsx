@@ -160,16 +160,16 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
     <div className='space-y-6'>
       {/* Summary Cards */}
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Orders
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {orderHistory?.summary.totalOrders || 0}
               </p>
-              <p className='text-xs text-slate-500'>all time</p>
+              <p className='text-xs text-muted-foreground'>all time</p>
             </div>
             <div className='bg-indigo-100 p-2.5 rounded-lg'>
               <ShoppingCart className='h-5 w-5 text-indigo-600' strokeWidth={2.5} />
@@ -177,16 +177,16 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Revenue
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 ৳{orderHistory?.summary.totalRevenue?.toLocaleString() || 0}
               </p>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 earned
               </p>
             </div>
@@ -196,16 +196,16 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Quantity Sold
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {orderHistory?.summary.totalQuantitySold?.toLocaleString() || 0}
               </p>
-              <p className='text-xs text-slate-500'>units</p>
+              <p className='text-xs text-muted-foreground'>units</p>
             </div>
             <div className='bg-purple-100 p-2.5 rounded-lg'>
               <Package className='h-5 w-5 text-purple-600' strokeWidth={2.5} />
@@ -213,19 +213,19 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Avg Order Value
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 ৳
                 {typeof orderHistory?.summary.averageOrderValue === "number"
                   ? orderHistory.summary.averageOrderValue.toFixed(0)
                   : orderHistory?.summary.averageOrderValue || 0}
               </p>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 per order
               </p>
             </div>
@@ -240,13 +240,13 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
       <div className='flex flex-col sm:flex-row gap-3'>
         {/* Search */}
         <div className='relative flex-1 max-w-xs'>
-          <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none' />
+          <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none' />
           <Input
             placeholder='Search orders...'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleFilter()}
-            className='pl-9 h-9 text-sm border-slate-200 bg-white focus-visible:ring-indigo-500'
+            className='pl-9 h-9 text-sm border-border bg-background focus-visible:ring-indigo-500'
           />
         </div>
 
@@ -256,7 +256,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
             type='date'
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className='h-9 text-sm border-slate-200 bg-white focus-visible:ring-indigo-500'
+            className='h-9 text-sm border-border bg-background focus-visible:ring-indigo-500'
           />
         </div>
 
@@ -266,13 +266,13 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
             type='date'
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className='h-9 text-sm border-slate-200 bg-white focus-visible:ring-indigo-500'
+            className='h-9 text-sm border-border bg-background focus-visible:ring-indigo-500'
           />
         </div>
 
         {/* Status */}
         <Select value={statusFilter || "all"} onValueChange={setStatusFilter}>
-          <SelectTrigger className='w-full sm:w-44 h-9 text-sm border-slate-200 bg-white focus:ring-indigo-500'>
+          <SelectTrigger className='w-full sm:w-44 h-9 text-sm border-border bg-background focus:ring-indigo-500'>
             <SelectValue placeholder='All statuses' />
           </SelectTrigger>
           <SelectContent>
@@ -293,7 +293,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
         {hasFilters && (
           <button
             onClick={handleReset}
-            className='h-9 px-3 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5'>
+            className='h-9 px-3 text-sm font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors inline-flex items-center gap-1.5'>
             <X className='h-3.5 w-3.5' />
             Clear
           </button>
@@ -313,7 +313,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
             return (
               <Card
                 key={order.orderId}
-                className='group relative overflow-hidden border border-slate-100 hover:border-slate-200 transition-all duration-300 hover:shadow-sm cursor-pointer'
+                className='group relative overflow-hidden border border-border/60 hover:border-border transition-all duration-300 hover:shadow-sm cursor-pointer'
                 onClick={() => handleOrderClick(order)}>
                 <CardContent className='p-4'>
                   <div className='space-y-4'>
@@ -321,12 +321,12 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     <div className='flex items-start justify-between'>
                       <div className='space-y-1'>
                         <div className='flex items-center gap-2'>
-                          <Hash className='h-4 w-4 text-slate-400' />
-                          <span className='font-semibold text-slate-800 hover:text-indigo-600 transition-colors'>
+                          <Hash className='h-4 w-4 text-muted-foreground' />
+                          <span className='font-semibold text-foreground hover:text-indigo-600 transition-colors'>
                             #{order.orderNumber}
                           </span>
                         </div>
-                        <div className='flex items-center gap-2 text-xs text-slate-500'>
+                        <div className='flex items-center gap-2 text-xs text-muted-foreground'>
                           <Calendar className='h-3 w-3' />
                           {format(new Date(order.orderDate), "MMM dd, yyyy")}
                         </div>
@@ -335,10 +335,10 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     </div>
 
                     {/* Product Variants */}
-                    <div className='bg-slate-50 px-3 py-2 rounded-lg border border-slate-100'>
+                    <div className='bg-muted px-3 py-2 rounded-lg border border-border'>
                       <div className='flex items-center gap-2 mb-2'>
-                        <Package className='h-4 w-4 text-slate-500' />
-                        <span className='text-xs font-semibold text-slate-700'>
+                        <Package className='h-4 w-4 text-muted-foreground' />
+                        <span className='text-xs font-semibold text-foreground'>
                           Product Variants
                         </span>
                       </div>
@@ -356,12 +356,12 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                               </span>
                             )}
                             {detail.quantity > 1 && (
-                              <span className='text-[10px] font-semibold text-slate-500'>
+                              <span className='text-[10px] font-semibold text-muted-foreground'>
                                 ×{detail.quantity}
                               </span>
                             )}
                             {idx < order.productDetails.length - 1 && (
-                              <span className='text-slate-300'>·</span>
+                              <span className='text-muted-foreground'>·</span>
                             )}
                           </div>
                         ))}
@@ -370,19 +370,19 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
 
                     {/* Stats Grid */}
                     <div className='grid grid-cols-2 gap-3'>
-                      <div className='bg-white p-3 rounded-lg border border-slate-100'>
-                        <p className='text-xs text-slate-500 font-semibold mb-1'>
+                      <div className='bg-background p-3 rounded-lg border border-border'>
+                        <p className='text-xs text-muted-foreground font-semibold mb-1'>
                           Quantity
                         </p>
-                        <p className='text-lg font-semibold text-slate-800'>
+                        <p className='text-lg font-semibold text-foreground'>
                           {totalQuantity}
                         </p>
                       </div>
-                      <div className='bg-white p-3 rounded-lg border border-slate-100'>
-                        <p className='text-xs text-slate-500 font-semibold mb-1'>
+                      <div className='bg-background p-3 rounded-lg border border-border'>
+                        <p className='text-xs text-muted-foreground font-semibold mb-1'>
                           Total Price
                         </p>
-                        <p className='text-lg font-semibold text-slate-800'>
+                        <p className='text-lg font-semibold text-foreground'>
                           ৳{order.orderTotal?.toLocaleString() || 0}
                         </p>
                       </div>
@@ -390,8 +390,8 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
 
                     {/* Discount if exists */}
                     {order.discount > 0 && (
-                      <div className='flex items-center justify-between text-sm bg-slate-50 px-3 py-2 rounded-lg border border-slate-100'>
-                        <span className='text-slate-600 font-medium'>
+                      <div className='flex items-center justify-between text-sm bg-muted px-3 py-2 rounded-lg border border-border'>
+                        <span className='text-muted-foreground font-medium'>
                           Discount Applied
                         </span>
                         <span className='text-emerald-600 font-semibold'>
@@ -401,7 +401,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     )}
 
                     {/* View Details */}
-                    <div className='flex items-center justify-end text-sm text-indigo-600 font-medium pt-2 border-t border-slate-100'>
+                    <div className='flex items-center justify-end text-sm text-indigo-600 font-medium pt-2 border-t border-border'>
                       <span>View Details</span>
                       <ChevronRight className='h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform' />
                     </div>
@@ -412,9 +412,9 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
           })}
 
           {(!orderHistory?.orders || orderHistory.orders.length === 0) && (
-            <Card className='border border-dashed border-slate-200'>
+            <Card className='border border-dashed border-border'>
               <CardContent className='py-12 text-center'>
-                <div className='flex flex-col items-center gap-2 text-slate-400'>
+                <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                   <Inbox className='h-8 w-8 opacity-40' />
                   <p className='text-sm font-medium'>No orders found</p>
                   {hasFilters && (
@@ -430,30 +430,30 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
           )}
         </div>
       ) : (
-        <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+        <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
           <div className='overflow-x-auto'>
             <Table>
               <TableHeader>
-                <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Order Number
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Product Variant
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                     Quantity
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                     Discount
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                     Price
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Status
                   </TableHead>
-                  <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                  <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                     Date
                   </TableHead>
                   <TableHead className='w-10' />
@@ -463,7 +463,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                 {orderHistory?.orders?.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={8} className='py-16 text-center'>
-                      <div className='flex flex-col items-center gap-2 text-slate-400'>
+                      <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                         <Inbox className='h-8 w-8 opacity-40' />
                         <p className='text-sm font-medium'>No orders found</p>
                         {hasFilters && (
@@ -487,10 +487,10 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     return (
                       <TableRow
                         key={order.orderId}
-                        className='border-b border-slate-50 hover:bg-slate-50/60 transition-colors group'>
+                        className='border-b border-border hover:bg-muted/60 transition-colors group'>
                         <TableCell className='py-3.5'>
                           <span
-                            className='font-medium text-slate-800 hover:text-indigo-600 cursor-pointer transition-colors'
+                            className='font-medium text-foreground hover:text-indigo-600 cursor-pointer transition-colors'
                             onClick={() => handleOrderClick(order)}>
                             #{order.orderNumber}
                           </span>
@@ -510,18 +510,18 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                                   </span>
                                 )}
                                 {detail.quantity > 1 && (
-                                  <span className='text-[10px] font-semibold text-slate-500'>
+                                  <span className='text-[10px] font-semibold text-muted-foreground'>
                                     ×{detail.quantity}
                                   </span>
                                 )}
                                 {idx < order.productDetails.length - 1 && (
-                                  <span className='text-slate-300'>·</span>
+                                  <span className='text-muted-foreground'>·</span>
                                 )}
                               </div>
                             ))}
                           </div>
                         </TableCell>
-                        <TableCell className='py-3.5 text-right text-sm tabular-nums text-slate-600 font-medium'>
+                        <TableCell className='py-3.5 text-right text-sm tabular-nums text-muted-foreground font-medium'>
                           {totalQuantity}
                         </TableCell>
                         <TableCell className='py-3.5 text-right'>
@@ -530,16 +530,16 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                               -৳{order.discount}
                             </span>
                           ) : (
-                            <span className='text-sm text-slate-300'>—</span>
+                            <span className='text-sm text-muted-foreground'>—</span>
                           )}
                         </TableCell>
-                        <TableCell className='py-3.5 text-right text-sm tabular-nums text-slate-600 font-medium'>
+                        <TableCell className='py-3.5 text-right text-sm tabular-nums text-muted-foreground font-medium'>
                           ৳{order.orderTotal?.toLocaleString() || 0}
                         </TableCell>
                         <TableCell className='py-3.5'>
                           <StatusBadge status={order.status} />
                         </TableCell>
-                        <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                        <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                           {format(
                             new Date(order.orderDate),
                             "MMM dd, yyyy hh:MM a",
@@ -548,7 +548,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                         <TableCell className='py-3.5 text-right pr-3'>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <button className='inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 opacity-0 group-hover:opacity-100 transition-all focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'>
+                              <button className='inline-flex items-center justify-center w-8 h-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted opacity-0 group-hover:opacity-100 transition-all focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'>
                                 <MoreHorizontal className='h-4 w-4' />
                               </button>
                             </DropdownMenuTrigger>
@@ -558,7 +558,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                               <DropdownMenuItem
                                 onClick={() => handleOrderClick(order)}
                                 className='gap-2 cursor-pointer'>
-                                <Eye className='h-3.5 w-3.5 text-slate-500' />
+                                <Eye className='h-3.5 w-3.5 text-muted-foreground' />
                                 View details
                               </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -574,10 +574,10 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
 
           {/* Pagination */}
           {orderHistory && orderHistory.pagination.totalItems > 0 && (
-            <div className='flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-slate-100 bg-slate-50/50'>
-              <p className='text-xs text-slate-500 order-2 sm:order-1'>
+            <div className='flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-border bg-muted/50'>
+              <p className='text-xs text-muted-foreground order-2 sm:order-1'>
                 Showing{" "}
-                <span className='font-medium text-slate-700'>
+                <span className='font-medium text-foreground'>
                   {((orderHistory.pagination.currentPage || 1) - 1) *
                     (orderParams.limit || 20) +
                     1}
@@ -589,7 +589,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                   )}
                 </span>{" "}
                 of{" "}
-                <span className='font-medium text-slate-700'>
+                <span className='font-medium text-foreground'>
                   {orderHistory.pagination.totalItems || 0}
                 </span>{" "}
                 orders
@@ -600,11 +600,11 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                   onClick={() =>
                     fetchOrderHistory({ page: (orderParams.page || 1) - 1 })
                   }
-                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
+                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
                   <ChevronLeft className='h-3.5 w-3.5' />
                   Previous
                 </button>
-                <span className='px-3 py-1.5 text-xs text-slate-500 font-medium'>
+                <span className='px-3 py-1.5 text-xs text-muted-foreground font-medium'>
                   Page {orderHistory?.pagination.currentPage}
                 </span>
                 <button
@@ -612,7 +612,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                   onClick={() =>
                     fetchOrderHistory({ page: (orderParams.page || 1) + 1 })
                   }
-                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
+                  className='inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors'>
                   Next
                   <ChevronRight className='h-3.5 w-3.5' />
                 </button>
@@ -626,7 +626,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
       {isMobile ? (
         <Drawer open={showDetails} onOpenChange={setShowDetails}>
           <DrawerContent className='max-h-[85vh]'>
-            <DrawerHeader className='border-b bg-slate-50'>
+            <DrawerHeader className='border-b bg-muted'>
               <DrawerTitle className='flex items-center gap-2 text-xl'>
                 <div className='bg-indigo-600 p-2 rounded-lg'>
                   <ShoppingCart className='h-5 w-5 text-white' />
@@ -642,52 +642,52 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     <div className='bg-slate-700 p-1.5 rounded-lg'>
                       <User className='h-4 w-4 text-white' />
                     </div>
-                    <h3 className='font-semibold text-slate-800'>
+                    <h3 className='font-semibold text-foreground'>
                       Customer Information
                     </h3>
                   </div>
-                  <div className='space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <div className='space-y-3 bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex items-start gap-3'>
-                      <User className='h-4 w-4 text-slate-500 mt-0.5' />
+                      <User className='h-4 w-4 text-muted-foreground mt-0.5' />
                       <div>
-                        <p className='text-xs text-slate-600 font-semibold'>
+                        <p className='text-xs text-muted-foreground font-semibold'>
                           Name
                         </p>
-                        <p className='text-sm font-medium text-slate-800'>
+                        <p className='text-sm font-medium text-foreground'>
                           {selectedOrder?.customer.name}
                         </p>
                       </div>
                     </div>
                     <div className='flex items-start gap-3'>
-                      <Mail className='h-4 w-4 text-slate-500 mt-0.5' />
+                      <Mail className='h-4 w-4 text-muted-foreground mt-0.5' />
                       <div>
-                        <p className='text-xs text-slate-600 font-semibold'>
+                        <p className='text-xs text-muted-foreground font-semibold'>
                           Email
                         </p>
-                        <p className='text-sm font-medium text-slate-800'>
+                        <p className='text-sm font-medium text-foreground'>
                           {selectedOrder?.customer.email}
                         </p>
                       </div>
                     </div>
                     <div className='flex items-start gap-3'>
-                      <Phone className='h-4 w-4 text-slate-500 mt-0.5' />
+                      <Phone className='h-4 w-4 text-muted-foreground mt-0.5' />
                       <div>
-                        <p className='text-xs text-slate-600 font-semibold'>
+                        <p className='text-xs text-muted-foreground font-semibold'>
                           Phone
                         </p>
-                        <p className='text-sm font-medium text-slate-800'>
+                        <p className='text-sm font-medium text-foreground'>
                           {selectedOrder?.customer.phoneNumber}
                         </p>
                       </div>
                     </div>
                     {selectedOrder?.customer.address && (
                       <div className='flex items-start gap-3'>
-                        <MapPin className='h-4 w-4 text-slate-500 mt-0.5' />
+                        <MapPin className='h-4 w-4 text-muted-foreground mt-0.5' />
                         <div>
-                          <p className='text-xs text-slate-600 font-semibold'>
+                          <p className='text-xs text-muted-foreground font-semibold'>
                             Address
                           </p>
-                          <p className='text-sm font-medium text-slate-800'>
+                          <p className='text-sm font-medium text-foreground'>
                             {selectedOrder.customer.address}
                           </p>
                         </div>
@@ -702,32 +702,32 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     <div className='bg-indigo-600 p-1.5 rounded-lg'>
                       <Package className='h-4 w-4 text-white' />
                     </div>
-                    <h3 className='font-semibold text-slate-800'>Product Details</h3>
+                    <h3 className='font-semibold text-foreground'>Product Details</h3>
                   </div>
-                  <div className='space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <div className='space-y-3 bg-muted p-4 rounded-lg border border-border'>
                     <div className='grid grid-cols-2 gap-3'>
-                      <div className='bg-white p-3 rounded-lg'>
-                        <p className='text-xs text-slate-600 font-semibold mb-1'>
+                      <div className='bg-background p-3 rounded-lg'>
+                        <p className='text-xs text-muted-foreground font-semibold mb-1'>
                           Quantity
                         </p>
-                        <p className='text-lg font-semibold text-slate-800'>
+                        <p className='text-lg font-semibold text-foreground'>
                           {selectedOrder?.productDetails.quantity}
                         </p>
                       </div>
-                      <div className='bg-white p-3 rounded-lg'>
-                        <p className='text-xs text-slate-600 font-semibold mb-1'>
+                      <div className='bg-background p-3 rounded-lg'>
+                        <p className='text-xs text-muted-foreground font-semibold mb-1'>
                           Unit Price
                         </p>
-                        <p className='text-lg font-semibold text-slate-800'>
+                        <p className='text-lg font-semibold text-foreground'>
                           ৳{selectedOrder?.productDetails.unitPrice}
                         </p>
                       </div>
                     </div>
-                    <div className='bg-white p-3 rounded-lg'>
-                      <p className='text-xs text-slate-600 font-semibold mb-1'>
+                    <div className='bg-background p-3 rounded-lg'>
+                      <p className='text-xs text-muted-foreground font-semibold mb-1'>
                         Total Price
                       </p>
-                      <p className='text-2xl font-semibold text-slate-800'>
+                      <p className='text-2xl font-semibold text-foreground'>
                         ৳{selectedOrder?.productDetails.totalPrice}
                       </p>
                     </div>
@@ -750,16 +750,16 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     <div className='bg-amber-600 p-1.5 rounded-lg'>
                       <ShoppingCart className='h-4 w-4 text-white' />
                     </div>
-                    <h3 className='font-semibold text-slate-800'>
+                    <h3 className='font-semibold text-foreground'>
                       Order Information
                     </h3>
                   </div>
-                  <div className='space-y-3 bg-slate-50 p-4 rounded-lg border border-slate-100'>
+                  <div className='space-y-3 bg-muted p-4 rounded-lg border border-border'>
                     <div className='flex items-center justify-between'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Order Date
                       </span>
-                      <span className='text-sm font-medium text-slate-800'>
+                      <span className='text-sm font-medium text-foreground'>
                         {selectedOrder &&
                           format(
                             new Date(selectedOrder.orderDate),
@@ -768,25 +768,25 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                       </span>
                     </div>
                     <div className='flex items-center justify-between'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Status
                       </span>
                       <StatusBadge status={selectedOrder?.status || ""} />
                     </div>
                     <div className='flex items-center justify-between'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Delivery Status
                       </span>
-                      <Badge variant='outline' className='bg-white border border-slate-200'>
+                      <Badge variant='outline' className='bg-background border border-border'>
                         {selectedOrder?.deliveryStatus}
                       </Badge>
                     </div>
-                    <div className='pt-3 border-t border-slate-200'>
+                    <div className='pt-3 border-t border-border'>
                       <div className='flex items-center justify-between'>
-                        <span className='text-sm text-slate-700 font-semibold'>
+                        <span className='text-sm text-foreground font-semibold'>
                           Order Total
                         </span>
-                        <span className='text-2xl font-semibold text-slate-800'>
+                        <span className='text-2xl font-semibold text-foreground'>
                           ৳{selectedOrder?.orderTotal}
                         </span>
                       </div>
@@ -800,7 +800,7 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
       ) : (
         <Sheet open={showDetails} onOpenChange={setShowDetails}>
           <SheetContent className='w-full md:max-w-2xl overflow-hidden'>
-            <SheetHeader className='border-b pb-4 bg-slate-50 -mx-6 px-6 pt-6'>
+            <SheetHeader className='border-b pb-4 bg-muted -mx-6 px-6 pt-6'>
               <SheetTitle className='flex items-center gap-3 text-2xl'>
                 <div className='bg-indigo-600 p-2.5 rounded-xl shadow-sm'>
                   <ShoppingCart className='h-6 w-6 text-white' />
@@ -819,61 +819,61 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                     <div className='bg-slate-700 p-2 rounded-lg shadow-sm'>
                       <User className='h-5 w-5 text-white' strokeWidth={2.5} />
                     </div>
-                    <h3 className='font-semibold text-lg text-slate-800'>
+                    <h3 className='font-semibold text-lg text-foreground'>
                       Customer Information
                     </h3>
-                    <div className='flex-1 h-px bg-slate-200'></div>
+                    <div className='flex-1 h-px bg-muted'></div>
                   </div>
-                  <div className='space-y-4 bg-slate-50 p-6 rounded-lg border border-slate-100'>
+                  <div className='space-y-4 bg-muted p-6 rounded-lg border border-border'>
                     <div className='flex items-start gap-4'>
-                      <div className='bg-slate-200 p-2 rounded-lg'>
-                        <User className='h-5 w-5 text-slate-700' />
+                      <div className='bg-muted p-2 rounded-lg'>
+                        <User className='h-5 w-5 text-foreground' />
                       </div>
                       <div className='flex-1'>
-                        <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-1'>
+                        <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1'>
                           Name
                         </p>
-                        <p className='text-base font-semibold text-slate-800'>
+                        <p className='text-base font-semibold text-foreground'>
                           {selectedOrder?.customer.name}
                         </p>
                       </div>
                     </div>
                     <div className='flex items-start gap-4'>
-                      <div className='bg-slate-200 p-2 rounded-lg'>
-                        <Mail className='h-5 w-5 text-slate-700' />
+                      <div className='bg-muted p-2 rounded-lg'>
+                        <Mail className='h-5 w-5 text-foreground' />
                       </div>
                       <div className='flex-1'>
-                        <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-1'>
+                        <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1'>
                           Email
                         </p>
-                        <p className='text-base font-semibold text-slate-800'>
+                        <p className='text-base font-semibold text-foreground'>
                           {selectedOrder?.customer.email}
                         </p>
                       </div>
                     </div>
                     <div className='flex items-start gap-4'>
-                      <div className='bg-slate-200 p-2 rounded-lg'>
-                        <Phone className='h-5 w-5 text-slate-700' />
+                      <div className='bg-muted p-2 rounded-lg'>
+                        <Phone className='h-5 w-5 text-foreground' />
                       </div>
                       <div className='flex-1'>
-                        <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-1'>
+                        <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1'>
                           Phone
                         </p>
-                        <p className='text-base font-semibold text-slate-800'>
+                        <p className='text-base font-semibold text-foreground'>
                           {selectedOrder?.customer.phoneNumber}
                         </p>
                       </div>
                     </div>
                     {selectedOrder?.customer.address && (
                       <div className='flex items-start gap-4'>
-                        <div className='bg-slate-200 p-2 rounded-lg'>
-                          <MapPin className='h-5 w-5 text-slate-700' />
+                        <div className='bg-muted p-2 rounded-lg'>
+                          <MapPin className='h-5 w-5 text-foreground' />
                         </div>
                         <div className='flex-1'>
-                          <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-1'>
+                          <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-1'>
                             Address
                           </p>
-                          <p className='text-base font-semibold text-slate-800'>
+                          <p className='text-base font-semibold text-foreground'>
                             {selectedOrder.customer.address}
                           </p>
                         </div>
@@ -891,35 +891,35 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                         strokeWidth={2.5}
                       />
                     </div>
-                    <h3 className='font-semibold text-lg text-slate-800'>
+                    <h3 className='font-semibold text-lg text-foreground'>
                       Product Details
                     </h3>
-                    <div className='flex-1 h-px bg-slate-200'></div>
+                    <div className='flex-1 h-px bg-muted'></div>
                   </div>
-                  <div className='space-y-4 bg-slate-50 p-6 rounded-lg border border-slate-100'>
+                  <div className='space-y-4 bg-muted p-6 rounded-lg border border-border'>
                     <div className='grid grid-cols-2 gap-4'>
-                      <div className='bg-white p-4 rounded-lg shadow-sm'>
-                        <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-2'>
+                      <div className='bg-background p-4 rounded-lg shadow-sm'>
+                        <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2'>
                           Quantity
                         </p>
-                        <p className='text-3xl font-semibold text-slate-800'>
+                        <p className='text-3xl font-semibold text-foreground'>
                           {selectedOrder?.productDetails.quantity}
                         </p>
                       </div>
-                      <div className='bg-white p-4 rounded-lg shadow-sm'>
-                        <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-2'>
+                      <div className='bg-background p-4 rounded-lg shadow-sm'>
+                        <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2'>
                           Unit Price
                         </p>
-                        <p className='text-3xl font-semibold text-slate-800'>
+                        <p className='text-3xl font-semibold text-foreground'>
                           ৳{selectedOrder?.productDetails.unitPrice}
                         </p>
                       </div>
                     </div>
-                    <div className='bg-white p-4 rounded-lg shadow-sm'>
-                      <p className='text-xs text-slate-600 font-semibold uppercase tracking-wider mb-2'>
+                    <div className='bg-background p-4 rounded-lg shadow-sm'>
+                      <p className='text-xs text-muted-foreground font-semibold uppercase tracking-wider mb-2'>
                         Total Price
                       </p>
-                      <p className='text-4xl font-semibold text-slate-800'>
+                      <p className='text-4xl font-semibold text-foreground'>
                         ৳{selectedOrder?.productDetails.totalPrice}
                       </p>
                     </div>
@@ -945,17 +945,17 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                         strokeWidth={2.5}
                       />
                     </div>
-                    <h3 className='font-semibold text-lg text-slate-800'>
+                    <h3 className='font-semibold text-lg text-foreground'>
                       Order Information
                     </h3>
-                    <div className='flex-1 h-px bg-slate-200'></div>
+                    <div className='flex-1 h-px bg-muted'></div>
                   </div>
-                  <div className='space-y-4 bg-slate-50 p-6 rounded-lg border border-slate-100'>
-                    <div className='flex items-center justify-between p-3 bg-white rounded-lg'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                  <div className='space-y-4 bg-muted p-6 rounded-lg border border-border'>
+                    <div className='flex items-center justify-between p-3 bg-background rounded-lg'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Order Date
                       </span>
-                      <span className='text-sm font-semibold text-slate-800'>
+                      <span className='text-sm font-semibold text-foreground'>
                         {selectedOrder &&
                           format(
                             new Date(selectedOrder.orderDate),
@@ -963,26 +963,26 @@ const OrderHistoryTab = ({ productId }: OrderHistoryTabProps) => {
                           )}
                       </span>
                     </div>
-                    <div className='flex items-center justify-between p-3 bg-white rounded-lg'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                    <div className='flex items-center justify-between p-3 bg-background rounded-lg'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Status
                       </span>
                       <StatusBadge status={selectedOrder?.status || ""} />
                     </div>
-                    <div className='flex items-center justify-between p-3 bg-white rounded-lg'>
-                      <span className='text-sm text-slate-600 font-semibold'>
+                    <div className='flex items-center justify-between p-3 bg-background rounded-lg'>
+                      <span className='text-sm text-muted-foreground font-semibold'>
                         Delivery Status
                       </span>
-                      <Badge variant='outline' className='bg-white border border-slate-200'>
+                      <Badge variant='outline' className='bg-background border border-border'>
                         {selectedOrder?.deliveryStatus}
                       </Badge>
                     </div>
-                    <div className='pt-4 border-t border-slate-200'>
+                    <div className='pt-4 border-t border-border'>
                       <div className='flex items-center justify-between'>
-                        <span className='text-lg text-slate-700 font-semibold'>
+                        <span className='text-lg text-foreground font-semibold'>
                           Order Total
                         </span>
-                        <span className='text-4xl font-semibold text-slate-800'>
+                        <span className='text-4xl font-semibold text-foreground'>
                           ৳{selectedOrder?.orderTotal}
                         </span>
                       </div>

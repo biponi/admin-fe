@@ -120,14 +120,14 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className='max-w-[95vw] w-[95vw] h-[95vh] p-0 gap-0'>
         {/* Compact Header */}
-        <div className='h-[5vh] flex items-center justify-between px-3 py-2 border-b bg-white shadow-sm'>
+        <div className='h-[5vh] flex items-center justify-between px-3 py-2 border-b bg-background shadow-sm'>
           <div className='flex items-center gap-2'>
             <Badge
               variant='secondary'
               className='bg-blue-100 text-blue-700 text-xs'>
               {currentIndex + 1}/{pdfUrls.length}
             </Badge>
-            <span className='text-sm font-medium text-gray-700'>
+            <span className='text-sm font-medium text-foreground'>
               Order #{currentPdf?.orderNumber}
             </span>
           </div>
@@ -154,7 +154,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                   title='Next invoice'>
                   <ChevronRight className='h-4 w-4' />
                 </Button>
-                <div className='w-px h-5 bg-gray-300 mx-1' />
+                <div className='w-px h-5 bg-border mx-1' />
               </>
             )}
 
@@ -191,7 +191,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               ZIP
             </Button>
 
-            <div className='w-px h-5 bg-gray-300 mx-1' />
+            <div className='w-px h-5 bg-border mx-1' />
 
             <Button
               variant='ghost'
@@ -205,7 +205,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         </div>
 
         {/* Preview Area - Maximum space */}
-        <div className=' h-[85vh] flex-1 relative bg-gray-100 overflow-hidden'>
+        <div className=' h-[85vh] flex-1 relative bg-muted/50 overflow-hidden'>
           <AnimatePresence mode='wait'>
             <motion.div
               key={currentIndex}
@@ -215,7 +215,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               transition={{ duration: 0.15 }}
               className='h-full'>
               {isLoading && (
-                <div className='absolute inset-0 flex items-center justify-center bg-white/90 z-10'>
+                <div className='absolute inset-0 flex items-center justify-center bg-background/90 z-10'>
                   <InlineLoader domain='orders' text='Loading Preview' />
                 </div>
               )}
@@ -232,7 +232,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
 
         {/* Minimal Footer Navigation - Only show if multiple invoices */}
         {pdfUrls.length > 1 && (
-          <div className='px-3 py-2 border-t bg-white'>
+          <div className='px-3 py-2 border-t bg-background'>
             <div className='flex items-center justify-center gap-1.5 overflow-x-auto scrollbar-thin'>
               {pdfUrls.map((pdf, index) => (
                 <button
@@ -245,7 +245,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                     "flex-shrink-0 px-2.5 py-1 rounded text-xs font-medium transition-all",
                     currentIndex === index
                       ? "bg-blue-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      : "bg-muted/50 text-foreground hover:bg-muted"
                   )}
                   title={`Order #${pdf.orderNumber}`}>
                   #{pdf.orderNumber}

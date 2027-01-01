@@ -156,7 +156,7 @@ export const CustomizeShortcutsModal: React.FC<CustomizeShortcutsModalProps> = (
 
         {/* Search Bar */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search shortcuts..."
             value={searchQuery}
@@ -180,7 +180,7 @@ export const CustomizeShortcutsModal: React.FC<CustomizeShortcutsModalProps> = (
           <div className="space-y-6">
             {Object.entries(groupedShortcuts).map(([category, categoryShortcuts]) => (
               <div key={category}>
-                <h3 className="text-sm font-semibold text-gray-700 mb-3 uppercase tracking-wide">
+                <h3 className="text-sm font-semibold text-foreground mb-3 uppercase tracking-wide">
                   {category}
                 </h3>
                 <div className="space-y-2">
@@ -191,12 +191,12 @@ export const CustomizeShortcutsModal: React.FC<CustomizeShortcutsModalProps> = (
                         'flex items-center justify-between p-3 rounded-lg border transition-all',
                         editingId === shortcut.id
                           ? 'border-blue-300 bg-blue-50'
-                          : 'border-gray-200 hover:border-gray-300'
+                          : 'border-border hover:border-muted-foreground/40'
                       )}
                     >
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className="text-sm font-medium text-gray-900">
+                          <span className="text-sm font-medium text-foreground">
                             {shortcut.description}
                           </span>
                           {shortcut.isCustom && (
@@ -220,7 +220,7 @@ export const CustomizeShortcutsModal: React.FC<CustomizeShortcutsModalProps> = (
                               {shortcut.keys.map((key, index) => (
                                 <kbd
                                   key={index}
-                                  className="inline-flex items-center justify-center px-2 py-1 text-xs font-semibold bg-gray-100 border border-gray-300 rounded"
+                                  className="inline-flex items-center justify-center px-2 py-1 text-xs font-semibold bg-muted border border-border rounded"
                                 >
                                   {key}
                                 </kbd>

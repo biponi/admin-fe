@@ -15,9 +15,9 @@ const MainView: React.FC<Props> = ({ title, children }) => {
   }, [title, setPageTitle]);
 
   return (
-    <div className='flex flex-1 flex-col gap-4'>
+    <div className='flex flex-1 flex-col gap-4 dark:bg-background'>
       {/* Title is now handled by SiteHeader with breadcrumbs */}
-      <main className='gap-2 w-full'>{children}</main>
+      <main className='gap-2 w-full dark:bg-background'>{children}</main>
     </div>
   );
 };

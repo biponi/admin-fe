@@ -492,30 +492,34 @@ export const DeliveryTimelineBadge: React.FC<{
           title={`${formatDeliveryStatus(effectiveStatus)} • Updated ${formatRelativeTime(
             latestStatus.timestamp,
           )}`}
-          className={`group inline-flex items-center gap-1.5 pl-1 pr-2.5 h-7 rounded-full border transition-all duration-150 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-300 ${statusStepInfo.chipBg} ${statusStepInfo.chipBorder}`}>
+          className={`group inline-flex items-center gap-1.5 pl-1 pr-2.5 h-7 rounded-full border transition-all duration-150 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-border ${statusStepInfo.chipBg} ${statusStepInfo.chipBorder}`}>
           <span className='relative flex shrink-0'>
-            <span
-              className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full ${statusStepInfo.bg}`}>
-              <statusStepInfo.icon className='h-3.5 w-3.5 text-white' />
-            </span>
-            <span className='absolute -right-1 -bottom-1 z-10 flex h-4 w-4 items-center justify-center'>
+            {providerLogo ? (
+              <img
+                className='relative z-10 h-6 w-6 rounded-full object-cover ring-1 ring-black/5 bg-white'
+                src={providerLogo}
+                alt={provider}
+              />
+            ) : (
+              <span
+                className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full ${providerConfig.iconBgColor}`}>
+                <span
+                  className={`text-[10px] font-bold ${providerConfig.iconColor}`}>
+                  {providerConfig.fallbackInitials ||
+                    provider?.charAt(0)?.toUpperCase()}
+                </span>
+              </span>
+            )}
+            <span className='absolute -right-1 -bottom-1 z-10 flex h-3.5 w-3.5 items-center justify-center'>
               {showMovingTruck && (
                 <span
                   className={`absolute inset-0 animate-ping rounded-full opacity-60 ${statusStepInfo.bg}`}
                 />
               )}
-              {providerLogo ? (
-                <img
-                  className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
-                  src={providerLogo}
-                  alt={provider}
-                />
-              ) : (
-                <span
-                  className={`relative flex h-4 w-4 items-center justify-center rounded-full ring-2 ring-white ${statusStepInfo.bg}`}>
-                  <statusStepInfo.icon className='h-2.5 w-2.5 text-white' />
-                </span>
-              )}
+              <span
+                className={`relative flex h-3.5 w-3.5 items-center justify-center rounded-full ring-2 ring-white ${statusStepInfo.bg}`}>
+                <statusStepInfo.icon className='h-2 w-2 text-white' />
+              </span>
             </span>
           </span>
           <span
@@ -524,7 +528,7 @@ export const DeliveryTimelineBadge: React.FC<{
           </span>
         </button>
       </SheetTrigger>
-      <SheetContent className='w-full sm:max-w-[440px] p-0 overflow-hidden border-0 shadow-2xl bg-slate-50'>
+      <SheetContent className='w-full sm:max-w-[440px] p-0 overflow-hidden border-0 shadow-2xl bg-background'>
         <style>{`
           @keyframes truckDrive {
             0% { transform: translateY(-2px); opacity: 0.35; }
@@ -666,22 +670,22 @@ export const DeliveryTimelineBadge: React.FC<{
                   </div>
                   <div className='space-y-2 ml-1'>
                     <div className='flex items-center gap-2'>
-                      <span className='text-sm font-semibold text-slate-800'>
+                      <span className='text-sm font-semibold text-foreground'>
                         {courier.deliveryManName}
                       </span>
                     </div>
                     {courier.deliveryManPhone && (
                       <div className='flex items-center gap-2'>
-                        <Phone className='w-3.5 h-3.5 text-slate-400' />
+                        <Phone className='w-3.5 h-3.5 text-muted-foreground' />
                         <a
                           href={`tel:${courier.deliveryManPhone}`}
-                          className='text-sm text-slate-600 hover:text-slate-900 underline underline-offset-2'>
+                          className='text-sm text-muted-foreground hover:text-foreground underline underline-offset-2'>
                           {courier.deliveryManPhone}
                         </a>
                       </div>
                     )}
                     {courier.deliveryManId && (
-                      <div className='flex items-center gap-2 text-xs text-slate-500'>
+                      <div className='flex items-center gap-2 text-xs text-muted-foreground'>
                         <span>ID: {courier.deliveryManId}</span>
                       </div>
                     )}
@@ -692,21 +696,21 @@ export const DeliveryTimelineBadge: React.FC<{
               {/* COD Info */}
               {courier &&
                 (courier.codAmount > 0 || courier.collectedAmount > 0) && (
-                  <div className='rounded-2xl mt-2 border border-slate-200 bg-white p-4 mb-4 shadow-sm'>
+                  <div className='rounded-2xl mt-2 border border-border bg-background p-4 mb-4 shadow-sm'>
                     <div className='grid grid-cols-2 gap-3'>
                       {courier.codAmount > 0 && (
                         <div>
-                          <p className='text-xs text-slate-500 mb-0.5'>
+                          <p className='text-xs text-muted-foreground mb-0.5'>
                             COD Amount
                           </p>
-                          <p className='text-sm font-bold text-slate-800'>
+                          <p className='text-sm font-bold text-foreground'>
                             &#2547; {courier.codAmount.toLocaleString()}
                           </p>
                         </div>
                       )}
                       {courier.collectedAmount > 0 && (
                         <div>
-                          <p className='text-xs text-slate-500 mb-0.5'>
+                          <p className='text-xs text-muted-foreground mb-0.5'>
                             Collected
                           </p>
                           <p className='text-sm font-bold text-emerald-600'>
@@ -716,10 +720,10 @@ export const DeliveryTimelineBadge: React.FC<{
                       )}
                       {courier.deliveryCharge > 0 && (
                         <div>
-                          <p className='text-xs text-slate-500 mb-0.5'>
+                          <p className='text-xs text-muted-foreground mb-0.5'>
                             Delivery Charge
                           </p>
-                          <p className='text-sm font-semibold text-slate-700'>
+                          <p className='text-sm font-semibold text-foreground'>
                             &#2547; {courier.deliveryCharge.toLocaleString()}
                           </p>
                         </div>
@@ -729,12 +733,12 @@ export const DeliveryTimelineBadge: React.FC<{
                 )}
 
               {/* Status Timeline */}
-              <div className='rounded-2xl mt-2 border border-slate-200 bg-white p-4 shadow-sm'>
-                <h4 className='text-xs font-bold text-slate-400 uppercase tracking-wider mb-4'>
+              <div className='rounded-2xl mt-2 border border-border bg-background p-4 shadow-sm'>
+                <h4 className='text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4'>
                   Status History
                 </h4>
                 {allTimeline.length === 0 ? (
-                  <p className='text-sm text-slate-500 text-center py-8'>
+                  <p className='text-sm text-muted-foreground text-center py-8'>
                     No status history available
                   </p>
                 ) : (
@@ -783,7 +787,9 @@ export const DeliveryTimelineBadge: React.FC<{
                             <div className='flex items-center gap-2 flex-wrap'>
                               <span
                                 className={`text-sm font-semibold ${
-                                  isFirst ? "text-slate-900" : "text-slate-700"
+                                  isFirst
+                                    ? "text-foreground"
+                                    : "text-muted-foreground"
                                 }`}>
                                 {formatDeliveryStatus(entry.status)}
                               </span>
@@ -798,7 +804,7 @@ export const DeliveryTimelineBadge: React.FC<{
                                 </Badge>
                               )}
                             </div>
-                            <div className='flex items-center gap-2 mt-1 text-xs text-slate-500 flex-wrap'>
+                            <div className='flex items-center gap-2 mt-1 text-xs text-muted-foreground flex-wrap'>
                               <Calendar className='w-3 h-3' />
                               <span>
                                 {new Date(entry.timestamp).toLocaleString(
@@ -812,20 +818,20 @@ export const DeliveryTimelineBadge: React.FC<{
                                   },
                                 )}
                               </span>
-                              <span className='text-slate-300'>•</span>
-                              <span className='text-slate-400'>
+                              <span className='text-muted-foreground'>•</span>
+                              <span className='text-muted-foreground'>
                                 {formatRelativeTime(entry.timestamp)}
                               </span>
                               {entry.location && (
                                 <>
-                                  <span className='text-slate-300'>|</span>
+                                  <span className='text-muted-foreground'>|</span>
                                   <MapPin className='w-3 h-3 text-red-400' />
                                   <span>{entry.location}</span>
                                 </>
                               )}
                             </div>
                             {entry.remarks && (
-                              <p className='text-xs text-slate-500 mt-1 italic'>
+                              <p className='text-xs text-muted-foreground mt-1 italic'>
                                 &quot;{entry.remarks}&quot;
                               </p>
                             )}

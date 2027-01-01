@@ -104,10 +104,10 @@ export function ReturnOrderList({
         <div className='w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4'>
           <RotateCcw className='w-8 h-8 text-orange-600' />
         </div>
-        <h3 className='text-lg font-semibold text-gray-900 mb-2'>
+        <h3 className='text-lg font-semibold text-foreground mb-2'>
           No Return Orders
         </h3>
-        <p className='text-gray-500'>
+        <p className='text-muted-foreground'>
           No return orders found matching your criteria.
         </p>
       </div>
@@ -119,7 +119,7 @@ export function ReturnOrderList({
       {returnOrders.map((order) => (
         <div
           key={order.id}
-          className='border border-orange-200 rounded-lg p-4 hover:bg-orange-50/30 transition-colors bg-white'>
+          className='border border-orange-200 rounded-lg p-4 hover:bg-orange-50/30 transition-colors bg-background'>
           <div className='flex items-start justify-between gap-4'>
             {/* Left section: Order info */}
             <div className='flex items-start gap-3 min-w-0'>
@@ -128,21 +128,21 @@ export function ReturnOrderList({
                 <img
                   src={order.products[0].thumbnail}
                   alt={order.products[0].name}
-                  className='w-12 h-12 rounded-lg object-cover border border-gray-100 flex-shrink-0'
+                  className='w-12 h-12 rounded-lg object-cover border border-border flex-shrink-0'
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = PlaceHolderImage;
                   }}
                 />
               ) : (
-                <div className='w-12 h-12 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center flex-shrink-0'>
-                  <Package className='h-5 w-5 text-gray-300' />
+                <div className='w-12 h-12 rounded-lg border border-dashed border-border bg-muted flex items-center justify-center flex-shrink-0'>
+                  <Package className='h-5 w-5 text-muted-foreground' />
                 </div>
               )}
 
               <div className='min-w-0'>
                 {/* Order number and status */}
                 <div className='flex items-center gap-2 flex-wrap'>
-                  <h3 className='text-sm font-semibold text-gray-900'>
+                  <h3 className='text-sm font-semibold text-foreground'>
                     Return #{order.orderNumber}
                   </h3>
                   {getStatusBadge(order.status)}
@@ -150,19 +150,19 @@ export function ReturnOrderList({
 
                 {/* Original order number */}
                 {order.originalOrderNumber && (
-                  <p className='text-xs text-gray-500 mt-1'>
+                  <p className='text-xs text-muted-foreground mt-1'>
                     Original Order: #{order.originalOrderNumber}
                   </p>
                 )}
 
                 {/* Customer info */}
                 <div className='flex items-center gap-2 mt-1.5'>
-                  <User className='h-3 w-3 text-gray-400' />
-                  <span className='text-xs font-medium text-gray-600 truncate'>
+                  <User className='h-3 w-3 text-muted-foreground' />
+                  <span className='text-xs font-medium text-muted-foreground truncate'>
                     {order.customer?.name}
                   </span>
-                  <span className='text-xs text-gray-400'>•</span>
-                  <span className='text-xs text-gray-500'>
+                  <span className='text-xs text-muted-foreground'>•</span>
+                  <span className='text-xs text-muted-foreground'>
                     {order.customer?.phoneNumber}
                   </span>
                 </div>
@@ -172,7 +172,7 @@ export function ReturnOrderList({
                   <RotateCcw className='h-3 w-3 text-orange-500' />
                   {getReturnReasonBadge(order.returnReason)}
                   {order.returnReasonDetails && (
-                    <span className='text-xs text-gray-500 truncate max-w-[200px]'>
+                    <span className='text-xs text-muted-foreground truncate max-w-[200px]'>
                       ({order.returnReasonDetails})
                     </span>
                   )}
@@ -185,7 +185,7 @@ export function ReturnOrderList({
               <p className='text-sm font-bold text-orange-600'>
                 {formatCurrency(order.refundAmount)}
               </p>
-              <p className='text-xs text-gray-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 {dayjs(order.timestamps?.createdAt).format("MMM D, YYYY")}
               </p>
               <Button
@@ -214,7 +214,7 @@ export function ReturnOrderList({
                   </span>
                 ))}
                 {order.products.length > 3 && (
-                  <span className='text-xs text-gray-500 px-2 py-1'>
+                  <span className='text-xs text-muted-foreground px-2 py-1'>
                     +{order.products.length - 3} more
                   </span>
                 )}

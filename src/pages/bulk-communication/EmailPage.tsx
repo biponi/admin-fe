@@ -70,120 +70,123 @@ const EmailPage = () => {
               </button>
             )}
           </>
-        }
-      >
-        <div className='min-h-screen bg-slate-50/60'>
+        }>
+        <div className='min-h-screen bg-muted/60 dark:bg-background'>
           <div className='max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-4 md:space-y-6'>
-          {/* Page Header */}
-          <div className='hidden md:block'>
-            <PageHeader
-              icon={<Megaphone className='h-5 w-5' />}
-              title='Bulk Email'
-              subtitle='Manage and monitor your bulk email sends'
-              actions={
-                <div className='flex items-center gap-2'>
-                  <button
-                    onClick={handleRefresh}
-                    disabled={isRefreshing}
-                    className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 disabled:opacity-50 shadow-sm'>
-                    <RefreshCw
-                      className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
-                    />
-                    <span className='hidden md:inline'>Refresh</span>
-                  </button>
-
-                  {hasRequiredPermission("bulkcommunication", "create") && (
+            {/* Page Header */}
+            <div className='hidden md:block'>
+              <PageHeader
+                icon={<Megaphone className='h-5 w-5' />}
+                title='Bulk Email'
+                subtitle='Manage and monitor your bulk email sends'
+                actions={
+                  <div className='flex items-center gap-2'>
                     <button
-                      onClick={handleCreateCampaign}
-                      className='inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-150 shadow-sm shadow-indigo-200'>
-                      <Plus className='h-4 w-4' />
-                      New Campaign
+                      onClick={handleRefresh}
+                      disabled={isRefreshing}
+                      className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 disabled:opacity-50 shadow-sm'>
+                      <RefreshCw
+                        className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
+                      />
+                      <span className='hidden md:inline'>Refresh</span>
                     </button>
-                  )}
-                </div>
-              }
-            />
-          </div>
 
-          {/* Summary Strip */}
-          <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
-            {[
-              {
-                label: "Active Campaigns",
-                value: "—",
-                accent: "text-indigo-600",
-              },
-              { label: "Queued Emails", value: "—", accent: "text-amber-600" },
-              { label: "Sent Today", value: "—", accent: "text-emerald-600" },
-              { label: "Failed", value: "—", accent: "text-rose-600" },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm'>
-                <div className='w-2 h-2 rounded-full bg-slate-200' />
-                <div className='min-w-0'>
-                  <p
-                    className={`text-lg font-semibold ${stat.accent} leading-none`}>
-                    {stat.value}
-                  </p>
-                  <p className='text-xs text-slate-500 mt-0.5 truncate'>
-                    {stat.label}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+                    {hasRequiredPermission("bulkcommunication", "create") && (
+                      <button
+                        onClick={handleCreateCampaign}
+                        className='inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-150 shadow-sm shadow-indigo-200'>
+                        <Plus className='h-4 w-4' />
+                        New Campaign
+                      </button>
+                    )}
+                  </div>
+                }
+              />
+            </div>
 
-          {/* Tabs */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden'>
-            <Tabs
-              value={activeTab}
-              onValueChange={setActiveTab}
-              className='w-full'>
-              <div className='border-b border-slate-100'>
-                <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none'>
-                  <TabsTrigger
-                    value='campaigns'
-                    className='
+            {/* Summary Strip */}
+            <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
+              {[
+                {
+                  label: "Active Campaigns",
+                  value: "—",
+                  accent: "text-indigo-600",
+                },
+                {
+                  label: "Queued Emails",
+                  value: "—",
+                  accent: "text-amber-600",
+                },
+                { label: "Sent Today", value: "—", accent: "text-emerald-600" },
+                { label: "Failed", value: "—", accent: "text-rose-600" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm'>
+                  <div className='w-2 h-2 rounded-full bg-muted' />
+                  <div className='min-w-0'>
+                    <p
+                      className={`text-lg font-semibold ${stat.accent} leading-none`}>
+                      {stat.value}
+                    </p>
+                    <p className='text-xs text-muted-foreground mt-0.5 truncate'>
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tabs */}
+            <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
+              <Tabs
+                value={activeTab}
+                onValueChange={setActiveTab}
+                className='w-full'>
+                <div className='border-b border-border'>
+                  <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none'>
+                    <TabsTrigger
+                      value='campaigns'
+                      className='
                       relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                      text-slate-500 hover:text-slate-700
+                      text-muted-foreground hover:text-foreground
                       data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600
                       data-[state=active]:bg-transparent
                       transition-all duration-150
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2
                     '>
-                    <Mail className='h-4 w-4' />
-                    Campaigns
-                  </TabsTrigger>
-                  <TabsTrigger
-                    value='queue'
-                    className='
+                      <Mail className='h-4 w-4' />
+                      Campaigns
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value='queue'
+                      className='
                       relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                      text-slate-500 hover:text-slate-700
+                      text-muted-foreground hover:text-foreground
                       data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600
                       data-[state=active]:bg-transparent
                       transition-all duration-150
                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2
                     '>
-                    <BarChart3 className='h-4 w-4' />
-                    Queue Stats
-                  </TabsTrigger>
-                </TabsList>
-              </div>
+                      <BarChart3 className='h-4 w-4' />
+                      Queue Stats
+                    </TabsTrigger>
+                  </TabsList>
+                </div>
 
-              <TabsContent
-                value='campaigns'
-                className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
-                <CampaignList type='email' key={`email-${refreshKey}`} />
-              </TabsContent>
+                <TabsContent
+                  value='campaigns'
+                  className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
+                  <CampaignList type='email' key={`email-${refreshKey}`} />
+                </TabsContent>
 
-              <TabsContent
-                value='queue'
-                className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
-                <QueueStats type='email' key={`email-queue-${refreshKey}`} />
-              </TabsContent>
-            </Tabs>
-          </div>
+                <TabsContent
+                  value='queue'
+                  className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
+                  <QueueStats type='email' key={`email-queue-${refreshKey}`} />
+                </TabsContent>
+              </Tabs>
+            </div>
           </div>
         </div>
       </MobilePage>

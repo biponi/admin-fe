@@ -140,7 +140,7 @@ export const EmbedDialog: React.FC<EmbedDialogProps> = ({
         <span className='text-2xl'>{platformInfo.icon}</span>
         <div>
           <p className='font-medium text-sm'>{platformInfo.name}</p>
-          <p className='text-xs text-gray-500'>Embed preview ready</p>
+          <p className='text-xs text-muted-foreground'>Embed preview ready</p>
         </div>
       </div>
     );
@@ -217,7 +217,7 @@ export const EmbedDialog: React.FC<EmbedDialogProps> = ({
             <div className='space-y-2'>
               <div className='flex items-center justify-between'>
                 <Label htmlFor='width'>Embed Width</Label>
-                <span className='text-sm text-gray-500'>{width}px</span>
+                <span className='text-sm text-muted-foreground'>{width}px</span>
               </div>
               <Slider
                 id='width'
@@ -228,7 +228,7 @@ export const EmbedDialog: React.FC<EmbedDialogProps> = ({
                 onValueChange={(value) => setWidth(value[0])}
                 className='cursor-pointer'
               />
-              <div className='flex justify-between text-xs text-gray-500'>
+              <div className='flex justify-between text-xs text-muted-foreground'>
                 <span>300px</span>
                 <span>800px</span>
               </div>

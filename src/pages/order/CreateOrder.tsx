@@ -237,7 +237,7 @@ const CreateOrder = () => {
 
   const renderModernStepper = () => {
     return (
-      <Card className='mb-6 border border-gray-200 shadow-sm bg-white'>
+      <Card className='mb-6 border border-border shadow-sm bg-background'>
         <CardContent className='p-4'>
           {/* Steps */}
           <div className='grid grid-cols-1 md:grid-cols-3 gap-3'>
@@ -251,7 +251,7 @@ const CreateOrder = () => {
                       ? "bg-violet-50 border-violet-200"
                       : step.status === "in-progress"
                         ? "bg-violet-50 border-violet-300 shadow-sm"
-                        : "bg-gray-50 border-gray-200"
+                        : "bg-muted border-border"
                   }`}>
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 flex-shrink-0 ${
@@ -274,7 +274,7 @@ const CreateOrder = () => {
                           ? "text-violet-900"
                           : step.status === "in-progress"
                             ? "text-violet-900"
-                            : "text-gray-500"
+                            : "text-muted-foreground"
                       }`}>
                       {step.name}
                     </h3>
@@ -284,7 +284,7 @@ const CreateOrder = () => {
                           ? "text-violet-600"
                           : step.status === "in-progress"
                             ? "text-violet-600"
-                            : "text-gray-400"
+                            : "text-muted-foreground"
                       }`}>
                       {step.description}
                     </p>
@@ -330,9 +330,9 @@ const CreateOrder = () => {
         </div>
 
         {/* Desktop Loading */}
-        <div className='hidden md:flex min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 items-center justify-center'>
+        <div className='hidden md:flex min-h-screen bg-background items-center justify-center'>
           <div className='max-w-md mx-auto p-8'>
-            <Card className='border-2 border-blue-200 shadow-2xl bg-white'>
+            <Card className='border-2 border-blue-200 shadow-2xl bg-background'>
               <CardContent className='p-8 text-center'>
                 <div className='mb-6'>
                   <div className='w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg'>
@@ -343,10 +343,10 @@ const CreateOrder = () => {
                   </div>
                 </div>
 
-                <h2 className='text-2xl font-bold text-gray-900 mb-2'>
+                <h2 className='text-2xl font-bold text-foreground mb-2'>
                   Creating Your Order
                 </h2>
-                <p className='text-gray-600 mb-6 flex items-center justify-center gap-2'>
+                <p className='text-muted-foreground mb-6 flex items-center justify-center gap-2'>
                   <Clock className='w-4 h-4' />
                   Please wait while we process your order...
                 </p>
@@ -364,9 +364,9 @@ const CreateOrder = () => {
                       Processing order details
                     </span>
                   </div>
-                  <div className='flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200'>
-                    <Clock className='w-4 h-4 text-gray-500' />
-                    <span className='text-sm text-gray-600'>
+                  <div className='flex items-center gap-3 p-3 bg-muted rounded-lg border border-border'>
+                    <Clock className='w-4 h-4 text-muted-foreground' />
+                    <span className='text-sm text-muted-foreground'>
                       Finalizing order
                     </span>
                   </div>
@@ -391,7 +391,7 @@ const CreateOrder = () => {
   return (
     <>
       {/* Mobile View */}
-      <div className='min-h-screen bg-gray-50 md:hidden'>
+      <div className='min-h-screen bg-muted md:hidden'>
         {/* Mobile Header with better safe area */}
         <div className='relative z-50'>
           <MobileCreateHeader
@@ -414,20 +414,20 @@ const CreateOrder = () => {
         </ScrollArea>
 
         {/* Mobile Safe Area Bottom Padding */}
-        <div className='h-safe-bottom bg-gray-50' />
+        <div className='h-safe-bottom bg-muted' />
       </div>
 
       {/* Desktop View - Medusa Style */}
-      <div className='hidden md:block min-h-screen bg-gray-50'>
+      <div className='hidden md:block min-h-screen bg-muted'>
         <div className='max-w-[1600px] mx-auto px-6 py-8'>
           {/* Header - Medusa style */}
           <div className='mb-8'>
             <div className='flex items-center justify-between mb-2'>
               <div>
-                <h1 className='text-2xl font-semibold text-gray-900'>
+                <h1 className='text-2xl font-semibold text-foreground'>
                   Create Order
                 </h1>
-                <p className='text-sm text-gray-500 mt-1'>
+                <p className='text-sm text-muted-foreground mt-1'>
                   Create a new order for your customer
                 </p>
               </div>
@@ -435,7 +435,7 @@ const CreateOrder = () => {
               <Button
                 variant='outline'
                 onClick={() => navigate("/order")}
-                className='h-10 px-4 text-sm font-medium border-gray-300 hover:bg-gray-50'
+                className='h-10 px-4 text-sm font-medium border-border hover:bg-muted'
                 disabled={isCreating}>
                 <ArrowLeft className='w-4 h-4 mr-2' />
                 Back to Orders

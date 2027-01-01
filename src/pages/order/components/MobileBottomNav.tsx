@@ -38,7 +38,7 @@ export function MobileBottomNav({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2 sm:hidden">
-      <div className="mx-auto max-w-md rounded-2xl border border-gray-200/80 bg-white/95 px-2 py-2 shadow-[0_16px_40px_rgba(15,23,42,0.18)] backdrop-blur">
+      <div className="mx-auto max-w-md rounded-2xl border border-border/80 bg-white/95 px-2 py-2 shadow-[0_16px_40px_rgba(15,23,42,0.18)] backdrop-blur">
         <div className="grid grid-cols-3 gap-1">
           {navItems.map((item) => {
             const Icon = item.icon
@@ -52,13 +52,13 @@ export function MobileBottomNav({
                 className={`relative h-14 rounded-xl px-2 py-1.5 transition-all active:scale-[0.97] ${
                   item.isActive
                     ? "bg-blue-50 text-blue-700 hover:bg-blue-100"
-                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 <span className="flex flex-col items-center gap-1">
                   <span
                     className={`relative flex h-6 w-8 items-center justify-center rounded-full ${
-                      item.isActive ? "bg-blue-600 text-white" : "text-gray-500"
+                      item.isActive ? "bg-blue-600 text-white" : "text-muted-foreground"
                     }`}
                   >
                     <Icon className="h-4.5 w-4.5" />

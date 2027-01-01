@@ -258,8 +258,8 @@ const RecordForm = ({
           transition-all duration-300
           ${
             isOutOfStock
-              ? "bg-gray-100 cursor-not-allowed opacity-70"
-              : "bg-white cursor-pointer hover:shadow-lg hover:-translate-y-1"
+              ? "bg-gray-100 dark:bg-gray-800 cursor-not-allowed opacity-70"
+              : "bg-white dark:bg-slate-900 cursor-pointer hover:shadow-lg hover:-translate-y-1"
           }
         `}
           onClick={() => {
@@ -283,7 +283,7 @@ const RecordForm = ({
           <div className='flex items-center gap-3 pl-2 pr-3 py-2'>
             {/* Product/Variant Image - Large and prominent */}
             {(product.variant?.image || product.image) && (
-              <div className='relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-gray-100 shadow-sm'>
+              <div className='relative flex-shrink-0 w-16 h-16 rounded overflow-hidden bg-gray-100 dark:bg-gray-800 shadow-sm'>
                 <img
                   alt={product.name}
                   src={product.variant?.image || product.image}
@@ -300,14 +300,14 @@ const RecordForm = ({
             <div className='flex-1 min-w-0 space-y-1'>
               {/* Product ID/Code - Small gray text */}
               {product?.sku && (
-                <p className='text-xs text-gray-500 font-medium'>
+                <p className='text-xs text-gray-500 dark:text-gray-400 font-medium'>
                   Code #{product.sku}
                 </p>
               )}
 
               {/* Product Name - Bold */}
               <h3
-                className='text-sm font-bold text-gray-900 truncate uppercase'
+                className='text-sm font-bold text-gray-900 dark:text-gray-100 truncate uppercase'
                 title={product.name}>
                 {product.name}
               </h3>
@@ -316,7 +316,7 @@ const RecordForm = ({
               {product.variant && (
                 <Badge
                   variant='outline'
-                  className='text-xs font-medium border-gray-300 text-gray-600 bg-gray-50'>
+                  className='text-xs font-medium border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800'>
                   {[product.variant.color, product.variant.size]
                     .filter(Boolean)
                     .join(" • ")}
@@ -356,12 +356,12 @@ const RecordForm = ({
 
             {/* Out of stock overlay */}
             {isOutOfStock && (
-              <div className='absolute inset-0 flex items-center justify-center bg-white/80 backdrop-blur-sm rounded'>
+              <div className='absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm rounded'>
                 <div className='text-center space-y-1'>
                   <p className='text-sm font-bold text-red-600 uppercase tracking-wider'>
                     Out of Stock
                   </p>
-                  <p className='text-xs text-gray-600'>Check back soon</p>
+                  <p className='text-xs text-gray-600 dark:text-gray-400'>Check back soon</p>
                 </div>
               </div>
             )}

@@ -98,20 +98,20 @@ const CACHE_TARGETS = [
 ];
 
 const COLORS = [
-  "bg-red-50 text-red-700",
-  "bg-orange-50 text-orange-700",
-  "bg-yellow-50 text-yellow-700",
-  "bg-green-50 text-green-700",
-  "bg-blue-50 text-blue-700",
-  "bg-indigo-50 text-indigo-700",
-  "bg-purple-50 text-purple-700",
-  "bg-pink-50 text-pink-700",
+  "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400",
+  "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400",
+  "bg-yellow-50 text-yellow-700 dark:bg-yellow-950/40 dark:text-yellow-400",
+  "bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400",
+  "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400",
+  "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-400",
+  "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400",
+  "bg-pink-50 text-pink-700 dark:bg-pink-950/40 dark:text-pink-400",
 ];
 
 // ---- Small presentational helpers (styling only, no logic) ----
 
 const SectionLabel = ({ children }: { children: ReactNode }) => (
-  <p className='text-[11px] font-semibold uppercase tracking-widest text-slate-400'>
+  <p className='text-[11px] font-semibold uppercase tracking-widest text-muted-foreground'>
     {children}
   </p>
 );
@@ -140,10 +140,10 @@ const StatBlock = ({
 }) => {
   const toneClasses =
     tone === "danger"
-      ? "bg-red-50 text-red-700"
+      ? "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400"
       : tone === "success"
-        ? "bg-emerald-50 text-emerald-700"
-        : "bg-slate-50 text-slate-700";
+        ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400"
+        : "bg-muted text-foreground";
   return (
     <div className={`rounded-xl p-3 ${toneClasses}`}>
       <div className='text-[10px] font-semibold uppercase tracking-widest opacity-70'>
@@ -405,7 +405,9 @@ const JobsManagement = () => {
       );
 
       if (response.data.success) {
-        toast.success("Delivery sync queued. You will be notified on completion.");
+        toast.success(
+          "Delivery sync queued. You will be notified on completion.",
+        );
         setDeliverySyncResult({ jobId: response.data.data.jobId });
       }
     } catch (error: any) {
@@ -478,7 +480,7 @@ const JobsManagement = () => {
             <AlertDialogTitle className='text-red-600'>
               Are you absolutely sure?
             </AlertDialogTitle>
-            <AlertDialogDescription className='text-slate-600 font-medium'>
+            <AlertDialogDescription className='text-muted-foreground font-medium'>
               This action cannot be undone. It will run multiple maintenance
               tasks at once, which may take a while to finish. During this time,
               the server might respond slower than usual.
@@ -498,9 +500,9 @@ const JobsManagement = () => {
   };
 
   return (
-    <div className='min-h-screen bg-slate-50 pb-10 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))]'>
+    <div className='min-h-screen bg-muted pb-10 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))] dark:bg-background'>
       {/* Sticky mobile-style header */}
-      <div className='sticky top-0 z-10 border-b border-slate-100 bg-white/90 backdrop-blur-md mobile:top-16'>
+      <div className='sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur-md mobile:top-16'>
         <div className='mx-auto max-w-6xl px-4 py-4 md:px-6'>
           <PageHeader
             icon={<Activity className='h-5 w-5' />}
@@ -510,23 +512,23 @@ const JobsManagement = () => {
         </div>
       </div>
 
-      <div className='mx-auto max-w-6xl space-y-5 px-4 py-5 md:px-6'>
+      <div className='mx-auto max-w-6xl space-y-5 px-4 py-5 md:px-6 dark:bg-background'>
         {/* Status Bar */}
         <div className='grid gap-3 md:grid-cols-2'>
           {/* Job Status */}
           {jobStatus && (
-            <div className='flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-4 shadow-sm'>
+            <div className='flex items-center gap-3 rounded-xl border border-border bg-background p-4 shadow-sm'>
               <IconAvatar
                 className={
                   jobStatus.isRunning
-                    ? "bg-indigo-50 text-indigo-600"
-                    : "bg-emerald-50 text-emerald-600"
+                    ? "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400"
+                    : "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400"
                 }>
                 <Activity className='h-4.5 w-4.5' />
               </IconAvatar>
               <div className='min-w-0 flex-1'>
                 <div className='flex items-center justify-between gap-2'>
-                  <span className='text-sm font-semibold text-slate-800'>
+                  <span className='text-sm font-semibold text-foreground'>
                     Background Jobs
                   </span>
                   <Badge
@@ -534,7 +536,7 @@ const JobsManagement = () => {
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${
                       jobStatus.isRunning
                         ? "bg-indigo-600 hover:bg-indigo-600"
-                        : "bg-emerald-100 text-emerald-700 hover:bg-emerald-100"
+                        : "bg-emerald-100 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-400"
                     }`}>
                     {jobStatus.isRunning ? (
                       <>
@@ -549,7 +551,7 @@ const JobsManagement = () => {
                     )}
                   </Badge>
                 </div>
-                <div className='mt-1 flex items-center gap-1 text-xs text-slate-500'>
+                <div className='mt-1 flex items-center gap-1 text-xs text-muted-foreground'>
                   <Clock className='h-3 w-3' />
                   Next scheduled: {jobStatus.nextRun}
                 </div>
@@ -559,18 +561,18 @@ const JobsManagement = () => {
 
           {/* Cache Status */}
           {cacheStats && (
-            <div className='flex items-center gap-3 rounded-xl border border-slate-100 bg-white p-4 shadow-sm'>
+            <div className='flex items-center gap-3 rounded-xl border border-border bg-background p-4 shadow-sm'>
               <IconAvatar
                 className={
                   cacheStats.connected
-                    ? "bg-indigo-50 text-indigo-600"
-                    : "bg-red-50 text-red-600"
+                    ? "bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400"
+                    : "bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400"
                 }>
                 <Database className='h-4.5 w-4.5' />
               </IconAvatar>
               <div className='min-w-0 flex-1'>
                 <div className='flex items-center justify-between gap-2'>
-                  <span className='text-sm font-semibold text-slate-800'>
+                  <span className='text-sm font-semibold text-foreground'>
                     Redis Cache
                   </span>
                   <Badge
@@ -593,9 +595,9 @@ const JobsManagement = () => {
                     )}
                   </Badge>
                 </div>
-                <div className='mt-1 text-xs text-slate-500'>
+                <div className='mt-1 text-xs text-muted-foreground'>
                   {cacheWarmupStatus?.isRunning ? (
-                    <span className='inline-flex items-center gap-1 font-medium text-indigo-600'>
+                    <span className='inline-flex items-center gap-1 font-medium text-indigo-600 dark:text-indigo-400'>
                       <RefreshCw className='h-3 w-3 animate-spin' />
                       Warmup running
                     </span>
@@ -609,7 +611,7 @@ const JobsManagement = () => {
         </div>
 
         {/* Trigger All Jobs */}
-        <Card className='overflow-hidden rounded-2xl border-slate-100 bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-200/50'>
+        <Card className='overflow-hidden rounded-2xl border-border bg-gradient-to-br from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-200/50 dark:shadow-none'>
           <CardContent className='p-4 md:p-5'>
             <div className='flex flex-col gap-4 md:flex-row md:items-center md:justify-between'>
               <div className='flex items-center gap-3'>
@@ -645,10 +647,10 @@ const JobsManagement = () => {
         {/* Individual Jobs Grid */}
         <div className='grid gap-4 md:grid-cols-2'>
           {/* Sales Statistics */}
-          <Card className='rounded-2xl border-slate-100 shadow-sm'>
+          <Card className='rounded-2xl border-border shadow-sm'>
             <CardHeader className='pb-3'>
               <div className='flex items-center gap-3'>
-                <IconAvatar className='bg-blue-50 text-blue-600'>
+                <IconAvatar className='bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400'>
                   <Package className='h-4.5 w-4.5' />
                 </IconAvatar>
                 <div className='min-w-0'>
@@ -666,7 +668,7 @@ const JobsManagement = () => {
                 <Button
                   onClick={updateSalesStats}
                   disabled={loading.salesStats}
-                  className='h-9 flex-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700'>
+                  className='h-9 flex-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 dark:hover:bg-indigo-500'>
                   {loading.salesStats ? (
                     <ButtonLoadingText text='Updating…' />
                   ) : (
@@ -680,7 +682,7 @@ const JobsManagement = () => {
                   onClick={initializeSalesStats}
                   disabled={loading.initStats}
                   variant='outline'
-                  className='h-9 rounded-lg border-slate-200'>
+                  className='h-9 rounded-lg border-border'>
                   {loading.initStats ? (
                     <ButtonLoadingText text='Initializing…' />
                   ) : (
@@ -690,7 +692,7 @@ const JobsManagement = () => {
               </div>
 
               {salesStatsResult && (
-                <div className='rounded-xl border border-slate-100 bg-slate-50 p-3'>
+                <div className='rounded-xl border border-border bg-muted p-3'>
                   <SectionLabel>Last Update</SectionLabel>
                   <div className='mt-2 grid grid-cols-2 gap-2'>
                     <StatBlock
@@ -705,18 +707,18 @@ const JobsManagement = () => {
                 </div>
               )}
 
-              <div className='flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500'>
-                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400' />
+              <div className='flex items-start gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground'>
+                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground' />
                 <p>Runs automatically every 10 minutes</p>
               </div>
             </CardContent>
           </Card>
 
           {/* Fraud Detection */}
-          <Card className='rounded-2xl border-slate-100 shadow-sm'>
+          <Card className='rounded-2xl border-border shadow-sm'>
             <CardHeader className='pb-3'>
               <div className='flex items-center gap-3'>
-                <IconAvatar className='bg-red-50 text-red-600'>
+                <IconAvatar className='bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400'>
                   <Shield className='h-4.5 w-4.5' />
                 </IconAvatar>
                 <div className='min-w-0'>
@@ -733,7 +735,7 @@ const JobsManagement = () => {
               <Button
                 onClick={triggerFraudDetection}
                 disabled={loading.fraudDetection || jobStatus?.isRunning}
-                className='h-9 w-full rounded-lg bg-red-600 text-white hover:bg-red-700'>
+                className='h-9 w-full rounded-lg bg-red-600 text-white hover:bg-red-700 dark:hover:bg-red-500'>
                 {loading.fraudDetection ? (
                   <ButtonLoadingText text='Analyzing…' />
                 ) : (
@@ -746,14 +748,14 @@ const JobsManagement = () => {
 
               <Button
                 variant='outline'
-                onClick={() => navigate('/fraud')}
-                className='h-9 w-full rounded-lg border-slate-200 text-slate-600 hover:bg-slate-50'>
+                onClick={() => navigate("/fraud")}
+                className='h-9 w-full rounded-lg border-border text-muted-foreground hover:bg-muted'>
                 <ShieldAlert className='mr-2 h-4 w-4' />
                 Open Fraud Dashboard
               </Button>
 
               {fraudStats && (
-                <div className='rounded-xl border border-slate-100 bg-slate-50 p-3'>
+                <div className='rounded-xl border border-border bg-muted p-3'>
                   <SectionLabel>Latest Analysis Results</SectionLabel>
                   <div className='mt-2 grid grid-cols-2 gap-2'>
                     <StatBlock
@@ -770,35 +772,35 @@ const JobsManagement = () => {
                   <div className='mt-2 flex flex-wrap gap-1.5 text-[11px]'>
                     <Badge
                       variant='outline'
-                      className='rounded-full border-green-200 bg-green-50 text-green-700'>
+                      className='rounded-full border-green-200 bg-green-50 text-green-700 dark:border-green-900/50 dark:bg-green-950/40 dark:text-green-400'>
                       Low: {fraudStats.riskDistribution.green}
                     </Badge>
                     <Badge
                       variant='outline'
-                      className='rounded-full border-yellow-200 bg-yellow-50 text-yellow-700'>
+                      className='rounded-full border-yellow-200 bg-yellow-50 text-yellow-700 dark:border-yellow-900/50 dark:bg-yellow-950/40 dark:text-yellow-400'>
                       Medium: {fraudStats.riskDistribution.yellow}
                     </Badge>
                     <Badge
                       variant='outline'
-                      className='rounded-full border-red-200 bg-red-50 text-red-700'>
+                      className='rounded-full border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-400'>
                       High: {fraudStats.riskDistribution.red}
                     </Badge>
                   </div>
                 </div>
               )}
 
-              <div className='flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500'>
-                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400' />
+              <div className='flex items-start gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground'>
+                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground' />
                 <p>Runs automatically daily at 12:00 AM</p>
               </div>
             </CardContent>
           </Card>
 
           {/* Delivery Status Sync */}
-          <Card className='rounded-2xl border-slate-100 shadow-sm'>
+          <Card className='rounded-2xl border-border shadow-sm'>
             <CardHeader className='pb-3'>
               <div className='flex items-center gap-3'>
-                <IconAvatar className='bg-emerald-50 text-emerald-600'>
+                <IconAvatar className='bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400'>
                   <Truck className='h-4.5 w-4.5' />
                 </IconAvatar>
                 <div className='min-w-0'>
@@ -815,7 +817,7 @@ const JobsManagement = () => {
               <Button
                 onClick={triggerDeliverySync}
                 disabled={loading.deliverySync}
-                className='h-9 w-full rounded-lg bg-emerald-600 text-white hover:bg-emerald-700'>
+                className='h-9 w-full rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 dark:hover:bg-emerald-500'>
                 {loading.deliverySync ? (
                   <ButtonLoadingText text='Queuing…' />
                 ) : (
@@ -827,18 +829,26 @@ const JobsManagement = () => {
               </Button>
 
               {deliverySyncResult && (
-                <div className='rounded-xl border border-slate-100 bg-slate-50 p-3'>
+                <div className='rounded-xl border border-border bg-muted p-3'>
                   <SectionLabel>Job Queued</SectionLabel>
-                  <div className='mt-2 text-xs text-slate-600'>
-                    Job ID: <span className='font-mono font-semibold'>#{deliverySyncResult.jobId}</span>
-                    <span className='ml-2 text-slate-400'>— You will receive a notification when complete</span>
+                  <div className='mt-2 text-xs text-muted-foreground'>
+                    Job ID:{" "}
+                    <span className='font-mono font-semibold'>
+                      #{deliverySyncResult.jobId}
+                    </span>
+                    <span className='ml-2 text-muted-foreground'>
+                      — You will receive a notification when complete
+                    </span>
                   </div>
                 </div>
               )}
 
-              <div className='flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500'>
-                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400' />
-                <p>Syncs pending orders from Steadfast, Pathao, and Carrybee. You will be notified when the sync completes.</p>
+              <div className='flex items-start gap-2 rounded-lg bg-muted p-3 text-xs text-muted-foreground'>
+                <Info className='mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground' />
+                <p>
+                  Syncs pending orders from Steadfast, Pathao, and Carrybee. You
+                  will be notified when the sync completes.
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -847,16 +857,16 @@ const JobsManagement = () => {
         {/* Cache Management Section */}
         <div className='space-y-3'>
           <div className='flex items-center gap-2 px-1'>
-            <Zap className='h-4.5 w-4.5 text-indigo-600' />
-            <h2 className='text-base font-bold text-slate-900 md:text-lg'>
+            <Zap className='h-4.5 w-4.5 text-indigo-600 dark:text-indigo-400' />
+            <h2 className='text-base font-bold text-foreground md:text-lg'>
               Cache Management
             </h2>
           </div>
 
-          <Card className='rounded-2xl border-slate-100 shadow-sm'>
+          <Card className='rounded-2xl border-border shadow-sm'>
             <CardHeader className='pb-3'>
               <div className='flex items-center gap-3'>
-                <IconAvatar className='bg-orange-50 text-orange-600'>
+                <IconAvatar className='bg-orange-50 text-orange-600 dark:bg-orange-950/40 dark:text-orange-400'>
                   <Flame className='h-4.5 w-4.5' />
                 </IconAvatar>
                 <div className='min-w-0'>
@@ -871,7 +881,7 @@ const JobsManagement = () => {
             </CardHeader>
             <CardContent className='space-y-4'>
               {/* Options */}
-              <div className='space-y-3 rounded-xl border border-slate-100 bg-slate-50 p-3'>
+              <div className='space-y-3 rounded-xl border border-border bg-muted p-3'>
                 <div className='flex items-center space-x-2'>
                   <Checkbox
                     id='flush-before'
@@ -888,9 +898,9 @@ const JobsManagement = () => {
                   />
                   <label
                     htmlFor='flush-before'
-                    className='text-sm font-medium leading-none text-slate-700 peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
+                    className='text-sm font-medium leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
                     Flush cache before warming up
-                    <span className='ml-2 text-xs text-slate-400'>
+                    <span className='ml-2 text-xs text-muted-foreground'>
                       (clears existing cache first)
                     </span>
                   </label>
@@ -904,7 +914,7 @@ const JobsManagement = () => {
                     {CACHE_TARGETS.map((target) => (
                       <div
                         key={target.value}
-                        className='flex items-center space-x-2 rounded-lg bg-white px-2 py-1.5 shadow-sm'>
+                        className='flex items-center space-x-2 rounded-lg bg-background px-2 py-1.5 shadow-sm'>
                         <Checkbox
                           id={target.value}
                           checked={selectedTargets.includes(target.value)}
@@ -918,7 +928,7 @@ const JobsManagement = () => {
                         />
                         <label
                           htmlFor={target.value}
-                          className='truncate text-xs font-medium leading-none text-slate-600 peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
+                          className='truncate text-xs font-medium leading-none text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:opacity-70'>
                           {target.label}
                         </label>
                       </div>
@@ -936,7 +946,7 @@ const JobsManagement = () => {
                     cacheWarmupStatus?.isRunning ||
                     !cacheStats?.connected
                   }
-                  className='h-9 flex-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700'>
+                  className='h-9 flex-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 dark:hover:bg-indigo-500'>
                   {loading.cacheWarmup ? (
                     <ButtonLoadingText text='Warming Up…' />
                   ) : (
@@ -968,7 +978,7 @@ const JobsManagement = () => {
 
               {/* Results */}
               {cacheWarmupResult && (
-                <div className='rounded-xl border border-slate-100 bg-slate-50 p-3'>
+                <div className='rounded-xl border border-border bg-muted p-3'>
                   <SectionLabel>Cache Warmup Results</SectionLabel>
                   <div className='mt-2 grid grid-cols-2 gap-2'>
                     <StatBlock
@@ -996,7 +1006,7 @@ const JobsManagement = () => {
                             {key}
                           </span>
                           {!!value && (
-                            <span className='ml-1 shrink-0 rounded-md bg-white px-1.5 py-0.5 font-semibold'>
+                            <span className='ml-1 shrink-0 rounded-md bg-background px-1.5 py-0.5 font-semibold'>
                               {value?.success}
                             </span>
                           )}
@@ -1008,14 +1018,14 @@ const JobsManagement = () => {
               )}
 
               {/* Info */}
-              <div className='rounded-xl border border-indigo-100 bg-indigo-50 p-3'>
-                <div className='flex items-center gap-2 text-indigo-900'>
-                  <AlertCircle className='h-4 w-4 text-indigo-600' />
+              <div className='rounded-xl border border-indigo-100 bg-indigo-50 p-3 dark:border-indigo-900/40 dark:bg-indigo-950/30'>
+                <div className='flex items-center gap-2 text-indigo-900 dark:text-indigo-300'>
+                  <AlertCircle className='h-4 w-4 text-indigo-600 dark:text-indigo-400' />
                   <span className='text-xs font-semibold'>
                     When to use Cache Warmup?
                   </span>
                 </div>
-                <ul className='mt-2 space-y-1 text-xs text-indigo-800'>
+                <ul className='mt-2 space-y-1 text-xs text-indigo-800 dark:text-indigo-300/80'>
                   {[
                     "Before campaign launches or sales events",
                     "After server deployment or restart",
@@ -1023,7 +1033,7 @@ const JobsManagement = () => {
                     "When experiencing performance issues",
                   ].map((item) => (
                     <li key={item} className='flex items-start gap-1.5'>
-                      <ChevronRight className='mt-0.5 h-3 w-3 shrink-0 text-indigo-400' />
+                      <ChevronRight className='mt-0.5 h-3 w-3 shrink-0 text-indigo-400 dark:text-indigo-500' />
                       {item}
                     </li>
                   ))}
@@ -1034,14 +1044,14 @@ const JobsManagement = () => {
         </div>
 
         {/* Information Panel */}
-        <div className='rounded-2xl border border-slate-100 bg-white p-4 shadow-sm'>
+        <div className='rounded-2xl border border-border bg-background p-4 shadow-sm'>
           <div className='flex items-center gap-2'>
-            <AlertCircle className='h-4 w-4 text-slate-400' />
-            <span className='text-sm font-semibold text-slate-800'>
+            <AlertCircle className='h-4 w-4 text-muted-foreground' />
+            <span className='text-sm font-semibold text-foreground'>
               Important Notes
             </span>
           </div>
-          <ul className='mt-2 space-y-1.5 text-xs text-slate-500'>
+          <ul className='mt-2 space-y-1.5 text-xs text-muted-foreground'>
             {[
               "Jobs may take several minutes to complete",
               "Avoid triggering the same job multiple times simultaneously",
@@ -1050,7 +1060,7 @@ const JobsManagement = () => {
               "All jobs run automatically on schedule - manual triggers are for immediate needs",
             ].map((note) => (
               <li key={note} className='flex items-start gap-1.5'>
-                <ChevronRight className='mt-0.5 h-3 w-3 shrink-0 text-slate-300' />
+                <ChevronRight className='mt-0.5 h-3 w-3 shrink-0 text-muted-foreground' />
                 {note}
               </li>
             ))}

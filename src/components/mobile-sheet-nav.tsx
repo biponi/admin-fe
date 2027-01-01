@@ -27,8 +27,10 @@ import {
 } from "../lib/weather-scene";
 import { SidebarWeatherBackdrop } from "./weather/SidebarWeatherBackdrop";
 import { WeatherScene } from "./weather/weather-scene";
+import { SpookySidebarScene } from "./weather/SpookySidebarScene";
 import { WEATHER_THEMES } from "../config/weather-theme";
 import { SettingsPanel } from "./settings-panel";
+import { useIsDarkMode } from "../hooks/use-dark-mode";
 
 interface MobileSheetNavProps {
   open?: boolean;
@@ -52,6 +54,7 @@ export function MobileSheetNav({
   const { sidebarWeatherStyle } = useSettings();
   const { period, condition, weatherCode, windSpeed, themeKey } =
     useWeatherContext();
+  const isDark = useIsDarkMode();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const animatedWeather = sidebarWeatherStyle === "animated";
@@ -74,7 +77,8 @@ export function MobileSheetNav({
   const setOpen = onOpenChange || setInternalOpen;
 
   const filteredNavItems = navItems.filter(
-    (nav) => nav.active && hasRequiredPermission(nav.id, "view"),
+    (nav) =>
+      nav.active && (nav.id === "home" || hasRequiredPermission(nav.id, "view")),
   );
 
   useEffect(() => {
@@ -127,7 +131,9 @@ export function MobileSheetNav({
               (index.scss pins it from data-light-text); the animated scene
               always composites dark, and the image backdrop only gets the
               dark frost when its art is dark. */}
-          {animatedWeather && sceneWeather ? (
+          {isDark ? (
+            <SpookySidebarScene className='weather-scene-dark' />
+          ) : animatedWeather && sceneWeather ? (
             <WeatherScene
               timeOfDay={period}
               weather={sceneWeather}

@@ -37,6 +37,10 @@ const config = {
     getProductSummary: () => `${baseURL}/product/summary`,
     searchProductV2: () => `${baseURL}/product/searchv2`,
 
+    // Color library (one color per name, shared by all products)
+    colors: () => `${baseURL}/product/colors`,
+    colorPreview: () => `${baseURL}/product/colors/preview`,
+
     // Product Stock Adjustment Endpoints
     adjustStock: () => `${baseURL}/product/adjust`,
     getAdjustments: (productId?: string) =>

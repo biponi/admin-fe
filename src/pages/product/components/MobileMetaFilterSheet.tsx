@@ -30,7 +30,7 @@ interface MobileMetaFilterSheetProps {
 }
 
 const fieldInput =
-  "w-full px-3 py-2.5 text-[13px] rounded-md bg-white text-[#141413] placeholder-slate-400 border border-slate-200 focus:border-[#141413] outline-none transition-colors";
+  "w-full px-3 py-2.5 text-[13px] rounded-md bg-background text-[#141413] placeholder-muted-foreground border border-border focus:border-[#141413] outline-none transition-colors";
 
 const hasDraft = (draft: ProductMetaFilter, search: string) =>
   !!(draft.key && draft.key.trim()) || !!search.trim();
@@ -75,15 +75,15 @@ export function MobileMetaFilterSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="max-h-[85vh]">
-        <DrawerHeader className="flex flex-row items-start justify-between border-b border-slate-200/80 pb-4">
+        <DrawerHeader className="flex flex-row items-start justify-between border-b border-border/80 pb-4">
           <div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Filter
             </span>
             <DrawerTitle className="text-base font-semibold text-[#141413]">
               Search by meta data
             </DrawerTitle>
-            <DrawerDescription className="mt-0.5 text-xs text-slate-400">
+            <DrawerDescription className="mt-0.5 text-xs text-muted-foreground">
               Find products by custom key/value data
             </DrawerDescription>
           </div>
@@ -91,7 +91,7 @@ export function MobileMetaFilterSheet({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 w-8 shrink-0 rounded-md border border-slate-200 bg-white p-0 text-slate-400 hover:text-[#141413]"
+              className="h-8 w-8 shrink-0 rounded-md border border-border bg-background p-0 text-muted-foreground hover:text-[#141413]"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -99,16 +99,16 @@ export function MobileMetaFilterSheet({
         </DrawerHeader>
 
         <div
-          className="space-y-4 overflow-y-auto bg-white px-4 py-4"
+          className="space-y-4 overflow-y-auto bg-background px-4 py-4"
           style={{ maxHeight: "56vh" }}
         >
           {/* Free-text across all meta keys/values */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Text search
             </span>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 value={draftSearch}
@@ -117,17 +117,17 @@ export function MobileMetaFilterSheet({
                 className={cn(fieldInput, "pl-8")}
               />
             </div>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-muted-foreground">
               Matches any meta key or value, product or variant level.
             </p>
           </div>
 
           {/* Key + value / range filter — matches ONE meta entry */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
               Key filter
             </span>
-            <div className="rounded-lg border border-slate-200 bg-white p-2.5 space-y-2">
+            <div className="rounded-lg border border-border bg-background p-2.5 space-y-2">
               <input
                 type="text"
                 value={draft.key}
@@ -161,7 +161,7 @@ export function MobileMetaFilterSheet({
                 />
               </div>
             </div>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-[10px] text-muted-foreground">
               Min/Max need numeric meta values (e.g. age = 8). Filters combine
               with the text search above.
             </p>
@@ -171,12 +171,12 @@ export function MobileMetaFilterSheet({
           {hasDraft(draft, draftSearch) && (
             <div className="flex flex-wrap gap-1.5">
               {draftSearch.trim() && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-[#141413]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 font-mono text-[10px] font-medium text-[#141413]">
                   text: {draftSearch.trim()}
                 </span>
               )}
               {draft.key.trim() && (
-                <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[10px] font-medium text-[#141413]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1 font-mono text-[10px] font-medium text-[#141413]">
                   {draft.key.trim()}
                   {draft.value.trim() ? ` ~ ${draft.value.trim()}` : ""}
                   {draft.min.trim() ? ` ≥ ${draft.min.trim()}` : ""}
@@ -187,12 +187,12 @@ export function MobileMetaFilterSheet({
           )}
         </div>
 
-        <DrawerFooter className="flex-row gap-2 border-t border-slate-200/80 bg-white pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <DrawerFooter className="flex-row gap-2 border-t border-border/80 bg-background pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {active && (
             <Button
               variant="outline"
               onClick={handleClear}
-              className="h-11 flex-1 rounded-xl border-slate-300 text-[13px] font-semibold text-slate-600 hover:bg-slate-50"
+              className="h-11 flex-1 rounded-xl border-border text-[13px] font-semibold text-muted-foreground hover:bg-muted"
             >
               Clear
             </Button>

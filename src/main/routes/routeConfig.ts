@@ -11,7 +11,8 @@ export interface RouteConfig {
 }
 
 export const protectedRouteConfigs: RouteConfig[] = [
-  { path: "/dashboard", page: "all", title: "Dashboard" },
+  { path: "/home", page: "all", title: "Home" },
+  { path: "/dashboard", page: "Dashboard", title: "Dashboard" },
   {
     path: "/purchase-order/list",
     page: "PurchaseOrder",

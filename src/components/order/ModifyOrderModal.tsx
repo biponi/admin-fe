@@ -347,12 +347,12 @@ export function ModifyOrderModal({
         className={cn(
           "w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors",
           outOfStock
-            ? "opacity-50 cursor-not-allowed bg-gray-50"
+            ? "opacity-50 cursor-not-allowed bg-muted"
             : highlighted
               ? "bg-indigo-50"
               : "hover:bg-indigo-50",
         )}>
-        <div className='w-11 h-11 rounded-xl overflow-hidden border border-gray-100 shrink-0 bg-gray-50'>
+        <div className='w-11 h-11 rounded-xl overflow-hidden border border-border shrink-0 bg-muted'>
           {product.image ? (
             <img
               src={product.image}
@@ -367,25 +367,25 @@ export function ModifyOrderModal({
         </div>
 
         <div className='flex-1 min-w-0'>
-          <p className='text-sm font-semibold text-gray-900 truncate leading-snug'>
+          <p className='text-sm font-semibold text-foreground truncate leading-snug'>
             {product.name}
           </p>
           <div className='flex items-center gap-1.5 mt-1 flex-wrap'>
             {product.variant?.color && (
-              <span className='text-[10px] font-medium text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md capitalize'>
+              <span className='text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded-md capitalize'>
                 {product.variant.color}
               </span>
             )}
             {product.variant?.size && (
-              <span className='text-[10px] font-medium text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-md'>
+              <span className='text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded-md'>
                 {product.variant.size}
               </span>
             )}
-            <span className='text-[11px] font-bold text-gray-900 tabular-nums'>
+            <span className='text-[11px] font-bold text-foreground tabular-nums'>
               {formatCurrency(Number(price))}
             </span>
             {hasDiscount && (
-              <span className='text-[10px] text-gray-400 line-through tabular-nums'>
+              <span className='text-[10px] text-muted-foreground line-through tabular-nums'>
                 {formatCurrency(Number(product.unitPrice))}
               </span>
             )}
@@ -434,13 +434,13 @@ export function ModifyOrderModal({
                 <DrawerTitle className='text-base font-bold'>
                   Modify order
                 </DrawerTitle>
-                <p className='text-xs text-gray-400 mt-0.5'>#{orderNumber}</p>
+                <p className='text-xs text-muted-foreground mt-0.5'>#{orderNumber}</p>
               </div>
               <button
                 onClick={() => onOpenChange(false)}
                 aria-label='Close'
-                className='w-8 h-8 rounded-lg hover:bg-gray-100 flex items-center justify-center transition-colors'>
-                <X className='w-4 h-4 text-gray-500' />
+                className='w-8 h-8 rounded-lg hover:bg-muted flex items-center justify-center transition-colors'>
+                <X className='w-4 h-4 text-muted-foreground' />
               </button>
             </div>
           </DrawerHeader>
@@ -481,7 +481,7 @@ export function ModifyOrderModal({
           {/* Search input — inline inside the drawer */}
           <div className='px-4 pt-3 pb-2 shrink-0'>
             <div className='relative'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 z-10 pointer-events-none' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground z-10 pointer-events-none' />
               <input
                 ref={searchInputRef}
                 autoFocus
@@ -490,10 +490,10 @@ export function ModifyOrderModal({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
                 disabled={isModificationBlocked}
-                className='w-full pl-9 pr-9 py-2.5 text-sm rounded-xl border border-gray-200 bg-gray-50
-                           focus:bg-white focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
-                           placeholder:text-gray-400 outline-none transition-all
-                           disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-gray-100'
+                className='w-full pl-9 pr-9 py-2.5 text-sm rounded-xl border border-border bg-muted
+                           focus:bg-background focus:border-indigo-300 focus:ring-2 focus:ring-indigo-50
+                           placeholder:text-muted-foreground outline-none transition-all
+                           disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-muted'
               />
               {searching && (
                 <Dots className='absolute right-3 top-1/2 -translate-y-1/2 h-4 w-6 text-muted-foreground' />
@@ -506,8 +506,8 @@ export function ModifyOrderModal({
                     setSearchQuery("");
                     searchInputRef.current?.focus();
                   }}
-                  className='absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full hover:bg-gray-200 flex items-center justify-center transition-colors'>
-                  <X className='w-3 h-3 text-gray-500' />
+                  className='absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full hover:bg-muted flex items-center justify-center transition-colors'>
+                  <X className='w-3 h-3 text-muted-foreground' />
                 </button>
               )}
             </div>
@@ -516,7 +516,7 @@ export function ModifyOrderModal({
           {/* Search results — collapsible with max-h-[50vh], plain overflow (no ScrollArea / Popover) */}
           {searchResultsVisible && (
             <div className='px-4 pb-2 shrink-0'>
-              <div className='max-h-[30vh] overflow-y-auto rounded-xl border border-gray-100 bg-gray-50/50'>
+              <div className='max-h-[30vh] overflow-y-auto rounded-xl border border-border bg-muted/50'>
                 {searching && (
                   <InlineLoader
                     domain='products'
@@ -527,13 +527,13 @@ export function ModifyOrderModal({
 
                 {!searching && searchResults.length === 0 && (
                   <div className='py-10 flex flex-col items-center justify-center gap-2 text-center px-4'>
-                    <div className='w-11 h-11 rounded-2xl bg-white border border-gray-100 flex items-center justify-center'>
+                    <div className='w-11 h-11 rounded-2xl bg-background border border-border flex items-center justify-center'>
                       <SearchX className='w-5 h-5 text-gray-300' />
                     </div>
-                    <p className='text-sm font-semibold text-gray-500'>
+                    <p className='text-sm font-semibold text-muted-foreground'>
                       No products found
                     </p>
-                    <p className='text-xs text-gray-400'>
+                    <p className='text-xs text-muted-foreground'>
                       Try a different name or SKU for "{searchQuery}"
                     </p>
                   </div>
@@ -552,10 +552,10 @@ export function ModifyOrderModal({
 
           {/* Product list header */}
           <div className='px-4 pb-2 flex items-center justify-between shrink-0'>
-            <p className='text-[11px] font-semibold text-gray-400 uppercase tracking-wide'>
+            <p className='text-[11px] font-semibold text-muted-foreground uppercase tracking-wide'>
               Order products
             </p>
-            <span className='text-[11px] font-bold text-gray-600 bg-gray-100 px-2 py-0.5 rounded-full tabular-nums'>
+            <span className='text-[11px] font-bold text-muted-foreground bg-muted px-2 py-0.5 rounded-full tabular-nums'>
               {selectedProducts.length} item
               {selectedProducts.length !== 1 ? "s" : ""}
             </span>
@@ -565,13 +565,13 @@ export function ModifyOrderModal({
           <div className='flex-1 min-h-0 overflow-y-auto px-4 pb-4'>
             {selectedProducts.length === 0 ? (
               <div className='flex flex-col items-center justify-center py-14 gap-2'>
-                <div className='w-12 h-12 rounded-2xl border-2 border-dashed border-gray-200 flex items-center justify-center'>
+                <div className='w-12 h-12 rounded-2xl border-2 border-dashed border-border flex items-center justify-center'>
                   <Package className='w-5 h-5 text-gray-300' />
                 </div>
-                <p className='text-sm font-medium text-gray-400'>
+                <p className='text-sm font-medium text-muted-foreground'>
                   No products added
                 </p>
-                <p className='text-xs text-gray-300'>
+                <p className='text-xs text-muted-foreground/70'>
                   Search above to add products
                 </p>
               </div>
@@ -585,9 +585,9 @@ export function ModifyOrderModal({
                   return (
                     <div
                       key={index}
-                      className='flex items-center gap-3 p-2.5 relative rounded-xl border border-gray-100 bg-white hover:border-gray-200 shadow hover:shadow-md transition-all group'>
+                      className='flex items-center gap-3 p-2.5 relative rounded-xl border border-border bg-background hover:border-muted-foreground/40 shadow hover:shadow-md transition-all group'>
                       {/* Thumbnail */}
-                      <div className='w-16 h-full absolute left-0 top-0 rounded-lg overflow-hidden border border-gray-100 shrink-0 bg-gray-50'>
+                      <div className='w-16 h-full absolute left-0 top-0 rounded-lg overflow-hidden border border-border shrink-0 bg-muted'>
                         {product.image ? (
                           <img
                             src={product.image}
@@ -603,17 +603,17 @@ export function ModifyOrderModal({
 
                       {/* Info */}
                       <div className='flex-1 min-w-0 ml-16'>
-                        <p className='text-sm font-semibold text-gray-900 truncate leading-snug'>
+                        <p className='text-sm font-semibold text-foreground truncate leading-snug'>
                           {product.name}
                         </p>
                         <div className='flex items-center gap-1.5 mt-0.5 flex-wrap'>
                           {product.variant?.color && (
-                            <span className='text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded capitalize'>
+                            <span className='text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded capitalize'>
                               {product.variant.color}
                             </span>
                           )}
                           {product.variant?.size && (
-                            <span className='text-[10px] text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded'>
+                            <span className='text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded'>
                               {product.variant.size}
                             </span>
                           )}
@@ -624,7 +624,7 @@ export function ModifyOrderModal({
                       </div>
 
                       {/* Qty controls */}
-                      <div className='flex items-center gap-1 shrink-0 rounded-lg border border-gray-200 p-0.5'>
+                      <div className='flex items-center gap-1 shrink-0 rounded-lg border border-border p-0.5'>
                         <button
                           onClick={() => handleUpdateQuantity(index, -1)}
                           aria-label={
@@ -632,21 +632,21 @@ export function ModifyOrderModal({
                               ? "Remove product"
                               : "Decrease quantity"
                           }
-                          className='w-7 h-7 sm:w-6 sm:h-6 rounded-md hover:bg-gray-100 flex items-center justify-center transition-colors'>
+                          className='w-7 h-7 sm:w-6 sm:h-6 rounded-md hover:bg-muted flex items-center justify-center transition-colors'>
                           {product.quantity === 1 ? (
                             <Trash2 className='w-3 h-3 text-red-400' />
                           ) : (
-                            <Minus className='w-3 h-3 text-gray-500' />
+                            <Minus className='w-3 h-3 text-muted-foreground' />
                           )}
                         </button>
-                        <span className='w-7 text-center text-sm font-bold text-gray-900 tabular-nums'>
+                        <span className='w-7 text-center text-sm font-bold text-foreground tabular-nums'>
                           {product.quantity}
                         </span>
                         <button
                           onClick={() => handleUpdateQuantity(index, 1)}
                           aria-label='Increase quantity'
-                          className='w-7 h-7 sm:w-6 sm:h-6 rounded-md hover:bg-gray-100 flex items-center justify-center transition-colors'>
-                          <Plus className='w-3 h-3 text-gray-500' />
+                          className='w-7 h-7 sm:w-6 sm:h-6 rounded-md hover:bg-muted flex items-center justify-center transition-colors'>
+                          <Plus className='w-3 h-3 text-muted-foreground' />
                         </button>
                       </div>
                       <button
@@ -663,41 +663,41 @@ export function ModifyOrderModal({
           </div>
 
           {/* Footer */}
-          <div className='flex flex-col px-4 py-4 border-t border-gray-100 space-y-3 shrink-0 bg-white pb-[max(1rem,env(safe-area-inset-bottom))]'>
+          <div className='flex flex-col px-4 py-4 border-t border-border space-y-3 shrink-0 bg-background pb-[max(1rem,env(safe-area-inset-bottom))]'>
             {/* Price breakdown */}
-            <div className='space-y-1.5 w-[20%] ml-auto float-right p-5 rounded-lg bg-gray-50 shrink-0 border shadow border-gray-100'>
+            <div className='space-y-1.5 w-[20%] ml-auto float-right p-5 rounded-lg bg-muted shrink-0 border shadow border-border'>
               <div className='flex items-center justify-between text-xs'>
-                <span className='text-gray-500'>
+                <span className='text-muted-foreground'>
                   Subtotal ({totals.totalItems} item
                   {totals.totalItems !== 1 ? "s" : ""})
                 </span>
-                <span className='font-semibold text-gray-700 tabular-nums'>
+                <span className='font-semibold text-foreground tabular-nums'>
                   {formatCurrency(totals.totalPrice)}
                 </span>
               </div>
               <div className='flex items-center justify-between text-xs'>
-                <span className='text-gray-500'>Delivery</span>
-                <span className='font-semibold text-gray-700 tabular-nums'>
+                <span className='text-muted-foreground'>Delivery</span>
+                <span className='font-semibold text-foreground tabular-nums'>
                   {formatCurrency(deliveryCharge)}
                 </span>
               </div>
-              <div className='h-px bg-gray-200 my-1' />
+              <div className='h-px bg-border my-1' />
               <div className='flex items-center justify-between'>
-                <span className='text-sm font-semibold text-gray-900'>
+                <span className='text-sm font-semibold text-foreground'>
                   Total
                 </span>
-                <span className='text-sm font-bold text-gray-900 tabular-nums'>
+                <span className='text-sm font-bold text-foreground tabular-nums'>
                   {formatCurrency(grandTotal)}
                 </span>
               </div>
               <div className='flex items-center justify-between'>
-                <span className='text-xs text-gray-500'>Paid</span>
+                <span className='text-xs text-muted-foreground'>Paid</span>
                 <span className='text-xs font-semibold text-emerald-600 tabular-nums'>
                   {formatCurrency(paid)}
                 </span>
               </div>
               <div className='flex items-center justify-between'>
-                <span className='text-xs font-medium text-gray-700'>
+                <span className='text-xs font-medium text-foreground'>
                   Due after change
                 </span>
                 <span
@@ -720,8 +720,8 @@ export function ModifyOrderModal({
               <button
                 onClick={() => onOpenChange(false)}
                 disabled={loading || validating}
-                className='flex-1 h-10 rounded-xl border border-gray-200 bg-white hover:bg-gray-50
-                           text-sm font-medium text-gray-600 transition-colors disabled:opacity-50
+                className='flex-1 h-10 rounded-xl border border-border bg-background hover:bg-muted
+                           text-sm font-medium text-muted-foreground transition-colors disabled:opacity-50
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1'>
                 Cancel
               </button>
@@ -756,13 +756,13 @@ export function ModifyOrderModal({
       <Dialog
         open={showValidationDialog}
         onOpenChange={setShowValidationDialog}>
-        <DialogContent className='w-[calc(100%-2rem)] sm:w-full max-w-lg p-0 gap-0 rounded-2xl border-gray-100 overflow-hidden'>
+        <DialogContent className='w-[calc(100%-2rem)] sm:w-full max-w-lg p-0 gap-0 rounded-2xl border-border overflow-hidden'>
           {/* Header */}
-          <div className='px-5 py-4 border-b border-gray-100'>
-            <h2 className='text-base font-bold text-gray-900'>
+          <div className='px-5 py-4 border-b border-border'>
+            <h2 className='text-base font-bold text-foreground'>
               Confirm changes
             </h2>
-            <p className='text-xs text-gray-400 mt-0.5'>
+            <p className='text-xs text-muted-foreground mt-0.5'>
               Review before applying to order #{orderNumber}
             </p>
           </div>
@@ -805,7 +805,7 @@ export function ModifyOrderModal({
                     </p>
                   </div>
                   <div className='ml-auto text-right shrink-0'>
-                    <p className='text-[11px] text-gray-400 mb-0.5'>
+                    <p className='text-[11px] text-muted-foreground mb-0.5'>
                       Difference
                     </p>
                     <p
@@ -831,7 +831,7 @@ export function ModifyOrderModal({
             {validationData?.validationResults &&
               validationData.validationResults.length > 0 && (
                 <div className='space-y-1.5'>
-                  <p className='text-[11px] font-semibold text-gray-400 uppercase tracking-wide'>
+                  <p className='text-[11px] font-semibold text-muted-foreground uppercase tracking-wide'>
                     Stock validation
                   </p>
                   <ScrollArea className='max-h-[30vh]'>
@@ -851,10 +851,10 @@ export function ModifyOrderModal({
                             <AlertTriangle className='w-4 h-4 text-red-500 shrink-0 mt-0.5' />
                           )}
                           <div className='flex-1 min-w-0'>
-                            <p className='text-xs font-semibold text-gray-900 truncate'>
+                            <p className='text-xs font-semibold text-foreground truncate'>
                               {result.productName}
                             </p>
-                            <p className='text-[11px] text-gray-500 mt-0.5'>
+                            <p className='text-[11px] text-muted-foreground mt-0.5'>
                               Requested {result.requestedQuantity} · Available{" "}
                               {result.availableStock}
                               {result.variationDetails &&
@@ -895,12 +895,12 @@ export function ModifyOrderModal({
           </div>
 
           {/* Footer */}
-          <div className='px-5 py-4 border-t border-gray-100 flex gap-2 bg-gray-50/50'>
+          <div className='px-5 py-4 border-t border-border flex gap-2 bg-muted/50'>
             <button
               onClick={() => setShowValidationDialog(false)}
               disabled={loading}
-              className='flex-1 h-10 sm:h-9 rounded-xl border border-gray-200 bg-white hover:bg-gray-50
-                         text-sm font-medium text-gray-600 transition-colors flex items-center justify-center gap-1.5
+              className='flex-1 h-10 sm:h-9 rounded-xl border border-border bg-background hover:bg-muted
+                         text-sm font-medium text-muted-foreground transition-colors flex items-center justify-center gap-1.5
                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1'>
               <XCircle className='w-3.5 h-3.5' />
               Back
@@ -913,7 +913,7 @@ export function ModifyOrderModal({
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1",
                 validationData?.valid
                   ? "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-emerald-100"
-                  : "bg-gray-300 cursor-not-allowed",
+                  : "bg-gray-300 dark:bg-gray-700 cursor-not-allowed",
               )}>
               {loading ? (
                 <ButtonLoadingText text='Saving…' />

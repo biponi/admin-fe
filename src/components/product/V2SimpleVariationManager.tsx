@@ -1,19 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Input } from "../ui/input";
-import { Label } from "../ui/label";
-import {
-  Palette,
-  Ruler,
-  Box,
-  BarChart3,
-  Tag,
-  Package,
-  Plus,
-  X,
-} from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { IVariation } from "../../pages/product/interface";
 import BulkVariantMetaPanel from "./BulkVariantMetaPanel";
-import { cn } from "@/lib/utils";
+import { ColorChipButton } from "./color/ColorChipButton";
+import { useColorLibraryStore } from "@/store/colorLibraryStore";
+import { ColorNameInput } from "./color/ColorNameInput";
 
 interface V2SimpleVariationManagerProps {
   formData: any;
@@ -22,82 +14,38 @@ interface V2SimpleVariationManagerProps {
   mode: "create" | "edit";
 }
 
-/* ── tiny field primitive ─────────────────────────────────────── */
-const Field = ({
-  icon,
-  label,
+/* ─── primitives ────────────────────────────────────────────────── */
+
+const addButton =
+  "inline-flex h-10 items-center gap-1.5 rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40";
+
+const OptionTag = ({
   children,
+  removeLabel,
+  onRemove,
 }: {
-  icon: React.ReactNode;
-  label: string;
   children: React.ReactNode;
+  removeLabel: string;
+  onRemove: () => void;
 }) => (
-  <div className='space-y-1'>
-    <div className='flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
-      {icon}
-      {label}
-    </div>
+  <span className='inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-background pl-2.5 pr-1 text-sm text-foreground'>
     {children}
-  </div>
+    <button
+      type='button'
+      onClick={onRemove}
+      aria-label={removeLabel}
+      className='flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:hover:bg-red-950/30 dark:hover:text-red-400'>
+      <X className='h-3.5 w-3.5' />
+    </button>
+  </span>
 );
 
-const fieldInput =
-  "h-8 flex items-center px-2.5 rounded-lg text-xs font-semibold bg-muted/50 border border-border/40 text-black cursor-not-allowed";
+const uniqueInOrder = (values: string[]) => Array.from(new Set(values));
 
-/* ─── tiny primitives ───────────────────────────────────────────── */
-
-const SectionCard = ({ children }: { children: React.ReactNode }) => (
-  <div className='rounded-xl border border-border/40 bg-background overflow-hidden'>
-    {children}
-  </div>
-);
-
-const SectionHeader = ({
-  icon,
-  iconClass,
-  title,
-  count,
-  badgeClass,
-}: {
-  icon: React.ReactNode;
-  iconClass: string;
-  title: string;
-  count: number;
-  badgeClass: string;
-}) => (
-  <div className='flex items-center gap-2.5 px-4 py-3 border-b border-border/40'>
-    <div
-      className={cn(
-        "w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0",
-        iconClass,
-      )}>
-      {icon}
-    </div>
-    <span className='text-sm font-medium flex-1'>{title}</span>
-    <span
-      className={cn(
-        "text-[11px] font-medium px-2.5 py-0.5 rounded-full",
-        badgeClass,
-      )}>
-      {count}
-    </span>
-  </div>
-);
-
-const FieldLabel = ({
-  icon,
-  children,
-}: {
-  icon: React.ReactNode;
-  children: React.ReactNode;
-}) => (
-  <div className='flex items-center gap-1 mb-1'>
-    <span className='text-muted-foreground'>{icon}</span>
-    <span className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground'>
-      {children}
-    </span>
-  </div>
-);
+const optionsInUse = (
+  variations: IVariation[] | undefined,
+  attribute: "color" | "size",
+) => uniqueInOrder((variations || []).map((v) => v[attribute]).filter(Boolean));
 
 /* ─── main component ─────────────────────────────────────────────── */
 
@@ -107,8 +55,13 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
   isSameUnitPrice,
   mode,
 }) => {
-  const [v2Colors, setV2Colors] = useState<string[]>([]);
-  const [v2Sizes, setV2Sizes] = useState<string[]>([]);
+  // Start from the variants that already exist (this tab unmounts when hidden)
+  const [v2Colors, setV2Colors] = useState<string[]>(() =>
+    optionsInUse(formData.variation, "color"),
+  );
+  const [v2Sizes, setV2Sizes] = useState<string[]>(() =>
+    optionsInUse(formData.variation, "size"),
+  );
   const [newColor, setNewColor] = useState("");
   const [newSize, setNewSize] = useState("");
 
@@ -133,8 +86,6 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
     }
   }, [mode, formData.variation]);
 
-  /* ── unchanged logic ── */
-
   const addColor = () => {
     if (newColor.trim() && !v2Colors.includes(newColor.trim())) {
       const newColors = [...v2Colors, newColor.trim()];
@@ -156,16 +107,26 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
   const removeColor = (colorToRemove: string) => {
     const newColors = v2Colors.filter((color) => color !== colorToRemove);
     setV2Colors(newColors);
-    generateV2Variations(newColors, v2Sizes);
+    generateV2Variations(
+      newColors,
+      v2Sizes,
+      (v) => v.color === colorToRemove,
+    );
   };
 
   const removeSize = (sizeToRemove: string) => {
     const newSizes = v2Sizes.filter((size) => size !== sizeToRemove);
     setV2Sizes(newSizes);
-    generateV2Variations(v2Colors, newSizes);
+    generateV2Variations(v2Colors, newSizes, (v) => v.size === sizeToRemove);
   };
 
-  const generateV2Variations = (colors: string[], sizes: string[]) => {
+  // Creates the missing color/size combinations. Existing variants are only
+  // dropped when `isRemoved` says so.
+  const generateV2Variations = (
+    colors: string[],
+    sizes: string[],
+    isRemoved: (variation: IVariation) => boolean = () => false,
+  ) => {
     // Create a map of existing variations for quick lookup
     const existingVariationsMap = new Map<string, IVariation>();
     formData.variation?.forEach((v: IVariation) => {
@@ -183,6 +144,7 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
     });
 
     const newVariations: IVariation[] = [];
+    const placed = new Set<IVariation>();
     let id = maxId + 1; // Start from maxId + 1 to ensure unique IDs
 
     for (const color of colors) {
@@ -192,6 +154,7 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
 
         if (existing) {
           // Preserve existing variation data
+          placed.add(existing);
           newVariations.push({
             ...existing,
             id: existing.id,
@@ -217,11 +180,16 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
       }
     }
 
+    // Variants outside the grid, like ones with only a color or only a size
+    formData.variation?.forEach((v: IVariation) => {
+      if (!placed.has(v) && !isRemoved(v)) newVariations.push(v);
+    });
+
     updateFormData({
       ...formData,
       variation: newVariations,
       quantity: newVariations.reduce(
-        (sum, variant) => sum + (variant.quantity || 0),
+        (sum, variant) => sum + (Number(variant.quantity) || 0),
         0,
       ),
     });
@@ -245,7 +213,7 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
       ...formData,
       variation: updatedVariations,
       quantity: updatedVariations.reduce(
-        (sum, variant) => sum + (variant.quantity || 0),
+        (sum, variant) => sum + (Number(variant.quantity) || 0),
         0,
       ),
     });
@@ -253,154 +221,247 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
 
   /* ── render ── */
 
+  // The color field reserves a status line; keeps both tag rows level
+  const hasColorStatus = useColorLibraryStore((state) => state.available);
+  const variations: IVariation[] = formData.variation || [];
+  // The grid is read from the variants themselves, so ones made in Advanced
+  // (including those with only a color or only a size) still show up
+  const rowColors = uniqueInOrder(variations.map((v) => v.color || ""));
+  const columnSizes = uniqueInOrder(variations.map((v) => v.size || ""));
+  const stockOf = (items: IVariation[]) =>
+    items.reduce((sum, v) => sum + (Number(v.quantity) || 0), 0);
+
+  const missingOption =
+    v2Colors.length > 0 && v2Sizes.length === 0
+      ? "Add at least one size to create the variants."
+      : v2Sizes.length > 0 && v2Colors.length === 0
+        ? "Add at least one color to create the variants."
+        : v2Colors.length === 0 && variations.length === 0
+          ? "Add a color and a size to create your first variant."
+          : null;
+
+  const renderCell = (variation: IVariation, index: number) => {
+    const name = variation.name || `${variation.color} ${variation.size}`;
+    return (
+      <div key={variation.id || index} className='space-y-1.5'>
+        {mode === "create" ? (
+          <>
+            <Input
+              name='quantity'
+              type='number'
+              min='0'
+              aria-label={`Stock for ${name}`}
+              value={variation.quantity}
+              onChange={(e) => updateVariationData(index, e)}
+              className='h-9 px-2.5 text-sm tabular-nums'
+              placeholder='0'
+            />
+            {!isSameUnitPrice && (
+              <div className='relative'>
+                <span
+                  aria-hidden
+                  className='pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-muted-foreground'>
+                  ৳
+                </span>
+                <Input
+                  name='unitPrice'
+                  type='number'
+                  min='0'
+                  step='0.01'
+                  aria-label={`Price for ${name}`}
+                  value={variation.unitPrice}
+                  onChange={(e) => updateVariationData(index, e)}
+                  className='h-9 pl-7 pr-2 text-sm tabular-nums'
+                  placeholder='0.00'
+                />
+              </div>
+            )}
+          </>
+        ) : (
+          <p className='flex h-9 items-center text-sm font-medium tabular-nums text-foreground'>
+            {variation.quantity}
+          </p>
+        )}
+        <p
+          className='max-w-[9rem] truncate text-[11px] text-muted-foreground'
+          title={variation.sku}>
+          {variation.sku}
+        </p>
+        {/* Applied meta — read-only (full editing lives in the Advanced tab
+            and the bulk panel) */}
+        {variation.meta && variation.meta.length > 0 && (
+          <ul className='max-w-[9rem] space-y-0.5 text-[11px] text-muted-foreground'>
+            {variation.meta.map((m, i) => (
+              <li key={i} className='truncate' title={`${m.key}: ${m.value}`}>
+                {m.key}: {m.value}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    );
+  };
+
   return (
-    <div className='space-y-4'>
+    <div className='space-y-6'>
       {/* Colors + Sizes */}
-      <div className='grid gap-3 sm:grid-cols-2'>
-        {/* Colors */}
-        <SectionCard>
-          <SectionHeader
-            icon={<Palette className='w-3.5 h-3.5' />}
-            iconClass='bg-violet-100 text-violet-600 dark:bg-violet-900/40 dark:text-violet-300'
-            title='Colors'
-            count={v2Colors.length}
-            badgeClass='bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300'
-          />
-          <div className='p-3.5 space-y-3'>
-            {/* Input row */}
-            <div className='flex gap-2'>
-              <Input
-                placeholder='e.g. Red, Blue, Navy…'
-                value={newColor}
-                onChange={(e) => setNewColor(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addColor();
-                  }
-                }}
-                className='flex-1 h-9 text-sm'
-              />
-              <button
-                onClick={addColor}
-                disabled={
-                  !newColor.trim() || v2Colors.includes(newColor.trim())
+      <div className='grid gap-6 md:grid-cols-2'>
+        <section className='space-y-3'>
+          <h4 className='text-sm font-semibold text-foreground'>Colors</h4>
+          <div className='flex items-start gap-2'>
+            <ColorNameInput
+              aria-label='Color name'
+              placeholder='Type a color, like Navy'
+              value={newColor}
+              onValueChange={setNewColor}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addColor();
                 }
-                className={cn(
-                  "h-9 px-3.5 rounded-lg flex items-center gap-1.5 text-sm font-medium",
-                  "bg-violet-600 text-white hover:bg-violet-700 active:scale-95 transition-all",
-                  "disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100",
-                )}>
-                <Plus className='w-3.5 h-3.5' />
-                Add
-              </button>
-            </div>
-
-            {/* Tags */}
-            <div className='flex flex-wrap gap-1.5 min-h-[52px] p-2.5 rounded-lg bg-muted/40 border border-border/40'>
-              {v2Colors.length > 0 ? (
-                v2Colors.map((color) => (
-                  <span
-                    key={color}
-                    className='inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full text-[12px] font-medium bg-violet-100 text-violet-800 border border-violet-200 dark:bg-violet-900/40 dark:text-violet-200 dark:border-violet-800'>
-                    <Palette className='w-3 h-3 opacity-70' />
-                    {color}
-                    <button
-                      onClick={() => removeColor(color)}
-                      aria-label={`Remove ${color}`}
-                      className='ml-0.5 p-0.5 rounded-full hover:bg-red-100 dark:hover:bg-red-900/30 text-current opacity-50 hover:opacity-100 hover:text-red-600 transition-all'>
-                      <X className='w-3 h-3' />
-                    </button>
-                  </span>
-                ))
-              ) : (
-                <p className='text-[12px] text-muted-foreground w-full text-center self-center'>
-                  No colors added yet
-                </p>
-              )}
-            </div>
+              }}
+              wrapperClassName='flex-1'
+              className='h-10 text-sm'
+            />
+            <button
+              type='button'
+              onClick={addColor}
+              disabled={!newColor.trim() || v2Colors.includes(newColor.trim())}
+              className={addButton}>
+              <Plus className='h-4 w-4' />
+              Add color
+            </button>
           </div>
-        </SectionCard>
-
-        {/* Sizes */}
-        <SectionCard>
-          <SectionHeader
-            icon={<Ruler className='w-3.5 h-3.5' />}
-            iconClass='bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300'
-            title='Sizes'
-            count={v2Sizes.length}
-            badgeClass='bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'
-          />
-          <div className='p-3.5 space-y-3'>
-            {/* Input row */}
-            <div className='flex gap-2'>
-              <Input
-                placeholder='e.g. S, M, L, XL…'
-                value={newSize}
-                onChange={(e) => setNewSize(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    addSize();
-                  }
-                }}
-                className='flex-1 h-9 text-sm'
-              />
-              <button
-                onClick={addSize}
-                disabled={!newSize.trim() || v2Sizes.includes(newSize.trim())}
-                className={cn(
-                  "h-9 px-3.5 rounded-lg flex items-center gap-1.5 text-sm font-medium",
-                  "bg-blue-600 text-white hover:bg-blue-700 active:scale-95 transition-all",
-                  "disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100",
-                )}>
-                <Plus className='w-3.5 h-3.5' />
-                Add
-              </button>
+          {v2Colors.length > 0 && (
+            <div className='flex flex-wrap gap-2'>
+              {v2Colors.map((color) => (
+                <OptionTag
+                  key={color}
+                  removeLabel={`Remove ${color}`}
+                  onRemove={() => removeColor(color)}>
+                  <ColorChipButton name={color} />
+                </OptionTag>
+              ))}
             </div>
+          )}
+        </section>
 
-            {/* Tags */}
-            <div className='flex flex-wrap gap-1.5 min-h-[52px] p-2.5 rounded-lg bg-muted/40 border border-border/40'>
-              {v2Sizes.length > 0 ? (
-                v2Sizes.map((size) => (
-                  <span
-                    key={size}
-                    className='inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full text-[12px] font-medium bg-blue-100 text-blue-800 border border-blue-200 dark:bg-blue-900/40 dark:text-blue-200 dark:border-blue-800'>
-                    <Ruler className='w-3 h-3 opacity-70' />
-                    {size}
-                    <button
-                      onClick={() => removeSize(size)}
-                      aria-label={`Remove ${size}`}
-                      className='ml-0.5 p-0.5 rounded-full hover:bg-red-100 dark:hover:bg-red-900/30 text-current opacity-50 hover:opacity-100 hover:text-red-600 transition-all'>
-                      <X className='w-3 h-3' />
-                    </button>
-                  </span>
-                ))
-              ) : (
-                <p className='text-[12px] text-muted-foreground w-full text-center self-center'>
-                  No sizes added yet
-                </p>
-              )}
-            </div>
+        <section className='space-y-3'>
+          <h4 className='text-sm font-semibold text-foreground'>Sizes</h4>
+          <div className='flex items-start gap-2'>
+            <Input
+              aria-label='Size'
+              placeholder='Type a size, like XL'
+              value={newSize}
+              onChange={(e) => setNewSize(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  addSize();
+                }
+              }}
+              className='h-10 flex-1 text-sm'
+            />
+            <button
+              type='button'
+              onClick={addSize}
+              disabled={!newSize.trim() || v2Sizes.includes(newSize.trim())}
+              className={addButton}>
+              <Plus className='h-4 w-4' />
+              Add size
+            </button>
           </div>
-        </SectionCard>
+          {v2Sizes.length > 0 && (
+            <div
+              className={`flex flex-wrap gap-2 ${hasColorStatus ? "md:pt-[19px]" : ""}`}>
+              {v2Sizes.map((size) => (
+                <OptionTag
+                  key={size}
+                  removeLabel={`Remove ${size}`}
+                  onRemove={() => removeSize(size)}>
+                  {size}
+                </OptionTag>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
 
-      {/* Generated Variations */}
-      {formData.variation && formData.variation.length > 0 && (
-        <div className='space-y-3'>
-          {/* Section header row */}
-          <div className='flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-muted/40 border border-border/40'>
-            <div className='flex items-center gap-2'>
-              <div className='w-6 h-6 rounded-md bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center'>
-                <Box className='w-3.5 h-3.5 text-emerald-600 dark:text-emerald-300' />
-              </div>
-              <span className='text-sm font-medium'>Generated variations</span>
-            </div>
-            <span className='text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'>
-              {formData.variation.length}{" "}
-              {formData.variation.length === 1 ? "variant" : "variants"}
-            </span>
+      {missingOption && (
+        <p className='rounded-lg bg-muted/60 px-4 py-3 text-sm text-muted-foreground'>
+          {missingOption}
+        </p>
+      )}
+
+      {/* Stock grid: colors down, sizes across */}
+      {variations.length > 0 && (
+        <section className='space-y-4'>
+          <div className='flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1'>
+            <h4 className='text-sm font-semibold text-foreground'>
+              {mode === "create"
+                ? isSameUnitPrice
+                  ? "Stock for each variant"
+                  : "Stock and price for each variant"
+                : "Stock by variant (read-only)"}
+            </h4>
+            <p className='text-sm tabular-nums text-muted-foreground'>
+              {variations.length}{" "}
+              {variations.length === 1 ? "variant" : "variants"},{" "}
+              {stockOf(variations)} units
+            </p>
+          </div>
+
+          <div className='overflow-x-auto rounded-xl border border-border'>
+            <table className='w-full border-collapse text-left'>
+              <thead>
+                <tr className='bg-muted'>
+                  <th
+                    scope='col'
+                    className='sticky left-0 z-10 min-w-[7.5rem] bg-muted px-4 py-3 text-xs font-medium text-muted-foreground'>
+                    Color
+                  </th>
+                  {columnSizes.map((size) => (
+                    <th
+                      key={size}
+                      scope='col'
+                      className='min-w-[8rem] px-3 py-3 text-sm font-semibold text-foreground'>
+                      {size || "No size"}
+                    </th>
+                  ))}
+                  <th
+                    scope='col'
+                    className='px-4 py-3 text-right text-xs font-medium text-muted-foreground'>
+                    Total
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rowColors.map((color) => (
+                  <tr key={color} className='border-t border-border align-top'>
+                    <th
+                      scope='row'
+                      className='sticky left-0 z-10 bg-background px-4 py-4 text-sm font-medium text-foreground'>
+                      {color ? <ColorChipButton name={color} /> : "No color"}
+                    </th>
+                    {columnSizes.map((size) => (
+                      <td key={size} className='space-y-3 px-3 py-3'>
+                        {variations.map((variation, index) =>
+                          (variation.color || "") === color &&
+                          (variation.size || "") === size
+                            ? renderCell(variation, index)
+                            : null,
+                        )}
+                      </td>
+                    ))}
+                    <td className='px-4 py-4 text-right text-sm font-medium tabular-nums text-foreground'>
+                      {stockOf(
+                        variations.filter((v) => (v.color || "") === color),
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           {/* Bulk meta — write once per size/color, apply to matching variants */}
@@ -410,128 +471,7 @@ const V2SimpleVariationManager: React.FC<V2SimpleVariationManagerProps> = ({
               updateFormData({ ...formData, variation: updated })
             }
           />
-
-          {/* Variation cards grid */}
-          <div className='grid gap-2.5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'>
-            {formData.variation.map((variation: IVariation, index: number) => (
-              <div
-                key={variation.id || index}
-                className={cn(
-                  "group p-3 rounded-xl border border-border/40 bg-background",
-                  "hover:border-border/80 hover:shadow-sm transition-all duration-150",
-                  "flex flex-col gap-2.5",
-                )}>
-                {/* Card header */}
-                <div className='flex items-start justify-between gap-2'>
-                  <div className='flex-1 min-w-0'>
-                    <p className='text-[13px] font-medium truncate leading-tight'>
-                      {variation.name}
-                    </p>
-                    <p className='text-[10px] font-mono text-muted-foreground truncate mt-0.5'>
-                      {variation.sku}
-                    </p>
-                  </div>
-                  <div className='flex-shrink-0 w-6 h-6 rounded-md bg-muted/60 flex items-center justify-center'>
-                    <Package className='w-3.5 h-3.5 text-muted-foreground' />
-                  </div>
-                </div>
-
-                {/* Fields */}
-                {mode === "create" ? (
-                  <div
-                    className={cn(
-                      "grid gap-2",
-                      !isSameUnitPrice ? "grid-cols-2" : "grid-cols-1",
-                    )}>
-                    <div>
-                      <FieldLabel icon={<BarChart3 className='w-3 h-3' />}>
-                        Stock
-                      </FieldLabel>
-                      <Input
-                        name='quantity'
-                        type='number'
-                        min='0'
-                        value={variation.quantity}
-                        onChange={(e) => updateVariationData(index, e)}
-                        className='h-8 text-xs px-2.5'
-                        placeholder='0'
-                      />
-                    </div>
-
-                    {!isSameUnitPrice && (
-                      <div>
-                        <FieldLabel icon={<Tag className='w-3 h-3' />}>
-                          Price
-                        </FieldLabel>
-                        <Input
-                          name='unitPrice'
-                          type='number'
-                          min='0'
-                          step='0.01'
-                          value={variation.unitPrice}
-                          onChange={(e) => updateVariationData(index, e)}
-                          className='h-8 text-xs px-2.5'
-                          placeholder='0.00'
-                        />
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className='space-y-2'>
-                    {/* Color + Size */}
-                    <div className='grid grid-cols-2 gap-2'>
-                      <Field
-                        icon={<Palette className='w-3 h-3' />}
-                        label='Color'>
-                        <Input
-                          name='color'
-                          type='text'
-                          disabled
-                          value={variation.color}
-                          className={fieldInput}
-                          placeholder='Color'
-                        />
-                      </Field>
-                      <Field icon={<Ruler className='w-3 h-3' />} label='Size'>
-                        <Input
-                          name='size'
-                          type='text'
-                          disabled
-                          value={variation.size}
-                          className={fieldInput}
-                          placeholder='Size'
-                        />
-                      </Field>
-                    </div>
-
-                    <div>
-                      <FieldLabel icon={<BarChart3 className='w-3 h-3' />}>
-                        Stock (read-only)
-                      </FieldLabel>
-                      <div className='h-8 flex items-center px-2.5 rounded-lg text-xs font-semibold bg-muted/50 border border-border/40 text-muted-foreground'>
-                        {variation.quantity} units
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Applied meta — read-only chips (full editing lives in the
-                    Advanced tab and the bulk panel above) */}
-                {variation.meta && variation.meta.length > 0 && (
-                  <div className='mt-1 pt-2 border-t border-border/40 flex flex-wrap gap-1'>
-                    {variation.meta.map((m, i) => (
-                      <span
-                        key={i}
-                        className='inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-mono bg-muted/60 text-muted-foreground truncate max-w-full'>
-                        {m.key}: {m.value}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        </section>
       )}
     </div>
   );

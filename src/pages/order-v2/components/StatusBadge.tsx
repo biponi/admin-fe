@@ -80,7 +80,7 @@ const statusConfig: Record<
   },
   failed: {
     label: 'Failed',
-    color: 'bg-gray-100 text-gray-600 border-gray-200',
+    color: 'bg-muted text-muted-foreground border-border',
     icon: AlertTriangle,
   },
   return: {
@@ -92,7 +92,7 @@ const statusConfig: Record<
   // Delivery statuses
   not_shipped: {
     label: 'Not Shipped',
-    color: 'bg-gray-100 text-gray-600 border-gray-200',
+    color: 'bg-muted text-muted-foreground border-border',
     icon: PackageX,
   },
   in_transit: {
@@ -168,7 +168,7 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
 }) => {
   const config = statusConfig[status.toLowerCase()] || {
     label: status,
-    color: 'bg-gray-100 text-gray-600 border-gray-200',
+    color: 'bg-muted text-muted-foreground border-border',
   };
   const Icon = config.icon;
 

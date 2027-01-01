@@ -132,31 +132,31 @@ const PaymentsSection: React.FC<{
 
   return (
     <div className='space-y-6'>
-      <h2 className='text-lg font-semibold text-slate-900'>
+      <h2 className='text-lg font-semibold text-foreground'>
         Payment Analytics
       </h2>
 
       <div className='grid grid-cols-2 md:grid-cols-4 gap-4'>
-        <div className='bg-indigo-50 rounded-xl border border-slate-100 p-4'>
-          <p className='text-xs text-slate-500 mb-1'>Total Payments</p>
+        <div className='bg-indigo-50 rounded-xl border border-border p-4'>
+          <p className='text-xs text-muted-foreground mb-1'>Total Payments</p>
           <p className='text-xl font-bold text-indigo-600'>
             {formatNumber(payments.summary.totalPayments)}
           </p>
         </div>
-        <div className='bg-emerald-50 rounded-xl border border-slate-100 p-4'>
-          <p className='text-xs text-slate-500 mb-1'>Successful</p>
+        <div className='bg-emerald-50 rounded-xl border border-border p-4'>
+          <p className='text-xs text-muted-foreground mb-1'>Successful</p>
           <p className='text-xl font-bold text-emerald-600'>
             {formatNumber(payments.summary.successful.count)}
           </p>
         </div>
-        <div className='bg-red-50 rounded-xl border border-slate-100 p-4'>
-          <p className='text-xs text-slate-500 mb-1'>Failed</p>
+        <div className='bg-red-50 rounded-xl border border-border p-4'>
+          <p className='text-xs text-muted-foreground mb-1'>Failed</p>
           <p className='text-xl font-bold text-red-600'>
             {formatNumber(payments.summary.failed.count)}
           </p>
         </div>
-        <div className='bg-amber-50 rounded-xl border border-slate-100 p-4'>
-          <p className='text-xs text-slate-500 mb-1'>Total Amount</p>
+        <div className='bg-amber-50 rounded-xl border border-border p-4'>
+          <p className='text-xs text-muted-foreground mb-1'>Total Amount</p>
           <p className='text-xl font-bold text-amber-600'>
             {formatCurrency(payments.summary.totalAmount)}
           </p>
@@ -164,13 +164,13 @@ const PaymentsSection: React.FC<{
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Payment Success Trend
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Daily successful vs failed payments
               </p>
             </div>
@@ -199,13 +199,13 @@ const PaymentsSection: React.FC<{
           </CardContent>
         </Card>
 
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Payment Methods
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Revenue by payment method
               </p>
             </div>
@@ -240,10 +240,10 @@ const PaymentsSection: React.FC<{
         </Card>
       </div>
 
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader className='pb-2 flex flex-row items-center justify-between'>
           <div>
-            <CardTitle className='text-base font-semibold text-slate-900'>
+            <CardTitle className='text-base font-semibold text-foreground'>
               Payment Status
             </CardTitle>
           </div>
@@ -394,7 +394,7 @@ const FinanceSection: React.FC<{
 
   return (
     <div className='space-y-6'>
-      <h2 className='text-lg font-semibold text-slate-900'>
+      <h2 className='text-lg font-semibold text-foreground'>
         Financial Analytics
       </h2>
 
@@ -402,21 +402,21 @@ const FinanceSection: React.FC<{
         {summaryCards.map((card, i) => (
           <div
             key={i}
-            className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className='text-xs text-slate-500 mb-1'>{card.label}</p>
+            className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className='text-xs text-muted-foreground mb-1'>{card.label}</p>
             <p className={`text-lg font-bold ${card.color}`}>{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Profit Trend
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Revenue, cost, and profit over time
               </p>
             </div>
@@ -460,13 +460,13 @@ const FinanceSection: React.FC<{
           </CardContent>
         </Card>
 
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Margin by Category
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Profit margin across categories
               </p>
             </div>
@@ -510,10 +510,10 @@ const FinanceSection: React.FC<{
         </Card>
       </div>
 
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader className='pb-2 flex flex-row items-center justify-between'>
           <div>
-            <CardTitle className='text-base font-semibold text-slate-900'>
+            <CardTitle className='text-base font-semibold text-foreground'>
               Cash Flow Summary
             </CardTitle>
           </div>
@@ -527,19 +527,19 @@ const FinanceSection: React.FC<{
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
             <div className='bg-emerald-50 rounded-lg p-4 text-center'>
               <p className='text-sm text-emerald-600 font-medium'>Money In</p>
-              <p className='text-2xl font-bold text-slate-900 mt-1'>
+              <p className='text-2xl font-bold text-foreground mt-1'>
                 {formatCurrency(finance.cashFlow?.moneyIn?.total || 0)}
               </p>
-              <p className='text-xs text-slate-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 Collected: {formatCurrency(finance.cashFlow?.collected || 0)}
               </p>
             </div>
             <div className='bg-red-50 rounded-lg p-4 text-center'>
               <p className='text-sm text-red-600 font-medium'>Money Out</p>
-              <p className='text-2xl font-bold text-slate-900 mt-1'>
+              <p className='text-2xl font-bold text-foreground mt-1'>
                 {formatCurrency(finance.cashFlow?.moneyOut?.total || 0)}
               </p>
-              <p className='text-xs text-slate-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 Outstanding:{" "}
                 {formatCurrency(finance.cashFlow?.outstanding || 0)}
               </p>
@@ -548,10 +548,10 @@ const FinanceSection: React.FC<{
               <p className='text-sm text-indigo-600 font-medium'>
                 Net Cash Flow
               </p>
-              <p className='text-2xl font-bold text-slate-900 mt-1'>
+              <p className='text-2xl font-bold text-foreground mt-1'>
                 {formatCurrency(finance.cashFlow?.netCashFlow || 0)}
               </p>
-              <p className='text-xs text-slate-500 mt-1'>
+              <p className='text-xs text-muted-foreground mt-1'>
                 AOV: {formatCurrency(finance.summary?.aov || 0)}
               </p>
             </div>
@@ -564,7 +564,7 @@ const FinanceSection: React.FC<{
 
 const EmptyState = () => (
   <div className='flex items-center justify-center py-20'>
-    <p className='text-slate-500'>No payment or finance data available.</p>
+    <p className='text-muted-foreground'>No payment or finance data available.</p>
   </div>
 );
 

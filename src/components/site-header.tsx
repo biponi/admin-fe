@@ -49,8 +49,8 @@ export function SiteHeader({ title }: SiteHeaderProps) {
       .filter((segment) => segment !== "");
     const breadcrumbs = [];
 
-    if (pathSegments.length === 0 || pathName === "/dashboard") {
-      return [{ title: "Dashboard", href: "/dashboard" }];
+    if (pathSegments.length === 0 || pathName === "/home") {
+      return [{ title: "Home", href: "/home" }];
     }
 
     // Find matching nav item
@@ -58,7 +58,7 @@ export function SiteHeader({ title }: SiteHeaderProps) {
       pathName.includes(item.link),
     );
     if (currentNavItem) {
-      breadcrumbs.push({ title: "Dashboard", href: "/dashboard" });
+      breadcrumbs.push({ title: "Home", href: "/home" });
       breadcrumbs.push({
         title: currentNavItem.title,
         href: currentNavItem.link,
@@ -70,7 +70,7 @@ export function SiteHeader({ title }: SiteHeaderProps) {
       //   breadcrumbs.push({ title: currentTitle, href: pathName });
       // }
     } else {
-      breadcrumbs.push({ title: "Dashboard", href: "/dashboard" });
+      breadcrumbs.push({ title: "Home", href: "/home" });
       const currentTitle = title || pageTitle;
       if (currentTitle && currentTitle !== "Dashboard") {
         breadcrumbs.push({ title: currentTitle, href: pathName });
@@ -86,9 +86,8 @@ export function SiteHeader({ title }: SiteHeaderProps) {
     <>
       {/* ── Desktop header bar ── */}
       <header
-        data-light-text='true'
         className={`hidden md:flex sticky  top-0 z-40 h-16 shrink-0 items-center gap-2 border-b shadow
-                         border-gray-100 bg-white overflow-hidden
+                         border-border bg-background overflow-hidden
                          transition-[width,height] ease-linear
                          group-has-[[data-collapsible=icon]]/sidebar-wrapper:h-12 `}>
         {/* Static night-landscape backdrop — replaces the animated weather
@@ -101,21 +100,21 @@ export function SiteHeader({ title }: SiteHeaderProps) {
 
         {/* Left: sidebar trigger + breadcrumbs (above the backdrop) */}
         <div className='relative z-10 flex flex-1 items-center gap-2 px-4 overflow-hidden'>
-          <SidebarTrigger className='-ml-1 shrink-0 text-gray-900' />
+          <SidebarTrigger className='-ml-1 shrink-0 text-foreground' />
           <Separator
             orientation='vertical'
-            className='mr-2 h-4 hidden sm:block text-gray-900'
+            className='mr-2 h-4 hidden sm:block text-foreground'
           />
 
           {/* Breadcrumbs */}
-          <Breadcrumb className='hidden sm:flex bg-white/20  overflow-hidden text-xs px-6 py-2  rounded-2xl border border-white/20'>
+          <Breadcrumb className='hidden sm:flex bg-muted/60  overflow-hidden text-xs px-6 py-2  rounded-2xl border border-border'>
             <BreadcrumbList>
               {breadcrumbs.map((breadcrumb, index) => (
                 <div key={breadcrumb.href} className='flex items-center gap-2'>
                   {index > 0 && (
                     <BreadcrumbSeparator className='hidden md:block' />
                   )}
-                  <BreadcrumbItem className='hidden text-gray-800 md:block'>
+                  <BreadcrumbItem className='hidden text-foreground md:block'>
                     {index === breadcrumbs.length - 1 ? (
                       <BreadcrumbPage>{breadcrumb.title}</BreadcrumbPage>
                     ) : (
@@ -139,14 +138,14 @@ export function SiteHeader({ title }: SiteHeaderProps) {
           <div className='relative group/settings'>
             <div className='absolute inset-0 bg-primary/20 rounded-xl blur-md opacity-0  ' />
             {/* Settings trigger */}
-            <ButtonGroup className=' shadow rounded-2xl border border-gray-200'>
+            <ButtonGroup className=' shadow rounded-2xl border border-border'>
               {/* Oneko cat toggle — spawns the cursor-chasing cat */}
               <Button
                 variant='secondary'
                 size='icon'
                 onClick={() => setOnekoEnabled(!onekoEnabled)}
                 aria-pressed={onekoEnabled}
-                className='relative h-9 w-9 rounded-2xl text-muted-foreground bg-transparent hover:text-gray-500 hover:bg-white/20'>
+                className='relative h-9 w-9 rounded-2xl text-muted-foreground bg-transparent hover:text-foreground hover:bg-muted'>
                 <span
                   aria-hidden='true'
                   className='pointer-events-none block h-5 w-5'
@@ -164,16 +163,16 @@ export function SiteHeader({ title }: SiteHeaderProps) {
                   {onekoEnabled ? "Dismiss the cat" : "Release the cat"}
                 </span>
               </Button>
-              <ButtonGroupSeparator className='bg-gray-100' />
+              <ButtonGroupSeparator className='bg-border' />
               <Button
                 variant='secondary'
                 size='icon'
                 onClick={() => setSettingsOpen(true)}
-                className='relative h-9 w-9 rounded-2xl text-gray-900/80 bg-transparent hover:text-gray-500 hover:bg-white/20'>
+                className='relative h-9 w-9 rounded-2xl text-foreground/80 bg-transparent hover:text-muted-foreground hover:bg-muted'>
                 <Settings className='h-[18px] w-[18px] ' />
                 <span className='sr-only'>Open settings</span>
               </Button>
-              <ButtonGroupSeparator className='bg-gray-100' />
+              <ButtonGroupSeparator className='bg-border' />
               {/* AI Assistant quick panel */}
               {hasPagePermission(
                 "assistant",
@@ -184,12 +183,12 @@ export function SiteHeader({ title }: SiteHeaderProps) {
                   variant='secondary'
                   size='icon'
                   onClick={() => setAssistantOpen(true)}
-                  className='relative h-9 w-9 rounded-2xl text-gray-900/80 bg-transparent hover:text-gray-500 hover:bg-white/20'>
+                  className='relative h-9 w-9 rounded-2xl text-foreground/80 bg-transparent hover:text-muted-foreground hover:bg-muted'>
                   <Mascot size={18} label='' />
                   <span className='sr-only'>Open Hikari Spark</span>
                 </Button>
               )}
-              <ButtonGroupSeparator className='bg-gray-100' />
+              <ButtonGroupSeparator className='bg-border' />
               {/* Notification bell (renders its own button + portaled panel) */}
               {hasPagePermission(
                 "notifications",
@@ -199,7 +198,7 @@ export function SiteHeader({ title }: SiteHeaderProps) {
                 <NotificationBell
                   size='md'
                   variant='ghost'
-                  className='rounded-2xl text-gray-900/80 hover:text-gray-500 hover:bg-white/20'
+                  className='rounded-2xl text-foreground/80 hover:text-muted-foreground hover:bg-muted'
                 />
               )}
             </ButtonGroup>

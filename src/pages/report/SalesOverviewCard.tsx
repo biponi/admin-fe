@@ -111,7 +111,7 @@ const SummaryTile = ({
     <>
       {/* Mobile — fraud-page-style header band card */}
       <div
-        className={`md:hidden rounded-lg border ${theme.border} bg-white overflow-hidden`}>
+        className={`md:hidden rounded-lg border ${theme.border} bg-background overflow-hidden`}>
         <div
           className={`px-3 py-2 border-b ${theme.headerBorder} ${theme.headerBg} flex items-center gap-2`}>
           <div
@@ -124,7 +124,7 @@ const SummaryTile = ({
           </span>
         </div>
         <div className='px-3 py-3'>
-          <div className='text-xl font-semibold text-slate-900 tabular-nums leading-none'>
+          <div className='text-xl font-semibold text-foreground tabular-nums leading-none'>
             {value}
           </div>
         </div>
@@ -139,8 +139,8 @@ const SummaryTile = ({
           </span>
         </div>
         <div
-          className={`relative z-10 rounded-2xl border-2 ${theme.border} bg-white px-3 pt-4 pb-3`}>
-          <div className='text-xl md:text-2xl font-semibold text-slate-900 tabular-nums leading-none'>
+          className={`relative z-10 rounded-2xl border-2 ${theme.border} bg-background px-3 pt-4 pb-3`}>
+          <div className='text-xl md:text-2xl font-semibold text-foreground tabular-nums leading-none'>
             {value}
           </div>
         </div>
@@ -230,19 +230,19 @@ const SalesOverviewCard: React.FC<SalesOverviewCardProps> = ({
 
   return (
     <>
-      <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
+      <div className='bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
         {/* Header */}
-        <div className='p-4 md:p-5 border-b border-slate-100'>
+        <div className='p-4 md:p-5 border-b border-border'>
           <div className='flex items-start justify-between'>
             <div className='flex items-center gap-3'>
               <div className='w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0'>
                 <ShoppingCart className='h-4.5 w-4.5 text-indigo-600' />
               </div>
               <div>
-                <h3 className='text-lg font-semibold text-slate-900'>
+                <h3 className='text-lg font-semibold text-foreground'>
                   Sales Overview
                 </h3>
-                <p className='text-sm text-slate-500 mt-1 hidden'>
+                <p className='text-sm text-muted-foreground mt-1 hidden'>
                   Summary of sales performance for selected period
                 </p>
               </div>
@@ -250,7 +250,7 @@ const SalesOverviewCard: React.FC<SalesOverviewCardProps> = ({
             {useRoleCheck().hasRequiredPermission("Report", "download") && (
               <button
                 onClick={onDownload}
-                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors'>
                 <Download className='h-3.5 w-3.5' />
                 Download
               </button>
@@ -324,16 +324,16 @@ const SalesOverviewCard: React.FC<SalesOverviewCardProps> = ({
                 <div className='grid gap-1 w-full'>
                   <div className='flex items-start justify-between'>
                     <div>
-                      <h4 className='text-sm font-semibold text-slate-900'>
+                      <h4 className='text-sm font-semibold text-foreground'>
                         Order Status Distribution
                       </h4>
-                      <p className='text-xs text-slate-500 mt-1'>{duration}</p>
+                      <p className='text-xs text-muted-foreground mt-1'>{duration}</p>
                     </div>
                     <Select
                       value={activeStatus}
                       onValueChange={setActiveStatus}>
                       <SelectTrigger
-                        className='ml-auto h-8 w-[140px] rounded-lg border-slate-200 text-xs'
+                        className='ml-auto h-8 w-[140px] rounded-lg border-border text-xs'
                         aria-label='Select a value'>
                         <SelectValue placeholder='Select status' />
                       </SelectTrigger>
@@ -427,7 +427,7 @@ const SalesOverviewCard: React.FC<SalesOverviewCardProps> = ({
                 </ChartContainer>
               </div>
               <div className='flex flex-col items-center justify-center gap-2 text-sm mt-2'>
-                <div className='flex items-center gap-2 leading-none font-semibold text-base text-slate-900'>
+                <div className='flex items-center gap-2 leading-none font-semibold text-base text-foreground'>
                   {chartData && chartData.length > 0
                     ? chartData[activeIndex].name
                     : ""}
@@ -441,7 +441,7 @@ const SalesOverviewCard: React.FC<SalesOverviewCardProps> = ({
                     : "0.00"}
                   % of total volume)
                 </div>
-                <div className='text-slate-500 leading-none'>
+                <div className='text-muted-foreground leading-none'>
                   Total Orders: {totalOrders}
                 </div>
               </div>

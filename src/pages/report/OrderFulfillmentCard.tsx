@@ -48,19 +48,19 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
     })) || [];
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
+    <div className='bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className='p-4 md:p-5 border-b border-slate-100'>
+      <div className='p-4 md:p-5 border-b border-border'>
         <div className='flex items-start justify-between'>
           <div className='flex items-center gap-3'>
             <div className='w-9 h-9 rounded-lg bg-violet-50 flex items-center justify-center shrink-0'>
               <Package className='h-4.5 w-4.5 text-violet-600' />
             </div>
             <div>
-              <h3 className='text-lg font-semibold text-slate-900'>
+              <h3 className='text-lg font-semibold text-foreground'>
                 Order Fulfillment
               </h3>
-              <p className='text-sm text-slate-500 mt-1'>
+              <p className='text-sm text-muted-foreground mt-1'>
                 Order status distribution and fulfillment metrics
               </p>
             </div>
@@ -68,7 +68,7 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
               onClick={onDownload}
-              className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+              className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors'>
               <Download className='h-3.5 w-3.5' />
               Download
             </button>
@@ -94,17 +94,17 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
                   .map((order: any, index: number) => (
                     <div
                       key={index}
-                      className='flex items-center justify-between p-3 bg-white rounded-xl border border-slate-100 hover:border-rose-200 hover:shadow-sm transition-all'>
+                      className='flex items-center justify-between p-3 bg-background rounded-xl border border-border hover:border-rose-200 hover:shadow-sm transition-all'>
                       <div>
-                        <p className='font-medium text-slate-900'>
+                        <p className='font-medium text-foreground'>
                           Order #{order.orderNumber}
                         </p>
-                        <p className='text-sm text-slate-500'>
+                        <p className='text-sm text-muted-foreground'>
                           {order.customerName} • {order.customerPhone}
                         </p>
                       </div>
                       <div className='text-right'>
-                        <p className='font-bold text-slate-900'>
+                        <p className='font-bold text-foreground'>
                           {formatCurrency(order.totalPrice)}
                         </p>
                         <p className='text-sm text-rose-600'>
@@ -119,11 +119,11 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
 
           {/* Status Distribution Chart */}
           <div className='h-96 grid grid-cols-1 gap-3'>
-            <div className='bg-slate-50 rounded-xl p-4 h-full'>
-              <h4 className='text-sm font-semibold text-slate-900 mb-1'>
+            <div className='bg-muted rounded-xl p-4 h-full'>
+              <h4 className='text-sm font-semibold text-foreground mb-1'>
                 Order Status Distribution
               </h4>
-              <p className='text-xs text-slate-500 mb-4'>
+              <p className='text-xs text-muted-foreground mb-4'>
                 Number of orders by status
               </p>
               <ChartContainer config={chartConfig} className='h-64 w-full'>
@@ -171,7 +171,7 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
         {/* Average Age by Status */}
         {data.averageAgeByStatus && data.averageAgeByStatus.length > 0 && (
           <div>
-            <h3 className='text-sm font-semibold text-slate-900 mb-3 flex items-center gap-2'>
+            <h3 className='text-sm font-semibold text-foreground mb-3 flex items-center gap-2'>
               <Clock className='h-4 w-4' />
               Average Order Age by Status
             </h3>
@@ -179,11 +179,11 @@ const OrderFulfillmentCard: React.FC<OrderFulfillmentCardProps> = ({
               {data.averageAgeByStatus.map((item: any, index: number) => (
                 <div
                   key={index}
-                  className='bg-slate-50 rounded-xl p-3 border border-slate-100'>
-                  <p className='text-xs text-slate-500 uppercase tracking-wide'>
+                  className='bg-muted rounded-xl p-3 border border-border'>
+                  <p className='text-xs text-muted-foreground uppercase tracking-wide'>
                     {item.status}
                   </p>
-                  <p className='text-lg font-bold text-slate-900 mt-1'>
+                  <p className='text-lg font-bold text-foreground mt-1'>
                     {item.averageAgeInDays.toFixed(1)} days
                   </p>
                 </div>

@@ -153,8 +153,8 @@ export function HeaderDateTimeWeather() {
       <TooltipProvider delayDuration={150}>
         {/* Glass segmented card — emoji weather · time · date · rain · wind */}
         <div
-          className=' hidden xl:flex items-stretch h-9 mr-1 rounded-2xl  dark:border-white/10
-                      dark:bg-zinc-900/55  overflow-hidden text-xs'>
+          className=' hidden xl:flex items-stretch h-9 mr-1 rounded-2xl  dark:border-border
+                      dark:bg-muted/60  overflow-hidden text-xs'>
           {/* Weather segment: emoji + temperature + short condition */}
           <Tooltip>
             <TooltipTrigger asChild>
@@ -165,10 +165,10 @@ export function HeaderDateTimeWeather() {
                   {weatherEmoji}
                 </span>
                 <div className='flex flex-col justify-center leading-none'>
-                  <span className='text-[13px] font-bold text-gray-900/80 tabular-nums tracking-tight'>
+                  <span className='text-[13px] font-bold text-foreground/80 tabular-nums tracking-tight'>
                     {temperature !== null ? `${temperature}°C` : "--°C"}
                   </span>
-                  <span className='text-[10px]  text-primary mt-1 max-w-[110px] truncate'>
+                  <span className='text-[10px]  text-primary mt-1 max-w-[110px] truncate dark:text-white'>
                     {conditionText}
                   </span>
                 </div>
@@ -191,14 +191,14 @@ export function HeaderDateTimeWeather() {
             </TooltipContent>
           </Tooltip>
 
-          <div className='w-px my-2 bg-gray-400 dark:bg-white/10' />
+          <div className='w-px my-2 bg-border dark:bg-white/10' />
 
           {/* Time segment */}
           <Tooltip>
             <TooltipTrigger asChild>
               <div className='flex items-center gap-1.5 px-3 font-mono tabular-nums cursor-default'>
-                <Clock className='h-3.5 w-3.5  text-gray-900/80 shrink-0' />
-                <span className='text-[13px] font-semibold text-gray-900/80 tracking-tight'>
+                <Clock className='h-3.5 w-3.5  text-foreground/80 shrink-0' />
+                <span className='text-[13px] font-semibold text-foreground/80 tracking-tight'>
                   {formattedTime}
                 </span>
               </div>
@@ -212,14 +212,14 @@ export function HeaderDateTimeWeather() {
             </TooltipContent>
           </Tooltip>
 
-          <div className='w-px my-2 bg-gray-400 dark:bg-white/10' />
+          <div className='w-px my-2 bg-border dark:bg-white/10' />
 
           {/* Date segment */}
           <Tooltip>
             <TooltipTrigger asChild>
               <div className='flex items-center gap-1.5 px-3 cursor-default'>
-                <Calendar className='h-3.5 w-3.5 text-gray-600  shrink-0' />
-                <span className='font-semibold text-gray-900/80 tracking-tight'>
+                <Calendar className='h-3.5 w-3.5 text-muted-foreground  shrink-0' />
+                <span className='font-semibold text-foreground/80 tracking-tight'>
                   {formattedDate}
                 </span>
               </div>
@@ -233,14 +233,14 @@ export function HeaderDateTimeWeather() {
             </TooltipContent>
           </Tooltip>
 
-          <div className='w-px my-2 bg-gray-400 dark:bg-white/10' />
+          <div className='w-px my-2 bg-border dark:bg-white/10' />
 
           {/* Rain possibility segment */}
           <Tooltip>
             <TooltipTrigger asChild>
               <div className='flex items-center gap-1.5 px-3 text-muted-foreground hover:text-foreground transition-colors tabular-nums cursor-default'>
                 <Droplets className='h-3.5 w-3.5 text-sky-500 shrink-0' />
-                <span className='font-semibold text-gray-900/80'>
+                <span className='font-semibold text-foreground/80'>
                   {rainProbability !== null ? `${rainProbability}%` : "--%"}
                 </span>
               </div>
@@ -262,14 +262,14 @@ export function HeaderDateTimeWeather() {
             </TooltipContent>
           </Tooltip>
 
-          <div className='w-px my-2 bg-gray-400 dark:bg-white/10' />
+          <div className='w-px my-2 bg-border dark:bg-white/10' />
 
           {/* Wind speed segment */}
           <Tooltip>
             <TooltipTrigger asChild>
               <div className='flex items-center gap-1.5 px-3 pr-3.5 text-muted-foreground hover:text-foreground transition-colors tabular-nums cursor-default'>
                 <Wind className='h-3.5 w-3.5 text-teal-500 shrink-0' />
-                <span className='font-semibold text-gray-900/80'>
+                <span className='font-semibold text-foreground/80'>
                   {windSpeed !== null ? `${windSpeed} km/h` : "-- km/h"}
                 </span>
               </div>

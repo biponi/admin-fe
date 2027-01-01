@@ -112,7 +112,7 @@ export const ShortcutRecorder: React.FC<ShortcutRecorderProps> = ({
           'flex items-center gap-1 px-3 py-2 rounded-lg border-2 min-w-[200px] transition-all',
           isRecording
             ? 'border-blue-500 bg-blue-50 animate-pulse'
-            : 'border-gray-300 bg-white'
+            : 'border-border bg-background'
         )}
       >
         {isRecording ? (
@@ -124,14 +124,14 @@ export const ShortcutRecorder: React.FC<ShortcutRecorderProps> = ({
             {recordedKeys.map((key, index) => (
               <kbd
                 key={index}
-                className="inline-flex items-center justify-center px-2 py-1 text-xs font-semibold bg-gray-100 border border-gray-300 rounded"
+                className="inline-flex items-center justify-center px-2 py-1 text-xs font-semibold bg-muted border border-border rounded"
               >
                 {key}
               </kbd>
             ))}
           </div>
         ) : (
-          <span className="text-sm text-gray-400">No shortcut set</span>
+          <span className="text-sm text-muted-foreground">No shortcut set</span>
         )}
       </div>
 

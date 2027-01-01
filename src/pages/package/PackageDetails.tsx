@@ -172,7 +172,7 @@ export function PackageDetailsPage() {
       );
     }
     return (
-      <div className="min-h-screen bg-slate-50/60">
+      <div className="min-h-screen bg-muted/60">
         <PageLoader
           domain='delivery'
           text='Loading Package'
@@ -207,15 +207,15 @@ export function PackageDetailsPage() {
       );
     }
     return (
-      <div className="min-h-screen bg-slate-50/60">
+      <div className="min-h-screen bg-muted/60">
         <div className="flex flex-col items-center justify-center py-20 px-4">
-          <div className="mx-auto h-20 w-20 rounded-2xl bg-slate-100 flex items-center justify-center mb-6">
-            <PackageIcon className="h-10 w-10 text-slate-400" />
+          <div className="mx-auto h-20 w-20 rounded-2xl bg-muted flex items-center justify-center mb-6">
+            <PackageIcon className="h-10 w-10 text-muted-foreground" />
           </div>
-          <p className="text-xl font-bold text-slate-900 mb-2">
+          <p className="text-xl font-bold text-foreground mb-2">
             Package not found
           </p>
-          <p className="text-sm text-slate-500 mb-6 max-w-sm mx-auto">
+          <p className="text-sm text-muted-foreground mb-6 max-w-sm mx-auto">
             The package you're looking for doesn't exist or has been removed.
           </p>
           <Button
@@ -506,7 +506,7 @@ export function PackageDetailsPage() {
                 </span>
                 Order Products
               </SheetTitle>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted-foreground">
                 Order #{currentPackage.orderNumber} &bull;{" "}
                 {orderProducts.length} items
               </p>
@@ -517,13 +517,13 @@ export function PackageDetailsPage() {
                 <InlineLoader domain='products' text='Loading Products' />
               ) : orderProducts.length === 0 ? (
                 <div className="px-4 py-16 text-center">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100">
-                    <PackageIcon className="h-8 w-8 text-slate-400" />
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted">
+                    <PackageIcon className="h-8 w-8 text-muted-foreground" />
                   </div>
-                  <p className="mb-1 text-lg font-bold text-slate-900">
+                  <p className="mb-1 text-lg font-bold text-foreground">
                     No products found
                   </p>
-                  <p className="text-sm text-slate-500">
+                  <p className="text-sm text-muted-foreground">
                     No products associated with this order
                   </p>
                 </div>
@@ -533,21 +533,21 @@ export function PackageDetailsPage() {
                     {orderProducts.map((product) => (
                       <Card
                         key={product.id}
-                        className="border border-slate-200 overflow-hidden">
+                        className="border border-border overflow-hidden">
                         <CardContent className="p-3">
                           <div className="flex gap-3">
                             <div className="flex-shrink-0">
                               <img
                                 src={product.thumbnail || PlaceHolderImage}
                                 alt={product.name}
-                                className="w-16 h-16 object-cover rounded-lg border border-slate-200"
+                                className="w-16 h-16 object-cover rounded-lg border border-border"
                                 onError={(e) => {
                                   e.currentTarget.src = PlaceHolderImage;
                                 }}
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="font-medium text-sm text-slate-900 line-clamp-2 mb-1">
+                              <p className="font-medium text-sm text-foreground line-clamp-2 mb-1">
                                 {product.name}
                               </p>
 
@@ -576,22 +576,22 @@ export function PackageDetailsPage() {
 
                               <div className="flex items-center justify-between">
                                 <div>
-                                  <p className="text-sm font-semibold text-slate-900">
+                                  <p className="text-sm font-semibold text-foreground">
                                     {product.quantity}x {product.unitPrice}
-                                    <span className="text-xs font-normal text-slate-400 ml-0.5">
+                                    <span className="text-xs font-normal text-muted-foreground ml-0.5">
                                       BDT
                                     </span>
                                   </p>
-                                  <p className="text-xs text-slate-500">
+                                  <p className="text-xs text-muted-foreground">
                                     Total: {product.totalPrice}
-                                    <span className="text-slate-400 ml-0.5">
+                                    <span className="text-muted-foreground ml-0.5">
                                       BDT
                                     </span>
                                   </p>
                                 </div>
                                 <Badge
                                   variant="secondary"
-                                  className="text-[10px] bg-slate-100 text-slate-600 rounded-md">
+                                  className="text-[10px] bg-muted text-muted-foreground rounded-md">
                                   Qty: {product.quantity}
                                 </Badge>
                               </div>
@@ -599,7 +599,7 @@ export function PackageDetailsPage() {
                               {product.discount && product.discount > 0 && (
                                 <p className="text-xs text-emerald-600 mt-1 font-medium">
                                   Discount: -{product.discount}
-                                  <span className="text-slate-400 ml-0.5">
+                                  <span className="text-muted-foreground ml-0.5">
                                     BDT
                                   </span>
                                 </p>
@@ -652,7 +652,7 @@ export function PackageDetailsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/60">
+    <div className="min-h-screen bg-muted/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* Header */}
         <PageHeader
@@ -665,14 +665,14 @@ export function PackageDetailsPage() {
               variant="ghost"
               size="sm"
               onClick={() => navigate("/packages")}
-              className="h-9 w-9 p-0 text-slate-500 hover:bg-slate-100 hover:text-slate-900 rounded-lg">
+              className="h-9 w-9 p-0 text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg">
               <ArrowLeft className="h-4 w-4" />
             </Button>
           }
         />
 
         {/* Actions Bar */}
-        <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+        <div className="bg-background rounded-2xl border border-border shadow-sm p-4">
           <div className="flex items-center gap-2 flex-wrap">
             {canDownloadSlip && (
               <Button
@@ -685,12 +685,12 @@ export function PackageDetailsPage() {
             <Button
               onClick={() => setShowProductsSheet(true)}
               variant="outline"
-              className="h-9 border-slate-200 text-slate-600 hover:bg-slate-50 gap-1.5">
+              className="h-9 border-border text-muted-foreground hover:bg-muted gap-1.5">
               <PackageIcon className="h-3.5 w-3.5" />
               View Products
               <Badge
                 variant="secondary"
-                className="ml-1 h-5 px-1.5 text-[10px] bg-slate-100 text-slate-600 rounded-md">
+                className="ml-1 h-5 px-1.5 text-[10px] bg-muted text-muted-foreground rounded-md">
                 {orderProducts.length}
               </Badge>
             </Button>
@@ -757,13 +757,13 @@ export function PackageDetailsPage() {
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Package Info */}
-            <Card className="border border-slate-200 overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+            <Card className="border border-border overflow-hidden">
+              <div className="px-6 py-4 border-b border-border bg-muted/50">
                 <div className="flex items-center gap-2">
                   <div className="h-7 w-7 rounded-lg bg-indigo-100 flex items-center justify-center">
                     <PackageIcon className="h-3.5 w-3.5 text-indigo-600" />
                   </div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-foreground">
                     Package Information
                   </h2>
                 </div>
@@ -771,58 +771,58 @@ export function PackageDetailsPage() {
               <CardContent className="p-6">
                 <div className="grid grid-cols-2 gap-x-8 gap-y-5">
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       Order Number
                     </p>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-foreground">
                       #{currentPackage.orderNumber}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       Package Code
                     </p>
-                    <p className="font-semibold font-mono text-slate-900">
+                    <p className="font-semibold font-mono text-foreground">
                       {currentPackage.packageCode}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       Status
                     </p>
                     <PackageStatusBadge status={currentPackage.status} />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       Age
                     </p>
                     <div className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
-                      <p className="font-semibold text-slate-900">
+                      <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
+                      <p className="font-semibold text-foreground">
                         {currentPackage.ageInDays || 0} days
                       </p>
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       Total Amount
                     </p>
-                    <p className="font-semibold text-slate-900">
+                    <p className="font-semibold text-foreground">
                       {currentPackage.order?.totalPrice || 0}
-                      <span className="text-xs font-normal text-slate-400 ml-0.5">
+                      <span className="text-xs font-normal text-muted-foreground ml-0.5">
                         BDT
                       </span>
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                       COD Amount
                     </p>
                     <div className="flex items-center gap-1.5">
                       <DollarSign className="h-3.5 w-3.5 text-emerald-600" />
                       <p className="font-semibold text-emerald-600">
                         {currentPackage.order?.remaining || 0}
-                        <span className="text-xs font-normal text-slate-400 ml-0.5">
+                        <span className="text-xs font-normal text-muted-foreground ml-0.5">
                           BDT
                         </span>
                       </p>
@@ -831,8 +831,8 @@ export function PackageDetailsPage() {
                 </div>
 
                 {currentPackage.order?.notes && (
-                  <div className="mt-6 pt-5 border-t border-slate-100">
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-2">
+                  <div className="mt-6 pt-5 border-t border-border">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-2">
                       Special Instructions
                     </p>
                     <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl">
@@ -844,30 +844,30 @@ export function PackageDetailsPage() {
                 )}
 
                 {currentPackage.courier?.provider && (
-                  <div className="mt-6 pt-5 border-t border-slate-100">
-                    <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-3">
+                  <div className="mt-6 pt-5 border-t border-border">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-3">
                       Courier Information
                     </p>
-                    <div className="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+                    <div className="p-4 bg-muted rounded-xl border border-border space-y-2">
                       <div className="flex items-center gap-2">
-                        <Truck className="h-3.5 w-3.5 text-slate-400" />
+                        <Truck className="h-3.5 w-3.5 text-muted-foreground" />
                         <p className="text-sm">
-                          <span className="font-medium text-slate-700">
+                          <span className="font-medium text-foreground">
                             Provider:
                           </span>{" "}
-                          <span className="text-slate-900">
+                          <span className="text-foreground">
                             {currentPackage.courier.provider}
                           </span>
                         </p>
                       </div>
                       {currentPackage.courier.consignmentId && (
                         <div className="flex items-center gap-2">
-                          <FileText className="h-3.5 w-3.5 text-slate-400" />
+                          <FileText className="h-3.5 w-3.5 text-muted-foreground" />
                           <p className="text-sm">
-                            <span className="font-medium text-slate-700">
+                            <span className="font-medium text-foreground">
                               Consignment:
                             </span>{" "}
-                            <span className="text-slate-900 font-mono">
+                            <span className="text-foreground font-mono">
                               {currentPackage.courier.consignmentId}
                             </span>
                           </p>
@@ -875,12 +875,12 @@ export function PackageDetailsPage() {
                       )}
                       {currentPackage.courier.trackingCode && (
                         <div className="flex items-center gap-2">
-                          <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                          <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                           <p className="text-sm">
-                            <span className="font-medium text-slate-700">
+                            <span className="font-medium text-foreground">
                               Tracking:
                             </span>{" "}
-                            <span className="text-slate-900 font-mono">
+                            <span className="text-foreground font-mono">
                               {currentPackage.courier.trackingCode}
                             </span>
                           </p>
@@ -894,14 +894,14 @@ export function PackageDetailsPage() {
 
             {/* Order Information */}
             {currentPackage.order && (
-              <Card className="border border-slate-200 overflow-hidden">
-                <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+              <Card className="border border-border overflow-hidden">
+                <div className="px-6 py-4 border-b border-border bg-muted/50">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="h-7 w-7 rounded-lg bg-indigo-100 flex items-center justify-center">
                         <FileText className="h-3.5 w-3.5 text-indigo-600" />
                       </div>
-                      <h2 className="text-sm font-semibold text-slate-900">
+                      <h2 className="text-sm font-semibold text-foreground">
                         Order Information
                       </h2>
                     </div>
@@ -909,7 +909,7 @@ export function PackageDetailsPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => setShowEditOrderSheet(true)}
-                      className="h-7 text-xs border-slate-200 text-slate-600 hover:bg-slate-50 gap-1">
+                      className="h-7 text-xs border-border text-muted-foreground hover:bg-muted gap-1">
                       <Edit className="h-3 w-3" />
                       Edit Order
                     </Button>
@@ -918,39 +918,39 @@ export function PackageDetailsPage() {
                 <CardContent className="p-6">
                   <div className="grid grid-cols-2 gap-x-8 gap-y-5">
                     <div>
-                      <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                         Customer Name
                       </p>
                       <div className="flex items-center gap-2">
-                        <User className="h-3.5 w-3.5 text-slate-400" />
-                        <p className="font-semibold text-slate-900">
+                        <User className="h-3.5 w-3.5 text-muted-foreground" />
+                        <p className="font-semibold text-foreground">
                           {currentPackage.order.customer.name || "N/A"}
                         </p>
                       </div>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                         Phone Number
                       </p>
                       <div className="flex items-center gap-2">
-                        <Phone className="h-3.5 w-3.5 text-slate-400" />
-                        <p className="font-semibold text-slate-900">
+                        <Phone className="h-3.5 w-3.5 text-muted-foreground" />
+                        <p className="font-semibold text-foreground">
                           {currentPackage.order.customer.phoneNumber || "N/A"}
                         </p>
                       </div>
                     </div>
                     <div className="col-span-2">
-                      <p className="text-xs text-slate-500 uppercase tracking-wider font-medium mb-1">
+                      <p className="text-xs text-muted-foreground uppercase tracking-wider font-medium mb-1">
                         Shipping Address
                       </p>
                       <div className="flex items-start gap-2">
-                        <MapPin className="h-3.5 w-3.5 text-slate-400 mt-0.5 flex-shrink-0" />
+                        <MapPin className="h-3.5 w-3.5 text-muted-foreground mt-0.5 flex-shrink-0" />
                         <div>
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-foreground">
                             {currentPackage.order.shipping.address || "N/A"}
                           </p>
                           {currentPackage.order.shipping.division && (
-                            <p className="text-sm text-slate-500 mt-0.5">
+                            <p className="text-sm text-muted-foreground mt-0.5">
                               {currentPackage.order.shipping.division}
                               {currentPackage.order.shipping.district &&
                                 `, ${currentPackage.order.shipping.district}`}
@@ -990,7 +990,7 @@ export function PackageDetailsPage() {
               </span>
               Order Products
             </SheetTitle>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-muted-foreground">
               Order #{currentPackage.orderNumber} &bull; {orderProducts.length}{" "}
               items
             </p>
@@ -1001,13 +1001,13 @@ export function PackageDetailsPage() {
               <InlineLoader domain='products' text='Loading Products' />
             ) : orderProducts.length === 0 ? (
               <div className="py-16 px-4 text-center">
-                <div className="mx-auto h-16 w-16 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
-                  <PackageIcon className="h-8 w-8 text-slate-400" />
+                <div className="mx-auto h-16 w-16 rounded-2xl bg-muted flex items-center justify-center mb-4">
+                  <PackageIcon className="h-8 w-8 text-muted-foreground" />
                 </div>
-                <p className="text-lg font-bold text-slate-900 mb-1">
+                <p className="text-lg font-bold text-foreground mb-1">
                   No products found
                 </p>
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-muted-foreground">
                   No products associated with this order
                 </p>
               </div>
@@ -1017,21 +1017,21 @@ export function PackageDetailsPage() {
                   {orderProducts.map((product) => (
                     <Card
                       key={product.id}
-                      className="border border-slate-200 overflow-hidden">
+                      className="border border-border overflow-hidden">
                       <CardContent className="p-3">
                         <div className="flex gap-3">
                           <div className="flex-shrink-0">
                             <img
                               src={product.thumbnail || PlaceHolderImage}
                               alt={product.name}
-                              className="w-16 h-16 object-cover rounded-lg border border-slate-200"
+                              className="w-16 h-16 object-cover rounded-lg border border-border"
                               onError={(e) => {
                                 e.currentTarget.src = PlaceHolderImage;
                               }}
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium text-sm text-slate-900 line-clamp-2 mb-1">
+                            <p className="font-medium text-sm text-foreground line-clamp-2 mb-1">
                               {product.name}
                             </p>
 
@@ -1058,22 +1058,22 @@ export function PackageDetailsPage() {
 
                             <div className="flex items-center justify-between">
                               <div>
-                                <p className="text-sm font-semibold text-slate-900">
+                                <p className="text-sm font-semibold text-foreground">
                                   {product.quantity}x {product.unitPrice}
-                                  <span className="text-xs font-normal text-slate-400 ml-0.5">
+                                  <span className="text-xs font-normal text-muted-foreground ml-0.5">
                                     BDT
                                   </span>
                                 </p>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-muted-foreground">
                                   Total: {product.totalPrice}
-                                  <span className="text-slate-400 ml-0.5">
+                                  <span className="text-muted-foreground ml-0.5">
                                     BDT
                                   </span>
                                 </p>
                               </div>
                               <Badge
                                 variant="secondary"
-                                className="text-[10px] bg-slate-100 text-slate-600 rounded-md">
+                                className="text-[10px] bg-muted text-muted-foreground rounded-md">
                                 Qty: {product.quantity}
                               </Badge>
                             </div>
@@ -1081,7 +1081,7 @@ export function PackageDetailsPage() {
                             {product.discount && product.discount > 0 && (
                               <p className="text-xs text-emerald-600 mt-1 font-medium">
                                 Discount: -{product.discount}
-                                <span className="text-slate-400 ml-0.5">
+                                <span className="text-muted-foreground ml-0.5">
                                   BDT
                                 </span>
                               </p>

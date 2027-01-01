@@ -122,7 +122,7 @@ export function ProductSelectionSheet({
               <SheetTitle className={cn("font-semibold text-slate-900 dark:text-white", isMobile ? "text-lg" : "text-xl")}>
                 Add Products
               </SheetTitle>
-              <SheetDescription className="text-xs text-slate-400 mt-0.5">
+              <SheetDescription className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
                 Search by name, SKU, or ID
               </SheetDescription>
             </div>
@@ -138,7 +138,7 @@ export function ProductSelectionSheet({
         {/* Search input */}
         <div className="px-5 py-3 border-b">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 dark:text-slate-500" />
             <input
               placeholder="Search products…"
               value={searchQuery}
@@ -151,7 +151,7 @@ export function ProductSelectionSheet({
             />
             {searchQuery && (
               <button
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:text-slate-300"
                 onClick={() => setSearchQuery("")}
               >
                 <X className="h-4 w-4" />
@@ -164,7 +164,7 @@ export function ProductSelectionSheet({
         {categories.length > 0 && (
           <div className="px-5 py-2 border-b bg-slate-50/50 dark:bg-slate-900/50">
             <div className="flex items-center gap-2">
-              <label className="text-xs text-slate-500 font-medium">Category:</label>
+              <label className="text-xs text-slate-500 dark:text-slate-400 font-medium">Category:</label>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                 <SelectTrigger className="h-8 text-xs w-48 rounded-lg border-slate-200 dark:border-slate-700">
                   <SelectValue placeholder="All Categories" />
@@ -198,7 +198,7 @@ export function ProductSelectionSheet({
             ) : products.length > 0 ? (
               <>
                 <div className="flex items-center justify-between pb-2">
-                  <p className="text-xs text-slate-400 font-medium">
+                  <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">
                     {totalProducts > 0
                       ? isMobile
                         ? `Page ${currentPage} of ${totalPages}`
@@ -242,7 +242,7 @@ export function ProductSelectionSheet({
                         {product.image ? (
                           <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                         ) : (
-                          <Package className="h-5 w-5 text-slate-400" />
+                          <Package className="h-5 w-5 text-slate-400 dark:text-slate-500" />
                         )}
                       </div>
 
@@ -251,7 +251,7 @@ export function ProductSelectionSheet({
                           {product.name}
                         </p>
                         <div className="flex items-center gap-2 mt-1 flex-wrap">
-                          <span className="text-[11px] text-slate-400 font-mono">{product.sku}</span>
+                          <span className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">{product.sku}</span>
                           {product.variant && <VariantLabel product={product} />}
                         </div>
                         {product.unitPrice && (
@@ -268,7 +268,7 @@ export function ProductSelectionSheet({
                           </div>
                         ) : (
                           <div className="h-9 w-9 rounded-full border-2 border-slate-200 dark:border-slate-700 flex items-center justify-center">
-                            <Plus className="h-4 w-4 text-slate-400" />
+                            <Plus className="h-4 w-4 text-slate-400 dark:text-slate-500" />
                           </div>
                         )}
                       </div>
@@ -279,11 +279,11 @@ export function ProductSelectionSheet({
             ) : searchQuery ? (
               <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
                 <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                  <Package className="h-8 w-8 text-slate-400" />
+                  <Package className="h-8 w-8 text-slate-400 dark:text-slate-500" />
                 </div>
                 <div>
                   <p className="text-base font-semibold text-slate-900 dark:text-white">No results found</p>
-                  <p className="text-sm text-slate-400 mt-1">Nothing matched "{searchQuery}"</p>
+                  <p className="text-sm text-slate-400 dark:text-slate-500 mt-1">Nothing matched "{searchQuery}"</p>
                 </div>
                 <button
                   className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
@@ -295,11 +295,11 @@ export function ProductSelectionSheet({
             ) : (
               <div className="flex flex-col items-center justify-center py-20 gap-4 text-center">
                 <div className="h-16 w-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                  <Search className="h-8 w-8 text-slate-400" />
+                  <Search className="h-8 w-8 text-slate-400 dark:text-slate-500" />
                 </div>
                 <div>
                   <p className="text-base font-semibold text-slate-900 dark:text-white">Search products</p>
-                  <p className="text-sm text-slate-400 mt-1 max-w-xs">
+                  <p className="text-sm text-slate-400 dark:text-slate-500 mt-1 max-w-xs">
                     Type a product name, SKU, or ID to find items
                   </p>
                 </div>
@@ -314,7 +314,7 @@ export function ProductSelectionSheet({
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               {/* Page info */}
               <div className="flex items-center gap-2">
-                <p className="text-sm text-gray-600 hidden md:inline">
+                <p className="text-sm text-gray-600 dark:text-gray-400 hidden md:inline">
                   Page <span className="font-medium">{currentPage}</span> of <span className="font-medium">{totalPages}</span>
                 </p>
               </div>
@@ -323,11 +323,11 @@ export function ProductSelectionSheet({
               <div className="flex items-center justify-center gap-2">
                 {/* Page size selector - desktop only */}
                 <div className="flex items-center gap-2 hidden md:flex">
-                  <span className="text-xs text-slate-600">Per page:</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-300">Per page:</span>
                   <select
                     value={pageSize.toString()}
                     onChange={(e) => onPageSizeChange(parseInt(e.target.value))}
-                    className="h-8 w-[70px] rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="h-8 w-[70px] rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-2 py-1 text-xs focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={searching}
                   >
                     <option value="10">10</option>
@@ -350,7 +350,7 @@ export function ProductSelectionSheet({
 
                   {getPageNumbers().map((page, index) =>
                     page === "..." ? (
-                      <span key={`ellipsis-${index}`} className="px-1 text-sm text-slate-500">
+                      <span key={`ellipsis-${index}`} className="px-1 text-sm text-slate-500 dark:text-slate-400">
                         ...
                       </span>
                     ) : (

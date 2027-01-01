@@ -129,7 +129,7 @@ const NotificationPage: React.FC = () => {
             : "You're all caught up"
         }
         count={
-          <span className="rounded-md px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums">
+          <span className="rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums">
             {notifications.length} total
           </span>
         }
@@ -140,7 +140,7 @@ const NotificationPage: React.FC = () => {
                 onClick={markAllAsRead}
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-md border-slate-300 text-slate-600 hover:bg-slate-50 gap-1.5 text-[12px]">
+                className="h-8 rounded-md border-border text-muted-foreground hover:bg-muted gap-1.5 text-[12px]">
                 <CheckCheck className="h-3.5 w-3.5" />
                 Mark all read
               </Button>
@@ -153,7 +153,7 @@ const NotificationPage: React.FC = () => {
               <Button
                 onClick={() => setIsCreateModalOpen(true)}
                 size="sm"
-                className="h-8 rounded-md bg-[#141413] hover:bg-[#2a2a2a] text-white gap-1.5 text-[12px]">
+                className="h-8 rounded-md bg-foreground text-background hover:bg-foreground/90 gap-1.5 text-[12px]">
                 <Plus className="h-3.5 w-3.5" />
                 Create notification
               </Button>
@@ -168,30 +168,30 @@ const NotificationPage: React.FC = () => {
           {
             label: "Total",
             value: notifications.length,
-            tile: "bg-slate-100 text-slate-500",
+            tile: "bg-muted text-muted-foreground",
             Icon: Bell,
           },
           {
             label: "Unread",
             value: unreadCount,
-            tile: "bg-emerald-50 text-emerald-600",
+            tile: "bg-emerald-50 text-emerald-600 dark:bg-[#0F2A1A] dark:text-[#4ADE80]",
             Icon: Inbox,
           },
           {
             label: "Read",
             value: readCount,
-            tile: "bg-slate-100 text-slate-400",
+            tile: "bg-muted text-muted-foreground",
             Icon: CheckCheck,
           },
         ].map(({ label, value, tile, Icon }) => (
           <div
             key={label}
-            className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3">
+            className="flex items-center justify-between rounded-xl border border-border bg-background px-4 py-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {label}
               </p>
-              <p className="text-2xl font-semibold text-[#141413] mt-0.5">
+              <p className="text-2xl font-semibold text-foreground mt-0.5">
                 {value}
               </p>
             </div>
@@ -207,38 +207,38 @@ const NotificationPage: React.FC = () => {
       </div>
 
       {/* List card */}
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-border bg-background overflow-hidden">
         {/* Filter bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-4 py-3 border-b border-slate-200 bg-[#FAF9F6] md:flex-row md:items-center">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-4 py-3 border-b border-border bg-muted/40 md:flex-row md:items-center">
           <Tabs
             value={activeTab}
             onValueChange={(v) => setActiveTab(v as any)}>
-            <TabsList className="bg-white border border-slate-200 rounded-md h-8">
+            <TabsList className="bg-background border border-border rounded-md h-8">
               <TabsTrigger
                 value="all"
-                className="text-[12px] rounded-sm data-[state=active]:bg-[#141413] data-[state=active]:text-white">
+                className="text-[12px] rounded-sm data-[state=active]:bg-foreground data-[state=active]:text-background">
                 All ({notifications.length})
               </TabsTrigger>
               <TabsTrigger
                 value="unread"
-                className="text-[12px] rounded-sm data-[state=active]:bg-[#141413] data-[state=active]:text-white">
+                className="text-[12px] rounded-sm data-[state=active]:bg-foreground data-[state=active]:text-background">
                 Unread ({unreadCount})
               </TabsTrigger>
               <TabsTrigger
                 value="read"
-                className="text-[12px] rounded-sm data-[state=active]:bg-[#141413] data-[state=active]:text-white">
+                className="text-[12px] rounded-sm data-[state=active]:bg-foreground data-[state=active]:text-background">
                 Read ({readCount})
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
           {/* Topic filter */}
-          <div className="flex items-center gap-2 rounded-md border border-slate-200 bg-white px-2.5 h-8">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-slate-400" />
+          <div className="flex items-center gap-2 rounded-md border border-border bg-background px-2.5 h-8">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
             <select
               value={selectedTopic}
               onChange={(e) => setSelectedTopic(e.target.value)}
-              className="border-none bg-transparent text-[12px] text-slate-600 focus:outline-none focus:ring-0 pr-6 cursor-pointer">
+              className="border-none bg-transparent text-[12px] text-muted-foreground focus:outline-none focus:ring-0 pr-6 cursor-pointer">
               <option value="all">All topics</option>
               {uniqueTopics.map((topic) => (
                 <option key={topic} value={topic}>
@@ -258,26 +258,26 @@ const NotificationPage: React.FC = () => {
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 px-4 py-3.5 border-b border-slate-100">
-                  <div className="w-9 h-9 rounded-lg bg-slate-100 animate-pulse shrink-0" />
+                  className="flex items-start gap-3 px-4 py-3.5 border-b border-border">
+                  <div className="w-9 h-9 rounded-lg bg-muted animate-pulse shrink-0" />
                   <div className="flex-1 space-y-2 py-0.5">
-                    <div className="h-3 w-1/3 bg-slate-100 rounded animate-pulse" />
-                    <div className="h-3 w-2/3 bg-slate-100 rounded animate-pulse" />
-                    <div className="h-2.5 w-1/4 bg-slate-100 rounded animate-pulse" />
+                    <div className="h-3 w-1/3 bg-muted rounded animate-pulse" />
+                    <div className="h-3 w-2/3 bg-muted rounded animate-pulse" />
+                    <div className="h-2.5 w-1/4 bg-muted rounded animate-pulse" />
                   </div>
                 </div>
               ))}
             </div>
           ) : displayNotifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3">
-              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-slate-100">
-                <Inbox className="h-5 w-5 text-slate-400" />
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-muted">
+                <Inbox className="h-5 w-5 text-muted-foreground" />
               </div>
               <div className="text-center">
-                <p className="text-sm font-medium text-[#141413]">
+                <p className="text-sm font-medium text-foreground">
                   No notifications found
                 </p>
-                <p className="text-[12px] text-slate-400 mt-0.5">
+                <p className="text-[12px] text-muted-foreground mt-0.5">
                   {activeTab === "unread"
                     ? "You're all caught up"
                     : activeTab === "read"
@@ -302,8 +302,8 @@ const NotificationPage: React.FC = () => {
                     key={notification._id}
                     onClick={() => handleNotificationClick(notification)}
                     className={cn(
-                      "group relative flex items-start gap-3 px-4 py-3.5 border-b border-slate-100 cursor-pointer transition-colors last:border-b-0",
-                      isUnread ? "bg-[#FAF9F6]" : "bg-white hover:bg-slate-50"
+                      "group relative flex items-start gap-3 px-4 py-3.5 border-b border-border cursor-pointer transition-colors last:border-b-0",
+                      isUnread ? "bg-muted/40" : "bg-background hover:bg-muted"
                     )}>
                     {/* Unread rail */}
                     {isUnread && (
@@ -313,7 +313,7 @@ const NotificationPage: React.FC = () => {
                     {/* Topic icon tile */}
                     <div
                       className={cn(
-                        "flex items-center justify-center w-9 h-9 rounded-lg border border-slate-100 shrink-0",
+                        "flex items-center justify-center w-9 h-9 rounded-lg border border-border shrink-0",
                         tile
                       )}>
                       <TopicIcon className="h-4 w-4" />
@@ -326,12 +326,12 @@ const NotificationPage: React.FC = () => {
                           className={cn(
                             "text-[13px] truncate",
                             isUnread
-                              ? "font-semibold text-[#141413]"
-                              : "font-medium text-slate-600"
+                              ? "font-semibold text-foreground"
+                              : "font-medium text-muted-foreground"
                           )}>
                           {notification.subject}
                         </p>
-                        <span className="shrink-0 text-[11px] text-slate-400">
+                        <span className="shrink-0 text-[11px] text-muted-foreground">
                           {formatDistanceToNow(
                             new Date(notification.createdAt),
                             { addSuffix: true }
@@ -339,12 +339,12 @@ const NotificationPage: React.FC = () => {
                         </span>
                       </div>
 
-                      <p className="text-[12px] text-slate-500 mt-1 leading-relaxed">
+                      <p className="text-[12px] text-muted-foreground mt-1 leading-relaxed">
                         {notification.message}
                       </p>
 
                       <div className="flex flex-wrap items-center gap-2 mt-2">
-                        <span className="inline-flex items-center px-1.5 py-px rounded border border-slate-200 bg-slate-50 text-[10px] font-medium text-slate-500">
+                        <span className="inline-flex items-center px-1.5 py-px rounded border border-border bg-muted text-[10px] font-medium text-muted-foreground">
                           {label}
                         </span>
                         {notification.priority &&
@@ -359,7 +359,7 @@ const NotificationPage: React.FC = () => {
                             </span>
                           )}
                         {notification.actionUrl && (
-                          <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-[#141413] group-hover:gap-1 transition-all">
+                          <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-foreground group-hover:gap-1 transition-all">
                             {notification.actionText || "View details"}
                             <ArrowRight className="h-3 w-3" />
                           </span>
@@ -379,7 +379,7 @@ const NotificationPage: React.FC = () => {
                             e.stopPropagation();
                             markAsRead(notification._id);
                           }}
-                          className="h-9 w-9 p-0 rounded-md text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 mobile:h-8 mobile:w-8"
+                          className="h-9 w-9 p-0 rounded-md text-muted-foreground hover:text-emerald-600 hover:bg-emerald-50 dark:hover:text-[#4ADE80] dark:hover:bg-[#0F2A1A] mobile:h-8 mobile:w-8"
                           title="Mark as read">
                           <Check className="h-4 w-4 mobile:h-3.5 mobile:w-3.5" />
                         </Button>
@@ -393,7 +393,7 @@ const NotificationPage: React.FC = () => {
                             deleteNotification(notification._id);
                           }
                         }}
-                        className="h-9 w-9 p-0 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 mobile:h-8 mobile:w-8"
+                        className="h-9 w-9 p-0 rounded-md text-muted-foreground hover:text-rose-600 hover:bg-rose-50 dark:hover:text-[#FB7185] dark:hover:bg-[#2A1016] mobile:h-8 mobile:w-8"
                         title="Delete">
                         <Trash2 className="h-4 w-4 mobile:h-3.5 mobile:w-3.5" />
                       </Button>
@@ -407,14 +407,14 @@ const NotificationPage: React.FC = () => {
                 <InlineLoader
                   domain='chat'
                   text='Loading Notifications'
-                  className='py-3 border-t border-slate-100 text-[11px] text-slate-400'
+                  className='py-3 border-t border-border text-[11px] text-muted-foreground'
                 />
               )}
 
               {/* End of list */}
               {!hasMore && displayNotifications.length > 0 && (
                 <div className="text-center py-4">
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-muted-foreground">
                     You've reached the end
                   </span>
                 </div>

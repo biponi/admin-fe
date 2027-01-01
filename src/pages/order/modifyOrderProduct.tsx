@@ -337,7 +337,7 @@ const ModifyOrder = () => {
             ? "border-red-100 bg-red-50/50 opacity-60"
             : isAlreadyAdded
               ? "border-emerald-200 bg-emerald-50/40 hover:border-emerald-300"
-              : "border-slate-200 hover:border-indigo-300 hover:shadow-sm"
+              : "border-border hover:border-indigo-300 hover:shadow-sm"
         }`}
         onClick={() => {
           if (isOutOfStock) {
@@ -349,7 +349,7 @@ const ModifyOrder = () => {
         <div className='p-3.5'>
           <div className='flex items-start gap-3.5'>
             <div className='relative flex-shrink-0'>
-              <div className='w-14 h-14 rounded-lg overflow-hidden border border-slate-100'>
+              <div className='w-14 h-14 rounded-lg overflow-hidden border border-border'>
                 {product.image ? (
                   <img
                     alt={product?.name}
@@ -357,8 +357,8 @@ const ModifyOrder = () => {
                     className='w-full h-full object-cover'
                   />
                 ) : (
-                  <div className='w-full h-full bg-slate-100 flex items-center justify-center'>
-                    <Package className='w-6 h-6 text-slate-400' />
+                  <div className='w-full h-full bg-muted flex items-center justify-center'>
+                    <Package className='w-6 h-6 text-muted-foreground' />
                   </div>
                 )}
               </div>
@@ -377,7 +377,7 @@ const ModifyOrder = () => {
             <div className='flex-1 min-w-0'>
               <div className='flex items-start justify-between gap-2'>
                 <div className='flex flex-col justify-start items-start gap-0.5 min-w-0'>
-                  <h3 className='font-semibold text-slate-900 text-left text-sm leading-tight line-clamp-2 group-hover:text-indigo-600 transition-colors'>
+                  <h3 className='font-semibold text-foreground text-left text-sm leading-tight line-clamp-2 group-hover:text-indigo-600 transition-colors'>
                     {product?.name.toUpperCase()}
                   </h3>
                   {(typeof product?.discount === "number" &&
@@ -393,7 +393,7 @@ const ModifyOrder = () => {
                 product?.updatedPrice &&
                 product?.updatedPrice !== product?.unitPrice ? (
                   <div className='flex items-center gap-1.5 shrink-0'>
-                    <span className='text-sm font-bold text-slate-900'>
+                    <span className='text-sm font-bold text-foreground'>
                       ৳{product?.updatedPrice}
                     </span>
                     <span className='text-xs font-medium text-red-500 line-through'>
@@ -401,7 +401,7 @@ const ModifyOrder = () => {
                     </span>
                   </div>
                 ) : (
-                  <span className='text-sm font-bold text-slate-900 shrink-0'>
+                  <span className='text-sm font-bold text-foreground shrink-0'>
                     ৳{product?.unitPrice}
                   </span>
                 )}
@@ -412,7 +412,7 @@ const ModifyOrder = () => {
                   className={`inline-flex h-5 items-center rounded-full px-2 text-[10px] font-semibold ${
                     isOutOfStock
                       ? "bg-red-100 text-red-700"
-                      : "bg-slate-100 text-slate-600"
+                      : "bg-muted text-muted-foreground"
                   }`}>
                   {isOutOfStock
                     ? "Out of Stock"
@@ -436,7 +436,7 @@ const ModifyOrder = () => {
                 )}
               </div>
 
-              <div className='text-[11px] text-slate-400 mt-1.5'>
+              <div className='text-[11px] text-muted-foreground mt-1.5'>
                 Click to {isAlreadyAdded ? "add more" : "add to order"}
               </div>
             </div>
@@ -451,13 +451,13 @@ const ModifyOrder = () => {
       <div className='space-y-4'>
         <div className='relative'>
           <div className='absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none'>
-            <Search className='h-4 w-4 text-slate-400' />
+            <Search className='h-4 w-4 text-muted-foreground' />
           </div>
           <Input
             placeholder='Search by product name, SKU, or ID...'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className='pl-10 pr-10 h-10 text-sm border-slate-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 rounded-lg'
+            className='pl-10 pr-10 h-10 text-sm border-border focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 rounded-lg'
           />
           {!!searchQuery && (
             <Button
@@ -468,7 +468,7 @@ const ModifyOrder = () => {
                 setProducts([]);
               }}
               className='absolute inset-y-0 right-0 px-3 hover:bg-transparent'>
-              <CircleX className='w-4 h-4 text-slate-400 hover:text-slate-600' />
+              <CircleX className='w-4 h-4 text-muted-foreground/70 hover:text-muted-foreground' />
             </Button>
           )}
         </div>
@@ -497,7 +497,7 @@ const ModifyOrder = () => {
               </div>
               <div>
                 <SheetTitle className='text-lg'>Add Products</SheetTitle>
-                <p className='text-xs text-slate-500 mt-0.5'>
+                <p className='text-xs text-muted-foreground mt-0.5'>
                   Find and add products to your order
                 </p>
               </div>
@@ -527,14 +527,14 @@ const ModifyOrder = () => {
                     </div>
                   ) : searchQuery ? (
                     <div className='text-center py-12 space-y-3'>
-                      <div className='w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto'>
-                        <Bird className='w-6 h-6 text-slate-400' />
+                      <div className='w-12 h-12 bg-muted rounded-full flex items-center justify-center mx-auto'>
+                        <Bird className='w-6 h-6 text-muted-foreground' />
                       </div>
                       <div className='space-y-1'>
-                        <p className='text-sm font-medium text-slate-900'>
+                        <p className='text-sm font-medium text-foreground'>
                           No Products Found
                         </p>
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           Try adjusting your search terms or check the spelling
                         </p>
                       </div>
@@ -545,10 +545,10 @@ const ModifyOrder = () => {
                         <Search className='w-6 h-6 text-indigo-500' />
                       </div>
                       <div className='space-y-1'>
-                        <p className='text-sm font-medium text-slate-700'>
+                        <p className='text-sm font-medium text-foreground'>
                           Start searching
                         </p>
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           Enter a product name, SKU, or ID to begin
                         </p>
                       </div>
@@ -574,7 +574,7 @@ const ModifyOrder = () => {
               </div>
               <div>
                 <DrawerTitle className='text-lg'>Add Products</DrawerTitle>
-                <p className='text-xs text-slate-500 mt-0.5'>
+                <p className='text-xs text-muted-foreground mt-0.5'>
                   Find and add products to your order
                 </p>
               </div>
@@ -603,12 +603,12 @@ const ModifyOrder = () => {
                     </div>
                   ) : searchQuery ? (
                     <div className='text-center py-8 space-y-2.5'>
-                      <Bird className='w-10 h-10 text-slate-400 mx-auto' />
+                      <Bird className='w-10 h-10 text-muted-foreground mx-auto' />
                       <div className='space-y-0.5'>
-                        <p className='text-sm font-medium text-slate-900'>
+                        <p className='text-sm font-medium text-foreground'>
                           No Products Found
                         </p>
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           Try different search terms
                         </p>
                       </div>
@@ -619,10 +619,10 @@ const ModifyOrder = () => {
                         <Search className='h-5 w-5 text-indigo-600' />
                       </div>
                       <div className='space-y-0.5'>
-                        <p className='text-sm font-medium text-slate-700'>
+                        <p className='text-sm font-medium text-foreground'>
                           Start searching
                         </p>
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           Enter product details to begin
                         </p>
                       </div>
@@ -640,15 +640,15 @@ const ModifyOrder = () => {
   const renderMobileProductView = () => {
     if (!selectedProducts || selectedProducts.length === 0) {
       return (
-        <div className='rounded-xl border-2 border-dashed border-slate-200'>
+        <div className='rounded-xl border-2 border-dashed border-border'>
           <div className='flex flex-col items-center justify-center py-12 text-center'>
-            <div className='w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mb-3'>
-              <ShoppingCart className='w-6 h-6 text-slate-400' />
+            <div className='w-14 h-14 bg-muted rounded-full flex items-center justify-center mb-3'>
+              <ShoppingCart className='w-6 h-6 text-muted-foreground' />
             </div>
-            <h3 className='text-base font-semibold text-slate-900 mb-1'>
+            <h3 className='text-base font-semibold text-foreground mb-1'>
               No Products Added
             </h3>
-            <p className='text-sm text-slate-500 mb-4'>
+            <p className='text-sm text-muted-foreground mb-4'>
               Add products to modify this order
             </p>
             <Button
@@ -668,11 +668,11 @@ const ModifyOrder = () => {
         {selectedProducts.map((product, index) => (
           <div
             key={product.variant?.id || product.id}
-            className='rounded-xl border border-slate-200 hover:border-indigo-200 transition-colors'>
+            className='rounded-xl border border-border hover:border-indigo-200 transition-colors'>
             <div className='p-3.5'>
               <div className='flex items-start justify-between mb-3.5'>
                 <div className='flex items-start space-x-3'>
-                  <div className='w-14 h-14 rounded-lg overflow-hidden border border-slate-100'>
+                  <div className='w-14 h-14 rounded-lg overflow-hidden border border-border'>
                     {product?.image ? (
                       <img
                         src={product?.image}
@@ -680,13 +680,13 @@ const ModifyOrder = () => {
                         alt={product.name}
                       />
                     ) : (
-                      <div className='w-full h-full bg-slate-100 flex items-center justify-center'>
-                        <Package className='w-5 h-5 text-slate-400' />
+                      <div className='w-full h-full bg-muted flex items-center justify-center'>
+                        <Package className='w-5 h-5 text-muted-foreground' />
                       </div>
                     )}
                   </div>
                   <div className='flex-1 min-w-0'>
-                    <p className='font-semibold text-slate-900 text-sm leading-tight'>
+                    <p className='font-semibold text-foreground text-sm leading-tight'>
                       {product.name}
                     </p>
                     <div className='flex flex-wrap gap-1.5 mt-1.5'>
@@ -699,7 +699,7 @@ const ModifyOrder = () => {
                           }${product?.variant?.size || ""}`}
                         </span>
                       ) : (
-                        <span className='inline-flex h-5 items-center rounded-full bg-slate-100 px-2 text-[10px] font-semibold text-slate-500'>
+                        <span className='inline-flex h-5 items-center rounded-full bg-muted px-2 text-[10px] font-semibold text-muted-foreground'>
                           No Variant
                         </span>
                       )}
@@ -720,35 +720,35 @@ const ModifyOrder = () => {
               </div>
 
               <div className='flex items-center justify-between'>
-                <div className='flex items-center border border-slate-200 rounded-lg overflow-hidden'>
+                <div className='flex items-center border border-border rounded-lg overflow-hidden'>
                   <Button
                     variant='ghost'
                     size='sm'
                     onClick={() => handleDecrease(index)}
                     disabled={product?.quantity <= 1}
-                    className='h-9 w-9 p-0 rounded-none disabled:opacity-40 hover:bg-slate-50'>
+                    className='h-9 w-9 p-0 rounded-none disabled:opacity-40 hover:bg-muted'>
                     <Minus className='w-3.5 h-3.5' />
                   </Button>
                   <Input
                     type='text'
                     value={product?.quantity}
                     onChange={(e) => handleInputChange(e?.target?.value, index)}
-                    className='text-center w-14 h-9 border-0 rounded-none bg-slate-50 font-medium text-sm'
+                    className='text-center w-14 h-9 border-0 rounded-none bg-muted font-medium text-sm'
                   />
                   <Button
                     variant='ghost'
                     size='sm'
                     onClick={() => handleIncrease(index)}
-                    className='h-9 w-9 p-0 rounded-none hover:bg-slate-50'>
+                    className='h-9 w-9 p-0 rounded-none hover:bg-muted'>
                     <Plus className='w-3.5 h-3.5' />
                   </Button>
                 </div>
                 <div className='text-right'>
-                  <p className='text-[11px] text-slate-400'>Price</p>
-                  <p className='font-bold text-base text-slate-900'>
+                  <p className='text-[11px] text-muted-foreground'>Price</p>
+                  <p className='font-bold text-base text-foreground'>
                     ৳{product?.unitPrice}
                   </p>
-                  <p className='text-[11px] text-slate-400'>
+                  <p className='text-[11px] text-muted-foreground'>
                     Total: ৳
                     {(product?.quantity * Number(product?.unitPrice)).toFixed(
                       2,
@@ -766,15 +766,15 @@ const ModifyOrder = () => {
   const renderTableView = () => {
     if (!selectedProducts || selectedProducts.length === 0) {
       return (
-        <div className='rounded-xl border-2 border-dashed border-slate-200'>
+        <div className='rounded-xl border-2 border-dashed border-border'>
           <div className='flex flex-col items-center justify-center py-16 text-center'>
-            <div className='w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-5'>
-              <ShoppingCart className='w-8 h-8 text-slate-400' />
+            <div className='w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-5'>
+              <ShoppingCart className='w-8 h-8 text-muted-foreground' />
             </div>
-            <h3 className='text-lg font-semibold text-slate-900 mb-1.5'>
+            <h3 className='text-lg font-semibold text-foreground mb-1.5'>
               No Products Added
             </h3>
-            <p className='text-sm text-slate-500 mb-5 max-w-sm'>
+            <p className='text-sm text-muted-foreground mb-5 max-w-sm'>
               Start by adding products to modify this order. Click the button
               below to browse available products.
             </p>
@@ -790,39 +790,39 @@ const ModifyOrder = () => {
     }
 
     return (
-      <div className='border border-slate-200 rounded-xl overflow-hidden bg-white'>
+      <div className='border border-border rounded-xl overflow-hidden bg-background'>
         <div className='overflow-x-auto'>
           <table className='w-full'>
-            <thead className='bg-slate-50'>
-              <tr className='border-b border-slate-200'>
-                <th className='px-5 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+            <thead className='bg-muted'>
+              <tr className='border-b border-border'>
+                <th className='px-5 py-3 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Product
                 </th>
-                <th className='px-5 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                <th className='px-5 py-3 text-left text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Variant
                 </th>
-                <th className='px-5 py-3 text-center text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                <th className='px-5 py-3 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Quantity
                 </th>
-                <th className='px-5 py-3 text-right text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                <th className='px-5 py-3 text-right text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Unit Price
                 </th>
-                <th className='px-5 py-3 text-right text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                <th className='px-5 py-3 text-right text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Total
                 </th>
-                <th className='px-5 py-3 text-center text-[11px] font-semibold text-slate-500 uppercase tracking-wider'>
+                <th className='px-5 py-3 text-center text-[11px] font-semibold text-muted-foreground uppercase tracking-wider'>
                   Action
                 </th>
               </tr>
             </thead>
-            <tbody className='divide-y divide-slate-100'>
+            <tbody className='divide-y divide-border'>
               {selectedProducts.map((product, index) => (
                 <tr
                   key={product.variant?.id || product.id}
-                  className='hover:bg-slate-50/70 transition-colors'>
+                  className='hover:bg-muted/70 transition-colors'>
                   <td className='px-5 py-3.5'>
                     <div className='flex items-center space-x-3.5'>
-                      <div className='w-11 h-11 rounded-lg overflow-hidden border border-slate-100 shrink-0'>
+                      <div className='w-11 h-11 rounded-lg overflow-hidden border border-border shrink-0'>
                         {product?.image ? (
                           <img
                             src={product?.image}
@@ -830,16 +830,16 @@ const ModifyOrder = () => {
                             alt={product.name}
                           />
                         ) : (
-                          <div className='w-full h-full bg-slate-100 flex items-center justify-center'>
-                            <Package className='w-4 h-4 text-slate-400' />
+                          <div className='w-full h-full bg-muted flex items-center justify-center'>
+                            <Package className='w-4 h-4 text-muted-foreground' />
                           </div>
                         )}
                       </div>
                       <div className='min-w-0 flex-1'>
-                        <p className='text-sm font-semibold text-slate-900 truncate'>
+                        <p className='text-sm font-semibold text-foreground truncate'>
                           {product.name}
                         </p>
-                        <p className='text-[11px] text-slate-400'>
+                        <p className='text-[11px] text-muted-foreground'>
                           SKU: {product.id}
                         </p>
                       </div>
@@ -855,20 +855,20 @@ const ModifyOrder = () => {
                         }${product?.variant?.size || ""}`}
                       </span>
                     ) : (
-                      <span className='inline-flex h-5 items-center rounded-full bg-slate-100 px-2 text-[10px] font-semibold text-slate-500'>
+                      <span className='inline-flex h-5 items-center rounded-full bg-muted px-2 text-[10px] font-semibold text-muted-foreground'>
                         No Variant
                       </span>
                     )}
                   </td>
                   <td className='px-5 py-3.5'>
                     <div className='flex items-center justify-center'>
-                      <div className='flex items-center border border-slate-200 rounded-lg overflow-hidden bg-white'>
+                      <div className='flex items-center border border-border rounded-lg overflow-hidden bg-background'>
                         <Button
                           variant='ghost'
                           size='sm'
                           onClick={() => handleDecrease(index)}
                           disabled={product?.quantity <= 1}
-                          className='h-7 w-7 p-0 rounded-none disabled:opacity-40 hover:bg-slate-50'>
+                          className='h-7 w-7 p-0 rounded-none disabled:opacity-40 hover:bg-muted'>
                           <Minus className='w-3 h-3' />
                         </Button>
                         <Input
@@ -883,18 +883,18 @@ const ModifyOrder = () => {
                           variant='ghost'
                           size='sm'
                           onClick={() => handleIncrease(index)}
-                          className='h-7 w-7 p-0 rounded-none hover:bg-slate-50'>
+                          className='h-7 w-7 p-0 rounded-none hover:bg-muted'>
                           <Plus className='w-3 h-3' />
                         </Button>
                       </div>
                     </div>
                   </td>
-                  <td className='px-5 py-3.5 text-right text-sm font-medium text-slate-900'>
+                  <td className='px-5 py-3.5 text-right text-sm font-medium text-foreground'>
                     {product?.unitPrice &&
                     product?.updatedPrice &&
                     product?.updatedPrice !== product?.unitPrice ? (
                       <div className='flex items-center justify-end gap-1.5'>
-                        <span className='text-sm font-bold text-slate-900'>
+                        <span className='text-sm font-bold text-foreground'>
                           ৳{product?.updatedPrice}
                         </span>
                         <span className='text-xs font-medium text-red-500 line-through'>
@@ -902,12 +902,12 @@ const ModifyOrder = () => {
                         </span>
                       </div>
                     ) : (
-                      <span className='text-sm font-bold text-slate-900'>
+                      <span className='text-sm font-bold text-foreground'>
                         ৳{product?.unitPrice}
                       </span>
                     )}
                   </td>
-                  <td className='px-5 py-3.5 text-right text-sm font-bold text-slate-900'>
+                  <td className='px-5 py-3.5 text-right text-sm font-bold text-foreground'>
                     ৳
                     {(
                       product?.quantity *
@@ -991,10 +991,10 @@ const ModifyOrder = () => {
             {/* Products header */}
             <div className='flex items-center justify-between gap-3'>
               <div className='min-w-0'>
-                <h2 className='text-base font-semibold text-slate-900'>
+                <h2 className='text-base font-semibold text-foreground'>
                   Order Products
                 </h2>
-                <p className='text-xs text-slate-500 mt-0.5'>
+                <p className='text-xs text-muted-foreground mt-0.5'>
                   {selectedProducts.length} product
                   {selectedProducts.length !== 1 ? "s" : ""} in this order
                 </p>
@@ -1002,7 +1002,7 @@ const ModifyOrder = () => {
               <Button
                 variant='outline'
                 onClick={() => setOpenDrawer(true)}
-                className='h-9 px-3.5 text-sm border-slate-200 text-slate-700 rounded-full shrink-0'>
+                className='h-9 px-3.5 text-sm border-border text-foreground rounded-full shrink-0'>
                 <Plus className='w-4 h-4 mr-1' />
                 Add
               </Button>
@@ -1012,40 +1012,40 @@ const ModifyOrder = () => {
             {renderMobileProductView()}
 
             {/* Order summary */}
-            <div className='rounded-2xl border border-slate-200 bg-white overflow-hidden'>
-              <div className='px-4 py-3 border-b border-slate-100 flex items-center gap-2 text-sm font-semibold text-slate-900'>
+            <div className='rounded-2xl border border-border bg-background overflow-hidden'>
+              <div className='px-4 py-3 border-b border-border flex items-center gap-2 text-sm font-semibold text-foreground'>
                 <ShoppingCart className='w-4 h-4 text-indigo-600' />
                 Order Summary
               </div>
               <div className='px-4 py-3.5 space-y-2.5'>
                 <div className='flex justify-between items-center text-sm'>
-                  <span className='text-slate-500'>Subtotal</span>
-                  <span className='font-semibold text-slate-900'>
+                  <span className='text-muted-foreground'>Subtotal</span>
+                  <span className='font-semibold text-foreground'>
                     ৳{subtotal.toFixed(2)}
                   </span>
                 </div>
                 <div className='flex justify-between items-center text-sm'>
-                  <span className='text-slate-500'>Delivery Charge</span>
-                  <span className='font-semibold text-slate-900'>
+                  <span className='text-muted-foreground'>Delivery Charge</span>
+                  <span className='font-semibold text-foreground'>
                     ৳{orderData.deliveryCarge}
                   </span>
                 </div>
-                <div className='h-px bg-slate-100' />
+                <div className='h-px bg-muted' />
                 <div className='flex justify-between items-center text-sm'>
-                  <span className='text-slate-500'>Total</span>
-                  <span className='font-semibold text-slate-900'>
+                  <span className='text-muted-foreground'>Total</span>
+                  <span className='font-semibold text-foreground'>
                     ৳{total.toFixed(2)}
                   </span>
                 </div>
                 <div className='flex justify-between items-center text-sm'>
-                  <span className='text-slate-500'>Paid Amount</span>
+                  <span className='text-muted-foreground'>Paid Amount</span>
                   <span className='font-semibold text-emerald-600'>
                     ৳{orderData.paid}
                   </span>
                 </div>
-                <div className='h-px bg-slate-100' />
+                <div className='h-px bg-muted' />
                 <div className='flex justify-between items-center text-sm'>
-                  <span className='text-slate-500'>Remaining amount</span>
+                  <span className='text-muted-foreground'>Remaining amount</span>
                   <span className='font-semibold text-emerald-600'>
                     ৳{remaining.toFixed(2)}
                   </span>
@@ -1064,29 +1064,29 @@ const ModifyOrder = () => {
     }
 
     return (
-      <div className='min-h-screen bg-slate-50'>
+      <div className='min-h-screen bg-muted'>
         {/* Top bar */}
-        <div className='sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-slate-200'>
+        <div className='sticky top-0 z-10 bg-white/90 backdrop-blur border-b border-border'>
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4'>
             <div className='flex items-center gap-4 min-w-0'>
               <Button
                 variant='outline'
                 size='sm'
                 onClick={() => navigate("/order")}
-                className='h-9 px-3 text-sm font-medium border-slate-200 rounded-lg shrink-0'>
+                className='h-9 px-3 text-sm font-medium border-border rounded-lg shrink-0'>
                 <ArrowLeft className='w-4 h-4 mr-1.5' />
                 Orders
               </Button>
-              <div className='h-6 w-px bg-slate-200 shrink-0' />
+              <div className='h-6 w-px bg-muted shrink-0' />
               <div className='flex items-center gap-2.5 min-w-0'>
                 <div className='h-9 w-9 bg-primary text-primary-foreground rounded-lg shadow-sm flex items-center justify-center shrink-0'>
                   <FileEdit className='w-4 h-4' />
                 </div>
                 <div className='min-w-0'>
-                  <h1 className='text-sm font-semibold text-slate-900 truncate'>
+                  <h1 className='text-sm font-semibold text-foreground truncate'>
                     Modify Order #{orderId}
                   </h1>
-                  <p className='text-[11px] text-slate-500 truncate'>
+                  <p className='text-[11px] text-muted-foreground truncate'>
                     Adjust products and pricing before validating
                   </p>
                 </div>
@@ -1096,7 +1096,7 @@ const ModifyOrder = () => {
               variant='outline'
               size='sm'
               onClick={() => navigate(`/order/${orderId}/history`)}
-              className='h-9 px-3 text-sm font-medium border-slate-200 text-slate-600 rounded-lg shrink-0'>
+              className='h-9 px-3 text-sm font-medium border-border text-muted-foreground rounded-lg shrink-0'>
               <Clock className='w-4 h-4 mr-1.5' />
               View History
             </Button>
@@ -1112,15 +1112,15 @@ const ModifyOrder = () => {
           <div className='grid grid-cols-1 xl:grid-cols-4 gap-6'>
             {/* Products Section */}
             <div className='xl:col-span-3'>
-              <div className='bg-white rounded-2xl border border-slate-200 overflow-hidden'>
+              <div className='bg-background rounded-2xl border border-border overflow-hidden'>
                 {/* Products Header */}
-                <div className='p-5 border-b border-slate-100'>
+                <div className='p-5 border-b border-border'>
                   <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
                     <div>
-                      <h2 className='text-base font-semibold text-slate-900'>
+                      <h2 className='text-base font-semibold text-foreground'>
                         Order Products
                       </h2>
-                      <p className='text-xs text-slate-500 mt-0.5'>
+                      <p className='text-xs text-muted-foreground mt-0.5'>
                         {selectedProducts.length} product
                         {selectedProducts.length !== 1 ? "s" : ""} in this order
                       </p>
@@ -1129,14 +1129,14 @@ const ModifyOrder = () => {
                       <Button
                         variant='outline'
                         onClick={() => setOpenSheet(true)}
-                        className='hidden md:flex items-center gap-1.5 h-9 px-3 text-sm border-slate-200 text-slate-700 rounded-lg'>
+                        className='hidden md:flex items-center gap-1.5 h-9 px-3 text-sm border-border text-foreground rounded-lg'>
                         <Plus className='w-4 h-4' />
                         Add Products
                       </Button>
                       <Button
                         variant='outline'
                         onClick={() => setOpenDrawer(true)}
-                        className='md:hidden flex items-center gap-1.5 h-9 px-3 text-sm border-slate-200 text-slate-700 rounded-lg'>
+                        className='md:hidden flex items-center gap-1.5 h-9 px-3 text-sm border-border text-foreground rounded-lg'>
                         <Plus className='w-4 h-4' />
                         Add Products
                       </Button>
@@ -1155,9 +1155,9 @@ const ModifyOrder = () => {
             {/* Order Summary Sidebar */}
             <div className='xl:col-span-1'>
               <div className='sticky top-24'>
-                <div className='rounded-2xl border border-slate-200 bg-white overflow-hidden'>
-                  <div className='px-5 py-4 border-b border-slate-100'>
-                    <div className='flex items-center gap-2 text-sm font-semibold text-slate-900'>
+                <div className='rounded-2xl border border-border bg-background overflow-hidden'>
+                  <div className='px-5 py-4 border-b border-border'>
+                    <div className='flex items-center gap-2 text-sm font-semibold text-foreground'>
                       <ShoppingCart className='w-4 h-4 text-indigo-600' />
                       Order Summary
                     </div>
@@ -1165,33 +1165,33 @@ const ModifyOrder = () => {
                   <div className='p-5 space-y-4'>
                     <div className='space-y-2.5'>
                       <div className='flex justify-between items-center text-sm'>
-                        <span className='text-slate-500'>Subtotal</span>
-                        <span className='font-semibold text-slate-900'>
+                        <span className='text-muted-foreground'>Subtotal</span>
+                        <span className='font-semibold text-foreground'>
                           ৳{subtotal.toFixed(2)}
                         </span>
                       </div>
                       <div className='flex justify-between items-center text-sm'>
-                        <span className='text-slate-500'>Delivery Charge</span>
-                        <span className='font-semibold text-slate-900'>
+                        <span className='text-muted-foreground'>Delivery Charge</span>
+                        <span className='font-semibold text-foreground'>
                           ৳{orderData.deliveryCarge}
                         </span>
                       </div>
-                      <div className='h-px bg-slate-100' />
+                      <div className='h-px bg-muted' />
                       <div className='flex justify-between items-center text-sm'>
-                        <span className='text-slate-500'>Total</span>
-                        <span className='font-semibold text-slate-900'>
+                        <span className='text-muted-foreground'>Total</span>
+                        <span className='font-semibold text-foreground'>
                           ৳{total.toFixed(2)}
                         </span>
                       </div>
                       <div className='flex justify-between items-center text-sm'>
-                        <span className='text-slate-500'>Paid Amount</span>
+                        <span className='text-muted-foreground'>Paid Amount</span>
                         <span className='font-semibold text-emerald-600'>
                           ৳{orderData.paid}
                         </span>
                       </div>
-                      <div className='h-px bg-slate-100' />
+                      <div className='h-px bg-muted' />
                       <div className='flex justify-between items-center text-sm'>
-                        <span className='text-slate-500'>Remaining amount</span>
+                        <span className='text-muted-foreground'>Remaining amount</span>
                         <span className='font-semibold text-emerald-600'>
                           ৳{remaining.toFixed(2)}
                         </span>
@@ -1233,16 +1233,16 @@ const ModifyOrder = () => {
 
   const renderLoading = () => {
     return (
-      <div className='min-h-screen bg-slate-50 flex items-center justify-center'>
-        <div className='w-full max-w-md mx-4 rounded-2xl border border-slate-200 bg-white'>
+      <div className='min-h-screen bg-muted flex items-center justify-center'>
+        <div className='w-full max-w-md mx-4 rounded-2xl border border-border bg-background'>
           <div className='flex flex-col items-center justify-center py-12 text-center px-6'>
             <div className='w-14 h-14 bg-indigo-50 rounded-full flex items-center justify-center mb-5'>
               <ConveyorLoop className='w-6 h-6 text-indigo-600' />
             </div>
-            <h3 className='text-base font-semibold text-slate-900 mb-1.5'>
+            <h3 className='text-base font-semibold text-foreground mb-1.5'>
               Updating Order
             </h3>
-            <p className='text-sm text-slate-500'>
+            <p className='text-sm text-muted-foreground'>
               Please wait while we process your changes...
             </p>
             <div className='mt-6 space-y-2 w-full'>
@@ -1307,35 +1307,35 @@ const ModifyOrder = () => {
 
             {/* Estimated Changes - only show if data is available */}
             {estimatedChanges && (
-              <div className='bg-slate-50 border border-slate-200 rounded-xl p-4'>
-                <h3 className='font-semibold text-slate-900 mb-3 flex items-center gap-2 text-sm'>
+              <div className='bg-muted border border-border rounded-xl p-4'>
+                <h3 className='font-semibold text-foreground mb-3 flex items-center gap-2 text-sm'>
                   <Package className='w-4 h-4 text-indigo-600' />
                   Estimated Changes
                 </h3>
                 <div className='grid grid-cols-2 gap-3 text-sm'>
                   <div>
-                    <span className='text-slate-500'>Products:</span>
-                    <span className='font-medium text-slate-900 ml-2'>
+                    <span className='text-muted-foreground'>Products:</span>
+                    <span className='font-medium text-foreground ml-2'>
                       {estimatedChanges.oldProductCount} →{" "}
                       {estimatedChanges.newProductCount}
                     </span>
                   </div>
                   <div>
-                    <span className='text-slate-500'>Price:</span>
-                    <span className='font-medium text-slate-900 ml-2'>
+                    <span className='text-muted-foreground'>Price:</span>
+                    <span className='font-medium text-foreground ml-2'>
                       ৳{estimatedChanges.oldTotalPrice} → ৳
                       {estimatedChanges.newTotalPrice}
                     </span>
                   </div>
                   <div className='col-span-2'>
-                    <span className='text-slate-500'>Difference:</span>
+                    <span className='text-muted-foreground'>Difference:</span>
                     <span
                       className={`font-bold ml-2 ${
                         estimatedChanges.priceDifference > 0
                           ? "text-emerald-600"
                           : estimatedChanges.priceDifference < 0
                             ? "text-red-600"
-                            : "text-slate-900"
+                            : "text-foreground"
                       }`}>
                       {estimatedChanges.priceDifference > 0 ? "+" : ""}৳
                       {estimatedChanges.priceDifference}
@@ -1347,7 +1347,7 @@ const ModifyOrder = () => {
 
             {/* Validation Results */}
             <div>
-              <h3 className='font-semibold text-slate-900 mb-2.5 text-sm'>
+              <h3 className='font-semibold text-foreground mb-2.5 text-sm'>
                 Product Validation
               </h3>
               <div className='space-y-2'>
@@ -1363,7 +1363,7 @@ const ModifyOrder = () => {
                         }`}>
                         <div className='flex items-start justify-between'>
                           <div className='flex-1'>
-                            <div className='font-medium text-slate-900 flex items-center gap-2 text-sm'>
+                            <div className='font-medium text-foreground flex items-center gap-2 text-sm'>
                               {result.valid ? (
                                 <CheckCircle2 className='w-4 h-4 text-emerald-600' />
                               ) : (
@@ -1372,7 +1372,7 @@ const ModifyOrder = () => {
                               {result.productName}
                             </div>
                             {result.variationDetails && (
-                              <div className='text-xs text-slate-500 ml-6 mt-1'>
+                              <div className='text-xs text-muted-foreground ml-6 mt-1'>
                                 {result.variationDetails}
                               </div>
                             )}
@@ -1385,8 +1385,8 @@ const ModifyOrder = () => {
                                 }>
                                 Requested: {result.requestedQuantity}
                               </span>
-                              <span className='text-slate-300 mx-2'>•</span>
-                              <span className='text-slate-600'>
+                              <span className='text-muted-foreground mx-2'>•</span>
+                              <span className='text-muted-foreground'>
                                 Available: {result.availableStock}
                               </span>
                             </div>

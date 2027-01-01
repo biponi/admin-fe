@@ -22,7 +22,7 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
   className,
 }) => {
   return (
-    <div className={cn("px-4 py-4 bg-gray-50 hidden", className)}>
+    <div className={cn("px-4 py-4 bg-muted hidden", className)}>
       <div className='space-y-4 flex justify-between items-center'>
         {steps.map((step, index) => {
           const Icon = step.icon;
@@ -36,8 +36,8 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
               className={cn(
                 "relative flex items-center p-4 rounded-xl transition-all duration-300 border touch-manipulation",
                 isComplete && "bg-green-50 border-green-200 shadow-sm",
-                isActive && "bg-white border-primary shadow-xl scale-[1.02]",
-                isPending && "bg-white border-gray-200"
+                isActive && "bg-background border-primary shadow-xl scale-[1.02]",
+                isPending && "bg-background border-border"
               )}>
               {/* Connection Line with better visibility */}
               {index < steps.length - 1 && (
@@ -55,7 +55,7 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
                   "relative z-10 w-5 h-5 rounded-full flex items-center justify-center mr-2 transition-all duration-500",
                   isComplete && "bg-green-500 text-white shadow-xl",
                   isActive && "bg-primary text-white shadow-2xl animate-pulse",
-                  isPending && "bg-gray-300 text-gray-500"
+                  isPending && "bg-gray-300 text-muted-foreground"
                 )}>
                 {isComplete ? (
                   <CheckCircle2 className='w-3 h-3' />
@@ -77,7 +77,7 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
                       "font-semibold text-base transition-colors duration-300",
                       isComplete && "text-green-800",
                       isActive && "text-primary",
-                      isPending && "text-gray-600"
+                      isPending && "text-muted-foreground"
                     )}>
                     {step.name}
                   </h3>
@@ -96,7 +96,7 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
                     "text-sm leading-relaxed transition-colors duration-300 hidden",
                     isComplete && "text-green-600",
                     isActive && "text-primary/80 font-medium",
-                    isPending && "text-gray-500"
+                    isPending && "text-muted-foreground"
                   )}>
                   {step.description}
                 </p>
@@ -123,9 +123,9 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
                 )}
 
                 {isPending && (
-                  <div className='flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 rounded-full'>
+                  <div className='flex items-center gap-1.5 px-3 py-1.5 bg-muted rounded-full'>
                     <div className='w-4 h-4 rounded-full bg-gray-400' />
-                    <span className='text-sm font-medium text-gray-500'>
+                    <span className='text-sm font-medium text-muted-foreground'>
                       Pending
                     </span>
                   </div>
@@ -138,9 +138,9 @@ const MobileStepper: React.FC<MobileStepperProps> = ({
 
       {/* Bottom decoration with improved mobile design */}
       <div className='mt-8 flex items-center justify-center'>
-        <div className='flex items-center gap-2 px-6 py-3 bg-white rounded-full shadow-lg border border-gray-200'>
+        <div className='flex items-center gap-2 px-6 py-3 bg-background rounded-full shadow-lg border border-border'>
           <Sparkles className='w-5 h-5 text-primary' />
-          <span className='text-sm font-medium text-gray-700'>
+          <span className='text-sm font-medium text-foreground'>
             Creating your order
           </span>
         </div>

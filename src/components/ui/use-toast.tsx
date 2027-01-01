@@ -67,7 +67,7 @@ function customToast({ title, description, action, variant, ...props }: Toast) {
         <div
           className={`${
             t.visible ? "animate-custom-enter" : "animate-custom-leave"
-          } max-w-3xl w-full bg-white shadow-lg rounded-lg pointer-events-auto flex ring-1 ring-black ring-opacity-5`}>
+          } max-w-3xl w-full bg-popover text-popover-foreground shadow-lg rounded-lg pointer-events-auto flex ring-1 ring-border`}>
           <AlertToast title={title} description={description} />
         </div>
       );

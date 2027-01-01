@@ -33,9 +33,9 @@ export const MetaEntryBadge = ({ entry }: { entry: IMetaEntry }) => (
   <Badge
     variant='secondary'
     className='text-[10px] font-mono gap-1 max-w-[220px]'>
-    <span className='font-semibold text-zinc-700'>{entry.key}</span>
+    <span className='font-semibold text-foreground'>{entry.key}</span>
     {entry.value && (
-      <span className='truncate font-normal text-zinc-500'>{entry.value}</span>
+      <span className='truncate font-normal text-muted-foreground'>{entry.value}</span>
     )}
   </Badge>
 );
@@ -63,18 +63,18 @@ const qtyTone = (qty: number) => {
 
 // Section heading style
 const labelCls =
-  "text-[10px] font-semibold uppercase tracking-wide text-zinc-400";
+  "text-[10px] font-semibold uppercase tracking-wide text-muted-foreground";
 
 // White card container so sections read clearly on the zinc-50 sub-row / sheet
 const sectionCard =
-  "rounded-sm border border-zinc-200/70 bg-white px-3.5 py-2 shadow-sm";
+  "rounded-sm border border-border/70 bg-background px-3.5 py-2 shadow-sm";
 
 // Section header for one variant: label + SKU + stock pill + entry count
 const VariantHeader = ({ variant }: { variant: IVariation }) => {
   const tone = qtyTone(variant.quantity ?? 0);
   return (
     <div className='flex items-center gap-2 flex-wrap '>
-      <span className='text-[12px] font-bold text-zinc-900 leading-none'>
+      <span className='text-[12px] font-bold text-foreground leading-none'>
         {variationLabel(variant)}
       </span>
 
@@ -98,10 +98,10 @@ interface ProductMetaDetailProps {
 
 // // White card on the warm sheet body
 // const sectionCard =
-//   "rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-slate-200/80";
+//   "rounded-2xl bg-background p-3.5 shadow-sm ring-1 ring-border/80";
 
 // const labelCls =
-//   "text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500";
+//   "text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground";
 
 /* -------------------------------------------------------------------------- */
 /*  Small building blocks                                                     */
@@ -113,12 +113,12 @@ const SectionHeader: React.FC<{
   count?: number;
 }> = ({ icon, label, count }) => (
   <div className='mb-3 flex items-center gap-2'>
-    <span className='flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600'>
+    <span className='flex h-7 w-7 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
       {icon}
     </span>
     <p className={labelCls}>{label}</p>
     {typeof count === "number" && (
-      <span className='ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600'>
+      <span className='ml-auto rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground'>
         {count} {count === 1 ? "entry" : "entries"}
       </span>
     )}
@@ -141,14 +141,14 @@ export const ProductMetaDetail = ({
   if (!meta?.length && variantsWithMeta.length === 0) {
     return (
       <div className='flex flex-col items-center justify-center gap-3 px-6 py-14 text-center'>
-        <span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400'>
+        <span className='flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground'>
           <PackageOpen className='h-7 w-7' strokeWidth={1.75} />
         </span>
         <div>
-          <p className='text-[14px] font-semibold text-slate-700'>
+          <p className='text-[14px] font-semibold text-foreground'>
             No meta data
           </p>
-          <p className='mt-0.5 text-[12.5px] text-slate-400'>
+          <p className='mt-0.5 text-[12.5px] text-muted-foreground'>
             This product has no meta entries yet.
           </p>
         </div>
@@ -174,11 +174,11 @@ export const ProductMetaDetail = ({
       {variantsWithMeta.length > 0 && (
         <section>
           <div className='mb-3 flex items-center gap-2 px-0.5'>
-            <span className='flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-slate-600'>
+            <span className='flex h-7 w-7 items-center justify-center rounded-lg bg-muted text-muted-foreground'>
               <Layers className='h-3.5 w-3.5' strokeWidth={2.25} />
             </span>
             <p className={labelCls}>Variant Meta</p>
-            <span className='ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600'>
+            <span className='ml-auto rounded-full bg-muted px-2 py-0.5 text-[11px] font-semibold text-muted-foreground'>
               {variantsWithMeta.length}{" "}
               {variantsWithMeta.length === 1 ? "variant" : "variants"}
             </span>
@@ -194,7 +194,7 @@ export const ProductMetaDetail = ({
                   aria-hidden='true'
                   className='absolute inset-y-0 left-0 w-1 bg-amber-400/80'
                 />
-                <div className='mb-1 border-b border-dashed border-slate-200 pb-1'>
+                <div className='mb-1 border-b border-dashed border-border pb-1'>
                   <VariantHeader variant={v} />
                 </div>
                 <div className='flex flex-wrap gap-2'>

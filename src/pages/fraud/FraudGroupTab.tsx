@@ -95,7 +95,7 @@ const FraudGroupTab = () => {
           {canBlock ? (
             <div className='flex items-center gap-1.5'>
               <div className='relative'>
-                <Search className='absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400' />
+                <Search className='absolute left-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400 dark:text-slate-500' />
                 <Input
                   value={manualPhone}
                   onChange={(e) => setManualPhone(e.target.value)}

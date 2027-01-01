@@ -95,7 +95,7 @@ export function MobileOrderProductDrawer({
       <SheetContent className="w-full sm:max-w-md pb-safe-bottom">
         <SheetHeader>
           <SheetTitle>Order Products</SheetTitle>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             Order #{orderNumber} • {products.length} items
           </p>
         </SheetHeader>
@@ -103,7 +103,7 @@ export function MobileOrderProductDrawer({
         {/* Search */}
         {products.length > 5 && (
           <div className="relative mt-4">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search products..."
               value={searchQuery}
@@ -115,7 +115,7 @@ export function MobileOrderProductDrawer({
                 onClick={() => setSearchQuery("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2"
               >
-                <X className="h-4 w-4 text-gray-400" />
+                <X className="h-4 w-4 text-muted-foreground" />
               </button>
             )}
           </div>
@@ -124,7 +124,7 @@ export function MobileOrderProductDrawer({
         {/* Product List */}
         <div className="flex-1 overflow-y-auto py-4 space-y-3">
           {filteredProducts.length === 0 ? (
-            <div className="text-center py-8 text-gray-500">
+            <div className="text-center py-8 text-muted-foreground">
               No products found
             </div>
           ) : (
@@ -136,7 +136,7 @@ export function MobileOrderProductDrawer({
               return (
                 <div
                   key={product.id || product.productId || index}
-                  className="flex gap-3 p-3 bg-gray-50 rounded-xl"
+                  className="flex gap-3 p-3 bg-muted rounded-xl"
                 >
                   {/* Product Image */}
                   <Avatar className="h-16 w-16 rounded-xl shrink-0">
@@ -150,16 +150,16 @@ export function MobileOrderProductDrawer({
                   <div className="flex-1 min-w-0">
                     <p className="font-medium text-sm truncate">{productName}</p>
                     {variant && (
-                      <p className="text-xs text-gray-500 truncate">
+                      <p className="text-xs text-muted-foreground truncate">
                         {variant}
                       </p>
                     )}
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs font-medium text-gray-600">
+                      <span className="text-xs font-medium text-muted-foreground">
                         Qty: {toNumber(product.quantity)}
                       </span>
-                      <span className="text-xs text-gray-400">•</span>
-                      <span className="text-xs font-semibold text-gray-900">
+                      <span className="text-xs text-muted-foreground">•</span>
+                      <span className="text-xs font-semibold text-foreground">
                         ৳{formatCurrency(getUnitPrice(product))}
                       </span>
                     </div>
@@ -180,7 +180,7 @@ export function MobileOrderProductDrawer({
         {/* Summary Footer */}
         <div className="border-t pt-4 space-y-2">
           <div className="flex justify-between text-sm">
-            <span className="text-gray-600">Total Items</span>
+            <span className="text-muted-foreground">Total Items</span>
             <span className="font-medium">{totalProducts}</span>
           </div>
           <div className="flex justify-between text-base">

@@ -206,8 +206,8 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
         {growthCards.map((card, i) => (
           <div
             key={i}
-            className='bg-white rounded-xl border border-slate-100 shadow-sm p-4'>
-            <p className='text-xs text-slate-500 mb-1'>{card.label}</p>
+            className='bg-background rounded-xl border border-border shadow-sm p-4'>
+            <p className='text-xs text-muted-foreground mb-1'>{card.label}</p>
             <p
               className={`text-xl font-bold ${card.positive ? "text-emerald-600" : "text-red-600"}`}>
               {card.positive ? "+" : ""}
@@ -215,21 +215,21 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
             </p>
           </div>
         ))}
-        <div className='bg-white rounded-xl border border-slate-100 shadow-sm p-4'>
-          <p className='text-xs text-slate-500 mb-1'>Avg Order Value</p>
-          <p className='text-xl font-bold text-slate-900'>
+        <div className='bg-background rounded-xl border border-border shadow-sm p-4'>
+          <p className='text-xs text-muted-foreground mb-1'>Avg Order Value</p>
+          <p className='text-xl font-bold text-foreground'>
             {formatCurrency(comparison.currentPeriod?.aov || 0)}
           </p>
         </div>
       </div>
 
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader className='pb-2 flex flex-row items-center justify-between'>
           <div>
-            <CardTitle className='text-base font-semibold text-slate-900'>
+            <CardTitle className='text-base font-semibold text-foreground'>
               Daily Sales Performance
             </CardTitle>
-            <p className='text-xs text-slate-500'>
+            <p className='text-xs text-muted-foreground'>
               Revenue trend with profit overlay
             </p>
           </div>
@@ -279,13 +279,13 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
       </Card>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Sales by Category
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Revenue and order breakdown by category
               </p>
             </div>
@@ -321,13 +321,13 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
           </CardContent>
         </Card>
 
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Sales by Brand
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Top performing brands by revenue
               </p>
             </div>
@@ -373,13 +373,13 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Payment Methods
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Revenue distribution by payment method
               </p>
             </div>
@@ -413,13 +413,13 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
           </CardContent>
         </Card>
 
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Sales Channels
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Performance across sales channels
               </p>
             </div>
@@ -461,7 +461,7 @@ const SalesTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) => {
 
 const EmptyState = () => (
   <div className='flex items-center justify-center py-20'>
-    <p className='text-slate-500'>No sales data available.</p>
+    <p className='text-muted-foreground'>No sales data available.</p>
   </div>
 );
 

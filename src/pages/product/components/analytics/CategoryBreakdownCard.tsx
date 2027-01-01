@@ -15,9 +15,10 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../../../../components/ui/sheet";
-import { SafeBar as Bar, claudeChartTheme } from "../../../../lib/claudeChart";
+import { SafeBar as Bar } from "../../../../lib/claudeChart";
 import { claude } from "../../../../lib/claude";
 import { cn } from "../../../../lib/utils";
+import { useChartColors } from "../../../../hooks/use-chart-colors";
 import type {
   CategoryStockSummary,
   StockSummaryResponse,
@@ -32,6 +33,7 @@ export const CategoryBreakdownCard = ({
   summary: StockSummaryResponse | null;
 }) => {
   const [sheetOpen, setSheetOpen] = useState(false);
+  const { theme: claudeChartTheme, hex } = useChartColors();
   const categories = summary?.categories ?? [];
   const totalStock =
     summary?.totals?.totalStock ?? summary?.totalStockUnits ?? 0;
@@ -57,7 +59,7 @@ export const CategoryBreakdownCard = ({
         {
           data: values,
           backgroundColor: labels.map((l) =>
-            l === "Other" ? "#8A877D" : "#C96442",
+            l === "Other" ? hex.faintInk : hex.accentHover,
           ),
           borderRadius: {
             topLeft: 0,
@@ -70,7 +72,7 @@ export const CategoryBreakdownCard = ({
         },
       ],
     };
-  }, [categories]);
+  }, [categories, hex]);
 
   const options = useMemo(
     () => ({
@@ -98,7 +100,7 @@ export const CategoryBreakdownCard = ({
           title: {
             display: true,
             text: "Stock units",
-            color: "#8A877D",
+            color: hex.faintInk,
             font: { size: 11 },
           },
           beginAtZero: true,
@@ -110,7 +112,7 @@ export const CategoryBreakdownCard = ({
         },
       },
     }),
-    [totalStock],
+    [totalStock, claudeChartTheme, hex],
   );
 
   if (categories.length === 0) return null;
@@ -120,7 +122,7 @@ export const CategoryBreakdownCard = ({
       <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4'>
         <div>
           <h2 className={claude.title}>Category breakdown</h2>
-          <p className='text-xs text-[#8A877D] mt-0.5'>
+          <p className='text-xs text-[#8A877D] dark:text-[#808080] mt-0.5'>
             Inventory distributed across product categories
           </p>
         </div>
@@ -129,18 +131,18 @@ export const CategoryBreakdownCard = ({
             <Button
               variant='outline'
               className={cn(claude.btnOutline, "w-full sm:w-auto")}>
-              <BarChartHorizontalBig className='h-4 w-4 mr-2 text-[#8A877D]' />
+              <BarChartHorizontalBig className='h-4 w-4 mr-2 text-[#8A877D] dark:text-[#808080]' />
               Full breakdown
-              <ChevronRight className='h-4 w-4 ml-1 text-[#8A877D]' />
+              <ChevronRight className='h-4 w-4 ml-1 text-[#8A877D] dark:text-[#808080]' />
             </Button>
           </SheetTrigger>
           <SheetContent className='w-full md:max-w-2xl overflow-hidden'>
-            <SheetHeader className='mb-5 border-b border-[#E8E4DC]'>
-              <SheetTitle className='flex items-center gap-2 text-[#141413]'>
-                <BarChartHorizontalBig className='h-5 w-5 text-[#D97757]' />
+            <SheetHeader className='mb-5 border-b border-[#E8E4DC] dark:border-[#292929]'>
+              <SheetTitle className='flex items-center gap-2 text-[#141413] dark:text-[#FAFAFA]'>
+                <BarChartHorizontalBig className='h-5 w-5 text-[#D97757] dark:text-[#E08A63]' />
                 Category breakdown
               </SheetTitle>
-              <SheetDescription className='text-[#8A877D]'>
+              <SheetDescription className='text-[#8A877D] dark:text-[#808080]'>
                 Distribution of products across all categories
               </SheetDescription>
             </SheetHeader>
@@ -151,7 +153,7 @@ export const CategoryBreakdownCard = ({
                   <h4
                     className={cn(
                       claude.microLabel,
-                      "mb-3 border-b text-orange-700 border-[#E8E4DC] font-semibold py-2",
+                      "mb-3 border-b text-orange-700 border-[#E8E4DC] dark:border-[#292929] font-semibold py-2",
                     )}>
                     {label}
                   </h4>
@@ -164,21 +166,21 @@ export const CategoryBreakdownCard = ({
                       return (
                         <div key={cat.categoryId} className='space-y-1.5'>
                           <div className='flex items-center justify-between gap-3'>
-                            <span className='text-[13px] font-medium text-[#141413] truncate min-w-0'>
+                            <span className='text-[13px] font-medium text-[#141413] dark:text-[#FAFAFA] truncate min-w-0'>
                               {cat.categoryName}
                             </span>
                             <span className='flex items-center gap-2 shrink-0'>
-                              <span className='text-xs text-[#8A877D] tabular-nums'>
+                              <span className='text-xs text-[#8A877D] dark:text-[#808080] tabular-nums'>
                                 {pct.toFixed(1)}%
                               </span>
-                              <span className='text-[13px] font-semibold text-[#141413] tabular-nums'>
+                              <span className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                                 {formatNumber(catVal)}
                               </span>
                             </span>
                           </div>
-                          <div className='h-1.5 bg-[#F5F1EA] rounded-full overflow-hidden'>
+                          <div className='h-1.5 bg-[#F5F1EA] dark:bg-[#262626] rounded-full overflow-hidden'>
                             <div
-                              className='h-full rounded-full bg-[#C96442] transition-all duration-500'
+                              className='h-full rounded-full bg-[#C96442] dark:bg-[#ED9B76] transition-all duration-500'
                               style={{ width: `${pct}%` }}
                             />
                           </div>

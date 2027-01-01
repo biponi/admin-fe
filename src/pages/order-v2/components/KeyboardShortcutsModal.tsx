@@ -107,8 +107,8 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
               return (
                 <div key={name}>
                   <div className="flex items-center gap-2 mb-3">
-                    <Icon className="h-4 w-4 text-gray-500" />
-                    <h3 className="text-sm font-semibold text-gray-900 uppercase tracking-wide">
+                    <Icon className="h-4 w-4 text-muted-foreground" />
+                    <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide">
                       {name}
                     </h3>
                   </div>
@@ -117,9 +117,9 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
                     {categoryShortcuts.map((shortcut, idx) => (
                       <div
                         key={idx}
-                        className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-50 transition-colors"
+                        className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-muted transition-colors"
                       >
-                        <span className="text-sm text-gray-700">{shortcut.description}</span>
+                        <span className="text-sm text-foreground">{shortcut.description}</span>
                         <div className="flex items-center gap-1">
                           {shortcut.keys.map((key, keyIdx) => (
                             <React.Fragment key={keyIdx}>
@@ -128,15 +128,15 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
                                   'inline-flex items-center justify-center',
                                   'px-2 py-1 min-w-[2rem] h-7',
                                   'text-xs font-semibold',
-                                  'bg-gray-100 text-gray-800',
-                                  'border border-gray-300 rounded',
+                                  'bg-muted text-foreground',
+                                  'border border-border rounded',
                                   'shadow-sm'
                                 )}
                               >
                                 {key}
                               </kbd>
                               {keyIdx < shortcut.keys.length - 1 && (
-                                <span className="text-gray-400 text-xs mx-0.5">+</span>
+                                <span className="text-muted-foreground text-xs mx-0.5">+</span>
                               )}
                             </React.Fragment>
                           ))}
@@ -162,10 +162,10 @@ export const KeyboardShortcutsModal: React.FC<KeyboardShortcutsModalProps> = ({
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-blue-900 mb-1">Pro Tip</p>
                 <p className="text-xs text-blue-700">
-                  Press <kbd className="px-1.5 py-0.5 bg-white border border-blue-300 rounded text-xs font-semibold">{modKey}</kbd>{' '}
-                  <kbd className="px-1.5 py-0.5 bg-white border border-blue-300 rounded text-xs font-semibold">K</kbd>{' '}
+                  Press <kbd className="px-1.5 py-0.5 bg-background border border-blue-300 rounded text-xs font-semibold">{modKey}</kbd>{' '}
+                  <kbd className="px-1.5 py-0.5 bg-background border border-blue-300 rounded text-xs font-semibold">K</kbd>{' '}
                   to quickly access any action through the command palette. You can also search
-                  for orders by typing <code className="px-1 py-0.5 bg-white rounded text-xs">#123</code>.
+                  for orders by typing <code className="px-1 py-0.5 bg-background rounded text-xs">#123</code>.
                 </p>
               </div>
             </div>

@@ -109,19 +109,19 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
   const content = (
     <div className='space-y-5 w-full min-w-0 flex-1'>
       <div
-        className={`bg-white flex flex-col ${
+        className={`bg-background flex flex-col ${
           fullscreen
             ? "fixed inset-0 z-[9999] rounded-none border-0 shadow-2xl"
-            : "rounded-xl border border-slate-200 shadow-sm container"
+            : "rounded-xl border border-border shadow-sm container"
         }`}>
         {/* Title bar + view switcher + fullscreen */}
-        <div className='flex flex-wrap items-center z-50 justify-between gap-3 border-b border-slate-100 px-5 py-4 shrink-0'>
+        <div className='flex flex-wrap items-center z-50 justify-between gap-3 border-b border-border px-5 py-4 shrink-0'>
           <div className='flex items-center gap-2'>
             <History className='h-4 w-4 text-indigo-600' />
-            <h3 className='text-sm font-semibold text-slate-900'>
+            <h3 className='text-sm font-semibold text-foreground'>
               Quantity Timeline
             </h3>
-            <span className='text-xs text-slate-500'>
+            <span className='text-xs text-muted-foreground'>
               {pagination?.totalItems || 0} event
               {(pagination?.totalItems || 0) === 1 ? "" : "s"}
             </span>
@@ -129,7 +129,7 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
 
           <div className='flex items-center gap-2'>
             {!isMobile && (
-              <div className='flex items-center rounded-lg border border-slate-200 p-0.5'>
+              <div className='flex items-center rounded-lg border border-border p-0.5'>
                 {viewOptions.map((opt) => (
                   <button
                     key={opt.value}
@@ -138,7 +138,7 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
                     className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                       view === opt.value
                         ? "bg-indigo-600 text-white shadow-sm"
-                        : "text-slate-600 hover:bg-slate-100"
+                        : "text-muted-foreground hover:bg-muted"
                     }`}>
                     {opt.icon}
                     {opt.label}
@@ -150,7 +150,7 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
               type='button'
               onClick={() => setFullscreen((f) => !f)}
               title={fullscreen ? "Exit fullscreen (Esc)" : "Fullscreen"}
-              className='inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-50'>
+              className='inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-muted'>
               {fullscreen ? (
                 <Minimize2 className='h-4 w-4' />
               ) : (
@@ -175,9 +175,9 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
         </div>
 
         {/* Pagination */}
-        <div className='shrink-0 border-t border-slate-200 px-5 py-4'>
+        <div className='shrink-0 border-t border-border px-5 py-4'>
           <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3'>
-            <div className='text-sm text-slate-600'>
+            <div className='text-sm text-muted-foreground'>
               Showing{" "}
               {((pagination?.currentPage || 1) - 1) *
                 (pagination?.itemsPerPage || 20) +
@@ -212,10 +212,10 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
                 onClick={() =>
                   fetchTimeline({ page: (pagination?.currentPage || 1) - 1 })
                 }
-                className='border-slate-300 text-slate-700 hover:bg-slate-50'>
+                className='border-border text-foreground hover:bg-muted'>
                 Previous
               </Button>
-              <span className='text-sm text-slate-700'>
+              <span className='text-sm text-foreground'>
                 Page {pagination?.currentPage || 1} of{" "}
                 {pagination?.totalPages || 1}
               </span>
@@ -226,7 +226,7 @@ const QuantityTimelineTab = ({ productId }: QuantityTimelineTabProps) => {
                 onClick={() =>
                   fetchTimeline({ page: (pagination?.currentPage || 1) + 1 })
                 }
-                className='border-slate-300 text-slate-700 hover:bg-slate-50'>
+                className='border-border text-foreground hover:bg-muted'>
                 Next
               </Button>
             </div>
@@ -300,8 +300,8 @@ const EventDetailHeader = ({ event }: EventDetailHeaderProps) => {
         <History className='h-5 w-5' />
       </div>
       <div className='min-w-0 text-left'>
-        <p className='text-base font-semibold text-slate-900'>{event.label}</p>
-        <p className='truncate text-xs text-slate-500'>
+        <p className='text-base font-semibold text-foreground'>{event.label}</p>
+        <p className='truncate text-xs text-muted-foreground'>
           {event.reference.display || "Internal event"}
         </p>
       </div>
@@ -311,7 +311,7 @@ const EventDetailHeader = ({ event }: EventDetailHeaderProps) => {
             ? "bg-emerald-50 text-emerald-700"
             : negative
               ? "bg-rose-50 text-rose-700"
-              : "bg-slate-100 text-slate-600"
+              : "bg-muted text-muted-foreground"
         }`}>
         {positive ? "+" : ""}
         {event.impact.change ?? 0}
@@ -338,7 +338,7 @@ const EventDetailContent = ({
   const data = event || selected;
   if (!data) {
     return (
-      <div className='text-center py-8 text-slate-500 text-sm'>
+      <div className='text-center py-8 text-muted-foreground text-sm'>
         Event details unavailable
       </div>
     );
@@ -346,12 +346,12 @@ const EventDetailContent = ({
 
   const changeClass =
     data.impact.change === null || data.impact.change === undefined
-      ? "text-slate-600"
+      ? "text-muted-foreground"
       : data.impact.change > 0
         ? "text-emerald-600"
         : data.impact.change < 0
           ? "text-rose-600"
-          : "text-slate-600";
+          : "text-muted-foreground";
 
   const variationRows: TimelineVariation[] = data.variations || [];
 
@@ -359,16 +359,16 @@ const EventDetailContent = ({
     <div className='space-y-5'>
       {/* Quantity impact */}
       <div className='grid grid-cols-3 gap-3'>
-        <div className='rounded-lg border border-slate-200 bg-slate-50 p-3 text-center'>
-          <p className='text-[11px] font-medium uppercase tracking-wide text-slate-500'>
+        <div className='rounded-lg border border-border bg-muted p-3 text-center'>
+          <p className='text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
             Before
           </p>
-          <p className='mt-1 text-xl font-bold text-slate-800'>
+          <p className='mt-1 text-xl font-bold text-foreground'>
             {data.impact.before ?? "-"}
           </p>
         </div>
-        <div className='rounded-lg border border-slate-200 bg-white p-3 text-center'>
-          <p className='text-[11px] font-medium uppercase tracking-wide text-slate-500'>
+        <div className='rounded-lg border border-border bg-background p-3 text-center'>
+          <p className='text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
             Change
           </p>
           <p className={`mt-1 text-xl font-bold ${changeClass}`}>
@@ -388,7 +388,7 @@ const EventDetailContent = ({
       </div>
 
       {/* Details */}
-      <div className='rounded-lg border border-slate-200 divide-y divide-slate-100'>
+      <div className='rounded-lg border border-border divide-y divide-border'>
         {[
           ["Reason", data.reason || "-"],
           ["Performed by", data.performedBy || "system"],
@@ -403,18 +403,18 @@ const EventDetailContent = ({
           <div
             key={label}
             className='flex items-start justify-between gap-4 px-4 py-2.5 text-sm'>
-            <span className='shrink-0 text-slate-500'>{label}</span>
-            <span className='text-right capitalize text-slate-800'>
+            <span className='shrink-0 text-muted-foreground'>{label}</span>
+            <span className='text-right capitalize text-foreground'>
               {value}
             </span>
           </div>
         ))}
         <div className='flex items-start justify-between gap-4 px-4 py-2.5 text-sm'>
-          <span className='shrink-0 text-slate-500'>Reference</span>
-          <span className='text-right text-slate-800'>
+          <span className='shrink-0 text-muted-foreground'>Reference</span>
+          <span className='text-right text-foreground'>
             {data.reference.display || "-"}
             {data.reference.type && (
-              <span className='ml-1 text-xs text-slate-400'>
+              <span className='ml-1 text-xs text-muted-foreground'>
                 ({data.reference.type})
               </span>
             )}
@@ -424,44 +424,44 @@ const EventDetailContent = ({
           <div className='px-4 py-3 space-y-1.5 text-sm'>
             {data.referenceDetail.orderNumber && (
               <div className='flex justify-between gap-4'>
-                <span className='text-slate-500'>
+                <span className='text-muted-foreground'>
                   {data.referenceDetail.type === "return_order"
                     ? "Return #"
                     : "Order #"}
                 </span>
-                <span className='font-mono text-slate-800'>
+                <span className='font-mono text-foreground'>
                   {data.referenceDetail.orderNumber}
                 </span>
               </div>
             )}
             {data.referenceDetail.purchaseNumber && (
               <div className='flex justify-between gap-4'>
-                <span className='text-slate-500'>Purchase #</span>
-                <span className='font-mono text-slate-800'>
+                <span className='text-muted-foreground'>Purchase #</span>
+                <span className='font-mono text-foreground'>
                   {data.referenceDetail.purchaseNumber}
                 </span>
               </div>
             )}
             {data.referenceDetail.status && (
               <div className='flex justify-between gap-4'>
-                <span className='text-slate-500'>Status</span>
-                <span className='capitalize text-slate-800'>
+                <span className='text-muted-foreground'>Status</span>
+                <span className='capitalize text-foreground'>
                   {data.referenceDetail.status}
                 </span>
               </div>
             )}
             {data.referenceDetail.customer && (
               <div className='flex justify-between gap-4'>
-                <span className='text-slate-500'>Customer</span>
-                <span className='text-slate-800'>
+                <span className='text-muted-foreground'>Customer</span>
+                <span className='text-foreground'>
                   {data.referenceDetail.customer}
                 </span>
               </div>
             )}
             {data.referenceDetail.total !== undefined && (
               <div className='flex justify-between gap-4'>
-                <span className='text-slate-500'>Total</span>
-                <span className='text-slate-800'>
+                <span className='text-muted-foreground'>Total</span>
+                <span className='text-foreground'>
                   {data.referenceDetail.total}
                 </span>
               </div>
@@ -473,23 +473,23 @@ const EventDetailContent = ({
       {/* Variant breakdown */}
       {variationRows.length > 0 && (
         <div>
-          <h4 className='mb-2 text-sm font-semibold text-slate-900'>
+          <h4 className='mb-2 text-sm font-semibold text-foreground'>
             Variant Breakdown
           </h4>
-          <div className='overflow-x-auto rounded-lg border border-slate-200'>
+          <div className='overflow-x-auto rounded-lg border border-border'>
             <table className='w-full text-sm'>
               <thead>
-                <tr className='border-b border-slate-200 bg-slate-50 text-left'>
-                  <th className='px-3 py-2 font-semibold text-slate-600'>
+                <tr className='border-b border-border bg-muted text-left'>
+                  <th className='px-3 py-2 font-semibold text-muted-foreground'>
                     Variant
                   </th>
-                  <th className='px-3 py-2 font-semibold text-slate-600 text-right'>
+                  <th className='px-3 py-2 font-semibold text-muted-foreground text-right'>
                     Before
                   </th>
-                  <th className='px-3 py-2 font-semibold text-slate-600 text-right'>
+                  <th className='px-3 py-2 font-semibold text-muted-foreground text-right'>
                     Change
                   </th>
-                  <th className='px-3 py-2 font-semibold text-slate-600 text-right'>
+                  <th className='px-3 py-2 font-semibold text-muted-foreground text-right'>
                     After
                   </th>
                 </tr>
@@ -498,14 +498,14 @@ const EventDetailContent = ({
                 {variationRows.map((variation) => (
                   <tr
                     key={variation.variationId}
-                    className='border-b border-slate-100 last:border-0'>
+                    className='border-b border-border last:border-0'>
                     <td className='px-3 py-2'>
-                      <p className='font-medium text-slate-800'>
+                      <p className='font-medium text-foreground'>
                         {variation.title ||
                           variation.sku ||
                           variation.variationId}
                       </p>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-xs text-muted-foreground'>
                         {[variation.color, variation.size]
                           .filter(Boolean)
                           .join(" / ") ||
@@ -513,7 +513,7 @@ const EventDetailContent = ({
                           "Standard"}
                       </p>
                     </td>
-                    <td className='px-3 py-2 text-right text-slate-700'>
+                    <td className='px-3 py-2 text-right text-foreground'>
                       {variation.before}
                     </td>
                     <td
@@ -522,12 +522,12 @@ const EventDetailContent = ({
                           ? "text-emerald-600"
                           : variation.change < 0
                             ? "text-rose-600"
-                            : "text-slate-600"
+                            : "text-muted-foreground"
                       }`}>
                       {variation.change > 0 ? "+" : ""}
                       {variation.change}
                     </td>
-                    <td className='px-3 py-2 text-right font-semibold text-slate-800'>
+                    <td className='px-3 py-2 text-right font-semibold text-foreground'>
                       {variation.after}
                     </td>
                   </tr>

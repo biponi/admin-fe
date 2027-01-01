@@ -183,7 +183,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
             className="fixed z-[102] max-w-md w-full"
             style={getTooltipPosition()}
           >
-            <div className="bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden">
+            <div className="bg-background rounded-xl shadow-2xl border border-border overflow-hidden">
               {/* Header */}
               <div className="bg-gradient-to-r from-blue-500 to-blue-600 p-4 text-white">
                 <div className="flex items-start justify-between mb-2">
@@ -214,18 +214,18 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
 
               {/* Content */}
               <div className="p-6">
-                <p className="text-gray-700 leading-relaxed">
+                <p className="text-foreground leading-relaxed">
                   {currentStepData.description}
                 </p>
               </div>
 
               {/* Footer */}
-              <div className="p-4 bg-gray-50 border-t flex items-center justify-between">
+              <div className="p-4 bg-muted border-t flex items-center justify-between">
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={handleSkip}
-                  className="text-gray-600"
+                  className="text-muted-foreground"
                 >
                   Skip Tour
                 </Button>
@@ -273,7 +273,7 @@ export const OnboardingTour: React.FC<OnboardingTourProps> = ({
                         ? 'w-6 bg-blue-600'
                         : index < currentStep
                         ? 'w-1.5 bg-blue-400'
-                        : 'w-1.5 bg-gray-300'
+                        : 'w-1.5 bg-muted-foreground/40'
                     )}
                   />
                 ))}

@@ -289,7 +289,7 @@ const CampaignDetails = () => {
         back
         onBack={() => navigate(`/bulk-communication/${type}`)}
       >
-        <div className='min-h-screen bg-slate-50/60 flex items-center justify-center'>
+        <div className='min-h-screen bg-muted/60 flex items-center justify-center'>
           <PageLoader domain='chat' text='Loading Campaign' />
         </div>
       </MobilePage>
@@ -329,7 +329,7 @@ const CampaignDetails = () => {
             {campaign.status === 'queued' || campaign.status === 'processing' ? (
               <button
                 onClick={() => setShowCancelDialog(true)}
-                className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-amber-700 bg-white border border-amber-200 rounded-full active:bg-amber-50 transition-colors'>
+                className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-amber-700 bg-background border border-amber-200 rounded-full active:bg-amber-50 transition-colors'>
                 <Ban className='h-4 w-4' />
                 Cancel Campaign
               </button>
@@ -337,18 +337,18 @@ const CampaignDetails = () => {
             <button
               onClick={handleRefresh}
               disabled={refreshing}
-              className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-full active:bg-slate-50 transition-colors disabled:opacity-50'>
+              className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground bg-background border border-border rounded-full active:bg-muted transition-colors disabled:opacity-50'>
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
               Refresh
             </button>
           </div>
       }>
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60'>
         <div className='max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-4 md:space-y-6'>
         {/* Breadcrumb */}
         <button
           onClick={() => navigate(`/bulk-communication/${type}`)}
-          className='hidden md:inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-800 transition-colors'>
+          className='hidden md:inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors'>
           <ArrowLeft className='h-4 w-4' />
           Back to {CAMPAIGN_TYPE_LABEL[type || 'sms']} Campaigns
         </button>
@@ -374,7 +374,7 @@ const CampaignDetails = () => {
                 {campaign.status === 'queued' || campaign.status === 'processing' ? (
                   <button
                     onClick={() => setShowCancelDialog(true)}
-                    className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-white border border-amber-200 rounded-lg hover:bg-amber-50 transition-colors shadow-sm'>
+                    className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-amber-700 bg-background border border-amber-200 rounded-lg hover:bg-amber-50 transition-colors shadow-sm'>
                     <Ban className='h-3.5 w-3.5' />
                     Cancel Campaign
                   </button>
@@ -382,7 +382,7 @@ const CampaignDetails = () => {
                 <button
                   onClick={handleRefresh}
                   disabled={refreshing}
-                  className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50'>
+                  className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors shadow-sm disabled:opacity-50'>
                   <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
                   Refresh
                 </button>
@@ -397,10 +397,10 @@ const CampaignDetails = () => {
             ({ key, label, description, icon: Icon, color, bg, ring, bar, value, pct }) => (
               <div
                 key={key}
-                className='relative flex flex-col gap-3 p-4 rounded-xl bg-white border border-slate-100 shadow-sm overflow-hidden'>
+                className='relative flex flex-col gap-3 p-4 rounded-xl bg-background border border-border shadow-sm overflow-hidden'>
                 {/* top row */}
                 <div className='flex items-center justify-between'>
-                  <span className='text-xs font-medium text-slate-500'>{label}</span>
+                  <span className='text-xs font-medium text-muted-foreground'>{label}</span>
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center ${bg} ring-2 ${ring}`}>
                     <Icon className={`h-3.5 w-3.5 ${color}`} />
@@ -409,16 +409,16 @@ const CampaignDetails = () => {
                 {/* value */}
                 <div>
                   <p className={`text-2xl font-bold tabular-nums ${color}`}>{value}</p>
-                  <p className='text-xs text-slate-400 mt-0.5'>{description}</p>
+                  <p className='text-xs text-muted-foreground mt-0.5'>{description}</p>
                 </div>
                 {/* mini progress */}
-                <div className='h-1 bg-slate-100 rounded-full overflow-hidden'>
+                <div className='h-1 bg-muted rounded-full overflow-hidden'>
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${bar}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
-                <span className='text-[10px] text-slate-400 tabular-nums'>
+                <span className='text-[10px] text-muted-foreground tabular-nums'>
                   {pct}% of total
                 </span>
               </div>
@@ -448,8 +448,8 @@ const CampaignDetails = () => {
             ].map(({ label, value, valueClass }) => (
               <div
                 key={label}
-                className='flex flex-col gap-1 px-4 py-3.5 bg-white rounded-xl border border-slate-100 shadow-sm'>
-                <p className='text-xs text-slate-500'>{label}</p>
+                className='flex flex-col gap-1 px-4 py-3.5 bg-background rounded-xl border border-border shadow-sm'>
+                <p className='text-xs text-muted-foreground'>{label}</p>
                 <p className={`text-xl font-bold tabular-nums ${valueClass}`}>{value}</p>
               </div>
             ))}
@@ -461,17 +461,17 @@ const CampaignDetails = () => {
           {/* Left column */}
           <div className='lg:col-span-2 space-y-5'>
             {/* Delivery progress */}
-            <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-5'>
+            <div className='bg-background rounded-2xl border border-border shadow-sm p-5'>
               <div className='flex items-center justify-between mb-3'>
                 <div className='flex items-center gap-2'>
-                  <Activity className='h-4 w-4 text-slate-400' />
-                  <h3 className='text-sm font-semibold text-slate-700'>Delivery Progress</h3>
+                  <Activity className='h-4 w-4 text-muted-foreground' />
+                  <h3 className='text-sm font-semibold text-foreground'>Delivery Progress</h3>
                 </div>
-                <p className='text-2xl font-bold tabular-nums text-slate-900'>
+                <p className='text-2xl font-bold tabular-nums text-foreground'>
                   {campaign.progress}%
                 </p>
               </div>
-              <div className='h-2.5 bg-slate-100 rounded-full overflow-hidden'>
+              <div className='h-2.5 bg-muted rounded-full overflow-hidden'>
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     campaign.status === 'completed' ? 'bg-emerald-500' : 'bg-indigo-500'
@@ -482,7 +482,7 @@ const CampaignDetails = () => {
 
               {/* Breakdown */}
               <div className='mt-5'>
-                <div className='h-2 bg-slate-100 rounded-full overflow-hidden flex'>
+                <div className='h-2 bg-muted rounded-full overflow-hidden flex'>
                   <div
                     className='bg-emerald-500 transition-all duration-500'
                     style={{ width: `${pctOf(deliveredCount)}%` }}
@@ -507,7 +507,7 @@ const CampaignDetails = () => {
                     { label: 'Failed', count: failedCount, dot: 'bg-rose-500' },
                     { label: 'Pending', count: pendingCount, dot: 'bg-slate-300' },
                   ].map(({ label, count, dot }) => (
-                    <div key={label} className='flex items-center gap-1.5 text-xs text-slate-500'>
+                    <div key={label} className='flex items-center gap-1.5 text-xs text-muted-foreground'>
                       <span className={`w-2 h-2 rounded-full ${dot}`} />
                       <span className='tabular-nums'>{count.toLocaleString()}</span>
                       {label}
@@ -518,38 +518,38 @@ const CampaignDetails = () => {
             </div>
 
             {/* Message preview */}
-            <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-5'>
+            <div className='bg-background rounded-2xl border border-border shadow-sm p-5'>
               {isSMS ? (
                 <>
                   <div className='flex items-center justify-between mb-3'>
-                    <h3 className='text-sm font-semibold text-slate-700'>Message</h3>
+                    <h3 className='text-sm font-semibold text-foreground'>Message</h3>
                     <span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100'>
                       {campaign.message?.length ?? 0} chars ·{' '}
                       {Math.ceil((campaign.message?.length ?? 0) / 160)} segment(s)
                     </span>
                   </div>
-                  <div className='bg-slate-50 border border-slate-100 rounded-lg p-4 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed'>
+                  <div className='bg-muted border border-border rounded-lg p-4 text-sm text-foreground whitespace-pre-wrap leading-relaxed'>
                     {campaign.message}
                   </div>
                 </>
               ) : (
                 <>
-                  <h3 className='text-sm font-semibold text-slate-700 mb-2'>Subject</h3>
-                  <p className='text-sm font-semibold text-slate-900'>{campaign.subject}</p>
-                  <h3 className='text-sm font-semibold text-slate-700 mt-4 mb-2'>Preview</h3>
+                  <h3 className='text-sm font-semibold text-foreground mb-2'>Subject</h3>
+                  <p className='text-sm font-semibold text-foreground'>{campaign.subject}</p>
+                  <h3 className='text-sm font-semibold text-foreground mt-4 mb-2'>Preview</h3>
                   {campaign.text ? (
-                    <div className='bg-slate-50 border border-slate-100 rounded-lg p-4 text-sm text-slate-700 whitespace-pre-wrap leading-relaxed'>
+                    <div className='bg-muted border border-border rounded-lg p-4 text-sm text-foreground whitespace-pre-wrap leading-relaxed'>
                       {campaign.text}
                     </div>
                   ) : (
                     <div
-                      className='bg-slate-50 border border-slate-100 rounded-lg p-4 text-sm text-slate-700 [&_img]:max-w-full'
+                      className='bg-muted border border-border rounded-lg p-4 text-sm text-foreground [&_img]:max-w-full'
                       dangerouslySetInnerHTML={{ __html: campaign.html || '' }}
                     />
                   )}
                   {campaign.attachments && campaign.attachments.length > 0 && (
                     <div className='mt-4'>
-                      <h4 className='text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1.5'>
+                      <h4 className='text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2 flex items-center gap-1.5'>
                         <Paperclip className='h-3.5 w-3.5' />
                         Attachments ({campaign.attachments.length})
                       </h4>
@@ -558,11 +558,11 @@ const CampaignDetails = () => {
                           (attachment: any, index: number) => (
                             <div
                               key={index}
-                              className='flex items-center gap-2 text-sm text-slate-600'>
-                              <Paperclip className='h-3.5 w-3.5 text-slate-400' />
+                              className='flex items-center gap-2 text-sm text-muted-foreground'>
+                              <Paperclip className='h-3.5 w-3.5 text-muted-foreground' />
                               <span className='truncate'>{attachment.filename}</span>
                               {attachment.contentType && (
-                                <span className='text-[10px] px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-500 ring-1 ring-slate-200'>
+                                <span className='text-[10px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground ring-1 ring-border'>
                                   {attachment.contentType}
                                 </span>
                               )}
@@ -577,12 +577,12 @@ const CampaignDetails = () => {
             </div>
 
             {/* Recipients table */}
-            <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
-              <div className='flex items-center justify-between px-4 py-3.5 border-b border-slate-100'>
+            <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
+              <div className='flex items-center justify-between px-4 py-3.5 border-b border-border'>
                 <div className='flex items-center gap-2'>
-                  <Users className='h-3.5 w-3.5 text-slate-500' />
-                  <h3 className='text-sm font-semibold text-slate-800'>Recipients</h3>
-                  <span className='text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-600 ring-1 ring-slate-100 tabular-nums'>
+                  <Users className='h-3.5 w-3.5 text-muted-foreground' />
+                  <h3 className='text-sm font-semibold text-foreground'>Recipients</h3>
+                  <span className='text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground ring-1 ring-border tabular-nums'>
                     {(campaign.recipients?.length ?? 0).toLocaleString()}
                   </span>
                 </div>
@@ -590,36 +590,36 @@ const CampaignDetails = () => {
               {/* Recipients table (desktop) */}
               <div className='hidden md:block'>
               <Table divClass='relative max-h-[600px] overflow-y-auto'>
-                <TableHeader className='sticky top-0 z-10 bg-slate-50 [&_tr]:border-b [&_tr:hover]:bg-slate-50'>
+                <TableHeader className='sticky top-0 z-10 bg-muted [&_tr]:border-b [&_tr:hover]:bg-muted'>
                   <TableRow>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       {isSMS ? 'Phone Number' : 'Email'}
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Status
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Attempts
                     </TableHead>
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Sent At
                     </TableHead>
                     {!isSMS && (
                       <>
-                        <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                        <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                           Opened At
                         </TableHead>
-                        <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                        <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                           Clicked At
                         </TableHead>
                       </>
                     )}
                     {isSMS && (
-                      <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                      <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                         Delivered At
                       </TableHead>
                     )}
-                    <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                    <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                       Reason
                     </TableHead>
                   </TableRow>
@@ -628,40 +628,40 @@ const CampaignDetails = () => {
                   {campaign.recipients?.map((recipient: any, index: number) => (
                     <TableRow
                       key={index}
-                      className='border-b border-slate-50 hover:bg-slate-50/60 transition-colors'>
-                      <TableCell className='py-3.5 font-mono text-sm text-slate-700 whitespace-nowrap'>
+                      className='border-b border-border hover:bg-muted/60 transition-colors'>
+                      <TableCell className='py-3.5 font-mono text-sm text-foreground whitespace-nowrap'>
                         {isSMS ? recipient.phoneNumber : recipient.email}
                       </TableCell>
                       <TableCell className='py-3.5'>
                         <RecipientStatusBadge status={recipient.status} />
                       </TableCell>
-                      <TableCell className='py-3.5 text-sm text-slate-600 tabular-nums'>
+                      <TableCell className='py-3.5 text-sm text-muted-foreground tabular-nums'>
                         {recipient.attempts || 0}
                       </TableCell>
-                      <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                      <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                         {recipient.sentAt
                           ? format(new Date(recipient.sentAt), 'MMM d, HH:mm')
-                          : <span className='text-slate-300'>—</span>}
+                          : <span className='text-muted-foreground'>—</span>}
                       </TableCell>
                       {!isSMS && (
                         <>
-                          <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                          <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                             {recipient.openedAt
                               ? format(new Date(recipient.openedAt), 'MMM d, HH:mm')
-                              : <span className='text-slate-300'>—</span>}
+                              : <span className='text-muted-foreground'>—</span>}
                           </TableCell>
-                          <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                          <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                             {recipient.clickedAt
                               ? format(new Date(recipient.clickedAt), 'MMM d, HH:mm')
-                              : <span className='text-slate-300'>—</span>}
+                              : <span className='text-muted-foreground'>—</span>}
                           </TableCell>
                         </>
                       )}
                       {isSMS && (
-                        <TableCell className='py-3.5 text-sm text-slate-500 whitespace-nowrap'>
+                        <TableCell className='py-3.5 text-sm text-muted-foreground whitespace-nowrap'>
                           {recipient.deliveredAt
                             ? format(new Date(recipient.deliveredAt), 'MMM d, HH:mm')
-                            : <span className='text-slate-300'>—</span>}
+                            : <span className='text-muted-foreground'>—</span>}
                         </TableCell>
                       )}
                       <TableCell className='py-3.5 max-w-[220px]'>
@@ -672,7 +672,7 @@ const CampaignDetails = () => {
                             {recipient.failedReason}
                           </span>
                         ) : (
-                          <span className='text-slate-300 text-sm'>—</span>
+                          <span className='text-muted-foreground text-sm'>—</span>
                         )}
                       </TableCell>
                     </TableRow>
@@ -682,7 +682,7 @@ const CampaignDetails = () => {
                       <TableCell
                         colSpan={isSMS ? 6 : 7}
                         className='py-16 text-center'>
-                        <div className='flex flex-col items-center gap-2 text-slate-400'>
+                        <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                           <Inbox className='h-8 w-8 opacity-40' />
                           <p className='text-sm font-medium'>No recipients yet</p>
                         </div>
@@ -707,27 +707,27 @@ const CampaignDetails = () => {
                     badge={<RecipientStatusBadge status={recipient.status} />}
                     className='rounded-xl'>
                     <div className='mt-1.5 space-y-0.5 text-xs'>
-                      <p className='text-slate-500 tabular-nums'>
+                      <p className='text-muted-foreground tabular-nums'>
                         Attempts: {recipient.attempts || 0}
                       </p>
                       {recipient.sentAt && (
-                        <p className='text-slate-500 tabular-nums'>
+                        <p className='text-muted-foreground tabular-nums'>
                           Sent {format(new Date(recipient.sentAt), 'MMM d, HH:mm')}
                         </p>
                       )}
                       {isSMS && recipient.deliveredAt && (
-                        <p className='text-slate-500 tabular-nums'>
+                        <p className='text-muted-foreground tabular-nums'>
                           Delivered{' '}
                           {format(new Date(recipient.deliveredAt), 'MMM d, HH:mm')}
                         </p>
                       )}
                       {!isSMS && recipient.openedAt && (
-                        <p className='text-slate-500 tabular-nums'>
+                        <p className='text-muted-foreground tabular-nums'>
                           Opened {format(new Date(recipient.openedAt), 'MMM d, HH:mm')}
                         </p>
                       )}
                       {!isSMS && recipient.clickedAt && (
-                        <p className='text-slate-500 tabular-nums'>
+                        <p className='text-muted-foreground tabular-nums'>
                           Clicked {format(new Date(recipient.clickedAt), 'MMM d, HH:mm')}
                         </p>
                       )}
@@ -752,54 +752,54 @@ const CampaignDetails = () => {
           {/* Right column */}
           <div className='lg:col-span-1 space-y-5'>
             {/* Campaign information */}
-            <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-5 space-y-4'>
-              <h3 className='text-sm font-semibold text-slate-700'>Campaign Information</h3>
+            <div className='bg-background rounded-2xl border border-border shadow-sm p-5 space-y-4'>
+              <h3 className='text-sm font-semibold text-foreground'>Campaign Information</h3>
               <dl className='grid grid-cols-2 gap-x-4 gap-y-3'>
                 <div>
-                  <dt className='text-xs text-slate-400'>Campaign ID</dt>
-                  <dd className='font-mono text-xs text-slate-600 break-all mt-0.5'>
+                  <dt className='text-xs text-muted-foreground'>Campaign ID</dt>
+                  <dd className='font-mono text-xs text-muted-foreground break-all mt-0.5'>
                     {campaign.id}
                   </dd>
                 </div>
                 <div>
-                  <dt className='text-xs text-slate-400'>Created</dt>
-                  <dd className='text-sm text-slate-700 tabular-nums mt-0.5'>
+                  <dt className='text-xs text-muted-foreground'>Created</dt>
+                  <dd className='text-sm text-foreground tabular-nums mt-0.5'>
                     {formatDateTime(campaign.createdAt)}
                   </dd>
                 </div>
                 {campaign.scheduledFor && (
                   <div>
-                    <dt className='text-xs text-slate-400'>Scheduled For</dt>
-                    <dd className='text-sm text-slate-700 tabular-nums mt-0.5'>
+                    <dt className='text-xs text-muted-foreground'>Scheduled For</dt>
+                    <dd className='text-sm text-foreground tabular-nums mt-0.5'>
                       {formatDateTime(campaign.scheduledFor)}
                     </dd>
                   </div>
                 )}
                 {campaign.startedAt && (
                   <div>
-                    <dt className='text-xs text-slate-400'>Started At</dt>
-                    <dd className='text-sm text-slate-700 tabular-nums mt-0.5'>
+                    <dt className='text-xs text-muted-foreground'>Started At</dt>
+                    <dd className='text-sm text-foreground tabular-nums mt-0.5'>
                       {formatDateTime(campaign.startedAt)}
                     </dd>
                   </div>
                 )}
                 {campaign.completedAt && (
                   <div>
-                    <dt className='text-xs text-slate-400'>Completed At</dt>
-                    <dd className='text-sm text-slate-700 tabular-nums mt-0.5'>
+                    <dt className='text-xs text-muted-foreground'>Completed At</dt>
+                    <dd className='text-sm text-foreground tabular-nums mt-0.5'>
                       {formatDateTime(campaign.completedAt)}
                     </dd>
                   </div>
                 )}
                 {campaign.createdBy && (
                   <div>
-                    <dt className='text-xs text-slate-400'>Created By</dt>
-                    <dd className='text-sm text-slate-700 mt-0.5'>{campaign.createdBy}</dd>
+                    <dt className='text-xs text-muted-foreground'>Created By</dt>
+                    <dd className='text-sm text-foreground mt-0.5'>{campaign.createdBy}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className='text-xs text-slate-400'>Total Recipients</dt>
-                  <dd className='text-sm text-slate-700 tabular-nums mt-0.5'>
+                  <dt className='text-xs text-muted-foreground'>Total Recipients</dt>
+                  <dd className='text-sm text-foreground tabular-nums mt-0.5'>
                     {total.toLocaleString()}
                   </dd>
                 </div>
@@ -807,12 +807,12 @@ const CampaignDetails = () => {
 
               {campaign.tags && campaign.tags.length > 0 && (
                 <div>
-                  <dt className='text-xs text-slate-400 mb-1.5'>Tags</dt>
+                  <dt className='text-xs text-muted-foreground mb-1.5'>Tags</dt>
                   <div className='flex gap-1.5 flex-wrap'>
                     {campaign.tags.map((tag: string, index: number) => (
                       <span
                         key={index}
-                        className='px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 ring-1 ring-slate-200'>
+                        className='px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground ring-1 ring-border'>
                         {tag}
                       </span>
                     ))}
@@ -822,12 +822,12 @@ const CampaignDetails = () => {
 
               {campaign.metadata && Object.keys(campaign.metadata).length > 0 && (
                 <div>
-                  <p className='text-xs text-slate-400 mb-1.5'>Metadata</p>
-                  <div className='bg-slate-50/60 rounded-lg p-3 space-y-1.5'>
+                  <p className='text-xs text-muted-foreground mb-1.5'>Metadata</p>
+                  <div className='bg-muted/60 rounded-lg p-3 space-y-1.5'>
                     {Object.entries(campaign.metadata).map(([key, value]) => (
                       <div key={key} className='flex items-start justify-between gap-3'>
-                        <span className='font-mono text-xs text-slate-500'>{key}</span>
-                        <span className='text-xs text-slate-700 text-right break-all'>
+                        <span className='font-mono text-xs text-muted-foreground'>{key}</span>
+                        <span className='text-xs text-foreground text-right break-all'>
                           {typeof value === 'string' ? value : JSON.stringify(value)}
                         </span>
                       </div>
@@ -838,31 +838,31 @@ const CampaignDetails = () => {
             </div>
 
             {/* Timeline */}
-            <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-5'>
-              <h3 className='text-sm font-semibold text-slate-700 mb-4'>Timeline</h3>
+            <div className='bg-background rounded-2xl border border-border shadow-sm p-5'>
+              <h3 className='text-sm font-semibold text-foreground mb-4'>Timeline</h3>
               <ul className='space-y-0'>
                 {timelineSteps.map((step, index) => (
                   <li key={step.label} className='relative flex gap-3 pb-5 last:pb-0'>
                     {index < timelineSteps.length - 1 && (
-                      <span className='absolute left-[4.5px] top-4 bottom-0 w-px bg-slate-200' />
+                      <span className='absolute left-[4.5px] top-4 bottom-0 w-px bg-muted' />
                     )}
                     <span
                       className={`relative z-10 w-2.5 h-2.5 rounded-full mt-0.5 shrink-0 ${
                         step.reached
                           ? step.dotClass
-                          : 'bg-white ring-2 ring-slate-200'
+                          : 'bg-background ring-2 ring-border'
                       }`}
                     />
                     <div className='min-w-0'>
                       <p
                         className={`text-xs font-medium ${
-                          step.reached ? 'text-slate-700' : 'text-slate-300'
+                          step.reached ? 'text-foreground' : 'text-muted-foreground'
                         }`}>
                         {step.label}
                       </p>
                       <p
                         className={`text-xs tabular-nums mt-0.5 ${
-                          step.reached && step.date ? 'text-slate-400' : 'text-slate-300'
+                          step.reached && step.date ? 'text-muted-foreground' : 'text-muted-foreground'
                         }`}>
                         {step.date ? formatDateTime(step.date) : '—'}
                       </p>

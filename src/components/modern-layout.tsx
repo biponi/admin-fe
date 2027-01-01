@@ -36,7 +36,7 @@ export function ModernLayout({ children }: ModernLayoutProps) {
 
         <div
           ref={scrollRef}
-          className='flex flex-1 min-h-0 flex-col gap-4 pt-0 overflow-auto z-20 scrollbar-thin scrollbar-thumb-rounded scrollbar-thumb-gray-400/20 scrollbar-track-gray-100/0'>
+          className='flex flex-1 min-h-0 flex-col gap-4 pt-0 overflow-auto z-20 scrollbar-thin scrollbar-thumb-rounded scrollbar-thumb-gray-400/20 scrollbar-track-gray-100/0 dark:bg-background'>
           {children}
         </div>
       </SidebarInset>

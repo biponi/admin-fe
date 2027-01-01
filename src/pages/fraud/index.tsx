@@ -313,7 +313,7 @@ const FraudManagementPage = () => {
                     CARD_HEADER_CLASS,
                     "flex items-center gap-1.5",
                   )}>
-                  <AlertTriangle className='w-3 h-3 text-slate-400' />
+                  <AlertTriangle className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                   <span className={EYEBROW_CLASS}>
                     Recently flagged (last 7 days)
                   </span>
@@ -340,7 +340,7 @@ const FraudManagementPage = () => {
                     CARD_HEADER_CLASS,
                     "flex items-center gap-1.5",
                   )}>
-                  <Clock className='w-3 h-3 text-slate-400' />
+                  <Clock className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                   <span className={EYEBROW_CLASS}>Analysis schedule</span>
                 </div>
                 <div className='px-3 py-3 space-y-2 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed'>
@@ -365,7 +365,7 @@ const FraudManagementPage = () => {
             {/* Customers */}
             <TabsContent value='customers' className='space-y-3'>
               <div className='relative w-full'>
-                <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400' />
+                <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 dark:text-slate-500' />
                 <Input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -373,7 +373,7 @@ const FraudManagementPage = () => {
                   className='h-10 pl-8 text-[13px] rounded-full border-slate-300 dark:border-slate-600 bg-[#FAF9F6] dark:bg-slate-800'
                 />
                 {searching ? (
-                  <Dots className='absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-6 text-slate-400' />
+                  <Dots className='absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-6 text-slate-400 dark:text-slate-500' />
                 ) : null}
               </div>
 
@@ -384,7 +384,7 @@ const FraudManagementPage = () => {
                       CARD_HEADER_CLASS,
                       "flex items-center gap-1.5",
                     )}>
-                    <Search className='w-3 h-3 text-slate-400' />
+                    <Search className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                     <span className={EYEBROW_CLASS}>
                       Search results ({searchResults.length})
                     </span>
@@ -549,7 +549,7 @@ const FraudManagementPage = () => {
             <div className={cn(CARD_CLASS, "lg:col-span-1")}>
               <div
                 className={cn(CARD_HEADER_CLASS, "flex items-center gap-1.5")}>
-                <Clock className='w-3 h-3 text-slate-400' />
+                <Clock className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                 <span className={EYEBROW_CLASS}>Analysis schedule</span>
               </div>
               <div className='px-3 py-3 space-y-2 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed'>
@@ -573,7 +573,7 @@ const FraudManagementPage = () => {
             <div className={cn(CARD_CLASS, "lg:col-span-2")}>
               <div
                 className={cn(CARD_HEADER_CLASS, "flex items-center gap-1.5")}>
-                <AlertTriangle className='w-3 h-3 text-slate-400' />
+                <AlertTriangle className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                 <span className={EYEBROW_CLASS}>
                   Recently flagged (last 7 days)
                 </span>
@@ -602,7 +602,7 @@ const FraudManagementPage = () => {
         <TabsContent value='customers' className='space-y-3'>
           <div className='flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2'>
             <div className='relative w-full sm:w-72'>
-              <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400' />
+              <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 dark:text-slate-500' />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -610,7 +610,7 @@ const FraudManagementPage = () => {
                 className='h-8 pl-8 text-[12px] border-slate-300 dark:border-slate-600 bg-[#FAF9F6] dark:bg-slate-800'
               />
               {searching ? (
-                <Dots className='absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-6 text-slate-400' />
+                <Dots className='absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-6 text-slate-400 dark:text-slate-500' />
               ) : null}
             </div>
             {!searchResults ? (
@@ -651,7 +651,7 @@ const FraudManagementPage = () => {
                     CARD_HEADER_CLASS,
                     "flex items-center gap-1.5",
                   )}>
-                  <Search className='w-3 h-3 text-slate-400' />
+                  <Search className='w-3 h-3 text-slate-400 dark:text-slate-500' />
                   <span className={EYEBROW_CLASS}>
                     Search results ({searchResults.length})
                   </span>

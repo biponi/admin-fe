@@ -172,7 +172,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                       "flex-1 h-9 justify-between transition-all duration-200 rounded-lg text-left font-medium",
                       isSelected
                         ? "bg-primary text-white shadow-md"
-                        : "bg-white hover:bg-gray-50 border-gray-200",
+                        : "bg-background hover:bg-muted border-border",
                       level > 0 && "ml-0",
                     )}
                     style={{
@@ -189,7 +189,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                           "ml-1 px-1.5 py-0 text-[10px] font-normal shrink-0",
                           isSelected
                             ? "bg-white/20 text-white border-0"
-                            : "bg-gray-100 text-gray-600",
+                            : "bg-muted text-muted-foreground",
                         )}>
                         {category.totalProducts}
                       </Badge>
@@ -199,7 +199,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                     <Button
                       variant='outline'
                       size='sm'
-                      className='h-9 w-9 p-0 border-gray-200 rounded-lg hover:bg-gray-50'>
+                      className='h-9 w-9 p-0 border-border rounded-lg hover:bg-muted'>
                       {isExpanded ? (
                         <ChevronDown className='h-3.5 w-3.5' />
                       ) : (
@@ -214,7 +214,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                     className={cn(
                       "pt-1 pb-1 rounded-lg",
                       level === 0 &&
-                        "bg-gradient-to-r from-gray-50 to-purple-50 border shadow-md border-primary/30 p-2",
+                        "bg-gradient-to-r from-muted to-purple-50 dark:from-muted dark:to-purple-950/30 border shadow-md border-primary/30 p-2",
                     )}>
                     <CategoryTree
                       //@ts-ignore
@@ -243,7 +243,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                     "h-9 justify-between transition-all duration-200 rounded-lg",
                     isSelected
                       ? "bg-primary text-white shadow-md"
-                      : "bg-white hover:bg-gray-50 border-gray-200",
+                      : "bg-background hover:bg-muted border-border",
                   )}
                   style={{
                     paddingLeft: `${level * 12 + 10}px`,
@@ -259,7 +259,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                         "ml-1 px-1 py-0 text-[10px] font-normal shrink-0",
                         isSelected
                           ? "bg-white/20 text-white border-0"
-                          : "bg-gray-100 text-gray-600",
+                          : "bg-muted text-muted-foreground",
                       )}>
                       {category.totalProducts}
                     </Badge>
@@ -302,7 +302,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
     <div className='space-y-3 px-4 sm:hidden'>
       {/* Search Bar */}
       <div className='relative'>
-        <div className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 z-10'>
+        <div className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground z-10'>
           <Search className='h-4 w-4' />
         </div>
         <Input
@@ -310,14 +310,14 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
           placeholder='Search products, SKU...'
           value={searchValue}
           onChange={(e) => onSearchChange(e.target.value)}
-          className='pl-10 pr-12 h-10 bg-gray-50 border-0 rounded-xl text-sm placeholder:text-gray-500 focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all duration-200'
+          className='pl-10 pr-12 h-10 bg-muted border-0 rounded-xl text-sm placeholder:text-muted-foreground focus:bg-background focus:ring-2 focus:ring-primary/20 transition-all duration-200'
         />
         {searchValue && (
           <Button
             variant='ghost'
             size='sm'
             onClick={() => onSearchChange("")}
-            className='absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-gray-100 rounded-full'>
+            className='absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 p-0 hover:bg-muted rounded-full'>
             <X className='h-3 w-3' />
           </Button>
         )}
@@ -330,7 +330,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
           <SheetTrigger asChild>
             <Button
               variant='outline'
-              className='flex-1 h-9 bg-white border-gray-200 rounded-xl hover:bg-gray-50 transition-colors relative'>
+              className='flex-1 h-9 bg-background border-border rounded-xl hover:bg-muted transition-colors relative'>
               <div className='flex items-center gap-2 min-w-0'>
                 <div
                   className={cn(
@@ -352,7 +352,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                 {currentTab.count > 0 && (
                   <Badge
                     variant='secondary'
-                    className='ml-1 px-1.5 py-0.5 text-xs bg-gray-100'>
+                    className='ml-1 px-1.5 py-0.5 text-xs bg-muted'>
                     {currentTab.count}
                   </Badge>
                 )}
@@ -371,7 +371,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
           </SheetTrigger>
 
           <SheetContent side='bottom' className='h-[85vh] rounded-t-3xl p-0'>
-            <SheetHeader className='text-left p-6 pb-4 border-b border-gray-100'>
+            <SheetHeader className='text-left p-6 pb-4 border-b border-border'>
               <SheetTitle className='flex items-center gap-2 text-xl'>
                 <SlidersHorizontal className='h-5 w-5' />
                 Filter Products
@@ -382,7 +382,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
               <div className='px-6 py-4 space-y-6'>
                 {/* Status Filter */}
                 <div>
-                  <h3 className='font-semibold text-gray-900 mb-3 flex items-center gap-2'>
+                  <h3 className='font-semibold text-foreground mb-3 flex items-center gap-2'>
                     <Filter className='h-4 w-4' />
                     Product Status
                   </h3>
@@ -398,7 +398,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                           "h-11 flex items-center justify-between px-4 transition-all duration-200 rounded-xl",
                           selectedTab === key
                             ? "bg-primary text-white shadow-lg"
-                            : "bg-white hover:bg-gray-50 border-gray-200",
+                            : "bg-background hover:bg-muted border-border",
                         )}>
                         <div className='flex items-center gap-3'>
                           <Icon className='h-4 w-4' />
@@ -412,7 +412,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                             "px-2 py-0.5 text-xs",
                             selectedTab === key
                               ? "bg-white/20 text-white border-0"
-                              : "bg-gray-100 text-gray-700",
+                              : "bg-muted text-foreground",
                           )}>
                           {count}
                         </Badge>
@@ -425,7 +425,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                 {categoryTree.length > 0 && (
                   <div>
                     <div className='flex items-center justify-between mb-3'>
-                      <h3 className='font-semibold text-gray-900 flex items-center gap-2'>
+                      <h3 className='font-semibold text-foreground flex items-center gap-2'>
                         <Tag className='h-4 w-4' />
                         Category Filter
                       </h3>
@@ -437,7 +437,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                             onCategoryChange("");
                             setExpandedCategories(new Set());
                           }}
-                          className='h-7 px-2 text-xs text-gray-600 hover:text-gray-900'>
+                          className='h-7 px-2 text-xs text-muted-foreground hover:text-foreground'>
                           Clear
                         </Button>
                       )}
@@ -453,7 +453,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                           "w-full h-10 justify-start transition-all duration-200 rounded-xl mb-2",
                           selectedCategory === ""
                             ? "bg-primary text-white shadow-lg"
-                            : "bg-white hover:bg-gray-50 border-gray-200",
+                            : "bg-background hover:bg-muted border-border",
                         )}>
                         <Grid3X3 className='h-3 w-3 mr-2' />
                         All Categories
@@ -463,7 +463,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
                             "ml-auto px-1.5 py-0.5 text-xs",
                             selectedCategory === ""
                               ? "bg-white/20 text-white border-0"
-                              : "bg-gray-100 text-gray-700",
+                              : "bg-muted text-foreground",
                           )}>
                           {totalProducts}
                         </Badge>
@@ -477,38 +477,38 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
 
                 {/* Quick Stats */}
                 <div className='bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-4'>
-                  <h3 className='font-semibold text-gray-900 mb-3 flex items-center gap-2'>
+                  <h3 className='font-semibold text-foreground mb-3 flex items-center gap-2'>
                     <BarChart3 className='h-4 w-4' />
                     Quick Overview
                   </h3>
                   <div className='grid grid-cols-2 gap-3'>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-primary'>
                         {totalProducts}
                       </div>
-                      <div className='text-xs text-gray-600'>
+                      <div className='text-xs text-muted-foreground'>
                         Total Products
                       </div>
                     </div>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-green-600'>
                         {activeCount}
                       </div>
-                      <div className='text-xs text-gray-600'>
+                      <div className='text-xs text-muted-foreground'>
                         Active Products
                       </div>
                     </div>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-blue-600'>
                         {inStockCount}
                       </div>
-                      <div className='text-xs text-gray-600'>In Stock</div>
+                      <div className='text-xs text-muted-foreground'>In Stock</div>
                     </div>
-                    <div className='bg-white rounded-xl p-3 text-center'>
+                    <div className='bg-background rounded-xl p-3 text-center'>
                       <div className='text-2xl font-bold text-orange-600'>
                         {outOfStockCount}
                       </div>
-                      <div className='text-xs text-gray-600'>Out of Stock</div>
+                      <div className='text-xs text-muted-foreground'>Out of Stock</div>
                     </div>
                   </div>
                 </div>
@@ -516,7 +516,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
             </ScrollArea>
 
             {/* Apply Button - Fixed at bottom */}
-            <div className='p-6 pt-3 border-t border-gray-100 bg-white'>
+            <div className='p-6 pt-3 border-t border-border bg-background'>
               <Button
                 onClick={() => setIsFilterOpen(false)}
                 className='w-full h-12 bg-primary text-white rounded-2xl text-base font-semibold shadow-lg hover:shadow-xl transition-all'>
@@ -531,7 +531,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
           variant='outline'
           size='sm'
           onClick={onRefresh}
-          className='h-9 px-3 bg-white border-gray-200 rounded-xl hover:bg-gray-50'>
+          className='h-9 px-3 bg-background border-border rounded-xl hover:bg-muted'>
           <RefreshCw className='h-4 w-4' />
         </Button>
       </div>
@@ -539,7 +539,7 @@ const MobileProductFilters: React.FC<MobileProductFiltersProps> = ({
       {/* Active Filters */}
       {getActiveFiltersCount() > 0 && (
         <div className='flex items-center gap-2 flex-wrap'>
-          <span className='text-xs font-medium text-gray-600'>
+          <span className='text-xs font-medium text-muted-foreground'>
             Active filters:
           </span>
 

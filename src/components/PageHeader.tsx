@@ -67,6 +67,7 @@ function PatternVeil({ className }: { className?: string }) {
         "pointer-events-none absolute inset-y-0 left-0 z-0",
         "backdrop-blur-[3px]",
         "bg-gradient-to-r from-white via-white/85 to-transparent",
+        "dark:from-background dark:via-background dark:to-background",
         className,
       )}
       style={{
@@ -98,16 +99,20 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <div
-      style={patternStyle}
       className={cn(
         "relative overflow-hidden rounded-2xl bg-white text-black w-full",
-        "dark:bg-white dark:text-black",
-        "border border-slate-200/70 shadow-sm",
+        "dark:bg-background dark:text-foreground",
+        "border border-slate-200/70 dark:border-border shadow-sm",
         "px-5 py-4 sm:px-7 sm:py-5",
         className,
       )}>
+      <span
+        aria-hidden
+        className='pointer-events-none absolute inset-0 z-0 dark:opacity-[0.07]'
+        style={patternStyle}
+      />
       <AccentBar />
-      <PatternVeil className='w-[60%]' />
+      <PatternVeil className='w-[60%] dark:w-full' />
       <div
         className={cn(
           "relative z-10 flex items-center justify-between gap-4",
@@ -161,19 +166,23 @@ export function MobilePageHeader({
 }: MobilePageHeaderProps) {
   return (
     <div
-      style={{ ...patternStyle, backgroundSize: `${PATTERN_SIZE * 0.75}px` }}
       className={cn(
         "mobile:flex hidden relative overflow-hidden rounded-2xl bg-white text-black",
-        "dark:bg-white dark:text-black",
-        "border border-slate-200/70 shadow-sm",
+        "dark:bg-background dark:text-foreground",
+        "border border-slate-200/70 dark:border-border shadow-sm",
         "px-4 py-3",
         className,
       )}>
+      <span
+        aria-hidden
+        className='pointer-events-none absolute inset-0 z-0 dark:opacity-[0.07]'
+        style={{ ...patternStyle, backgroundSize: `${PATTERN_SIZE * 0.75}px` }}
+      />
       <AccentBar />
       <PatternVeil className='w-[70%]' />
       <div className='relative z-10 flex items-center justify-between gap-3 w-full'>
         <div className='flex items-center gap-3 min-w-0'>
-          <div className='h-10 w-10 shrink-0 rounded-xl bg-white ring-1 ring-primary/15 flex items-center justify-center'>
+          <div className='h-10 w-10 shrink-0 rounded-xl bg-white dark:bg-background ring-1 ring-primary/15 flex items-center justify-center'>
             {icon}
           </div>
           <div className='min-w-0'>

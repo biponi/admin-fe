@@ -93,7 +93,7 @@ const SingleItem: React.FC<Props> = ({
         !status.includes("return") && (
           <TableCell className='hidden sm:table-cell'>
             <input
-              className='border-gray-200 rounded-lg text-primary'
+              className='border-border rounded-lg text-primary'
               type='checkbox'
               checked={isBulkAdded}
               onChange={(e) => {

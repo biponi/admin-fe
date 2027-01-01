@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { Button } from "../../../components/ui/button";
 import { Checkbox } from "../../../components/ui/checkbox";
+import { CreatorInfoPopover } from "./CreatorInfoPopover";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -75,8 +76,8 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
 }) => {
   if (orders.length === 0) {
     return (
-      <div className='flex flex-col items-center justify-center py-12 text-gray-500'>
-        <Package className='h-16 w-16 mb-4 text-gray-300' />
+      <div className='flex flex-col items-center justify-center py-12 text-muted-foreground'>
+        <Package className='h-16 w-16 mb-4 text-muted-foreground' />
         <p className='text-sm'>No orders found</p>
       </div>
     );
@@ -98,8 +99,9 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
             variants={listItem}
             custom={index}
             className={cn(
-              "bg-white rounded-lg border shadow-sm overflow-hidden",
-              isSelected && "border-blue-500 ring-2 ring-blue-100",
+              "bg-background rounded-lg border shadow-sm overflow-hidden",
+              isSelected &&
+                "border-blue-500 ring-2 ring-blue-100 dark:border-zinc-500 dark:ring-zinc-600/40",
               hasHighRisk && "border-l-4 border-l-red-500",
             )}
             onClick={() => onView?.(order)}>
@@ -108,11 +110,16 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
               {onSelect && (
                 <div onClick={(e) => e.stopPropagation()}>
                   <Checkbox
+                    className='dark:border-zinc-300'
                     checked={isSelected}
                     onCheckedChange={() => onSelect(orderId)}
                   />
                 </div>
               )}
+
+              <div onClick={(e) => e.stopPropagation()}>
+                <CreatorInfoPopover order={order} />
+              </div>
 
               <div className='flex-1 min-w-0'>
                 <div className='flex items-start justify-between gap-2 mb-2'>
@@ -196,15 +203,15 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
                 {/* Customer Info */}
                 <div className='space-y-1.5'>
                   <div className='flex items-center gap-2 text-sm'>
-                    <span className='font-medium text-gray-900'>
+                    <span className='font-medium text-foreground'>
                       {order.customer.name}
                     </span>
                   </div>
-                  <div className='flex items-center gap-1.5 text-xs text-gray-600'>
+                  <div className='flex items-center gap-1.5 text-xs text-muted-foreground'>
                     <Phone className='h-3 w-3' />
                     <span>{order.customer.phoneNumber}</span>
                   </div>
-                  <div className='flex items-center gap-1.5 text-xs text-gray-600'>
+                  <div className='flex items-center gap-1.5 text-xs text-muted-foreground'>
                     <MapPin className='h-3 w-3' />
                     <span>
                       {order.shipping.district}, {order.shipping.division}
@@ -215,7 +222,7 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
             </div>
 
             {/* Status & Payment */}
-            <div className='px-4 py-2 bg-gray-50 border-t flex items-center justify-between'>
+            <div className='px-4 py-2 bg-muted border-t flex items-center justify-between'>
               <div className='flex items-center gap-2'>
                 {order.status === "shipped" &&
                 !!order?.deliveryTimeline &&
@@ -248,16 +255,16 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
             {/* Products & Price */}
             <div className='px-4 py-3 border-t space-y-2'>
               <div className='flex items-center justify-between text-sm'>
-                <div className='flex items-center gap-1.5 text-gray-600'>
+                <div className='flex items-center gap-1.5 text-muted-foreground'>
                   <Package className='h-3.5 w-3.5' />
                   <span>{order.products.length} items</span>
-                  <span className='text-gray-400'>•</span>
+                  <span className='text-muted-foreground'>•</span>
                   <span>
                     {order.products.reduce((sum, p) => sum + p.quantity, 0)} pcs
                   </span>
                 </div>
 
-                <div className='font-semibold text-gray-900'>
+                <div className='font-semibold text-foreground'>
                   {formatCurrency(order.totalPrice)}
                 </div>
               </div>
@@ -268,7 +275,7 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
                   <span
                     className={cn(
                       "flex items-center gap-1",
-                      order.paid > 0 ? "text-green-600" : "text-gray-400",
+                      order.paid > 0 ? "text-green-600" : "text-muted-foreground",
                     )}>
                     <CheckCircle2 className='h-3 w-3' />
                     Paid: {formatCurrency(order.paid)}
@@ -292,7 +299,7 @@ export const MobileOrderList: React.FC<MobileOrderListProps> = ({
               )}
 
               {/* Date */}
-              <div className='flex items-center gap-1.5 text-xs text-gray-500'>
+              <div className='flex items-center gap-1.5 text-xs text-muted-foreground'>
                 <Calendar className='h-3 w-3' />
                 <span>
                   {formatDate(order.timestamps.createdAt, "datetime")}

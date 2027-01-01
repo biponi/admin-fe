@@ -119,11 +119,11 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>My Commissions</CardTitle>
+        <CardTitle>My commissions</CardTitle>
       </CardHeader>
       <CardContent>
         {/* Filter Bar */}
-        <div className="mb-4 space-y-3">
+        <div className="mb-4 space-y-3 rounded-xl border border-border bg-muted/40 p-3">
           {/* Date Range Picker + Status Filter */}
           <div className="flex items-center gap-3 flex-wrap">
             <DateRangePicker
@@ -171,8 +171,6 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
           </div>
         </div>
 
-        <Separator className="mb-4" />
-
         {isLoading ? (
           <InlineLoader domain='analytics' text='Loading Commissions' />
         ) : commissions.length === 0 ? (
@@ -184,14 +182,16 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
             {/* Mobile: Card Layout */}
             <div className='space-y-3 md:hidden'>
               {commissions.map((commission) => (
-                <Card key={commission.id} className='overflow-hidden'>
+                <Card
+                  key={commission.id}
+                  className='overflow-hidden rounded-xl transition-shadow hover:shadow-md'>
                   <CardContent className='p-4 space-y-3'>
                     {/* Header: Order + Status */}
                     <div className='flex items-start justify-between gap-2'>
                       <div className='flex-1 min-w-0'>
                         <div className='flex items-center gap-2'>
                           <Avatar className='h-8 w-8'>
-                            <AvatarFallback className='text-xs bg-zinc-100 text-zinc-700'>
+                            <AvatarFallback className='text-xs bg-muted text-foreground'>
                               {commission.userName.charAt(0).toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -208,14 +208,14 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                     <Separator />
 
                     {/* Commission Amount */}
-                    <div className='bg-zinc-50 rounded-lg p-3 border border-zinc-200'>
-                      <p className='text-xs text-zinc-600 mb-1'>
-                        Commission Amount
+                    <div className='rounded-lg border border-[#d6b267]/25 bg-[#d6b267]/[0.06] p-3'>
+                      <p className='text-xs text-muted-foreground mb-1'>
+                        Commission amount
                       </p>
-                      <p className='text-2xl font-bold text-zinc-900'>
+                      <p className='text-2xl font-bold tabular-nums text-foreground'>
                         {formatCurrency(commission.commissionAmount)}
                       </p>
-                      <p className='text-xs text-zinc-600 mt-1'>
+                      <p className='text-xs text-muted-foreground mt-1'>
                         {commission.commissionType === "percentage"
                           ? `${commission.commissionRate}% rate`
                           : `${formatCurrency(commission.commissionRate)} rate`}
@@ -225,7 +225,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                     {/* Product Info */}
                     <div className='space-y-1'>
                       <div className='flex items-center gap-2 text-sm font-medium'>
-                        <Package className='h-4 w-4 text-zinc-500' />
+                        <Package className='h-4 w-4 text-muted-foreground' />
                         <span className='line-clamp-1'>
                           {commission.productName}
                         </span>
@@ -256,32 +256,38 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
             </div>
 
             {/* Desktop: Table Layout */}
-            <div className='rounded-md border hidden md:block'>
+            <div className='rounded-xl border border-border hidden md:block overflow-hidden'>
               <Table>
                 <TableHeader>
-                  <TableRow>
+                  <TableRow className='bg-muted/50 hover:bg-muted/50'>
                     <TableHead>Order</TableHead>
                     <TableHead>Product</TableHead>
                     <TableHead className='text-right'>Amount</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Date</TableHead>
-                    <TableHead>Paid Off Date</TableHead>
+                    <TableHead>Paid off date</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {commissions.map((commission) => (
-                    <TableRow key={commission.id}>
+                    <TableRow
+                      key={commission.id}
+                      className='transition-colors hover:bg-muted/40'>
                       <TableCell className='font-medium'>
                         #{commission.orderNumber}
                       </TableCell>
-                      <TableCell>{commission.productName}</TableCell>
-                      <TableCell className='text-right'>
+                      <TableCell className='max-w-[240px] truncate'>
+                        {commission.productName}
+                      </TableCell>
+                      <TableCell className='text-right font-semibold tabular-nums text-foreground'>
                         {formatCurrency(commission.commissionAmount)}
                       </TableCell>
                       <TableCell>
                         <CommissionStatusBadge status={commission.status} />
                       </TableCell>
-                      <TableCell>{formatDate(commission.createdAt)}</TableCell>
+                      <TableCell className='text-muted-foreground'>
+                        {formatDate(commission.createdAt)}
+                      </TableCell>
                       <TableCell>
                         {commission.status === "paid" &&
                         commission.paidOffDate ? (
@@ -315,7 +321,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                       handlePageChange(pagination.currentPage - 1)
                     }
                     disabled={pagination.currentPage <= 1 || isLoadingPage}
-                    className='h-8 w-8 p-0'>
+                    className='h-8 w-8 rounded-full p-0'>
                     <ChevronLeft className='h-4 w-4' />
                   </Button>
                   <Button
@@ -328,7 +334,7 @@ export const UserCommissionTable: React.FC<UserCommissionTableProps> = ({
                       pagination.currentPage >= pagination.totalPages ||
                       isLoadingPage
                     }
-                    className='h-8 w-8 p-0'>
+                    className='h-8 w-8 rounded-full p-0'>
                     <ChevronRight className='h-4 w-4' />
                   </Button>
                 </div>

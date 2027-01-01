@@ -130,19 +130,19 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
   }
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+    <div className="bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-4 md:p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-border">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
               <MapPin className="h-4.5 w-4.5 text-emerald-600" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-lg font-semibold text-foreground">
                 Geographic Distribution
               </h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Sales performance by geographic region
               </p>
             </div>
@@ -150,7 +150,7 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
           {hasRequiredPermission("Report", "download") && (
             <button
               onClick={onDownload}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors">
               <Download className="h-3.5 w-3.5" />
               Download
             </button>
@@ -263,19 +263,19 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
                 {data.map((item, index) => (
                   <div
                     key={index}
-                    className="flex items-start gap-3 bg-white rounded-xl border border-slate-100 p-3 hover:border-slate-200 hover:shadow-sm transition-all">
-                    <div className="h-8 w-8 rounded-lg bg-slate-100 flex items-center justify-center shrink-0">
-                      <MapPin className="h-4 w-4 text-slate-500" />
+                    className="flex items-start gap-3 bg-background rounded-xl border border-border/60 p-3 hover:border-border hover:shadow-sm transition-all">
+                    <div className="h-8 w-8 rounded-lg bg-muted flex items-center justify-center shrink-0">
+                      <MapPin className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-slate-900 truncate">
+                      <p className="font-medium text-foreground truncate">
                         {item.district}
                       </p>
-                      <p className="text-xs text-slate-500 mt-0.5 truncate">
+                      <p className="text-xs text-muted-foreground mt-0.5 truncate">
                         {item.orderCount} orders ·{" "}
                         {formatCurrency(item.subtotal)} subtotal
                       </p>
-                      <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-slate-500 mt-1.5">
+                      <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground mt-1.5">
                         <span>
                           Discounts:{" "}
                           <span className="text-rose-600">
@@ -290,10 +290,10 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-bold text-slate-900">
+                      <p className="font-bold text-foreground">
                         {formatCurrency(item.revenue)}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-foreground">
                         {(
                           ((item.paid || 0) /
                             (item.revenue + (item.deliveryCharge || 0))) *
@@ -307,37 +307,37 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
               </div>
 
               {/* Data Table */}
-              <div className="hidden md:block rounded-xl border border-slate-200">
+              <div className="hidden md:block rounded-xl border border-border">
                 <div className="max-h-96 overflow-y-auto overflow-x-auto">
                   <table className="w-full text-sm relative">
-                    <thead className="sticky top-0 bg-white">
-                      <tr className="border-b border-slate-200 bg-slate-50">
-                        <th className="p-3 text-left font-medium text-slate-700">
+                    <thead className="sticky top-0 bg-background">
+                      <tr className="border-b border-border bg-muted">
+                        <th className="p-3 text-left font-medium text-foreground">
                           Area
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Orders
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Subtotal
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Discounts
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Revenue
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Delivery Charge
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Paid
                         </th>
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Due
                         </th>
 
-                        <th className="p-3 text-right font-medium text-slate-700">
+                        <th className="p-3 text-right font-medium text-foreground">
                           Paid %
                         </th>
                       </tr>
@@ -347,34 +347,34 @@ const GeographicDistributionCard: React.FC<GeographicDistributionCardProps> = ({
                       {data.map((item, index) => (
                         <tr
                           key={index}
-                          className="border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
-                          <td className="p-3 font-medium text-slate-900">
+                          className="border-b border-border last:border-0 hover:bg-muted transition-colors">
+                          <td className="p-3 font-medium text-foreground">
                             {item.district}
                           </td>
-                          <td className="p-3 text-right text-slate-700">
+                          <td className="p-3 text-right text-foreground">
                             {item.orderCount}
                           </td>
 
-                          <td className="p-3 text-right text-slate-700">
+                          <td className="p-3 text-right text-foreground">
                             {formatCurrency(item.subtotal)}
                           </td>
                           <td className="p-3 text-right text-rose-600">
                             {formatCurrency(item.discounts)}
                           </td>
-                          <td className="p-3 text-right font-semibold text-slate-900">
+                          <td className="p-3 text-right font-semibold text-foreground">
                             {formatCurrency(item.revenue)}
                           </td>
-                          <td className="p-3 text-right font-semibold text-slate-900">
+                          <td className="p-3 text-right font-semibold text-foreground">
                             {formatCurrency(item.deliveryCharge || 0)}
                           </td>
-                          <td className="p-3 text-right font-semibold text-slate-900">
+                          <td className="p-3 text-right font-semibold text-foreground">
                             {formatCurrency(item.paid || 0)}
                           </td>
-                          <td className="p-3 text-right font-semibold text-slate-900">
+                          <td className="p-3 text-right font-semibold text-foreground">
                             {formatCurrency(item.due || 0)}
                           </td>
 
-                          <td className="p-3 text-right text-slate-700">
+                          <td className="p-3 text-right text-foreground">
                             {(
                               ((item.paid || 0) /
                                 (item.revenue + (item.deliveryCharge || 0))) *

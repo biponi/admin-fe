@@ -68,23 +68,23 @@ const StatTile = ({
   <div
     className={cn(
       claude.card,
-      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] transition-colors",
+      "px-4 py-4 flex items-center gap-3 hover:border-[#D8D3C8] hover:dark:border-[#333333] transition-colors",
     )}>
     <div
       className={cn(
         claude.iconTile,
         "shrink-0 border-0",
-        tone === "good" && "bg-[#EBF7EE] text-[#1A7F37]",
-        tone === "bad" && "bg-[#FBEFF3] text-[#B3365B]",
+        tone === "good" && "bg-[#EBF7EE] dark:bg-[#0F2A1A] text-[#1A7F37] dark:text-[#4ADE80]",
+        tone === "bad" && "bg-[#FBEFF3] dark:bg-[#2A1016] text-[#B3365B] dark:text-[#FB7185]",
       )}>
       {icon}
     </div>
     <div className='min-w-0'>
-      <p className='text-xl font-semibold text-[#141413] leading-none tabular-nums truncate'>
+      <p className='text-xl font-semibold text-[#141413] dark:text-[#FAFAFA] leading-none tabular-nums truncate'>
         {value}
       </p>
-      <p className='text-xs text-[#8A877D] mt-1 truncate'>{label}</p>
-      {sub ? <p className='text-[10px] text-[#8A877D] truncate'>{sub}</p> : null}
+      <p className='text-xs text-[#8A877D] dark:text-[#808080] mt-1 truncate'>{label}</p>
+      {sub ? <p className='text-[10px] text-[#8A877D] dark:text-[#808080] truncate'>{sub}</p> : null}
     </div>
   </div>
 );
@@ -176,7 +176,7 @@ const BkashTransactionsPage = () => {
         icon={<CreditCard className='w-5 h-5 text-white' />}
         title='bKash Transactions'
         subtitle='Gateway request, success, failure & refund history'
-        count={<span className='text-[13px] text-[#8A877D]'>{total} payments</span>}
+        count={<span className='text-[13px] text-[#8A877D] dark:text-[#808080]'>{total} payments</span>}
         actions={
           <Button
             size='sm'
@@ -254,7 +254,7 @@ const BkashTransactionsPage = () => {
             onChange={(e) => setStartDate(e.target.value)}
             className={cn(claude.input, "h-8 sm:w-36")}
           />
-          <span className='text-[11px] text-[#8A877D]'>→</span>
+          <span className='text-[11px] text-[#8A877D] dark:text-[#808080]'>→</span>
           <Input
             type='date'
             value={endDate}

@@ -143,7 +143,7 @@ const getStatusIcon = (status: string) => {
     case "cancelled":
       return <XCircle className="h-4 w-4 text-red-500" />;
     default:
-      return <AlertCircle className="h-4 w-4 text-gray-500" />;
+      return <AlertCircle className="h-4 w-4 text-gray-500 dark:text-gray-400" />;
   }
 };
 
@@ -439,17 +439,17 @@ const AdvancedDashboardPageSimplified: React.FC = () => {
   const getBackgroundClasses = () => {
     if (isThemed) {
       const themeGradients = {
-        blue: "min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100/50",
-        green: "min-h-screen bg-gradient-to-br from-green-50 via-white to-green-100/50",
-        purple: "min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100/50",
-        orange: "min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50",
+        blue: "min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100/50 dark:from-blue-950/40 dark:via-background dark:to-blue-950/20",
+        green: "min-h-screen bg-gradient-to-br from-green-50 via-white to-green-100/50 dark:from-green-950/40 dark:via-background dark:to-green-950/20",
+        purple: "min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100/50 dark:from-purple-950/40 dark:via-background dark:to-purple-950/20",
+        orange: "min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100/50 dark:from-orange-950/40 dark:via-background dark:to-orange-950/20",
       };
       return (
         themeGradients[theme as keyof typeof themeGradients] ||
-        "min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100/50"
+        "min-h-screen bg-background"
       );
     }
-    return "min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100/50";
+    return "min-h-screen bg-background";
   };
 
   const fetchAnalyticsData = useCallback(async (showToast = false) => {
@@ -505,7 +505,7 @@ const AdvancedDashboardPageSimplified: React.FC = () => {
   return (
     <div className={getBackgroundClasses()}>
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm shadow-sm border-b border-slate-200 sticky top-0 z-10">
+      <header className="bg-white/80 dark:bg-background/80 backdrop-blur-sm shadow-sm border-b border-slate-200 dark:border-border sticky top-0 z-10">
         <div className="p-6 lg:p-8">
           <div className="flex flex-col space-y-6 lg:flex-row lg:items-center lg:justify-between lg:space-y-0">
             <div className="flex items-center space-x-3">

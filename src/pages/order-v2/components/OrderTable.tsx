@@ -53,17 +53,11 @@ import BlockedBadge from "../../../components/fraud/BlockedBadge";
 import type { IOrder } from "../types";
 import { listItem } from "../lib/animations";
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "../../../components/ui/avatar";
-import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "../../../components/ui/tooltip";
-
-import CustomerIcon from "../../../assets/customer.png";
+import { CreatorInfoPopover } from "./CreatorInfoPopover";
 
 interface OrderTableProps {
   orders: IOrder[];
@@ -111,8 +105,8 @@ const SortableHead: React.FC<{
           )
         }
         className={cn(
-          "inline-flex items-center gap-1 hover:text-gray-900",
-          active && "text-gray-900",
+          "inline-flex items-center gap-1 hover:text-foreground",
+          active && "text-foreground",
         )}>
         {label}
         <Icon className='h-3 w-3' />
@@ -143,15 +137,16 @@ export const OrderTable: React.FC<OrderTableProps> = ({
   return (
     <div
       className={cn(
-        "rounded-lg border bg-white shadow-sm overflow-hidden ",
+        "rounded-lg border bg-background shadow-sm overflow-hidden ",
         className,
       )}>
       <Table className=' relative' divClass='max-h-[68vh] overflow-y-auto'>
-        <TableHeader className='bg-gray-50 sticky top-0 z-10'>
-          <TableRow className='bg-gradient-to-r from-gray-50 to-gray-100 hover:from-gray-50 hover:to-gray-100'>
+        <TableHeader className='bg-muted sticky top-0 z-10'>
+          <TableRow className='bg-muted/60 hover:bg-muted'>
             <TableHead className='w-12'>
               {onSelectAll && (
                 <Checkbox
+                  className='dark:border-zinc-300'
                   onCheckedChange={(checked) => onSelectAll(checked === true)}
                 />
               )}
@@ -189,12 +184,12 @@ export const OrderTable: React.FC<OrderTableProps> = ({
             <TableHead className='w-12'></TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody className='divide-y max-h-[50vh] overflow-y-auto bg-white'>
+        <TableBody className='divide-y max-h-[50vh] overflow-y-auto bg-background'>
           {orders.length === 0 ? (
-            <TableRow className='bg-white'>
-              <TableCell colSpan={13} className='h-32 text-center bg-white'>
-                <div className='flex flex-col items-center justify-center text-gray-500'>
-                  <Package className='h-12 w-12 mb-2 text-gray-300' />
+            <TableRow className='bg-background'>
+              <TableCell colSpan={13} className='h-32 text-center bg-background'>
+                <div className='flex flex-col items-center justify-center text-muted-foreground'>
+                  <Package className='h-12 w-12 mb-2 text-muted-foreground' />
                   <p className='text-sm'>No orders found</p>
                 </div>
               </TableCell>
@@ -216,8 +211,8 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                   variants={listItem}
                   custom={index}
                   className={cn(
-                    "group bg-white hover:bg-blue-50/50 cursor-pointer",
-                    isSelected && "bg-blue-50",
+                    "group bg-background hover:bg-blue-50/50 dark:hover:bg-zinc-600/20 cursor-pointer",
+                    isSelected && "bg-blue-50 dark:bg-zinc-600/35",
                     hasHighRisk && "border-l-4 border-l-red-500",
                   )}>
                   {/* Checkbox */}
@@ -232,6 +227,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <MinusSquare className='w-5 h-5 font-semibold text-red-600' />
                     ) : (
                       <Checkbox
+                        className='dark:border-zinc-300'
                         disabled={[
                           "cancel",
                           "cancelled",
@@ -265,36 +261,17 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       )}
                     </div>
                   </TableCell>
-                  <TableCell>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Avatar className='h-8 w-8 rounded-lg'>
-                          <AvatarImage
-                            src={
-                              order?.orderCreatedBy === "customer"
-                                ? CustomerIcon
-                                : order?.creatorAvatar
-                            }
-                            alt={"Creator_Avatar"}
-                          />
-                          <AvatarFallback className='rounded-lg'>
-                            CN
-                          </AvatarFallback>
-                        </Avatar>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{order?.orderCreatedBy}</p>
-                      </TooltipContent>
-                    </Tooltip>
+                  <TableCell onClick={(e) => e.stopPropagation()}>
+                    <CreatorInfoPopover order={order} />
                   </TableCell>
 
                   {/* Customer */}
                   <TableCell>
                     <div className='flex flex-col'>
-                      <span className='font-medium text-gray-900'>
+                      <span className='font-medium text-foreground'>
                         {order.customer.name}
                       </span>
-                      <span className='text-xs text-gray-500'>
+                      <span className='text-xs text-muted-foreground'>
                         {order.customer.phoneNumber}
                       </span>
                     </div>
@@ -303,11 +280,11 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                   {/* Products */}
                   <TableCell>
                     <div className='flex items-center gap-1.5'>
-                      <Package className='h-4 w-4 text-gray-400' />
+                      <Package className='h-4 w-4 text-muted-foreground' />
                       <span className='text-sm font-medium'>
                         {order.products.length}
                       </span>
-                      <span className='text-xs text-gray-500'>
+                      <span className='text-xs text-muted-foreground'>
                         (
                         {order.products.reduce((sum, p) => sum + p.quantity, 0)}{" "}
                         pcs)
@@ -321,7 +298,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <span className='text-sm truncate'>
                         {order.shipping.district}
                       </span>
-                      <span className='text-xs text-gray-500 truncate'>
+                      <span className='text-xs text-muted-foreground truncate'>
                         {order.shipping.division}
                       </span>
                     </div>
@@ -378,12 +355,12 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                         {order.fraudDetection.blocked ? <BlockedBadge /> : null}
                       </motion.div>
                     ) : (
-                      <span className='text-xs text-gray-400'>-</span>
+                      <span className='text-xs text-muted-foreground'>-</span>
                     )}
                   </TableCell>
 
                   {/* Total */}
-                  <TableCell className='text-right font-semibold text-gray-900'>
+                  <TableCell className='text-right font-semibold text-foreground'>
                     {formatCurrency(order.totalPrice)}
                   </TableCell>
 
@@ -392,7 +369,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                     <span
                       className={cn(
                         "font-medium",
-                        order.paid > 0 ? "text-green-600" : "text-gray-400",
+                        order.paid > 0 ? "text-green-600" : "text-muted-foreground",
                       )}>
                       {formatCurrency(order.paid)}
                     </span>
@@ -405,7 +382,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                         {formatCurrency(order.remaining)}
                       </span>
                     ) : (
-                      <span className='text-gray-400'>-</span>
+                      <span className='text-muted-foreground'>-</span>
                     )}
                   </TableCell>
 
@@ -415,7 +392,7 @@ export const OrderTable: React.FC<OrderTableProps> = ({
                       <span className='text-sm'>
                         {formatDate(order.timestamps.createdAt, "short")}
                       </span>
-                      <span className='text-xs text-gray-500'>
+                      <span className='text-xs text-muted-foreground'>
                         {formatDate(order.timestamps.createdAt, "time")}
                       </span>
                     </div>

@@ -1,8 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "../ui/button";
-import { Label } from "../ui/label";
-import { Badge } from "../ui/badge";
-import { Separator } from "../ui/separator";
 import {
   Select,
   SelectContent,
@@ -12,17 +9,17 @@ import {
 } from "../ui/select";
 import { ImageGroupCard } from "./ImageGroupCard";
 import {
-  Plus,
-  Info,
+  ArrowRight,
   ChevronDown,
-  ChevronUp,
-  Layers,
+  ImageIcon,
+  Plus,
   Wand2,
 } from "lucide-react";
 import { IImageGroup, IVariation } from "@/pages/product/interface";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { validateImageGroup } from "@/utils/functions";
+import { useColorLibraryStore } from "@/store/colorLibraryStore";
 
 interface ImageGroupManagerProps {
   imageGroups: IImageGroup[];
@@ -30,7 +27,7 @@ interface ImageGroupManagerProps {
   onImageGroupsChange: (groups: IImageGroup[]) => void;
   disabled?: boolean;
   mode?: "create" | "edit";
-  /** Max height of the scrollable groups list. Defaults to 480px */
+  /** Max height of the groups list; it grows with the page when omitted */
   maxHeight?: number;
 }
 
@@ -43,36 +40,23 @@ const ATTRIBUTE_OPTIONS = [
   { value: "style", label: "Style" },
 ];
 
-const COLOR_PRESETS: { [key: string]: string } = {
-  red: "#ef4444",
-  blue: "#3b82f6",
-  green: "#10b981",
-  yellow: "#f59e0b",
-  purple: "#8b5cf6",
-  pink: "#ec4899",
-  black: "#000000",
-  white: "#ffffff",
-  gray: "#6b7280",
-  brown: "#92400e",
-  orange: "#f97316",
-  navy: "#1e3a8a",
-  beige: "#f5f5dc",
-  maroon: "#800000",
-  olive: "#808000",
-  teal: "#14b8a6",
-};
-
 export const ImageGroupManager: React.FC<ImageGroupManagerProps> = ({
   imageGroups,
   variations,
   onImageGroupsChange,
   disabled = false,
   mode = "create",
-  maxHeight = 480,
+  maxHeight,
 }) => {
   const [selectedAttribute, setSelectedAttribute] = useState<string>("color");
   const [isPanelOpen, setIsPanelOpen] = useState(true);
   const [newlyAddedGroupId, setNewlyAddedGroupId] = useState<string | null>(null);
+
+  const loadColors = useColorLibraryStore((state) => state.load);
+
+  useEffect(() => {
+    loadColors();
+  }, [loadColors]);
 
   const handleAutoGenerateGroups = () => {
     if (!variations || variations.length === 0) {
@@ -112,10 +96,6 @@ export const ImageGroupManager: React.FC<ImageGroupManagerProps> = ({
         attribute: selectedAttribute,
         value: data.value,
         displayLabel: data.value,
-        colorHex:
-          selectedAttribute === "color"
-            ? COLOR_PRESETS[data.value.toLowerCase()] || "#6b7280"
-            : undefined,
         images: [],
         variantIds: data.variantIds,
         sortOrder: index,
@@ -138,7 +118,6 @@ export const ImageGroupManager: React.FC<ImageGroupManagerProps> = ({
       attribute: selectedAttribute,
       value: '', // Empty initially - user must set this
       displayLabel: `New ${selectedAttribute} Group`,
-      colorHex: selectedAttribute === "color" ? "#6b7280" : undefined,
       images: [],
       variantIds: [],
       sortOrder: imageGroups.length,
@@ -186,155 +165,162 @@ export const ImageGroupManager: React.FC<ImageGroupManagerProps> = ({
 
   const hasGroups = imageGroups.length > 0;
 
+  const incompleteCount = imageGroups.filter(
+    (g) => !validateImageGroup(g),
+  ).length;
+  const hasVariants = variations.length > 0;
+
   return (
-    <div className='rounded-lg border border-border bg-card shadow-sm overflow-hidden'>
-      {/* ── Header / Toggle ── */}
-      <button
-        type='button'
-        onClick={() => setIsPanelOpen((p) => !p)}
-        className={cn(
-          "w-full flex items-center justify-between px-4 py-3",
-          "bg-muted/40 hover:bg-muted/70 transition-colors",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        )}
-        aria-expanded={isPanelOpen}>
-        <div className='flex items-center gap-2 min-w-0'>
-          <Layers className='h-4 w-4 text-muted-foreground shrink-0' />
-          <Label
-            asChild
-            className='text-sm font-semibold cursor-pointer select-none truncate'>
-            <span>Image Groups</span>
-          </Label>
-          {hasGroups && (
-            <Badge variant='secondary' className='text-xs shrink-0'>
-              {imageGroups.length} group{imageGroups.length !== 1 ? "s" : ""}
-            </Badge>
+    <section className='space-y-4'>
+      {/* ── Header ── */}
+      <div className='flex flex-wrap items-start justify-between gap-3'>
+        <div className='min-w-0'>
+          <h3 className='text-base font-semibold text-foreground'>
+            <button
+              type='button'
+              onClick={() => setIsPanelOpen((p) => !p)}
+              className='flex items-center gap-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+              aria-expanded={isPanelOpen}>
+              Image groups
+              {hasGroups && (
+                <span className='text-sm font-normal tabular-nums text-muted-foreground'>
+                  {imageGroups.length}
+                </span>
+              )}
+              <ChevronDown
+                className={cn(
+                  "h-4 w-4 text-muted-foreground transition-transform motion-reduce:transition-none",
+                  isPanelOpen && "rotate-180",
+                )}
+              />
+            </button>
+          </h3>
+          <p className='text-sm text-muted-foreground'>
+            Share one set of photos across matching variants, such as every size
+            of the same color.
+          </p>
+          {incompleteCount > 0 && (
+            <p className='mt-1 text-sm font-medium text-amber-700 dark:text-amber-400'>
+              {incompleteCount} incomplete. Finish or delete{" "}
+              {incompleteCount === 1 ? "it" : "them"} before saving.
+            </p>
           )}
         </div>
-        {isPanelOpen ? (
-          <ChevronUp className='h-4 w-4 text-muted-foreground shrink-0' />
-        ) : (
-          <ChevronDown className='h-4 w-4 text-muted-foreground shrink-0' />
+        {!disabled && hasGroups && isPanelOpen && (
+          <Button
+            type='button'
+            variant='outline'
+            size='sm'
+            onClick={handleAddNewGroup}
+            className='gap-1.5'>
+            <Plus className='h-4 w-4' />
+            Add group
+          </Button>
         )}
-      </button>
+      </div>
 
-      {/* ── Collapsible body ── */}
-      {isPanelOpen && (
-        <div className='px-4 py-4 space-y-4'>
-          {/* ── Toolbar ── */}
-          {!disabled && (
-            <div className='flex flex-wrap items-center gap-2 justify-between'>
-              <p className='text-xs text-muted-foreground'>
-                Organize images by attribute and share across variants.
-              </p>
-
-              <div className='flex flex-wrap items-center gap-2'>
-                {/* Auto-generate visible when there are no groups */}
-                {!hasGroups && (
-                  <>
-                    <div className='w-[130px]'>
-                      <Select
-                        value={selectedAttribute}
-                        onValueChange={setSelectedAttribute}>
-                        <SelectTrigger className='h-8 text-xs'>
-                          <SelectValue placeholder='Attribute' />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {ATTRIBUTE_OPTIONS.map((opt) => (
-                            <SelectItem key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <Button
-                      type='button'
-                      variant='outline'
-                      size='sm'
-                      onClick={handleAutoGenerateGroups}
-                      className='h-8 text-xs gap-1.5'>
-                      <Wand2 className='h-3.5 w-3.5' />
-                      Auto-generate
-                    </Button>
-                  </>
-                )}
-
-                <Button
-                  type='button'
-                  variant='default'
-                  size='sm'
-                  onClick={handleAddNewGroup}
-                  className='h-8 text-xs gap-1.5'>
-                  <Plus className='h-3.5 w-3.5' />
-                  Add group
-                </Button>
-              </div>
-            </div>
-          )}
-
-          {/* ── Empty state info ── */}
-          {!hasGroups && (
-            <div className='flex items-start gap-3 p-3.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-md'>
-              <Info className='h-4 w-4 text-blue-500 dark:text-blue-400 mt-0.5 shrink-0' />
-              <div className='space-y-1 min-w-0'>
-                <p className='text-sm font-medium text-blue-900 dark:text-blue-100'>
-                  What are image groups?
-                </p>
-                <p className='text-xs text-blue-700 dark:text-blue-300 leading-relaxed'>
-                  Upload images once per attribute (color, material, pattern,
-                  etc.) and automatically share them across all matching
-                  variants. For example, upload "Red" images once and they'll
-                  apply to Red-S, Red-M, Red-L, Red-XL — saving time and
-                  storage.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {/* ── Scrollable group list ── */}
-          {hasGroups && (
-            <>
-              <Separator />
-              <div
-                className='overflow-y-auto space-y-3 pr-1'
-                style={{ maxHeight }}>
-                {imageGroups.map((group, index) => (
-                  <ImageGroupCard
-                    key={group.id}
-                    group={group}
-                    variations={variations}
-                    onUpdate={handleUpdateGroup}
-                    onDelete={() => handleDeleteGroup(group.id)}
-                    onMoveUp={
-                      index > 0
-                        ? () => handleMoveGroup(group.id, "up")
-                        : undefined
-                    }
-                    onMoveDown={
-                      index < imageGroups.length - 1
-                        ? () => handleMoveGroup(group.id, "down")
-                        : undefined
-                    }
-                    canMoveUp={index > 0}
-                    canMoveDown={index < imageGroups.length - 1}
-                    disabled={disabled}
-                    forceEditMode={group.id === newlyAddedGroupId}
-                    onEditModeEnd={() => setNewlyAddedGroupId(null)}
-                  />
+      {/* ── Empty state: show the idea, then the two ways in ── */}
+      {isPanelOpen && !hasGroups && (
+        <div className='rounded-xl border border-dashed border-border p-5 md:p-8'>
+          <div className='mx-auto flex max-w-lg flex-col items-center gap-5 text-center'>
+            <div aria-hidden className='flex items-center gap-3'>
+              <div className='flex -space-x-3'>
+                {["bg-red-300", "bg-red-400", "bg-red-500"].map((tone) => (
+                  <div
+                    key={tone}
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-lg border-2 border-background text-white",
+                      tone,
+                    )}>
+                    <ImageIcon className='h-4 w-4' />
+                  </div>
                 ))}
               </div>
-
-              {/* Scroll hint — only shown when list overflows */}
-              {imageGroups.length > 3 && (
-                <p className='text-xs text-muted-foreground text-center pt-1'>
-                  Scroll to see all {imageGroups.length} groups
-                </p>
-              )}
-            </>
-          )}
+              <ArrowRight className='h-4 w-4 text-muted-foreground' />
+              <div className='flex flex-wrap gap-1.5'>
+                {["Red / S", "Red / M", "Red / L"].map((label) => (
+                  <span
+                    key={label}
+                    className='rounded-md bg-muted px-2 py-1 text-xs text-foreground'>
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className='text-sm text-muted-foreground'>
+              Upload the red photos once and every red size uses them.
+              {!hasVariants && " Add variants first, then group them here."}
+            </p>
+            {!disabled && (
+              <div className='flex flex-wrap items-center justify-center gap-2'>
+                <Select
+                  value={selectedAttribute}
+                  onValueChange={setSelectedAttribute}>
+                  <SelectTrigger
+                    className='h-9 w-[150px] text-sm'
+                    aria-label='Group by'>
+                    <SelectValue placeholder='Attribute' />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ATTRIBUTE_OPTIONS.map((opt) => (
+                      <SelectItem key={opt.value} value={opt.value}>
+                        By {opt.label.toLowerCase()}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Button
+                  type='button'
+                  size='sm'
+                  onClick={handleAutoGenerateGroups}
+                  className='h-9 gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700'>
+                  <Wand2 className='h-4 w-4' />
+                  Create from variants
+                </Button>
+                <Button
+                  type='button'
+                  variant='ghost'
+                  size='sm'
+                  onClick={handleAddNewGroup}
+                  className='h-9 gap-1.5'>
+                  <Plus className='h-4 w-4' />
+                  Add one by hand
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       )}
-    </div>
+
+      {/* ── Groups ── */}
+      {isPanelOpen && hasGroups && (
+        <div
+          className={cn("space-y-3", maxHeight && "overflow-y-auto pr-1")}
+          style={maxHeight ? { maxHeight } : undefined}>
+          {imageGroups.map((group, index) => (
+            <ImageGroupCard
+              key={group.id}
+              group={group}
+              variations={variations}
+              onUpdate={handleUpdateGroup}
+              onDelete={() => handleDeleteGroup(group.id)}
+              onMoveUp={
+                index > 0 ? () => handleMoveGroup(group.id, "up") : undefined
+              }
+              onMoveDown={
+                index < imageGroups.length - 1
+                  ? () => handleMoveGroup(group.id, "down")
+                  : undefined
+              }
+              canMoveUp={index > 0}
+              canMoveDown={index < imageGroups.length - 1}
+              disabled={disabled}
+              forceEditMode={group.id === newlyAddedGroupId}
+              onEditModeEnd={() => setNewlyAddedGroupId(null)}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 };

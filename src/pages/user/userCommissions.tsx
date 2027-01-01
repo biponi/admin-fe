@@ -90,7 +90,7 @@ export const UserCommissionPage = () => {
 
   return (
     <MainView title='User Commissions'>
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'>
           {/* Page Header */}
           <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
@@ -99,10 +99,10 @@ export const UserCommissionPage = () => {
                 <Wallet className='h-5 w-5 text-white' />
               </div>
               <div>
-                <h1 className='text-xl font-semibold text-slate-900 leading-tight'>
+                <h1 className='text-xl font-semibold text-foreground leading-tight'>
                   {userName}'s Commissions
                 </h1>
-                <p className='text-sm text-slate-500 mt-0.5'>
+                <p className='text-sm text-muted-foreground mt-0.5'>
                   Track earnings and commission history
                 </p>
               </div>
@@ -114,13 +114,13 @@ export const UserCommissionPage = () => {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm'>
+                className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm'>
                 <div className={`w-2 h-2 rounded-full ${stat.bgColor} flex-shrink-0`} />
                 <div className='min-w-0 flex-1'>
                   <p className={`text-lg font-semibold ${stat.accentColor} leading-none`}>
                     {stat.value}
                   </p>
-                  <p className='text-xs text-slate-500 mt-0.5 truncate'>
+                  <p className='text-xs text-muted-foreground mt-0.5 truncate'>
                     {stat.label}
                   </p>
                 </div>
@@ -129,14 +129,14 @@ export const UserCommissionPage = () => {
           </div>
 
           {/* Tabs Container */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden'>
+          <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
             <Tabs
               defaultValue='my-commissions'
               value={activeTab}
               onValueChange={setActiveTab}
               className='w-full'>
               {/* Mobile: Dropdown for tabs */}
-              <div className='md:hidden border-b border-slate-100'>
+              <div className='md:hidden border-b border-border'>
                 <Select value={activeTab} onValueChange={setActiveTab}>
                   <SelectTrigger className='w-full h-12 border-0 rounded-none px-4'>
                     <SelectValue placeholder='Select tab' />
@@ -171,29 +171,29 @@ export const UserCommissionPage = () => {
               </div>
 
               {/* Desktop: Horizontal tabs */}
-              <div className='hidden md:block border-b border-slate-100'>
+              <div className='hidden md:block border-b border-border'>
                 <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start'>
                   <TabsTrigger
                     value='overview'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
                     <BarChart3 className='h-4 w-4' />
                     Overview
                   </TabsTrigger>
                   <TabsTrigger
                     value='my-commissions'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
                     <DollarSign className='h-4 w-4' />
                     My Commissions
                   </TabsTrigger>
                   <TabsTrigger
                     value='earnings'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
                     <TrendingUp className='h-4 w-4' />
                     Earnings
                   </TabsTrigger>
                   <TabsTrigger
                     value='history'
-                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
+                    className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2'>
                     <Clock className='h-4 w-4' />
                     History
                   </TabsTrigger>
@@ -209,11 +209,11 @@ export const UserCommissionPage = () => {
               <TabsContent
                 value='overview'
                 className='p-4 sm:p-6 mt-0 focus-visible:outline-none'>
-                <div className='rounded-xl border border-slate-100 bg-white p-6 shadow-sm'>
-                  <h3 className='text-lg font-semibold text-slate-900 mb-4'>
+                <div className='rounded-xl border border-border bg-background p-6 shadow-sm'>
+                  <h3 className='text-lg font-semibold text-foreground mb-4'>
                     Commission Overview
                   </h3>
-                  <p className='text-sm text-slate-600'>
+                  <p className='text-sm text-muted-foreground'>
                     Welcome to your commission dashboard. Here you can track all
                     your earnings, view pending payments, and analyze your
                     commission history.
@@ -224,41 +224,41 @@ export const UserCommissionPage = () => {
               <TabsContent
                 value='earnings'
                 className='p-4 sm:p-6 mt-0 focus-visible:outline-none'>
-                <div className='rounded-xl border border-slate-100 bg-white p-6 shadow-sm'>
-                  <h3 className='text-lg font-semibold text-slate-900 mb-4'>
+                <div className='rounded-xl border border-border bg-background p-6 shadow-sm'>
+                  <h3 className='text-lg font-semibold text-foreground mb-4'>
                     Earnings Breakdown
                   </h3>
                   <div className='space-y-3'>
-                    <div className='flex items-center justify-between p-4 bg-white border border-slate-100 rounded-lg hover:border-slate-200 transition-colors'>
+                    <div className='flex items-center justify-between p-4 bg-background border border-border/60 rounded-lg hover:border-border transition-colors'>
                       <div className='flex items-center gap-3'>
                         <div className='flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-100'>
                           <DollarSign className='h-5 w-5 text-emerald-600' />
                         </div>
-                        <span className='font-medium text-slate-900'>Total Paid</span>
+                        <span className='font-medium text-foreground'>Total Paid</span>
                       </div>
-                      <span className='text-lg font-semibold text-slate-900'>
+                      <span className='text-lg font-semibold text-foreground'>
                         {formatCurrency(userTotals.totalPaidAmount)}
                       </span>
                     </div>
-                    <div className='flex items-center justify-between p-4 bg-white border border-slate-100 rounded-lg hover:border-slate-200 transition-colors'>
+                    <div className='flex items-center justify-between p-4 bg-background border border-border/60 rounded-lg hover:border-border transition-colors'>
                       <div className='flex items-center gap-3'>
                         <div className='flex items-center justify-center w-10 h-10 rounded-lg bg-amber-100'>
                           <Clock className='h-5 w-5 text-amber-600' />
                         </div>
-                        <span className='font-medium text-slate-900'>Pending</span>
+                        <span className='font-medium text-foreground'>Pending</span>
                       </div>
-                      <span className='text-lg font-semibold text-slate-900'>
+                      <span className='text-lg font-semibold text-foreground'>
                         {formatCurrency(userTotals.totalPendingAmount)}
                       </span>
                     </div>
-                    <div className='flex items-center justify-between p-4 bg-white border border-slate-100 rounded-lg hover:border-slate-200 transition-colors'>
+                    <div className='flex items-center justify-between p-4 bg-background border border-border/60 rounded-lg hover:border-border transition-colors'>
                       <div className='flex items-center gap-3'>
                         <div className='flex items-center justify-center w-10 h-10 rounded-lg bg-rose-100'>
                           <TrendingUp className='h-5 w-5 text-rose-600' />
                         </div>
-                        <span className='font-medium text-slate-900'>Unpaid</span>
+                        <span className='font-medium text-foreground'>Unpaid</span>
                       </div>
-                      <span className='text-lg font-semibold text-slate-900'>
+                      <span className='text-lg font-semibold text-foreground'>
                         {formatCurrency(userTotals.totalUnpaidAmount)}
                       </span>
                     </div>
@@ -269,11 +269,11 @@ export const UserCommissionPage = () => {
               <TabsContent
                 value='history'
                 className='p-4 sm:p-6 mt-0 focus-visible:outline-none'>
-                <div className='rounded-xl border border-slate-100 bg-white p-6 shadow-sm'>
-                  <h3 className='text-lg font-semibold text-slate-900 mb-4'>
+                <div className='rounded-xl border border-border bg-background p-6 shadow-sm'>
+                  <h3 className='text-lg font-semibold text-foreground mb-4'>
                     Commission History
                   </h3>
-                  <p className='text-sm text-slate-600'>
+                  <p className='text-sm text-muted-foreground'>
                     Your complete commission history will be displayed here.
                   </p>
                 </div>

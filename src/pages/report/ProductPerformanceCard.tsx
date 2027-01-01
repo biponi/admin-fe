@@ -72,7 +72,7 @@ const ProductGrid = ({
           <motion.div
             key={index}
             variants={listItem}
-            className='flex items-center gap-4 p-4 border border-slate-100 rounded-xl hover:bg-slate-50 hover:border-slate-200 hover:shadow-sm transition-all'>
+            className='flex items-center gap-4 p-4 border border-border/60 rounded-xl hover:bg-muted hover:border-border hover:shadow-sm transition-all'>
             {product.thumbnail ? (
               <img
                 src={product.thumbnail}
@@ -80,24 +80,24 @@ const ProductGrid = ({
                 className='w-16 h-16 object-cover rounded-lg shrink-0'
               />
             ) : (
-              <div className='w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center shrink-0'>
-                <Package className='h-8 w-8 text-slate-400' />
+              <div className='w-16 h-16 bg-muted rounded-lg flex items-center justify-center shrink-0'>
+                <Package className='h-8 w-8 text-muted-foreground' />
               </div>
             )}
             <div className='flex-1 min-w-0'>
-              <p className='font-medium text-slate-900 truncate'>
+              <p className='font-medium text-foreground truncate'>
                 {product.productName}
               </p>
-              <p className='text-sm text-slate-500 mt-1 truncate'>
+              <p className='text-sm text-muted-foreground mt-1 truncate'>
                 {product.totalUnitsSold} units sold · {product.orderCount}{" "}
                 orders
               </p>
             </div>
             <div className='text-right shrink-0'>
-              <p className='font-bold text-lg text-slate-900'>
+              <p className='font-bold text-lg text-foreground'>
                 {formatCurrencyStatic(product.totalRevenue)}
               </p>
-              <p className='text-sm text-slate-500'>
+              <p className='text-sm text-muted-foreground'>
                 Avg: {formatCurrencyStatic(product.averageUnitPrice)}
               </p>
             </div>
@@ -123,7 +123,7 @@ const formatCurrencyStatic = (amount: number) => {
 
 export function EmptyMuted({ title = "" }: { title?: string }) {
   return (
-    <Empty className='from-slate-50 to-white h-full bg-gradient-to-b from-30%'>
+    <Empty className='h-full bg-muted/40'>
       <EmptyHeader>
         <EmptyMedia variant='icon'>
           <List />
@@ -152,33 +152,33 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
     metric === "order" ? data?.order?.pagination : data?.return?.pagination;
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
+    <div className='bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className='p-4 md:p-5 border-b border-slate-100'>
+      <div className='p-4 md:p-5 border-b border-border'>
         <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3'>
           <div className='flex items-center gap-3'>
             <div className='w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center shrink-0'>
               <Package className='h-4.5 w-4.5 text-amber-600' />
             </div>
             <div>
-              <h3 className='text-lg font-semibold text-slate-900'>
+              <h3 className='text-lg font-semibold text-foreground'>
                 Product Performance
               </h3>
-              <p className='text-sm text-slate-500 mt-1'>
+              <p className='text-sm text-muted-foreground mt-1'>
                 Top performing products by sales
               </p>
             </div>
           </div>
           <div className='flex flex-wrap gap-2 gap-y-2'>
-            <div className='inline-flex items-center bg-slate-100 p-1 rounded-lg'>
+            <div className='inline-flex items-center bg-muted p-1 rounded-lg'>
               <Button
                 variant={metric === "order" ? "default" : "ghost"}
                 onClick={() => setMetric("order")}
                 size='sm'
                 className={`rounded-md transition-all duration-200 ${
                   metric === "order"
-                    ? "bg-white shadow-sm text-indigo-600"
-                    : "hover:bg-white/50 text-slate-600"
+                    ? "bg-background shadow-sm text-indigo-600"
+                    : "hover:bg-white/50 text-muted-foreground"
                 }`}>
                 Order
               </Button>
@@ -188,8 +188,8 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
                 size='sm'
                 className={`rounded-md transition-all duration-200 ${
                   metric === "return"
-                    ? "bg-white shadow-sm text-indigo-600"
-                    : "hover:bg-white/50 text-slate-600"
+                    ? "bg-background shadow-sm text-indigo-600"
+                    : "hover:bg-white/50 text-muted-foreground"
                 }`}>
                 Returns
               </Button>
@@ -197,7 +197,7 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
             {useRoleCheck().hasRequiredPermission("Report", "download") && (
               <button
                 onClick={onDownload}
-                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors'>
                 <Download className='h-3.5 w-3.5' />
                 Download
               </button>
@@ -224,11 +224,11 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
 
         {/* Pagination */}
         {pagination && (
-          <div className='mt-4 pt-4 border-t border-slate-100 flex flex-row sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-slate-500'>
+          <div className='mt-4 pt-4 border-t border-border flex flex-row sm:flex-row sm:items-center sm:justify-between gap-3 text-sm text-muted-foreground'>
             <Select
               value={String(limit)}
               onValueChange={(value) => onLimitChange(Number(value))}>
-              <SelectTrigger className='h-8 w-[104px] text-xs rounded-lg border-slate-200 '>
+              <SelectTrigger className='h-8 w-[104px] text-xs rounded-lg border-border '>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -241,7 +241,7 @@ const ProductPerformanceCard: React.FC<ProductPerformanceCardProps> = ({
             </Select>
 
             {pagination.totalPages > 1 && (
-              <div className='flex items-center justify-center gap-2 text-slate-600 ml-auto'>
+              <div className='flex items-center justify-center gap-2 text-muted-foreground ml-auto'>
                 <Button
                   variant='ghost'
                   size='icon'

@@ -33,6 +33,14 @@ import {
 export const navItems = [
   {
     icon: <Home className='w-5 h-5' />,
+    title: "Home",
+    link: "/home",
+    active: true,
+    id: "home",
+    roles: ["admin", "manager", "moderator"],
+  },
+  {
+    icon: <Home className='w-5 h-5' />,
     title: "Dashboard",
     link: "/dashboard",
     active: true,

@@ -247,13 +247,13 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
         </CardHeader>
         <CardContent className='pt-0'>
           <div className='relative'>
-            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400' />
+            <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground' />
             <Input
               type='text'
               placeholder='Search by name, SKU...'
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className='pl-10 pr-12 h-10 bg-white border-2 border-gray-200 rounded-xl focus:border-primary'
+              className='pl-10 pr-12 h-10 bg-background border-2 border-border rounded-xl focus:border-primary'
             />
             {query && (
               <Button
@@ -289,7 +289,7 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
               {selectedProducts.map((product, index) => (
                 <div
                   key={`${product.id}-${index}`}
-                  className='flex items-center justify-between p-2 bg-white rounded-lg border'>
+                  className='flex items-center justify-between p-2 bg-background rounded-lg border'>
                   <div className='flex-1'>
                     <span className='text-sm font-medium'>{product.name}</span>
                     {product.selectedVariant && (
@@ -301,7 +301,7 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
                         {product.selectedVariant.size}
                       </Badge>
                     )}
-                    <div className='text-xs text-gray-500'>
+                    <div className='text-xs text-muted-foreground'>
                       Qty: {product.selectedQuantity} × ৳{product.unitPrice}
                     </div>
                   </div>
@@ -336,7 +336,7 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
       {query && (
         <div>
           <div className='flex items-center justify-between mb-3'>
-            <h3 className='font-semibold text-gray-900'>
+            <h3 className='font-semibold text-foreground'>
               Search Results {isSearching && "(Searching...)"}
             </h3>
             {products.length > 0 && (
@@ -350,11 +350,11 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
                 <Card key={i} className='animate-pulse'>
                   <CardContent className='p-3'>
                     <div className='flex gap-3'>
-                      <div className='w-12 h-12 bg-gray-200 rounded-lg' />
+                      <div className='w-12 h-12 bg-muted rounded-lg' />
                       <div className='flex-1'>
-                        <div className='h-4 bg-gray-200 rounded w-3/4 mb-2' />
-                        <div className='h-3 bg-gray-200 rounded w-1/2 mb-2' />
-                        <div className='h-3 bg-gray-200 rounded w-1/4' />
+                        <div className='h-4 bg-muted rounded w-3/4 mb-2' />
+                        <div className='h-3 bg-muted rounded w-1/2 mb-2' />
+                        <div className='h-3 bg-muted rounded w-1/4' />
                       </div>
                     </div>
                   </CardContent>
@@ -373,13 +373,13 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
               ))}
             </div>
           ) : query && !isSearching ? (
-            <Card className='border-dashed border-2 border-gray-200'>
+            <Card className='border-dashed border-2 border-border'>
               <CardContent className='p-6 text-center'>
-                <AlertCircle className='h-12 w-12 text-gray-400 mx-auto mb-4' />
-                <h3 className='font-semibold text-gray-900 mb-2'>
+                <AlertCircle className='h-12 w-12 text-muted-foreground mx-auto mb-4' />
+                <h3 className='font-semibold text-foreground mb-2'>
                   No products found
                 </h3>
-                <p className='text-gray-600 text-sm'>
+                <p className='text-muted-foreground text-sm'>
                   Try searching with different keywords
                 </p>
               </CardContent>
@@ -390,19 +390,19 @@ const MobileOrderProductSearch: React.FC<MobileOrderProductSearchProps> = ({
 
       {/* Empty State */}
       {!query && selectedProducts.length === 0 && (
-        <Card className='border-dashed border-2 border-gray-200'>
+        <Card className='border-dashed border-2 border-border'>
           <CardContent className='p-8 text-center'>
             <div className='relative mb-6'>
-              <Package className='h-16 w-16 text-gray-300 mx-auto mb-4' />
+              <Package className='h-16 w-16 text-muted-foreground mx-auto mb-4' />
               <Sparkles className='absolute -top-2 -right-2 h-6 w-6 text-yellow-400 animate-pulse' />
             </div>
-            <h3 className='font-semibold text-gray-900 mb-2'>
+            <h3 className='font-semibold text-foreground mb-2'>
               Start Building Your Order
             </h3>
-            <p className='text-gray-600 text-sm mb-4'>
+            <p className='text-muted-foreground text-sm mb-4'>
               Search for products to add them to your order
             </p>
-            <div className='flex items-center justify-center gap-2 text-xs text-gray-500'>
+            <div className='flex items-center justify-center gap-2 text-xs text-muted-foreground'>
               <Search className='h-3 w-3' />
               Use the search box above to find products
             </div>

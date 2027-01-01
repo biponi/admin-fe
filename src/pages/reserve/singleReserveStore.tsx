@@ -73,13 +73,10 @@ import { ButtonLoadingText, Dots } from "@/components/loaders";
 
 // ─── Skeleton ─────────────────────────────────────────────────────────────────
 const RowSkeleton: React.FC = () => (
-  <tr className='animate-pulse border-b border-gray-100'>
+  <tr className='animate-pulse border-b border-border'>
     {[28, 120, 96, 200, 80, 40, 40, 40].map((w, i) => (
       <td key={i} className='py-4 px-4'>
-        <div
-          className={`h-3.5 bg-gray-100 rounded-full`}
-          style={{ width: w }}
-        />
+        <div className={`h-3.5 bg-muted rounded-full`} style={{ width: w }} />
       </td>
     ))}
   </tr>
@@ -87,7 +84,7 @@ const RowSkeleton: React.FC = () => (
 
 // ─── Product chip ─────────────────────────────────────────────────────────────
 const ProductChip: React.FC<{ val: any }> = ({ val }) => (
-  <div className='inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg bg-violet-50 border border-violet-100 text-xs'>
+  <div className='inline-flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg bg-violet-50 dark:bg-background border border-violet-100 dark:border-border text-xs'>
     {(val.variantDetails?.image || val.image) && (
       <img
         src={val.variantDetails?.image || val.image}
@@ -96,13 +93,13 @@ const ProductChip: React.FC<{ val: any }> = ({ val }) => (
       />
     )}
     <span className='flex flex-col max-w-[90px]'>
-      <span
-        className='font-medium text-gray-800 truncate'
-        title={val?.name}>
+      <span className='font-medium text-foreground truncate' title={val?.name}>
         {val?.name}
       </span>
       {val?.sku && (
-        <span className='text-[10px] text-gray-500 truncate' title={val.sku}>
+        <span
+          className='text-[10px] text-muted-foreground truncate'
+          title={val.sku}>
           SKU: {val.sku}
         </span>
       )}
@@ -119,7 +116,7 @@ const ProductChip: React.FC<{ val: any }> = ({ val }) => (
         {val.variantDetails.color}
       </span>
     )}
-    <span className='ml-0.5 px-1.5 py-0.5 rounded-md bg-gray-100 text-gray-600 text-[10px] font-bold'>
+    <span className='ml-0.5 px-1.5 py-0.5 rounded-md bg-muted text-muted-foreground text-[10px] font-bold'>
       ×{val?.quantity}
     </span>
   </div>
@@ -132,7 +129,7 @@ const Th: React.FC<{
   center?: boolean;
 }> = ({ icon, children, center }) => (
   <th
-    className={`px-4 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400 whitespace-nowrap ${center ? "text-center" : "text-left"}`}>
+    className={`px-4 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap ${center ? "text-center" : "text-left"}`}>
     <span
       className={`inline-flex items-center gap-1.5 ${center ? "justify-center" : ""}`}>
       {icon}
@@ -205,10 +202,10 @@ const SingleReserveStore: React.FC = () => {
           {record.products.length - 2} more
         </button>
       </PopoverTrigger>
-      <PopoverContent className='w-80 p-0 shadow-xl border border-gray-100 rounded-2xl overflow-hidden'>
-        <div className='px-4 py-3 border-b border-gray-100 bg-gray-50'>
-          <p className='text-sm font-semibold text-gray-800'>More products</p>
-          <p className='text-xs text-gray-400 mt-0.5'>
+      <PopoverContent className='w-80 p-0 shadow-xl border border-border rounded-2xl overflow-hidden'>
+        <div className='px-4 py-3 border-b border-border bg-muted'>
+          <p className='text-sm font-semibold text-foreground'>More products</p>
+          <p className='text-xs text-muted-foreground mt-0.5'>
             {record.products.length - 2} additional items
           </p>
         </div>
@@ -227,10 +224,10 @@ const SingleReserveStore: React.FC = () => {
       <div className='w-16 h-16 rounded-2xl bg-violet-50 flex items-center justify-center mb-4'>
         <Package className='w-8 h-8 text-violet-400' strokeWidth={1.5} />
       </div>
-      <h3 className='text-base font-semibold text-gray-800 mb-1'>
+      <h3 className='text-base font-semibold text-foreground mb-1'>
         No records yet
       </h3>
-      <p className='text-sm text-gray-400 max-w-xs mb-6'>
+      <p className='text-sm text-muted-foreground max-w-xs mb-6'>
         Start tracking inventory by adding the first record to this store.
       </p>
       {hasRequiredPermission("ReserveRecord", "create") && (
@@ -246,21 +243,21 @@ const SingleReserveStore: React.FC = () => {
 
   // ─── No store empty state ────────────────────────────────────────────────────
   const renderNoStore = () => (
-    <div className='bg-white rounded-2xl border border-gray-100 shadow-sm'>
+    <div className='bg-background rounded-2xl border border-border shadow-sm'>
       {renderEmpty()}
     </div>
   );
 
   // ─── Table ───────────────────────────────────────────────────────────────────
   const renderTable = () => (
-    <div className='bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden'>
+    <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
       {/* Table toolbar */}
-      <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-b border-gray-100'>
+      <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-b border-border'>
         <div>
-          <h2 className='text-sm font-semibold text-gray-900'>
+          <h2 className='text-sm font-semibold text-foreground'>
             Inventory Records
           </h2>
-          <p className='text-xs text-gray-400 mt-0.5'>
+          <p className='text-xs text-muted-foreground mt-0.5'>
             {pagination?.totalItems ?? 0} total record
             {pagination?.totalItems !== 1 ? "s" : ""}
           </p>
@@ -280,7 +277,7 @@ const SingleReserveStore: React.FC = () => {
       <div className='overflow-x-auto'>
         <table className='w-full min-w-[700px]'>
           <thead>
-            <tr className='bg-gray-50/80 border-b border-gray-100'>
+            <tr className='bg-muted/80 border-b border-border'>
               <Th icon={<Hash className='w-3 h-3' />}>#</Th>
               <Th icon={<Clock className='w-3 h-3' />}>Created</Th>
               <Th icon={<User className='w-3 h-3' />}>Created by</Th>
@@ -297,7 +294,7 @@ const SingleReserveStore: React.FC = () => {
               )}
             </tr>
           </thead>
-          <tbody className='divide-y divide-gray-50'>
+          <tbody className='divide-y divide-border'>
             {isLoadingStore ? (
               <>
                 <RowSkeleton />
@@ -308,7 +305,7 @@ const SingleReserveStore: React.FC = () => {
               records.map((record: IRecord, index: number) => (
                 <tr
                   key={index}
-                  className='hover:bg-gray-50/60 transition-colors group'>
+                  className='hover:bg-muted/60 transition-colors group'>
                   {/* # */}
                   <td className='px-4 py-3.5 text-xs font-bold text-violet-500 whitespace-nowrap'>
                     {(currentPage - 1) * pageLimit + index + 1}
@@ -316,10 +313,10 @@ const SingleReserveStore: React.FC = () => {
 
                   {/* Created At */}
                   <td className='px-4 py-3.5 whitespace-nowrap'>
-                    <span className='text-xs text-gray-500'>
+                    <span className='text-xs text-muted-foreground'>
                       {dayjs(record?.created_at).format("DD MMM YYYY")}
                     </span>
-                    <span className='block text-[10px] text-gray-300 mt-0.5'>
+                    <span className='block text-[10px] text-muted-foreground mt-0.5'>
                       {dayjs(record?.created_at).format("HH:mm")}
                     </span>
                   </td>
@@ -332,7 +329,7 @@ const SingleReserveStore: React.FC = () => {
                           {record?.created_by?.[0]?.toUpperCase() ?? "?"}
                         </span>
                       </div>
-                      <span className='text-xs font-medium text-gray-700 truncate max-w-[100px]'>
+                      <span className='text-xs font-medium text-foreground truncate max-w-[100px]'>
                         {record?.created_by}
                       </span>
                     </div>
@@ -358,7 +355,7 @@ const SingleReserveStore: React.FC = () => {
 
                   {/* Total */}
                   <td className='px-4 py-3.5 whitespace-nowrap'>
-                    <span className='text-sm font-bold text-gray-900'>
+                    <span className='text-sm font-bold text-foreground'>
                       ৳{calculateTotalPrice(record?.products)}
                     </span>
                   </td>
@@ -370,7 +367,7 @@ const SingleReserveStore: React.FC = () => {
                         <AlertDialogTrigger asChild>
                           <button
                             disabled={deletingRecordId === record?._id}
-                            className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:border-rose-200 hover:text-rose-500 hover:bg-rose-50 transition-all disabled:opacity-40'>
+                            className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-border text-muted-foreground hover:border-rose-200 hover:text-rose-500 hover:bg-rose-50 transition-all disabled:opacity-40'>
                             {deletingRecordId === record?._id ? (
                               <Dots className='w-3.5 h-3.5 text-current' />
                             ) : (
@@ -417,7 +414,7 @@ const SingleReserveStore: React.FC = () => {
                             `/store/${storeId}/edit-record/${record?.id}`,
                           )
                         }
-                        className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:border-violet-200 hover:text-violet-600 hover:bg-violet-50 transition-all'>
+                        className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-border text-muted-foreground hover:border-violet-200 hover:text-violet-600 hover:bg-violet-50 transition-all'>
                         <Edit className='w-3.5 h-3.5' />
                       </button>
                     </td>
@@ -435,7 +432,7 @@ const SingleReserveStore: React.FC = () => {
                             record?.products,
                           )
                         }
-                        className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:border-sky-200 hover:text-sky-600 hover:bg-sky-50 transition-all'>
+                        className='w-7 h-7 inline-flex items-center justify-center rounded-lg border border-border text-muted-foreground hover:border-sky-200 hover:text-sky-600 hover:bg-sky-50 transition-all'>
                         <DownloadCloud className='w-3.5 h-3.5' />
                       </button>
                     </td>
@@ -453,15 +450,15 @@ const SingleReserveStore: React.FC = () => {
 
       {/* Pagination */}
       {pagination && pagination.totalPages > 1 && (
-        <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-t border-gray-100 bg-gray-50/50'>
-          <p className='text-xs text-gray-400 order-2 sm:order-1'>
+        <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-5 py-4 border-t border-border bg-muted/50'>
+          <p className='text-xs text-muted-foreground order-2 sm:order-1'>
             Showing{" "}
-            <span className='font-semibold text-gray-700'>
+            <span className='font-semibold text-foreground'>
               {(currentPage - 1) * pageLimit + 1}–
               {Math.min(currentPage * pageLimit, pagination.totalItems)}
             </span>{" "}
             of{" "}
-            <span className='font-semibold text-gray-700'>
+            <span className='font-semibold text-foreground'>
               {pagination.totalItems}
             </span>
           </p>
@@ -470,7 +467,7 @@ const SingleReserveStore: React.FC = () => {
             <Select
               value={`${pageLimit}`}
               onValueChange={(v) => setPageLimit(parseInt(v, 10))}>
-              <SelectTrigger className='h-7 w-16 text-xs rounded-lg border-gray-200'>
+              <SelectTrigger className='h-7 w-16 text-xs rounded-lg border-border'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -491,11 +488,11 @@ const SingleReserveStore: React.FC = () => {
                 size='sm'
                 disabled={!pagination.hasPreviousPage}
                 onClick={prevPage}
-                className='h-7 px-2.5 text-xs rounded-lg border-gray-200 gap-1'>
+                className='h-7 px-2.5 text-xs rounded-lg border-border gap-1'>
                 <ChevronLeft className='w-3 h-3' />
                 Prev
               </Button>
-              <span className='px-2 text-xs font-medium text-gray-500'>
+              <span className='px-2 text-xs font-medium text-muted-foreground'>
                 {currentPage} / {pagination.totalPages}
               </span>
               <Button
@@ -503,7 +500,7 @@ const SingleReserveStore: React.FC = () => {
                 size='sm'
                 disabled={!pagination.hasNextPage}
                 onClick={nextPage}
-                className='h-7 px-2.5 text-xs rounded-lg border-gray-200 gap-1'>
+                className='h-7 px-2.5 text-xs rounded-lg border-border gap-1'>
                 Next
                 <ChevronRight className='w-3 h-3' />
               </Button>
@@ -516,13 +513,13 @@ const SingleReserveStore: React.FC = () => {
 
   // ─── Store header ─────────────────────────────────────────────────────────────
   const renderHeader = () => (
-    <div className='bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4'>
+    <div className='bg-background rounded-2xl border border-border shadow-sm px-5 py-4'>
       {isLoadingStore ? (
         <div className='animate-pulse flex items-center gap-4'>
-          <div className='w-12 h-12 rounded-xl bg-gray-100' />
+          <div className='w-12 h-12 rounded-xl bg-muted' />
           <div className='flex-1 space-y-2'>
-            <div className='h-4 w-40 bg-gray-100 rounded-full' />
-            <div className='h-3 w-24 bg-gray-100 rounded-full' />
+            <div className='h-4 w-40 bg-muted rounded-full' />
+            <div className='h-3 w-24 bg-muted rounded-full' />
           </div>
         </div>
       ) : (

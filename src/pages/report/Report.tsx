@@ -208,7 +208,7 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
 
   return (
     <MainView title='Reports & Analytics'>
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60 dark:bg-background'>
         <div className='max-w-7xl mx-auto px-4 sm:px-0 lg:px-0 py-6 space-y-4 md:space-y-2'>
           {/* Header */}
           <div className='flex flex-col lg:flex-row lg:items-start lg:justify-between gap-3 md:gap-4'>
@@ -217,10 +217,10 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                 <BarChart3 className='h-4.5 w-4.5 md:h-5 md:w-5 text-white' />
               </div>
               <div>
-                <h1 className='text-lg md:text-xl font-semibold text-slate-900 leading-tight'>
+                <h1 className='text-lg md:text-xl font-semibold text-foreground leading-tight'>
                   Reports & Analytics
                 </h1>
-                <p className='hidden sm:block text-sm text-slate-500 mt-0.5'>
+                <p className='hidden sm:block text-sm text-muted-foreground mt-0.5'>
                   Comprehensive business insights and performance metrics
                 </p>
               </div>
@@ -239,9 +239,9 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
           </div>
 
           {/* Date Range Picker */}
-          <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 bg-white rounded-xl border border-slate-100 shadow-sm p-3 md:p-4'>
+          <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 bg-background rounded-xl border border-border shadow-sm p-3 md:p-4'>
             <div className='flex items-center gap-2'>
-              <div className='flex w-full md:w-auto items-center bg-slate-100 p-1 rounded-lg'>
+              <div className='flex w-full md:w-auto items-center bg-muted p-1 rounded-lg'>
                 <Button
                   variant={dateMode === "single" ? "default" : "ghost"}
                   size='sm'
@@ -255,8 +255,8 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                   }}
                   className={`flex-1 md:flex-initial rounded-md transition-all duration-200 ${
                     dateMode === "single"
-                      ? "bg-white shadow-sm text-indigo-600"
-                      : "hover:bg-white/50 text-slate-600"
+                      ? "bg-background shadow-sm text-indigo-600"
+                      : "hover:bg-white/50 text-muted-foreground"
                   }`}>
                   Single Date
                 </Button>
@@ -266,8 +266,8 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                   onClick={() => setDateMode("range")}
                   className={`flex-1 md:flex-initial rounded-md transition-all duration-200 ${
                     dateMode === "range"
-                      ? "bg-white shadow-sm text-indigo-600"
-                      : "hover:bg-white/50 text-slate-600"
+                      ? "bg-background shadow-sm text-indigo-600"
+                      : "hover:bg-white/50 text-muted-foreground"
                   }`}>
                   Date Range
                 </Button>
@@ -281,8 +281,8 @@ const ReportPage = ({ activeUsers }: { activeUsers: number }) => {
                     <Button
                       variant='outline'
                       className={cn(
-                        "w-full md:w-auto justify-start text-left font-normal md:min-w-[280px] border-slate-200",
-                        !dateRange && "text-slate-400",
+                        "w-full md:w-auto justify-start text-left font-normal md:min-w-[280px] border-border",
+                        !dateRange && "text-muted-foreground",
                       )}>
                       <CalendarIcon className='mr-2 h-4 w-4' />
                       {dateRange.from ? (

@@ -158,7 +158,7 @@ const SecondPage: React.FC<Props> = ({ selectedTab }) => {
       <Card className="w-full">
         <CardHeader className='pb-3'>
           <CardTitle className='text-lg sm:text-xl'>Orders Trend</CardTitle>
-          <CardDescription className='text-sm text-gray-600'>Daily order analytics and trends</CardDescription>
+          <CardDescription className='text-sm text-muted-foreground'>Daily order analytics and trends</CardDescription>
         </CardHeader>
         <CardContent>
           <div className='h-64 sm:h-80 lg:h-96'>
@@ -267,7 +267,7 @@ const SecondPage: React.FC<Props> = ({ selectedTab }) => {
             </div>
           </CardContent>
           <CardFooter className="text-center">
-            <div className="text-xs sm:text-sm text-gray-600">
+            <div className="text-xs sm:text-sm text-muted-foreground">
               Order status breakdown for selected period
             </div>
           </CardFooter>
@@ -319,7 +319,7 @@ const SecondPage: React.FC<Props> = ({ selectedTab }) => {
             </div>
           </CardContent>
           <CardFooter className="text-center">
-            <div className="text-xs sm:text-sm text-gray-600">
+            <div className="text-xs sm:text-sm text-muted-foreground">
               Payment analytics for selected timeframe
             </div>
           </CardFooter>

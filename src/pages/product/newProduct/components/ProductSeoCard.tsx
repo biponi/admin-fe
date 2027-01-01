@@ -32,7 +32,7 @@ interface ProductSeoCardProps {
 
 const counterClass = (length: number, warn: number, max: number) =>
   `text-[11px] font-mono ${
-    length > max ? "text-rose-500" : length > warn ? "text-amber-500" : "text-slate-400"
+    length > max ? "text-rose-500" : length > warn ? "text-amber-500" : "text-muted-foreground"
   }`;
 
 export default function ProductSeoCard({
@@ -85,7 +85,7 @@ export default function ProductSeoCard({
               variant="ghost"
               size="sm"
               onClick={onResetSlug}
-              className="h-6 px-2 text-[11px] text-slate-400 hover:text-slate-600 gap-1">
+              className="h-6 px-2 text-[11px] text-muted-foreground/70 hover:text-muted-foreground gap-1">
               <RotateCcw className="h-3 w-3" />
               Reset to auto
             </Button>
@@ -100,9 +100,9 @@ export default function ProductSeoCard({
           placeholder="auto-generated-from-product-name"
           className="font-mono text-sm h-11 border-2 focus:border-indigo-500 transition-colors"
         />
-        <p className="text-xs text-slate-400 font-mono truncate">
+        <p className="text-xs text-muted-foreground font-mono truncate">
           {productUrlBase}
-          <span className="text-slate-600">{value.slug || "…"}</span>
+          <span className="text-muted-foreground">{value.slug || "…"}</span>
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export default function ProductSeoCard({
           placeholder="e.g. samsung 55 inch 4k tv price"
           className="h-11 border-2 focus:border-indigo-500 transition-colors"
         />
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted-foreground">
           The main search phrase this product should rank for.
         </p>
       </div>
@@ -171,7 +171,7 @@ export default function ProductSeoCard({
           className="h-11 border-2 focus:border-indigo-500 transition-colors"
           maxLength={200}
         />
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted-foreground">
           Appears in search engine results. Recommended: 50-60 characters.
         </p>
       </div>
@@ -195,7 +195,7 @@ export default function ProductSeoCard({
           className="min-h-[90px] border-2 focus:border-indigo-500 transition-colors"
           maxLength={500}
         />
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-muted-foreground">
           Appears below the title in search results. Recommended: 120-160
           characters.
         </p>

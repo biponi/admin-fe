@@ -494,28 +494,32 @@ export const DeliveryTimelineBadge: React.FC<{
           )}`}
           className={`group inline-flex items-center gap-1.5 pl-1 pr-2.5 h-7 rounded-full border transition-all duration-150 hover:shadow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-slate-300 ${statusStepInfo.chipBg} ${statusStepInfo.chipBorder}`}>
           <span className='relative flex shrink-0'>
-            <span
-              className={`relative z-10 flex h-5 w-5 items-center justify-center rounded-full ${statusStepInfo.bg}`}>
-              <statusStepInfo.icon className='h-3.5 w-3.5 text-white' />
-            </span>
-            <span className='absolute -right-1 -bottom-2 z-10 flex h-4 w-4 items-center justify-center'>
+            {providerLogo ? (
+              <img
+                className='relative z-10 h-5 w-5 rounded-full object-cover ring-1 ring-black/5 bg-white'
+                src={providerLogo}
+                alt={provider}
+              />
+            ) : (
+              <span
+                className={`relative z-10 flex h-5 w-5 items-center justify-center rounded-full ${providerConfig.iconBgColor}`}>
+                <span
+                  className={`text-[9px] font-bold ${providerConfig.iconColor}`}>
+                  {providerConfig.fallbackInitials ||
+                    provider?.charAt(0)?.toUpperCase()}
+                </span>
+              </span>
+            )}
+            <span className='absolute -right-1 -bottom-2 z-10 flex h-3.5 w-3.5 items-center justify-center'>
               {showMovingTruck && (
                 <span
                   className={`absolute inset-0 animate-ping rounded-full opacity-60 ${statusStepInfo.bg}`}
                 />
               )}
-              {providerLogo ? (
-                <img
-                  className='relative h-4 w-4 rounded-full object-cover ring-2 ring-white bg-white'
-                  src={providerLogo}
-                  alt={provider}
-                />
-              ) : (
-                <span
-                  className={`relative flex h-4 w-4 items-center justify-center rounded-full ring-2 ring-white ${statusStepInfo.bg}`}>
-                  <statusStepInfo.icon className='h-2.5 w-2.5 text-white' />
-                </span>
-              )}
+              <span
+                className={`relative flex h-3.5 w-3.5 items-center justify-center rounded-full ring-2 ring-white ${statusStepInfo.bg}`}>
+                <statusStepInfo.icon className='h-2 w-2 text-white' />
+              </span>
             </span>
           </span>
           <span

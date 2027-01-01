@@ -178,7 +178,7 @@ const CreateEmailCampaign = () => {
       subtitle='Compose a bulk email campaign and choose recipients'
       back
       onBack={() => navigate("/bulk-communication/email")}>
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60'>
         <div className='max-w-6xl mx-auto px-4 md:px-6 lg:px-8 py-4 md:py-6 space-y-4 md:space-y-6'>
           {/* Page header */}
           <div className='hidden md:block'>
@@ -190,7 +190,7 @@ const CreateEmailCampaign = () => {
                 <button
                   type='button'
                   onClick={() => navigate("/bulk-communication/email")}
-                  className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-sm'>
+                  className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 shadow-sm'>
                   <ArrowLeft className='h-4 w-4' />
                   Back
                 </button>
@@ -202,15 +202,15 @@ const CreateEmailCampaign = () => {
               {/* ── Left / Main ── */}
               <div className='lg:col-span-2 space-y-5'>
                 {/* Campaign info */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-5'>
-                  <h2 className='text-sm font-semibold text-slate-700'>
+                <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-5'>
+                  <h2 className='text-sm font-semibold text-foreground'>
                     Campaign details
                   </h2>
 
                   <div className='space-y-1.5'>
                     <Label
                       htmlFor='campaignName'
-                      className='text-xs font-medium text-slate-600'>
+                      className='text-xs font-medium text-muted-foreground'>
                       Campaign name <span className='text-rose-500'>*</span>
                     </Label>
                     <Input
@@ -219,14 +219,14 @@ const CreateEmailCampaign = () => {
                       value={campaignName}
                       onChange={(e) => setCampaignName(e.target.value)}
                       required
-                      className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                      className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                     />
                   </div>
 
                   <div className='space-y-1.5'>
                     <Label
                       htmlFor='subject'
-                      className='text-xs font-medium text-slate-600'>
+                      className='text-xs font-medium text-muted-foreground'>
                       Subject line <span className='text-rose-500'>*</span>
                     </Label>
                     <Input
@@ -235,21 +235,21 @@ const CreateEmailCampaign = () => {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       required
-                      className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                      className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                     />
                   </div>
                 </div>
 
                 {/* Email content */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-4'>
+                <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-4'>
                   <div className='flex items-center justify-between'>
-                    <h2 className='text-sm font-semibold text-slate-700'>
+                    <h2 className='text-sm font-semibold text-foreground'>
                       Email content
                     </h2>
                     <button
                       type='button'
                       onClick={() => setShowPreview(!showPreview)}
-                      className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors'>
+                      className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-muted/60 rounded-lg hover:bg-muted transition-colors'>
                       {showPreview ? (
                         <>
                           <Code2 className='h-3.5 w-3.5' />
@@ -265,19 +265,19 @@ const CreateEmailCampaign = () => {
                   </div>
 
                   {showPreview ? (
-                    <div className='rounded-xl border border-slate-100 overflow-hidden'>
+                    <div className='rounded-xl border border-border overflow-hidden'>
                       {/* Mock email client header */}
-                      <div className='bg-slate-50 border-b border-slate-100 px-4 py-3 space-y-1'>
-                        <p className='text-sm font-semibold text-slate-800'>
+                      <div className='bg-muted border-b border-border px-4 py-3 space-y-1'>
+                        <p className='text-sm font-semibold text-foreground'>
                           {subject || "(No subject)"}
                         </p>
-                        <p className='text-xs text-slate-400'>
+                        <p className='text-xs text-muted-foreground'>
                           To: {recipients.length} recipient
                           {recipients.length !== 1 ? "s" : ""}
                         </p>
                       </div>
                       <div
-                        className='p-4 prose prose-sm max-w-none text-slate-700'
+                        className='p-4 prose prose-sm max-w-none text-foreground'
                         dangerouslySetInnerHTML={{
                           __html:
                             htmlContent ||
@@ -291,11 +291,11 @@ const CreateEmailCampaign = () => {
                         <div className='flex items-center gap-2'>
                           <Label
                             htmlFor='htmlContent'
-                            className='text-xs font-medium text-slate-600'>
+                            className='text-xs font-medium text-muted-foreground'>
                             HTML content{" "}
                             <span className='text-rose-500'>*</span>
                           </Label>
-                          <span className='text-[10px] px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded font-mono'>
+                          <span className='text-[10px] px-1.5 py-0.5 bg-muted text-muted-foreground rounded font-mono'>
                             HTML
                           </span>
                         </div>
@@ -307,10 +307,10 @@ const CreateEmailCampaign = () => {
                           value={htmlContent}
                           onChange={(e) => setHtmlContent(e.target.value)}
                           rows={10}
-                          className='font-mono text-xs border-slate-200 focus-visible:ring-indigo-500 resize-y'
+                          className='font-mono text-xs border-border focus-visible:ring-indigo-500 resize-y'
                           required
                         />
-                        <p className='text-xs text-slate-400'>
+                        <p className='text-xs text-muted-foreground'>
                           {htmlContent.length > 0
                             ? `${htmlContent.length.toLocaleString()} characters`
                             : "Paste or type your HTML email template"}
@@ -321,13 +321,13 @@ const CreateEmailCampaign = () => {
                         <div className='flex items-center gap-2'>
                           <Label
                             htmlFor='textContent'
-                            className='text-xs font-medium text-slate-600'>
+                            className='text-xs font-medium text-muted-foreground'>
                             Plain text version
                           </Label>
-                          <span className='text-[10px] px-1.5 py-0.5 bg-slate-100 text-slate-500 rounded font-mono'>
+                          <span className='text-[10px] px-1.5 py-0.5 bg-muted text-muted-foreground rounded font-mono'>
                             TXT
                           </span>
-                          <span className='text-[10px] text-slate-400'>
+                          <span className='text-[10px] text-muted-foreground'>
                             optional
                           </span>
                         </div>
@@ -337,9 +337,9 @@ const CreateEmailCampaign = () => {
                           value={textContent}
                           onChange={(e) => setTextContent(e.target.value)}
                           rows={4}
-                          className='font-mono text-xs border-slate-200 focus-visible:ring-indigo-500 resize-y'
+                          className='font-mono text-xs border-border focus-visible:ring-indigo-500 resize-y'
                         />
-                        <p className='text-xs text-slate-400'>
+                        <p className='text-xs text-muted-foreground'>
                           Fallback for email clients that don't render HTML
                         </p>
                       </div>
@@ -348,9 +348,9 @@ const CreateEmailCampaign = () => {
                 </div>
 
                 {/* Recipients */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-4'>
+                <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-4'>
                   <div className='flex items-center justify-between'>
-                    <h2 className='text-sm font-semibold text-slate-700'>
+                    <h2 className='text-sm font-semibold text-foreground'>
                       Recipients
                     </h2>
                     {recipients.length > 0 && (
@@ -372,7 +372,7 @@ const CreateEmailCampaign = () => {
                           handleBulkImport();
                         }
                       }}
-                      className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 mobile:min-w-full'
+                      className='h-9 text-sm border-border focus-visible:ring-indigo-500 mobile:min-w-full'
                     />
                     <button
                       type='button'
@@ -384,7 +384,7 @@ const CreateEmailCampaign = () => {
                     <button
                       type='button'
                       onClick={handleBulkImport}
-                      className='h-9 px-3 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors shrink-0'>
+                      className='h-9 px-3 text-sm font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors shrink-0'>
                       Bulk import
                     </button>
                   </div>
@@ -392,7 +392,7 @@ const CreateEmailCampaign = () => {
                   {recipients.length > 0 ? (
                     <div className='space-y-2'>
                       <div className='flex items-center justify-between'>
-                        <span className='text-xs font-medium text-slate-500'>
+                        <span className='text-xs font-medium text-muted-foreground'>
                           Added addresses
                         </span>
                         <button
@@ -402,18 +402,18 @@ const CreateEmailCampaign = () => {
                           Clear all
                         </button>
                       </div>
-                      <div className='max-h-52 overflow-y-auto rounded-lg border border-slate-100 divide-y divide-slate-50'>
+                      <div className='max-h-52 overflow-y-auto rounded-lg border border-border divide-y divide-border'>
                         {recipients.map((email, index) => (
                           <div
                             key={index}
-                            className='flex items-center justify-between px-3 py-2 hover:bg-slate-50 transition-colors group'>
-                            <span className='text-sm font-mono text-slate-700 truncate'>
+                            className='flex items-center justify-between px-3 py-2 hover:bg-muted transition-colors group'>
+                            <span className='text-sm font-mono text-foreground truncate'>
                               {email}
                             </span>
                             <button
                               type='button'
                               onClick={() => handleRemoveRecipient(email)}
-                              className='text-slate-300 hover:text-rose-500 transition-colors p-0.5 rounded shrink-0 ml-2'>
+                              className='text-muted-foreground hover:text-rose-500 transition-colors p-0.5 rounded shrink-0 ml-2'>
                               <X className='h-3.5 w-3.5' />
                             </button>
                           </div>
@@ -421,7 +421,7 @@ const CreateEmailCampaign = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className='flex flex-col items-center justify-center py-8 text-slate-300 border border-dashed border-slate-200 rounded-xl'>
+                    <div className='flex flex-col items-center justify-center py-8 text-muted-foreground border border-dashed border-border rounded-xl'>
                       <Mail className='h-7 w-7 mb-2' />
                       <p className='text-xs'>No recipients yet</p>
                     </div>
@@ -432,20 +432,20 @@ const CreateEmailCampaign = () => {
               {/* ── Right / Sidebar ── */}
               <div className='space-y-4'>
                 {/* Delivery */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-4'>
-                  <h2 className='text-sm font-semibold text-slate-700 flex items-center gap-2'>
-                    <Clock className='h-4 w-4 text-slate-400' />
+                <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-4'>
+                  <h2 className='text-sm font-semibold text-foreground flex items-center gap-2'>
+                    <Clock className='h-4 w-4 text-muted-foreground' />
                     Delivery
                   </h2>
 
-                  <div className='grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl'>
+                  <div className='grid grid-cols-2 gap-2 p-1 bg-muted rounded-xl'>
                     <button
                       type='button'
                       onClick={() => setIsScheduling(false)}
                       className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${
                         !isScheduling
-                          ? "bg-white text-indigo-700 shadow-sm"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-background text-indigo-700 shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}>
                       <Zap className='h-3.5 w-3.5' />
                       Send now
@@ -455,8 +455,8 @@ const CreateEmailCampaign = () => {
                       onClick={() => setIsScheduling(true)}
                       className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${
                         isScheduling
-                          ? "bg-white text-indigo-700 shadow-sm"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-background text-indigo-700 shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}>
                       <CalendarClock className='h-3.5 w-3.5' />
                       Schedule
@@ -467,7 +467,7 @@ const CreateEmailCampaign = () => {
                     <div className='space-y-1.5'>
                       <Label
                         htmlFor='scheduledFor'
-                        className='text-xs font-medium text-slate-600'>
+                        className='text-xs font-medium text-muted-foreground'>
                         Date & time <span className='text-rose-500'>*</span>
                       </Label>
                       <Input
@@ -476,9 +476,9 @@ const CreateEmailCampaign = () => {
                         value={scheduledFor}
                         onChange={(e) => setScheduledFor(e.target.value)}
                         min={new Date().toISOString().slice(0, 16)}
-                        className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                        className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                       />
-                      <p className='text-xs text-slate-400'>
+                      <p className='text-xs text-muted-foreground'>
                         Timezone: Asia/Dhaka
                       </p>
                     </div>
@@ -486,8 +486,8 @@ const CreateEmailCampaign = () => {
                 </div>
 
                 {/* Summary */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-4 md:p-5 space-y-3'>
-                  <h2 className='text-sm font-semibold text-slate-700'>
+                <div className='bg-background rounded-2xl border border-border shadow-sm p-4 md:p-5 space-y-3'>
+                  <h2 className='text-sm font-semibold text-foreground'>
                     Summary
                   </h2>
                   <dl className='space-y-2.5'>
@@ -503,7 +503,7 @@ const CreateEmailCampaign = () => {
                             {subject}
                           </span>
                         ) : (
-                          <span className='text-slate-300 italic'>Not set</span>
+                          <span className='text-muted-foreground italic'>Not set</span>
                         ),
                       },
                       {
@@ -512,7 +512,7 @@ const CreateEmailCampaign = () => {
                           htmlContent.length > 0 ? (
                             <span className='text-emerald-600'>Ready</span>
                           ) : (
-                            <span className='text-slate-300 italic'>Empty</span>
+                            <span className='text-muted-foreground italic'>Empty</span>
                           ),
                       },
                       {
@@ -521,7 +521,7 @@ const CreateEmailCampaign = () => {
                           textContent.length > 0 ? (
                             <span className='text-emerald-600'>Added</span>
                           ) : (
-                            <span className='text-slate-400'>Not added</span>
+                            <span className='text-muted-foreground'>Not added</span>
                           ),
                       },
                       {
@@ -537,7 +537,7 @@ const CreateEmailCampaign = () => {
                               })}
                             </span>
                           ) : (
-                            <span className='text-slate-300 italic'>
+                            <span className='text-muted-foreground italic'>
                               Not set
                             </span>
                           )
@@ -549,10 +549,10 @@ const CreateEmailCampaign = () => {
                       <div
                         key={label}
                         className='flex items-start justify-between gap-2'>
-                        <dt className='text-xs text-slate-500 shrink-0'>
+                        <dt className='text-xs text-muted-foreground shrink-0'>
                           {label}
                         </dt>
-                        <dd className='text-xs font-semibold text-slate-800 text-right'>
+                        <dd className='text-xs font-semibold text-foreground text-right'>
                           {value}
                         </dd>
                       </div>

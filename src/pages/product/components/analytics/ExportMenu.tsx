@@ -54,13 +54,13 @@ export const ExportMenu = ({
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align='end'
-        className='w-52 rounded-xl border-[#E8E4DC]'>
-        <DropdownMenuLabel className='text-xs text-[#8A877D] font-medium'>
+        className='w-52 rounded-xl border-[#E8E4DC] dark:border-[#292929]'>
+        <DropdownMenuLabel className='text-xs text-[#8A877D] dark:text-[#808080] font-medium'>
           Product reports
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
 
-        <DropdownMenuLabel className='text-xs text-[#8A877D]'>
+        <DropdownMenuLabel className='text-xs text-[#8A877D] dark:text-[#808080]'>
           PDF format
         </DropdownMenuLabel>
         {pdfOptions.map((option) => (
@@ -68,15 +68,15 @@ export const ExportMenu = ({
             key={option.name}
             onClick={option.download}
             className='rounded-lg'>
-            <FileText className='mr-2 h-4 w-4 text-[#8A877D]' />
+            <FileText className='mr-2 h-4 w-4 text-[#8A877D] dark:text-[#808080]' />
             {option.variant}
-            <span className='ml-auto text-xs text-[#8A877D]'>All items</span>
+            <span className='ml-auto text-xs text-[#8A877D] dark:text-[#808080]'>All items</span>
           </DropdownMenuItem>
         ))}
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuLabel className='text-xs text-[#8A877D]'>
+        <DropdownMenuLabel className='text-xs text-[#8A877D] dark:text-[#808080]'>
           CSV format
         </DropdownMenuLabel>
         {csvOptions.map((option) => (
@@ -84,9 +84,9 @@ export const ExportMenu = ({
             key={option.name}
             onClick={option.download}
             className='rounded-lg'>
-            <FileType className='mr-2 h-4 w-4 text-[#8A877D]' />
+            <FileType className='mr-2 h-4 w-4 text-[#8A877D] dark:text-[#808080]' />
             {option.variant}
-            <span className='ml-auto text-xs text-[#8A877D]'>All items</span>
+            <span className='ml-auto text-xs text-[#8A877D] dark:text-[#808080]'>All items</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

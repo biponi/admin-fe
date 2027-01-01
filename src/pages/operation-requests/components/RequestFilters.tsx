@@ -28,10 +28,10 @@ export const RequestFilters = ({
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <Tabs value={activeTab} onValueChange={onTabChange} className="w-full sm:w-auto">
-          <TabsList className="bg-slate-100/80 p-1 rounded-xl gap-1">
+          <TabsList className="bg-muted/80 p-1 rounded-xl gap-1">
             <TabsTrigger
               value="pending"
-              className="relative data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-indigo-600 gap-1.5 transition-all duration-150 rounded-lg">
+              className="relative data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-indigo-600 gap-1.5 transition-all duration-150 rounded-lg">
               <Clock className="w-3.5 h-3.5" />
               Pending
               {pendingCount > 0 && (
@@ -42,25 +42,25 @@ export const RequestFilters = ({
             </TabsTrigger>
             <TabsTrigger
               value="approved"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-emerald-600 gap-1.5 transition-all duration-150 rounded-lg">
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-emerald-600 gap-1.5 transition-all duration-150 rounded-lg">
               <CheckCircle className="w-3.5 h-3.5" />
               Approved
             </TabsTrigger>
             <TabsTrigger
               value="rejected"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-rose-600 gap-1.5 transition-all duration-150 rounded-lg">
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-rose-600 gap-1.5 transition-all duration-150 rounded-lg">
               <XCircle className="w-3.5 h-3.5" />
               Rejected
             </TabsTrigger>
             <TabsTrigger
               value="cancelled"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-slate-600 gap-1.5 transition-all duration-150 rounded-lg">
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-muted-foreground gap-1.5 transition-all duration-150 rounded-lg">
               <Ban className="w-3.5 h-3.5" />
               Cancelled
             </TabsTrigger>
             <TabsTrigger
               value="all"
-              className="data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-slate-600 gap-1.5 transition-all duration-150 rounded-lg">
+              className="data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-muted-foreground gap-1.5 transition-all duration-150 rounded-lg">
               <List className="w-3.5 h-3.5" />
               All
             </TabsTrigger>
@@ -73,7 +73,7 @@ export const RequestFilters = ({
               variant="outline"
               size="sm"
               onClick={onViewAllRequests}
-              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
+              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
               View All Requests
             </Button>
           )}
@@ -82,7 +82,7 @@ export const RequestFilters = ({
               variant="outline"
               size="sm"
               onClick={onViewMyRequests}
-              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
+              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
               My Requests
             </Button>
           )}
@@ -92,7 +92,7 @@ export const RequestFilters = ({
               size="sm"
               onClick={refresh}
               disabled={isLoading}
-              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
+              className="flex-1 sm:flex-none h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
               {isLoading ? "Refreshing..." : "Refresh"}
             </Button>
           )}
@@ -100,7 +100,7 @@ export const RequestFilters = ({
       </div>
 
       {pendingCount > 0 && activeTab === "pending" && (
-        <div className="text-[12px] text-slate-500">
+        <div className="text-[12px] text-muted-foreground">
           Showing {pendingCount} pending request{pendingCount !== 1 ? "s" : ""}
         </div>
       )}

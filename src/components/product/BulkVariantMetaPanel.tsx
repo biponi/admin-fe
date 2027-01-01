@@ -4,7 +4,7 @@
 // per-variant meta stays the source of truth. Backend: keys are trimmed and
 // lowercased on save (biponi-express routes/helper/productMeta.js).
 import { useEffect, useState } from "react";
-import { Wand2, Check, Layers } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { Button } from "../ui/button";
 import {
   Select,
@@ -100,6 +100,7 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
   onApply,
   disabled = false,
 }) => {
+  const [isOpen, setIsOpen] = useState(false);
   const [attribute, setAttribute] = useState<BulkMetaAttribute>("size");
   const [value, setValue] = useState("");
   const [draft, setDraft] = useState<IMetaEntry[]>([]);
@@ -156,18 +157,29 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
     [v.color, v.size].filter(Boolean).join(" - ") || v.sku || "Variant";
 
   return (
-    <div className='rounded-xl border border-border/40 bg-background p-3.5 space-y-3'>
-      {/* Header */}
-      <div className='flex items-center gap-2'>
-        <div className='w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-900/30 grid place-items-center'>
-          <Wand2 className='w-4 h-4 text-indigo-500' />
-        </div>
-        <span className='text-sm font-medium'>Bulk meta</span>
-        <span className='ml-auto text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground'>
-          matches {matches.length} of {variations.length}
+    <div className='rounded-xl border border-border bg-background'>
+      <button
+        type='button'
+        onClick={() => setIsOpen((p) => !p)}
+        aria-expanded={isOpen}
+        className='flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'>
+        <span>
+          <span className='block text-sm font-medium text-foreground'>
+            Bulk meta
+          </span>
+          <span className='block text-xs text-muted-foreground'>
+            Add the same meta data to every variant of a size or color
+          </span>
         </span>
-      </div>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none ${
+            isOpen ? "rotate-180" : ""
+          }`}
+        />
+      </button>
 
+      {isOpen && (
+      <div className='space-y-3 border-t border-border p-4'>
       {/* Target attribute */}
       <div className='flex items-center gap-2'>
         <button
@@ -194,7 +206,9 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
           className={chip(attribute === "all")}>
           All
         </button>
-        <Layers className='w-3.5 h-3.5 text-muted-foreground/50 ml-auto' />
+        <span className='ml-auto text-xs tabular-nums text-muted-foreground'>
+          {matches.length} of {variations.length} match
+        </span>
       </div>
 
       {/* Value picker / all hint */}
@@ -221,14 +235,14 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
           </SelectContent>
         </Select>
       ) : (
-        <p className='text-[11px] text-muted-foreground'>
+        <p className='text-xs text-muted-foreground'>
           Will apply to every variant ({variations.length}).
         </p>
       )}
 
       {/* Match preview */}
       {matches.length > 0 ? (
-        <p className='text-[11px] text-muted-foreground truncate'>
+        <p className='text-xs text-muted-foreground truncate'>
           {matches
             .slice(0, 5)
             .map(variantLabel)
@@ -236,7 +250,7 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
           {matches.length > 5 ? ` +${matches.length - 5} more` : ""}
         </p>
       ) : (
-        <p className='text-[11px] text-amber-500'>
+        <p className='text-xs text-amber-700 dark:text-amber-400'>
           {attribute === "all"
             ? "No variants to apply to."
             : "No variants match this selection."}
@@ -266,7 +280,7 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
             className={chip(conflictMode === "replace")}>
             Replace
           </button>
-          <span className='text-[10px] text-muted-foreground'>
+          <span className='text-xs text-muted-foreground'>
             {conflictMode === "merge"
               ? "keeps other existing keys"
               : "overwrites all meta"}
@@ -278,16 +292,17 @@ const BulkVariantMetaPanel: React.FC<BulkVariantMetaPanelProps> = ({
           onClick={handleApply}
           disabled={!canApply}
           className='bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5'>
-          <Wand2 className='h-3.5 w-3.5' />
           Apply to {matches.length}
         </Button>
       </div>
 
       {appliedHint && (
-        <p className='text-[11px] font-medium text-emerald-600 flex items-center gap-1'>
+        <p className='text-xs font-medium text-emerald-600 flex items-center gap-1'>
           <Check className='h-3 w-3' /> Applied to {appliedHint}{" "}
           {appliedHint === "1" ? "variant" : "variants"}.
         </p>
+      )}
+      </div>
       )}
     </div>
   );

@@ -45,7 +45,7 @@
 
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
 
-  background: hsl(0 0% 100%);
+  background: hsl(var(--background));
   color: hsl(var(--foreground));
   font-size: 14px;
   line-height: 1.45;
@@ -57,14 +57,55 @@
   padding: 8px 20px 24px;
 }
 
-/* ── full-page white background while the commission page is mounted ─────── */
+/* ── zinc dark tokens (in-flow) — mirrors shadcn's default dark zinc theme ── */
+.dark .cmz {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+  --destructive: 0 62.8% 30.6%;
+
+  --s-pending-bg: 38 55% 18%;
+  --s-pending-fg: 38 92% 68%;
+  --s-cancel-bg: 0 45% 19%;
+  --s-cancel-fg: 0 86% 73%;
+  --s-removed-bg: 240 4% 20%;
+  --s-removed-fg: 240 5% 72%;
+  --s-unpaid-bg: 217 45% 20%;
+  --s-unpaid-fg: 217 91% 72%;
+  --s-paid-bg: 142 40% 17%;
+  --s-paid-fg: 142 65% 58%;
+  --s-hold-bg: 262 40% 21%;
+  --s-hold-fg: 262 83% 76%;
+}
+
+/* ── full-page background while the commission page is mounted ───────────── */
 /* The body class is added/removed by the page component, so this never
    affects other pages. */
 body.cmz-page-open {
-  background: #fff !important;
+  background: hsl(0 0% 100%) !important;
 }
 body.cmz-page-open [data-sidebar="inset"] {
-  background: #fff !important;
+  background: hsl(0 0% 100%) !important;
+}
+.dark body.cmz-page-open {
+  background: hsl(240 10% 3.9%) !important;
+}
+.dark body.cmz-page-open [data-sidebar="inset"] {
+  background: hsl(240 10% 3.9%) !important;
 }
 
 /* ── portal surfaces (popovers / dialogs / select dropdowns) ─────────────── */
@@ -99,6 +140,41 @@ body.cmz-page-open [data-sidebar="inset"] {
   --s-paid-fg: 142 70% 24%;
   --s-hold-bg: 262 83% 92%;
   --s-hold-fg: 262 70% 34%;
+
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+}
+
+.dark .cmz-pop,
+.dark .cmz-dialog {
+  background-color: hsl(240 10% 3.9%);
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --popover: 240 10% 3.9%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 0 0% 98%;
+  --primary-foreground: 240 5.9% 10%;
+  --secondary: 240 3.7% 15.9%;
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+  --radius: 8px;
+
+  --s-pending-bg: 38 55% 18%;
+  --s-pending-fg: 38 92% 68%;
+  --s-cancel-bg: 0 45% 19%;
+  --s-cancel-fg: 0 86% 73%;
+  --s-removed-bg: 240 4% 20%;
+  --s-removed-fg: 240 5% 72%;
+  --s-unpaid-bg: 217 45% 20%;
+  --s-unpaid-fg: 217 91% 72%;
+  --s-paid-bg: 142 40% 17%;
+  --s-paid-fg: 142 65% 58%;
+  --s-hold-bg: 262 40% 21%;
+  --s-hold-fg: 262 83% 76%;
 
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
 }

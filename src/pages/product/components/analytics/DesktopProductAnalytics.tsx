@@ -40,14 +40,14 @@ export const DesktopProductAnalytics = ({
       {/* Header */}
       <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
         <div className='flex items-center gap-3.5'>
-          <div className='w-11 h-11 rounded-xl bg-[#D97757] flex items-center justify-center shrink-0'>
+          <div className='w-11 h-11 rounded-xl bg-[#D97757] dark:bg-[#E08A63] flex items-center justify-center shrink-0'>
             <BarChartHorizontalBig className='h-5 w-5 text-white' />
           </div>
           <div>
-            <h1 className='text-lg font-semibold text-[#141413] leading-tight'>
+            <h1 className='text-lg font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
               Product analytics
             </h1>
-            <p className='text-sm text-[#8A877D] mt-0.5'>
+            <p className='text-sm text-[#8A877D] dark:text-[#808080] mt-0.5'>
               Inventory and performance overview
             </p>
           </div>
@@ -73,7 +73,7 @@ export const DesktopProductAnalytics = ({
           <div className={cn(claude.card, "p-4 md:p-5")}>
             <div className='mb-4'>
               <h2 className={claude.title}>Inventory reports</h2>
-              <p className='text-xs text-[#8A877D] mt-1'>
+              <p className='text-xs text-[#8A877D] dark:text-[#808080] mt-1'>
                 Detailed reports and advanced analytics
               </p>
             </div>

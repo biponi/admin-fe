@@ -44,13 +44,13 @@ const EditOrderPanelContent = ({
         <Drawer open={isEditDialogOpen} onOpenChange={handleOpenChange}>
           <DrawerContent className='flex flex-col max-h-[90vh] sm:hidden'>
             <DrawerHeader className='px-6 py-4 border-b bg-muted/30'>
-              <DrawerTitle className='text-base font-semibold text-slate-900 flex items-center gap-2.5'>
+              <DrawerTitle className='text-base font-semibold text-foreground flex items-center gap-2.5'>
                 <span className='inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 shadow-sm ring-1 ring-blue-200/60'>
                   <Edit3 className='h-4 w-4 text-blue-600' />
                 </span>
                 Edit order details
               </DrawerTitle>
-              <DrawerDescription className='text-slate-500 text-sm leading-snug'>
+              <DrawerDescription className='text-muted-foreground text-sm leading-snug'>
                 Update customer info, shipping details, and payment data.{" "}
                 <span className='text-amber-600 font-medium'>
                   Changes save immediately.
@@ -94,13 +94,13 @@ const EditOrderPanelContent = ({
             onOpenAutoFocus={(e) => e.preventDefault()}
             onCloseAutoFocus={(e) => e.preventDefault()}>
             <SheetHeader className='px-6 py-4 border-b bg-muted/30'>
-              <SheetTitle className='text-base font-semibold text-slate-900 flex items-center gap-2.5'>
+              <SheetTitle className='text-base font-semibold text-foreground flex items-center gap-2.5'>
                 <span className='inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 shadow-sm ring-1 ring-blue-200/60'>
                   <Edit3 className='h-4 w-4 text-blue-600' />
                 </span>
                 Edit order details
               </SheetTitle>
-              <SheetDescription className='text-slate-500 text-sm leading-snug'>
+              <SheetDescription className='text-muted-foreground text-sm leading-snug'>
                 Update customer info, shipping details, and payment data.{" "}
                 <span className='text-amber-600 font-medium'>
                   Changes save immediately.

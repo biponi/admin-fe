@@ -751,7 +751,7 @@ const BlogForm = () => {
                           .replace(/\s+/g, "-")
                           .replace(/[^a-z0-9-]/g, "")}`}
                     </p>
-                    <p className='text-gray-600 text-sm line-clamp-2'>
+                    <p className='text-muted-foreground text-sm line-clamp-2'>
                       {formData.seoDescription ||
                         formData.excerpt ||
                         "Post description will appear here..."}

@@ -46,7 +46,7 @@ const SingleProductItemMobileView: React.FC<Props> = ({
   };
   return (
     <li key={id} className='relative'>
-      <div className='group aspect-h-7 aspect-w-10 block w-full overflow-hidden rounded bg-gray-100 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-100'>
+      <div className='group aspect-h-7 aspect-w-10 block w-full overflow-hidden rounded bg-muted focus-within:ring-2 focus-within:ring-indigo-500 focus-within:ring-offset-2 focus-within:ring-offset-gray-100'>
         <img
           src={image}
           alt=''
@@ -57,15 +57,15 @@ const SingleProductItemMobileView: React.FC<Props> = ({
         </button> */}
       </div>
       <div className='grid w-full grid-cols-2 gap-1 mt-2'>
-        <p className='pointer-events-none  col-span-1 truncate text-[10px] font-medium text-gray-900'>
+        <p className='pointer-events-none  col-span-1 truncate text-[10px] font-medium text-foreground'>
           {title}
         </p>
-        <p className='pointer-events-none col-span-1 text-[10px]  text-sm font-medium text-gray-500 text-right'>
+        <p className='pointer-events-none col-span-1 text-[10px]  text-sm font-medium text-muted-foreground text-right'>
           <ShoppingCartIcon className='w-2 h-2 inline' /> {quantity}
         </p>
       </div>
       <div className='grid grid-cols-2 gap-1 '>
-        <p className='pointer-events-none  col-span-1 text-[10px]  truncate text-sm font-medium text-gray-900'>
+        <p className='pointer-events-none  col-span-1 text-[10px]  truncate text-sm font-medium text-foreground'>
           ৳{unitPrice}
         </p>
         <DropdownMenu>

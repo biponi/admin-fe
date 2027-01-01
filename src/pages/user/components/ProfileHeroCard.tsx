@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Calendar, Pencil, Camera } from "lucide-react";
+import { Mail, Calendar, Pencil, Camera, ShieldCheck } from "lucide-react";
 import { Card } from "../../../components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "../../../components/ui/avatar";
 
@@ -36,7 +36,20 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
 }) => {
   const content = (
     <>
-      <div className='relative h-20 bg-gradient-to-br from-zinc-700 via-zinc-800 to-zinc-950 sm:h-24'>
+      <div
+        className='relative h-24 overflow-hidden bg-zinc-950 sm:h-28'
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 480px 220px at 88% -10%, rgba(214,178,103,0.22), transparent 70%), radial-gradient(ellipse 320px 160px at 8% 110%, rgba(255,255,255,0.05), transparent 70%)",
+        }}>
+        <div
+          className='absolute inset-0 opacity-[0.07]'
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
         {onEditClick && (
           <button
             type='button'
@@ -49,62 +62,80 @@ export const ProfileHeroCard: React.FC<ProfileHeroCardProps> = ({
       </div>
 
       <div className='px-5 pb-5 sm:px-6 sm:pb-6'>
-        <div className='relative inline-block -mt-8 sm:-mt-10'>
-          <Avatar className='h-16 w-16 rounded-2xl border-4 border-zinc-900 shadow-lg sm:h-20 sm:w-20'>
-            {avatar && <AvatarImage className='rounded-2xl object-cover' src={avatar} alt={name} />}
-            <AvatarFallback className='rounded-2xl bg-zinc-700 text-lg font-semibold text-white'>
-              {name.charAt(0).toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
-          {onAvatarChange && (
-            <label className='absolute -bottom-1 -right-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-white shadow hover:bg-zinc-700'>
-              <Camera className='h-3 w-3' />
-              <input
-                type='file'
-                accept='image/*'
-                className='hidden'
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) onAvatarChange(file);
-                }}
-              />
-            </label>
+        <div className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+          <div className='flex items-end gap-4'>
+            <div className='relative -mt-10 shrink-0 sm:-mt-12'>
+              <div className='rounded-2xl bg-gradient-to-br from-[#d6b267] via-zinc-700 to-zinc-900 p-[2px] shadow-lg'>
+                <Avatar className='h-16 w-16 rounded-[14px] border-[3px] border-zinc-950 sm:h-20 sm:w-20'>
+                  {avatar && (
+                    <AvatarImage className='rounded-[12px] object-cover' src={avatar} alt={name} />
+                  )}
+                  <AvatarFallback className='rounded-[12px] bg-zinc-800 text-lg font-semibold text-white'>
+                    {name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+              {onAvatarChange && (
+                <label className='absolute -bottom-1.5 -right-1.5 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 text-white shadow hover:bg-zinc-700'>
+                  <Camera className='h-3 w-3' />
+                  <input
+                    type='file'
+                    accept='image/*'
+                    className='hidden'
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) onAvatarChange(file);
+                    }}
+                  />
+                </label>
+              )}
+            </div>
+
+            <div className='min-w-0 pb-0.5'>
+              <div className='flex flex-wrap items-center gap-2'>
+                <h1 className='truncate text-xl font-semibold leading-tight text-white sm:text-2xl'>
+                  {name}
+                </h1>
+                {role && (
+                  <span className='inline-flex items-center gap-1 rounded-full border border-[#d6b267]/30 bg-[#d6b267]/10 px-2 py-0.5 text-[11px] font-medium text-[#e3c888]'>
+                    <ShieldCheck className='h-3 w-3' />
+                    {role}
+                  </span>
+                )}
+              </div>
+              <div className='mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-zinc-400'>
+                <span className='flex items-center gap-1.5'>
+                  <Mail className='h-3 w-3' />
+                  {email}
+                </span>
+                {joinedDate && (
+                  <span className='flex items-center gap-1.5'>
+                    <Calendar className='h-3 w-3' />
+                    Joined {joinedDate}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {stats.length > 0 && (
+            <div className='flex items-center justify-between gap-3 self-stretch border-t border-zinc-800 pt-3 sm:justify-start sm:gap-6 sm:self-auto sm:border-t-0 sm:pt-0'>
+              {stats.map((stat, i) => (
+                <React.Fragment key={stat.label}>
+                  {i > 0 && <span className='hidden h-8 w-px bg-zinc-800 sm:block' />}
+                  <div className='flex min-w-0 flex-col'>
+                    <span className='text-lg font-semibold leading-none tabular-nums text-zinc-100'>
+                      {stat.value}
+                    </span>
+                    <span className='mt-1 truncate text-[11px] text-zinc-500'>
+                      {stat.label}
+                    </span>
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
           )}
         </div>
-
-        <div className='mt-3'>
-          <h1 className='text-xl font-semibold leading-tight text-white sm:text-2xl'>{name}</h1>
-          <div className='mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-zinc-400'>
-            {role && <span className='font-medium text-zinc-300'>{role}</span>}
-            {role && <span className='text-zinc-600'>·</span>}
-            <span className='flex items-center gap-1'>
-              <Mail className='h-3 w-3' />
-              {email}
-            </span>
-            {joinedDate && (
-              <>
-                <span className='text-zinc-600'>·</span>
-                <span className='flex items-center gap-1'>
-                  <Calendar className='h-3 w-3' />
-                  Joined {joinedDate}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-
-        {stats.length > 0 && (
-          <div className='mt-4 flex items-center gap-6 border-t border-dashed border-zinc-800 pt-3'>
-            {stats.map((stat) => (
-              <div key={stat.label} className='flex flex-col'>
-                <span className='text-[10px] font-semibold uppercase tracking-wide text-zinc-500'>
-                  {stat.label}
-                </span>
-                <span className='mt-0.5 text-sm font-medium text-zinc-100'>{stat.value}</span>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
     </>
   );

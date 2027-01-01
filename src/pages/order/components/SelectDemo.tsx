@@ -88,9 +88,9 @@ const SelectDemo: React.FC<Props> = ({
 
   if (!list || list.length === 0) {
     return (
-      <div className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg border border-gray-200">
-        <AlertCircle className="w-4 h-4 text-gray-400" />
-        <span className="text-sm text-gray-500">No {type}s available</span>
+      <div className="flex items-center gap-2 p-2 bg-muted rounded-lg border border-border">
+        <AlertCircle className="w-4 h-4 text-muted-foreground" />
+        <span className="text-sm text-muted-foreground">No {type}s available</span>
       </div>
     );
   }
@@ -99,7 +99,7 @@ const SelectDemo: React.FC<Props> = ({
     <div className="space-y-2">
       <div className="flex items-center gap-2 mb-2">
         {getVariantIcon()}
-        <span className="text-sm font-medium text-gray-700 capitalize">{type}</span>
+        <span className="text-sm font-medium text-foreground capitalize">{type}</span>
         {selected && (
           <Badge className={`text-xs ${getVariantColor(selected)}`}>
             <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -118,20 +118,20 @@ const SelectDemo: React.FC<Props> = ({
         <SelectTrigger className={`w-full h-11 border-2 transition-all ${
           selected 
             ? 'border-green-300 bg-green-50 hover:border-green-400' 
-            : 'border-gray-200 hover:border-blue-300'
+            : 'border-border hover:border-blue-300'
         }`}>
           <div className="flex items-center gap-2 w-full">
             {getVariantIcon()}
             <SelectValue
               placeholder={`Choose ${type}...`}
-              className="text-gray-700"
+              className="text-foreground"
             />
           </div>
         </SelectTrigger>
         
-        <SelectContent position="popper" className="z-30 min-w-[200px] border-2 border-gray-200">
+        <SelectContent position="popper" className="z-30 min-w-[200px] border-2 border-border">
           <SelectGroup>
-            <SelectLabel className="flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wide text-gray-600 font-semibold">
+            <SelectLabel className="flex items-center gap-2 px-3 py-2 text-xs uppercase tracking-wide text-muted-foreground font-semibold">
               {getVariantIcon()}
               Available {type}s
             </SelectLabel>
@@ -149,7 +149,7 @@ const SelectDemo: React.FC<Props> = ({
                         className={`relative cursor-pointer rounded-lg border-2 transition-all hover:shadow-md ${
                           isSelected
                             ? 'border-green-300 bg-green-50'
-                            : 'border-gray-200 hover:border-blue-300'
+                            : 'border-border hover:border-blue-300'
                         }`}
                         onClick={(event) => event.stopPropagation()}
                       >
@@ -157,7 +157,7 @@ const SelectDemo: React.FC<Props> = ({
                           <div className="flex items-center gap-2">
                             {type === 'color' && (
                               <div 
-                                className={`w-4 h-4 rounded-full border-2 border-gray-300`}
+                                className={`w-4 h-4 rounded-full border-2 border-border`}
                                 style={{ 
                                   backgroundColor: variant.toLowerCase() === 'black' ? '#000' : 
                                                  variant.toLowerCase() === 'white' ? '#fff' :
@@ -170,7 +170,7 @@ const SelectDemo: React.FC<Props> = ({
                                 }}
                               />
                             )}
-                            <span className="font-medium text-gray-700 capitalize">{variant}</span>
+                            <span className="font-medium text-foreground capitalize">{variant}</span>
                           </div>
                           {isSelected && (
                             <CheckCircle2 className="w-4 h-4 text-green-600" />

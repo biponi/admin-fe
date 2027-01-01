@@ -288,27 +288,27 @@ const CampaignList = () => {
       <Table>
         <TableCaption>A list of your recent campaigns.</TableCaption>
         <TableHeader>
-          <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+          <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               #
             </TableHead>
-            <TableHead className='w-[100px] truncate text-left text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='w-[100px] truncate text-left text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Title
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Total Products
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Delivery Discount
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Start Date
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               End Date
             </TableHead>
             {hasSomePermissionsForPage("campaign", ["edit", "delete"]) && (
-              <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+              <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                 Action
               </TableHead>
             )}
@@ -323,11 +323,11 @@ const CampaignList = () => {
     if (filteredCampaigns.length === 0) {
       return (
         <div className='text-center py-12'>
-          <Zap className='mx-auto h-12 w-12 text-slate-300 mb-4' />
-          <h3 className='text-lg font-semibold text-slate-900 mb-2'>
+          <Zap className='mx-auto h-12 w-12 text-muted-foreground mb-4' />
+          <h3 className='text-lg font-semibold text-foreground mb-2'>
             No campaigns found
           </h3>
-          <p className='text-sm text-slate-500'>
+          <p className='text-sm text-muted-foreground'>
             {query
               ? "Try adjusting your search query"
               : "Get started by creating your first campaign"}
@@ -351,12 +351,12 @@ const CampaignList = () => {
           <div className='flex flex-col sm:flex-row gap-3 flex-1'>
             {/* Search */}
             <div className='relative flex-1 max-w-xs'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground' />
               <Input
                 placeholder='Search campaigns...'
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className='pl-9 h-9 text-sm border-slate-200 bg-white focus-visible:ring-purple-500'
+                className='pl-9 h-9 text-sm border-border bg-background focus-visible:ring-purple-500'
               />
             </div>
           </div>
@@ -365,19 +365,19 @@ const CampaignList = () => {
           {query && (
             <button
               onClick={() => setQuery("")}
-              className='text-sm text-slate-600 hover:text-slate-800 font-medium'>
+              className='text-sm text-muted-foreground hover:text-foreground font-medium'>
               Clear search
             </button>
           )}
         </div>
 
         {/* Table Container */}
-        <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+        <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
           {renderCampaignList()}
         </div>
 
         {/* Footer Count */}
-        <div className='text-xs text-slate-500'>
+        <div className='text-xs text-muted-foreground'>
           Showing <strong>{filteredCampaigns.length}</strong> of{" "}
           <strong>{campaigns.length}</strong> campaigns
         </div>
@@ -388,9 +388,7 @@ const CampaignList = () => {
   return (
     <MainView title='Campaign'>
       <div className='w-full mb-2 md:my-2'>
-        {loading && (
-          <PageLoader domain='chat' text='Loading Campaigns' />
-        )}
+        {loading && <PageLoader domain='chat' text='Loading Campaigns' />}
 
         {!loading && isMobile ? (
           /* Mobile View */
@@ -432,7 +430,7 @@ const CampaignList = () => {
         ) : (
           /* Desktop View - Modern Layout */
           !loading && (
-            <div className='min-h-auto bg-slate-50/60'>
+            <div className='min-h-auto bg-muted/60 dark:bg-background'>
               <div className='max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6'>
                 {/* Page Header */}
                 <PageHeader
@@ -440,7 +438,7 @@ const CampaignList = () => {
                   title='Campaigns'
                   subtitle='Manage promotional campaigns and discounts'
                   count={
-                    <span className='rounded-md px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums'>
+                    <span className='rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
                       {totalCampaigns} total
                     </span>
                   }
@@ -449,7 +447,7 @@ const CampaignList = () => {
                       <button
                         onClick={handleRefresh}
                         disabled={isRefreshing}
-                        className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 disabled:opacity-50 shadow-sm'>
+                        className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 disabled:opacity-50 shadow-sm'>
                         <RefreshCw
                           className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
                         />
@@ -498,7 +496,7 @@ const CampaignList = () => {
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm'>
+                      className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm'>
                       <div
                         className={`w-2 h-2 rounded-full ${stat.bg.replace("bg-", "bg-").replace("50", "400")}`}
                       />
@@ -507,7 +505,7 @@ const CampaignList = () => {
                           className={`text-lg font-semibold ${stat.accent} leading-none`}>
                           {stat.value}
                         </p>
-                        <p className='text-xs text-slate-500 mt-0.5 truncate'>
+                        <p className='text-xs text-muted-foreground mt-0.5 truncate'>
                           {stat.label}
                         </p>
                       </div>
@@ -516,19 +514,19 @@ const CampaignList = () => {
                 </div>
 
                 {/* Tabs */}
-                <div className='bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden'>
+                <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
                   <Tabs
                     value={activeTab}
                     onValueChange={setActiveTab}
                     className='w-full'>
                     {/* Tab Bar */}
-                    <div className='border-b border-slate-100'>
+                    <div className='border-b border-border'>
                       <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start'>
                         <TabsTrigger
                           value='all'
                           className='
                             relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                            text-slate-500 hover:text-slate-700
+                            text-muted-foreground hover:text-foreground
                             data-[state=active]:text-purple-600 data-[state=active]:border-purple-600
                             data-[state=active]:bg-transparent
                             transition-all duration-150
@@ -541,7 +539,7 @@ const CampaignList = () => {
                           value='active'
                           className='
                             relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                            text-slate-500 hover:text-slate-700
+                            text-muted-foreground hover:text-foreground
                             data-[state=active]:text-purple-600 data-[state=active]:border-purple-600
                             data-[state=active]:bg-transparent
                             transition-all duration-150
@@ -554,7 +552,7 @@ const CampaignList = () => {
                           value='upcoming'
                           className='
                             relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                            text-slate-500 hover:text-slate-700
+                            text-muted-foreground hover:text-foreground
                             data-[state=active]:text-purple-600 data-[state=active]:border-purple-600
                             data-[state=active]:bg-transparent
                             transition-all duration-150
@@ -567,7 +565,7 @@ const CampaignList = () => {
                           value='expired'
                           className='
                             relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                            text-slate-500 hover:text-slate-700
+                            text-muted-foreground hover:text-foreground
                             data-[state=active]:text-purple-600 data-[state=active]:border-purple-600
                             data-[state=active]:bg-transparent
                             transition-all duration-150

@@ -64,7 +64,7 @@ const MobileCategoryHeader: React.FC<MobileCategoryHeaderProps> = ({
   ];
 
   return (
-    <div className='bg-gradient-to-br from-gray-50 to-white md:hidden'>
+    <div className='bg-background md:hidden'>
       {/* Header Section */}
       <div className='hidden md:block px-4 pt-0 pb-4'>
         <div className=' items-center justify-between mb-6 hidden'>
@@ -73,8 +73,8 @@ const MobileCategoryHeader: React.FC<MobileCategoryHeaderProps> = ({
               <ListTree className='h-6 w-6 text-white' />
             </div>
             <div>
-              <h1 className='text-2xl font-bold text-gray-900'>Categories</h1>
-              <p className='text-sm text-gray-600'>Manage product categories</p>
+              <h1 className='text-2xl font-bold text-foreground'>Categories</h1>
+              <p className='text-sm text-muted-foreground'>Manage product categories</p>
             </div>
           </div>
 
@@ -149,8 +149,8 @@ const MobileCategoryHeader: React.FC<MobileCategoryHeaderProps> = ({
       <div className='mb-2'>
         <div className='bg-gradient-to-r from-violet-600 to-indigo-600 p-4 shadow-sm'>
           <div className='flex items-center gap-3'>
-            <div className='h-10 w-10 bg-gray-100 rounded-xl flex items-center justify-center'>
-              <FolderTree className='h-5 w-5 text-gray-600' />
+            <div className='h-10 w-10 bg-muted rounded-xl flex items-center justify-center'>
+              <FolderTree className='h-5 w-5 text-muted-foreground' />
             </div>
             <div className='flex-1'>
               <h3 className='font-semibold text-white'>Category Management</h3>
@@ -162,8 +162,8 @@ const MobileCategoryHeader: React.FC<MobileCategoryHeaderProps> = ({
               <Button
                 onClick={onCreateCategory}
                 size='sm'
-                className='h-10 w-10 p-0 rounded-lg bg-white'>
-                <CirclePlus className='h-4 w-4 text-zinc-900' />
+                className='h-10 w-10 p-0 rounded-lg bg-background'>
+                <CirclePlus className='h-4 w-4 text-foreground' />
               </Button>
             )}
           </div>

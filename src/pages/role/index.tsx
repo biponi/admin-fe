@@ -230,7 +230,7 @@ const RolesListPage: React.FC = () => {
           title='Roles'
           subtitle='Manage user roles and permissions'
           count={
-            <span className='text-base font-semibold text-slate-500 tabular-nums'>
+            <span className='text-base font-semibold text-muted-foreground tabular-nums'>
               {stats.total} total
             </span>
           }
@@ -270,13 +270,13 @@ const RolesListPage: React.FC = () => {
           ].map((stat) => (
             <div
               key={stat.label}
-              className='flex items-center gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
+              className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-[0_1px_2px_rgba(20,20,19,0.04)]'>
               <div className='w-2 h-2 rounded-full bg-primary/50' />
               <div className='min-w-0'>
                 <p className='text-lg font-semibold text-foreground tabular-nums leading-none'>
                   {stat.value}
                 </p>
-                <p className='text-[10px] font-semibold uppercase tracking-wider text-slate-400 mt-1 truncate'>
+                <p className='text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mt-1 truncate'>
                   {stat.label}
                 </p>
               </div>
@@ -286,40 +286,40 @@ const RolesListPage: React.FC = () => {
 
         {/* Search Bar */}
         <div className='relative max-w-2xl'>
-          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-slate-400' />
+          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground' />
           <Input
             placeholder='Search by role name or description...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyPress={handleKeyPress}
-            className='pl-10 h-10 bg-white border border-slate-200 focus:border-zinc-400 rounded-md text-sm shadow-sm'
+            className='pl-10 h-10 bg-background border border-border/60 focus:border-border rounded-md text-sm shadow-sm'
           />
         </div>
 
         {/* Tabs */}
-        <div className='bg-white rounded-xl border border-slate-200 shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
+        <div className='bg-background rounded-xl border border-border shadow-[0_1px_2px_rgba(20,20,19,0.04)] overflow-hidden'>
           <Tabs
             value={activeTab}
             onValueChange={(value) => setActiveTab(value as typeof activeTab)}
             className='w-full'>
             {/* Tab Bar */}
-            <div className='border-b border-slate-200'>
+            <div className='border-b border-border'>
               <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start'>
                 <TabsTrigger
                   value='all'
-                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                   <Shield className='h-4 w-4' />
                   All Roles ({stats.total})
                 </TabsTrigger>
                 <TabsTrigger
                   value='active'
-                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                   <UserCheck className='h-4 w-4' />
                   Active ({stats.active})
                 </TabsTrigger>
                 <TabsTrigger
                   value='inactive'
-                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
+                  className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-foreground data-[state=active]:border-primary data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'>
                   <Crown className='h-4 w-4' />
                   Inactive ({stats.inactive})
                 </TabsTrigger>
@@ -329,14 +329,14 @@ const RolesListPage: React.FC = () => {
             {/* Bulk Actions */}
             {hasRequiredPermission("role", "delete") &&
               selectedRoles?.length > 0 && (
-                <div className='bg-muted/50 border-b border-slate-200 px-4 py-3'>
+                <div className='bg-muted/50 border-b border-border px-4 py-3'>
                   <div className='flex items-center justify-between'>
                     <div className='flex items-center gap-3'>
                       <Checkbox
                         checked={selectedRoles.length === filteredRoles.length}
                         onCheckedChange={handleSelectAll}
                       />
-                      <span className='text-sm text-slate-600'>
+                      <span className='text-sm text-muted-foreground'>
                         {selectedRoles?.length} role(s) selected
                       </span>
                     </div>
@@ -377,14 +377,14 @@ const RolesListPage: React.FC = () => {
                   </div>
                 </div>
               ) : filteredRoles.length === 0 ? (
-                <div className='py-20 px-4 text-center bg-white'>
+                <div className='py-20 px-4 text-center bg-background'>
                   <div className='mx-auto h-20 w-20 rounded-xl bg-muted ring-1 ring-border flex items-center justify-center mb-6'>
-                    <Shield className='h-10 w-10 text-slate-400' />
+                    <Shield className='h-10 w-10 text-muted-foreground' />
                   </div>
                   <p className='text-base font-semibold text-foreground mb-2'>
                     No roles found
                   </p>
-                  <p className='text-[13px] text-slate-500 mb-6 max-w-sm mx-auto'>
+                  <p className='text-[13px] text-muted-foreground mb-6 max-w-sm mx-auto'>
                     {searchTerm
                       ? "Try adjusting your search criteria"
                       : "Get started by creating your first role"}
@@ -409,12 +409,12 @@ const RolesListPage: React.FC = () => {
                         <Card
                           key={role.id}
                           className={cn(
-                            "group relative p-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-all duration-300 hover:border-zinc-400",
+                            "group relative p-0 overflow-hidden rounded-xl border border-border/60 bg-background shadow-[0_1px_2px_rgba(20,20,19,0.04)] transition-all duration-300 hover:border-border",
                             isDeleting && "opacity-50 pointer-events-none",
                           )}>
-                          <div className='bg-slate-50/70'>
+                          <div className='bg-muted/70'>
                             {/* Header with checkbox */}
-                            <div className='flex items-start justify-between gap-2 border-b border-slate-200 p-4 bg-white'>
+                            <div className='flex items-start justify-between gap-2 border-b border-border p-4 bg-background'>
                               <div className='flex flex-1 items-start gap-3 min-w-0'>
                                 {/* {hasRequiredPermission("role", "delete") && (
                                   <Checkbox
@@ -437,7 +437,7 @@ const RolesListPage: React.FC = () => {
                                       <Crown className='h-3.5 w-3.5 shrink-0 text-amber-500' />
                                     )}
                                   </div>
-                                  <p className='truncate text-xs leading-relaxed text-slate-500'>
+                                  <p className='truncate text-xs leading-relaxed text-muted-foreground'>
                                     {role.description || "No description"}
                                   </p>
                                 </div>
@@ -449,15 +449,15 @@ const RolesListPage: React.FC = () => {
                                   "shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide",
                                   role.active
                                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                    : "border-slate-200 bg-slate-50 text-slate-500",
+                                    : "border-border bg-muted text-muted-foreground",
                                 )}>
                                 {role.active ? "Active" : "Inactive"}
                               </Badge>
                             </div>
 
                             {/* Permissions Preview */}
-                            <div className='rounded-xl bg-slate-50/70 p-3'>
-                              <p className='mb-2 text-[11px] font-medium uppercase tracking-widest text-slate-400'>
+                            <div className='rounded-xl bg-muted/70 p-3'>
+                              <p className='mb-2 text-[11px] font-medium uppercase tracking-widest text-muted-foreground'>
                                 Permissions · {role.permissions.length}
                               </p>
                               <div className='flex flex-wrap gap-1.5'>
@@ -467,14 +467,14 @@ const RolesListPage: React.FC = () => {
                                     <Badge
                                       key={index}
                                       variant='outline'
-                                      className='rounded-md border-slate-200 bg-white px-2 py-0.5 text-[11px] font-normal text-slate-600'>
+                                      className='rounded-md border-border bg-background px-2 py-0.5 text-[11px] font-normal text-muted-foreground'>
                                       {permission.page}
                                     </Badge>
                                   ))}
                                 {role.permissions.length > 3 && (
                                   <Badge
                                     variant='outline'
-                                    className='rounded-md border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-slate-500'>
+                                    className='rounded-md border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground'>
                                     +{role.permissions.length - 3}
                                   </Badge>
                                 )}
@@ -482,8 +482,8 @@ const RolesListPage: React.FC = () => {
                             </div>
 
                             {/* Footer */}
-                            <div className=' flex items-center justify-between gap-3 rounded-xl m-1.5 bg-white shadow-sm  border border-slate-100 px-3 py-2'>
-                              <div className='flex items-center gap-1.5 text-[11px] text-slate-400'>
+                            <div className=' flex items-center justify-between gap-3 rounded-xl m-1.5 bg-background shadow-sm  border border-border px-3 py-2'>
+                              <div className='flex items-center gap-1.5 text-[11px] text-muted-foreground'>
                                 <Calendar className='h-3 w-3' />
                                 <span className='truncate'>
                                   {formatDate(role.createdAt)}
@@ -500,7 +500,7 @@ const RolesListPage: React.FC = () => {
                                     size='icon'
                                     onClick={() => navigate(`/role/${role.id}`)}
                                     title='View'
-                                    className='h-7 w-7 rounded-md text-slate-500 hover:bg-white hover:text-foreground hover:shadow-sm'>
+                                    className='h-7 w-7 rounded-md text-muted-foreground hover:bg-background hover:text-foreground hover:shadow-sm'>
                                     <Eye className='h-3.5 w-3.5' />
                                   </Button>
                                   {hasRequiredPermission("role", "edit") && (
@@ -511,7 +511,7 @@ const RolesListPage: React.FC = () => {
                                         navigate(`/roles/${role.id}/edit`)
                                       }
                                       title='Edit'
-                                      className='h-7 w-7 rounded-md text-slate-500 hover:bg-white hover:text-foreground hover:shadow-sm'>
+                                      className='h-7 w-7 rounded-md text-muted-foreground hover:bg-background hover:text-foreground hover:shadow-sm'>
                                       <Edit className='h-3.5 w-3.5' />
                                     </Button>
                                   )}
@@ -524,7 +524,7 @@ const RolesListPage: React.FC = () => {
                                         setDeleteDialogOpen(true);
                                       }}
                                       title='Delete'
-                                      className='h-7 w-7 rounded-lg text-rose-500 hover:bg-white hover:text-rose-700 hover:shadow-sm'>
+                                      className='h-7 w-7 rounded-lg text-rose-500 hover:bg-background hover:text-rose-700 hover:shadow-sm'>
                                       <Trash2 className='h-3.5 w-3.5' />
                                     </Button>
                                   )}
@@ -540,7 +540,7 @@ const RolesListPage: React.FC = () => {
                   {/* Pagination */}
                   {pagination && pagination.totalPages > 1 && (
                     <div className='mt-6 flex items-center justify-between'>
-                      <div className='text-sm text-slate-500'>
+                      <div className='text-sm text-muted-foreground'>
                         Showing {(currentPage - 1) * pageSize + 1} to{" "}
                         {Math.min(
                           currentPage * pageSize,
@@ -554,7 +554,7 @@ const RolesListPage: React.FC = () => {
                           size='sm'
                           onClick={() => handlePageChange(currentPage - 1)}
                           disabled={!pagination.hasPrev}
-                          className='h-8 rounded-md text-xs border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+                          className='h-8 rounded-md text-xs border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
                           Previous
                         </Button>
                         <div className='flex items-center gap-1'>
@@ -576,7 +576,7 @@ const RolesListPage: React.FC = () => {
                                     "h-8 w-8 rounded-md text-xs",
                                     currentPage === pageNum
                                       ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground"
-                                      : "border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400",
+                                      : "border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border",
                                   )}>
                                   {pageNum}
                                 </Button>
@@ -589,7 +589,7 @@ const RolesListPage: React.FC = () => {
                           size='sm'
                           onClick={() => handlePageChange(currentPage + 1)}
                           disabled={!pagination.hasNext}
-                          className='h-8 rounded-md text-xs border-slate-300 text-slate-600 hover:bg-accent hover:text-foreground hover:border-zinc-400'>
+                          className='h-8 rounded-md text-xs border-border/60 text-muted-foreground hover:bg-accent hover:text-foreground hover:border-border'>
                           Next
                         </Button>
                       </div>
@@ -604,7 +604,7 @@ const RolesListPage: React.FC = () => {
         {/* Page Size Selector */}
         {!loading && !error && filteredRoles.length > 0 && (
           <div className='flex items-center justify-center gap-2 text-sm'>
-            <span className='text-slate-500'>Show</span>
+            <span className='text-muted-foreground'>Show</span>
             <Select
               value={pageSize.toString()}
               onValueChange={handlePageSizeChange}>
@@ -618,7 +618,7 @@ const RolesListPage: React.FC = () => {
                 <SelectItem value='48'>48</SelectItem>
               </SelectContent>
             </Select>
-            <span className='text-slate-500'>per page</span>
+            <span className='text-muted-foreground'>per page</span>
           </div>
         )}
       </div>
@@ -654,7 +654,7 @@ const RolesListPage: React.FC = () => {
               <MobileStatTile
                 label='Inactive'
                 value={stats.inactive}
-                tone='bg-slate-200 text-slate-600'
+                tone='bg-muted text-muted-foreground'
               />
               <MobileStatTile
                 label='Admin'
@@ -756,7 +756,7 @@ const RolesListPage: React.FC = () => {
                             "rounded-full border px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide",
                             role.active
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-50 text-slate-500",
+                              : "border-border bg-muted text-muted-foreground",
                           )}>
                           {role.active ? "Active" : "Inactive"}
                         </Badge>
@@ -897,14 +897,14 @@ const RolesListPage: React.FC = () => {
                 </AlertDialogTitle>
               </div>
             </div>
-            <AlertDialogDescription className='text-sm text-slate-600 pl-1'>
+            <AlertDialogDescription className='text-sm text-muted-foreground pl-1'>
               Are you sure you want to delete this role? This action will
               deactivate the role. The role will not be permanently deleted and
               can be reactivated later.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className='gap-2 sm:gap-0'>
-            <AlertDialogCancel className='h-10 border border-slate-200'>
+            <AlertDialogCancel className='h-10 border border-border'>
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
@@ -933,13 +933,13 @@ const RolesListPage: React.FC = () => {
                 </AlertDialogTitle>
               </div>
             </div>
-            <AlertDialogDescription className='text-sm text-slate-600 pl-1'>
+            <AlertDialogDescription className='text-sm text-muted-foreground pl-1'>
               Are you sure you want to delete {selectedRoles.length} role(s)?
               This action will deactivate the selected roles.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className='gap-2 sm:gap-0'>
-            <AlertDialogCancel className='h-10 border border-slate-200'>
+            <AlertDialogCancel className='h-10 border border-border'>
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction

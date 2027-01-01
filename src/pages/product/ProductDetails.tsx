@@ -97,7 +97,7 @@ const ProductDetails = () => {
     return (
       <MainView title='Product Not Found'>
         <div className='text-center py-12'>
-          <p className='text-gray-500 mb-4'>Product not found</p>
+          <p className='text-muted-foreground mb-4'>Product not found</p>
           <Button onClick={() => navigate("/products")}>
             Back to Products
           </Button>
@@ -119,7 +119,7 @@ const ProductDetails = () => {
             onClick={handleRefresh}
             disabled={refreshing}
             aria-label='Refresh'
-            className='m3-ripple h-10 w-10 rounded-full grid place-items-center text-slate-600 disabled:opacity-50'
+            className='m3-ripple h-10 w-10 rounded-full grid place-items-center text-muted-foreground disabled:opacity-50'
             {...rippleProps()}>
             <RefreshCw
               className={`h-5 w-5 ${refreshing ? "animate-spin" : ""}`}
@@ -139,7 +139,7 @@ const ProductDetails = () => {
                 variant='ghost'
                 size='sm'
                 onClick={() => navigate("/products")}
-                className='text-slate-600 hover:text-slate-900 hover:bg-slate-100'>
+                className='text-muted-foreground hover:text-foreground hover:bg-muted'>
                 <ArrowLeft className='mr-2 h-4 w-4' />
                 Back to Products
               </Button>
@@ -148,7 +148,7 @@ const ProductDetails = () => {
                 size='sm'
                 onClick={handleRefresh}
                 disabled={refreshing}
-                className='border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'>
+                className='border-border text-muted-foreground hover:text-foreground hover:bg-muted'>
                 <RefreshCw
                   className={`mr-2 h-4 w-4 ${refreshing ? "animate-spin" : ""}`}
                 />
@@ -164,41 +164,41 @@ const ProductDetails = () => {
         {/* Analytics Tabs */}
         <Tabs
           defaultValue='orders'
-          className='w-full max-w-full rounded-lg border border-slate-200 bg-white shadow'>
+          className='w-full max-w-full rounded-lg border border-border bg-background shadow'>
           <TabsList className='h-auto bg-transparent p-0 rounded-none border-b flex justify-start w-full overflow-x-auto'>
             <TabsTrigger
               value='orders'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <ShoppingCart className='h-4 w-4' />
               Orders
             </TabsTrigger>
             <TabsTrigger
               value='customers'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <Users className='h-4 w-4' />
               Customers
             </TabsTrigger>
             <TabsTrigger
               value='purchase-orders'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <Package className='h-4 w-4' />
               Purchase Orders
             </TabsTrigger>
             <TabsTrigger
               value='adjustments'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <BarChart3 className='h-4 w-4' />
               Adjustments
             </TabsTrigger>
             <TabsTrigger
               value='store-reserve'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <History className='h-4 w-4' />
               Store Reserve
             </TabsTrigger>
             <TabsTrigger
               value='timeline'
-              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
+              className='relative flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-none border-b-2 border-transparent text-muted-foreground hover:text-foreground data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all whitespace-nowrap'>
               <Activity className='h-4 w-4' />
               Quantity Timeline
             </TabsTrigger>

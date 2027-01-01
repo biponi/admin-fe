@@ -22,7 +22,7 @@ const MobileProductHeader: React.FC<MobileProductHeaderProps> = ({
   onOpenSummary,
 }) => {
   return (
-    <div className='bg-gradient-to-br from-gray-50 to-white sm:hidden'>
+    <div className='bg-background sm:hidden'>
       {/* Header Section */}
       <div className='px-4 pt-4 pb-3'>
         <div className='flex items-center justify-between mb-4'>
@@ -31,8 +31,8 @@ const MobileProductHeader: React.FC<MobileProductHeaderProps> = ({
               <ShoppingBag className='h-5 w-5 text-white' />
             </div>
             <div>
-              <h1 className='text-xl font-bold text-gray-900'>Products</h1>
-              <p className='text-xs text-gray-600'>Manage inventory</p>
+              <h1 className='text-xl font-bold text-foreground'>Products</h1>
+              <p className='text-xs text-muted-foreground'>Manage inventory</p>
             </div>
           </div>
 
@@ -42,7 +42,7 @@ const MobileProductHeader: React.FC<MobileProductHeaderProps> = ({
                 onClick={onOpenSummary}
                 size='sm'
                 variant='outline'
-                className='h-9 px-3 bg-white border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-all duration-200'>
+                className='h-9 px-3 bg-background border-border rounded-xl shadow-sm hover:shadow-md transition-all duration-200'>
                 <BarChart3 className='h-4 w-4' />
               </Button>
             )}

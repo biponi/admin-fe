@@ -121,19 +121,19 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
     <div className="space-y-6">
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {summaryCards.map((card, i) => (
-          <div key={i} className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className="text-xs text-slate-500 mb-1">{card.label}</p>
+          <div key={i} className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
             <p className={`text-xl font-bold ${card.color}`}>{formatNumber(card.value)}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Best Selling Products</CardTitle>
-              <p className="text-xs text-slate-500">Top products by units sold</p>
+              <CardTitle className="text-base font-semibold text-foreground">Best Selling Products</CardTitle>
+              <p className="text-xs text-muted-foreground">Top products by units sold</p>
             </div>
             <InfoPopover title="Best Selling Products" description="Your top 10 products ranked by how many units were sold during the period." formula="Units sold = Total quantity ordered for each product | Revenue = Sales value after discounts | Order count = How many different orders included this product" />
           </CardHeader>
@@ -142,11 +142,11 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Most Profitable Products</CardTitle>
-              <p className="text-xs text-slate-500">Products generating highest margin</p>
+              <CardTitle className="text-base font-semibold text-foreground">Most Profitable Products</CardTitle>
+              <p className="text-xs text-muted-foreground">Products generating highest margin</p>
             </div>
             <InfoPopover title="Most Profitable Products" description="Products that make you the most profit after subtracting the cost to purchase them." formula="Profit = Sales revenue minus purchase cost | Revenue = What customers paid (after discounts) | Cost = What you paid suppliers (from purchase orders). If no purchase data exists, cost is estimated at 30% of selling price." />
           </CardHeader>
@@ -157,11 +157,11 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Category Performance</CardTitle>
-              <p className="text-xs text-slate-500">Revenue and orders by category</p>
+              <CardTitle className="text-base font-semibold text-foreground">Category Performance</CardTitle>
+              <p className="text-xs text-muted-foreground">Revenue and orders by category</p>
             </div>
             <InfoPopover title="Category Performance" description="Revenue, order count, and unique products sold for each category." formula="Revenue = Net sales (after discounts) per category | Orders = Number of distinct orders | Unique products = Different products sold from that category" />
           </CardHeader>
@@ -170,11 +170,11 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Brand Revenue Share</CardTitle>
-              <p className="text-xs text-slate-500">Revenue distribution by brand</p>
+              <CardTitle className="text-base font-semibold text-foreground">Brand Revenue Share</CardTitle>
+              <p className="text-xs text-muted-foreground">Revenue distribution by brand</p>
             </div>
             <InfoPopover title="Brand Revenue Share" description="What percentage of total revenue each brand contributes." formula="Revenue per brand = Total sales (after discounts) from all products belonging to that brand. Sorted by highest revenue." />
           </CardHeader>
@@ -185,11 +185,11 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
       </div>
 
       {neverSold.length > 0 && (
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Never Sold Products</CardTitle>
-              <p className="text-xs text-slate-500">Products with zero sales in this period</p>
+              <CardTitle className="text-base font-semibold text-foreground">Never Sold Products</CardTitle>
+              <p className="text-xs text-muted-foreground">Products with zero sales in this period</p>
             </div>
             <InfoPopover title="Never Sold Products" description="Products that are in stock but haven't sold a single unit during this period." formula="Finds all products with zero orders in the selected date range. Shows current stock level so you can decide to discount, bundle, or discontinue." />
           </CardHeader>
@@ -204,7 +204,7 @@ const ProductsTab: React.FC<Props> = ({ data, formatCurrency, formatNumber }) =>
 
 const EmptyState = () => (
   <div className="flex items-center justify-center py-20">
-    <p className="text-slate-500">No product data available.</p>
+    <p className="text-muted-foreground">No product data available.</p>
   </div>
 );
 

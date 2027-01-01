@@ -185,6 +185,15 @@ module.exports = {
   				'86%': { opacity: '1' },
   				'88%': { opacity: '0.3' },
   				'90%': { opacity: '1' }
+  			},
+  			// Spooky dark-mode sidebar scene (ghosts drifting left to right,
+  			// fading in/out at the edges so they never pop)
+  			'spooky-ghost-drift': {
+  				'0%': { transform: 'translate(-15cqw, 0px)', opacity: '0' },
+  				'10%': { opacity: '0.85' },
+  				'50%': { transform: 'translate(55cqw, -10px)', opacity: '0.85' },
+  				'90%': { opacity: '0.85' },
+  				'100%': { transform: 'translate(125cqw, 0px)', opacity: '0' }
   			}
   		},
   		animation: {
@@ -207,6 +216,7 @@ module.exports = {
   			'weather-scene-splash': 'weather-scene-splash 0.9s ease-out infinite',
   			'weather-scene-flash-double': 'weather-scene-flash-double 8s linear infinite',
   			'weather-scene-bolt': 'weather-scene-bolt 8s linear infinite',
+  			'spooky-ghost-drift': 'spooky-ghost-drift 16s ease-in-out infinite',
   			'spin-slow': 'spin 12s linear infinite'
   		}
   	}

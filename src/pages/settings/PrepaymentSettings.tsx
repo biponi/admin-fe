@@ -84,10 +84,7 @@ import {
   type DeliveryZone,
   type LocationDistrict,
 } from "../../api/location";
-import {
-  MobileActionSheet,
-  MobileSkeletonList,
-} from "../../components/mobile";
+import { MobileActionSheet, MobileSkeletonList } from "../../components/mobile";
 
 const BASIS_META: Record<
   PrepaymentBasisType,
@@ -175,10 +172,14 @@ const toForm = (rule: PrepaymentRule): RuleFormState => ({
 
 const describeConditions = (rule: PrepaymentRule): string[] => {
   const parts: string[] = [];
-  if (rule.conditions?.zones?.length) parts.push(`${rule.conditions.zones.length} zone(s)`);
-  if (rule.conditions?.minOrderTotal != null) parts.push(`total ≥ ৳${rule.conditions.minOrderTotal}`);
-  if (rule.conditions?.maxOrderTotal) parts.push(`total ≤ ৳${rule.conditions.maxOrderTotal}`);
-  if (rule.conditions?.riskLevels?.length) parts.push(`risk: ${rule.conditions.riskLevels.join("/")}`);
+  if (rule.conditions?.zones?.length)
+    parts.push(`${rule.conditions.zones.length} zone(s)`);
+  if (rule.conditions?.minOrderTotal != null)
+    parts.push(`total ≥ ৳${rule.conditions.minOrderTotal}`);
+  if (rule.conditions?.maxOrderTotal)
+    parts.push(`total ≤ ৳${rule.conditions.maxOrderTotal}`);
+  if (rule.conditions?.riskLevels?.length)
+    parts.push(`risk: ${rule.conditions.riskLevels.join("/")}`);
   if (rule.conditions?.requireCampaignProducts) parts.push("campaign products");
   return parts.length ? parts : ["always"];
 };
@@ -238,11 +239,13 @@ const PrepaymentSettings = () => {
   const [testItems, setTestItems] = useState("1 x 1000");
   const [testDeliveryCharge, setTestDeliveryCharge] = useState("");
   const [testing, setTesting] = useState(false);
-  const [testResult, setTestResult] = useState<PrepaymentEvaluation | null>(null);
+  const [testResult, setTestResult] = useState<PrepaymentEvaluation | null>(
+    null,
+  );
 
   const activeCount = useMemo(
     () => rules.filter((r) => r.active).length,
-    [rules]
+    [rules],
   );
 
   const loadRules = useCallback(async () => {
@@ -337,7 +340,8 @@ const PrepaymentSettings = () => {
         zones: form.zones,
         minOrderTotal: num(form.minOrderTotal),
         maxOrderTotal: num(form.maxOrderTotal),
-        riskLevels: form.riskLevels as PrepaymentRule["conditions"]["riskLevels"],
+        riskLevels:
+          form.riskLevels as PrepaymentRule["conditions"]["riskLevels"],
         requireCampaignProducts: form.requireCampaignProducts,
       },
       basis: {
@@ -370,10 +374,14 @@ const PrepaymentSettings = () => {
   };
 
   const handleToggleActive = async (rule: PrepaymentRule) => {
-    const response = await updatePrepaymentRule(rule._id, { active: !rule.active });
+    const response = await updatePrepaymentRule(rule._id, {
+      active: !rule.active,
+    });
     if (response.success) {
       setRules((prev) =>
-        prev.map((r) => (r._id === rule._id ? { ...r, active: !rule.active } : r))
+        prev.map((r) =>
+          r._id === rule._id ? { ...r, active: !rule.active } : r,
+        ),
       );
     } else {
       toast.error(response.error || "Failed to update rule");
@@ -401,10 +409,18 @@ const PrepaymentSettings = () => {
       .map((line) => {
         const m = line.trim().match(/^(\d+)\s*[x*]\s*(\d+(?:\.\d+)?)$/i);
         return m
-          ? { productId: "test-product", quantity: Number(m[1]), unitPrice: Number(m[2]) }
+          ? {
+              productId: "test-product",
+              quantity: Number(m[1]),
+              unitPrice: Number(m[2]),
+            }
           : null;
       })
-      .filter(Boolean) as { productId: string; quantity: number; unitPrice: number }[];
+      .filter(Boolean) as {
+      productId: string;
+      quantity: number;
+      unitPrice: number;
+    }[];
 
     const response = await evaluatePrepaymentRules({
       shipping: {
@@ -412,7 +428,8 @@ const PrepaymentSettings = () => {
         division: testDistrict || "",
       },
       orderItems,
-      deliveryCharge: testDeliveryCharge.trim() === "" ? null : Number(testDeliveryCharge),
+      deliveryCharge:
+        testDeliveryCharge.trim() === "" ? null : Number(testDeliveryCharge),
       customerPhone: testPhone.trim(),
     });
     setTesting(false);
@@ -428,7 +445,7 @@ const PrepaymentSettings = () => {
     ? [...testResult.breakdown].sort(
         (a, b) =>
           (b.ruleId === winnerId ? 1 : 0) - (a.ruleId === winnerId ? 1 : 0) ||
-          b.computedAmount - a.computedAmount
+          b.computedAmount - a.computedAmount,
       )
     : [];
 
@@ -450,14 +467,16 @@ const PrepaymentSettings = () => {
           </span>
         ))}
         {compact && parts.length > 2 && (
-          <span className='text-[10px] text-slate-400'>+{parts.length - 2}</span>
+          <span className='text-[10px] text-slate-400 dark:text-slate-500'>
+            +{parts.length - 2}
+          </span>
         )}
       </div>
     );
   };
 
   return (
-    <div className='space-y-5 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))]'>
+    <div className='space-y-5 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))] md:p-4'>
       {/* Page header */}
       <PageHeader
         icon={<Wallet className='h-5 w-5' />}
@@ -496,7 +515,7 @@ const PrepaymentSettings = () => {
       />
 
       {/* Rules table */}
-      <div className='rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900 overflow-hidden'>
+      <div className='rounded-xl border border-slate-200 bg-white shadow-sm dark:border-border dark:bg-background overflow-hidden'>
         <div className='flex flex-col gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-700/50 sm:flex-row sm:items-center sm:justify-between md:flex-row md:items-center md:justify-between'>
           <div className='flex items-center gap-2'>
             <Layers className='h-4 w-4 text-indigo-500' />
@@ -504,7 +523,7 @@ const PrepaymentSettings = () => {
               All Rules
             </h2>
             {loading ? (
-              <Dots className='h-3 w-5 text-slate-400' />
+              <Dots className='h-3 w-5 text-slate-400 dark:text-slate-500' />
             ) : (
               <Badge
                 variant='outline'
@@ -574,7 +593,9 @@ const PrepaymentSettings = () => {
                         <div className='flex items-start gap-2'>
                           <span
                             className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                              rule.active ? "bg-emerald-500" : "bg-slate-300 dark:bg-slate-600"
+                              rule.active
+                                ? "bg-emerald-500"
+                                : "bg-slate-300 dark:bg-slate-600"
                             }`}
                           />
                           <div className='min-w-0'>
@@ -586,7 +607,9 @@ const PrepaymentSettings = () => {
                                 {rule.description}
                               </p>
                             )}
-                            <div className='mt-1.5'>{renderConditions(rule)}</div>
+                            <div className='mt-1.5'>
+                              {renderConditions(rule)}
+                            </div>
                           </div>
                         </div>
                       </TableCell>
@@ -605,7 +628,9 @@ const PrepaymentSettings = () => {
                             {rule.priority}
                           </Badge>
                         ) : (
-                          <span className='text-[11px] text-slate-400'>—</span>
+                          <span className='text-[11px] text-slate-400 dark:text-slate-500'>
+                            —
+                          </span>
                         )}
                       </TableCell>
                       <TableCell className='align-top'>
@@ -658,7 +683,9 @@ const PrepaymentSettings = () => {
             {/* Mobile cards */}
             <div className='divide-y divide-slate-100 dark:divide-slate-800 md:hidden'>
               {rules.map((rule) => (
-                <div key={rule._id} className='flex items-start gap-3 px-4 py-3'>
+                <div
+                  key={rule._id}
+                  className='flex items-start gap-3 px-4 py-3'>
                   <div className='min-w-0 flex-1'>
                     <div className='flex flex-wrap items-center gap-2'>
                       <span className='text-[13px] font-medium text-slate-900 dark:text-white'>
@@ -673,14 +700,16 @@ const PrepaymentSettings = () => {
                       )}
                     </div>
                     {rule.description && (
-                      <p className='line-clamp-1 text-[11px] text-slate-400'>
+                      <p className='line-clamp-1 text-[11px] text-slate-400 dark:text-slate-500'>
                         {rule.description}
                       </p>
                     )}
                     <div className='mt-1.5'>{renderConditions(rule)}</div>
-                    <div className='mt-1 text-[10px] text-slate-400'>
+                    <div className='mt-1 text-[10px] text-slate-400 dark:text-slate-500'>
                       {rule.updatedAt
-                        ? formatDistanceToNow(new Date(rule.updatedAt), { addSuffix: true })
+                        ? formatDistanceToNow(new Date(rule.updatedAt), {
+                            addSuffix: true,
+                          })
                         : ""}
                     </div>
                   </div>
@@ -694,7 +723,7 @@ const PrepaymentSettings = () => {
                       size='sm'
                       aria-label='Rule actions'
                       onClick={() => setSheetRule(rule)}
-                      className='h-9 w-9 p-0 rounded-full text-slate-500'>
+                      className='h-9 w-9 p-0 rounded-full text-slate-500 dark:text-slate-400'>
                       <MoreVertical className='h-4.5 w-4.5' />
                     </Button>
                   </div>
@@ -714,17 +743,17 @@ const PrepaymentSettings = () => {
         actions={[
           {
             icon: <FlaskConical className='h-5 w-5 text-emerald-600' />,
-            label: 'Test rules',
+            label: "Test rules",
             onClick: () => setTestOpen(true),
           },
           {
             icon: <Pencil className='h-5 w-5' />,
-            label: 'Edit rule',
+            label: "Edit rule",
             onClick: () => sheetRule && openEdit(sheetRule),
           },
           {
             icon: <Trash2 className='h-5 w-5 text-red-500' />,
-            label: 'Delete rule',
+            label: "Delete rule",
             destructive: true,
             onClick: () => setDeletingRule(sheetRule),
           },
@@ -752,7 +781,10 @@ const PrepaymentSettings = () => {
               </div>
             </div>
             <SheetClose asChild>
-              <Button variant='ghost' size='sm' className='h-7 w-7 p-0 rounded-lg'>
+              <Button
+                variant='ghost'
+                size='sm'
+                className='h-7 w-7 p-0 rounded-lg'>
                 <X className='w-4 h-4' />
               </Button>
             </SheetClose>
@@ -763,7 +795,9 @@ const PrepaymentSettings = () => {
             <div className='space-y-3'>
               <div className='space-y-1.5'>
                 <SectionLabel>District</SectionLabel>
-                <Select value={testDistrict} onValueChange={(v) => setTestDistrict(v)}>
+                <Select
+                  value={testDistrict}
+                  onValueChange={(v) => setTestDistrict(v)}>
                   <SelectTrigger className='border-slate-200 dark:border-slate-700'>
                     <SelectValue placeholder='Select district' />
                   </SelectTrigger>
@@ -771,7 +805,9 @@ const PrepaymentSettings = () => {
                     {divisions.map((d) => (
                       <SelectItem key={d.divisionId} value={d.division}>
                         {d.division}
-                        <span className='ml-1 text-slate-400'>({d.districtCount})</span>
+                        <span className='ml-1 text-slate-400 dark:text-slate-500'>
+                          ({d.districtCount})
+                        </span>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -785,7 +821,8 @@ const PrepaymentSettings = () => {
                     const area = areas.find((a) => a._id === id) || null;
                     setTestArea(area);
                     setTestResult(null);
-                    if (area) setTestDeliveryCharge(String(effectiveChargeOf(area)));
+                    if (area)
+                      setTestDeliveryCharge(String(effectiveChargeOf(area)));
                   }}
                   disabled={!testDistrict || areasLoading}>
                   <SelectTrigger className='border-slate-200 dark:border-slate-700'>
@@ -804,7 +841,7 @@ const PrepaymentSettings = () => {
                       <SelectItem key={a._id} value={a._id}>
                         {a.name}
                         {a.zone && (
-                          <span className='ml-1 text-slate-400'>
+                          <span className='ml-1 text-slate-400 dark:text-slate-500'>
                             · {a.zone.label || a.zone.name}
                           </span>
                         )}
@@ -866,9 +903,9 @@ const PrepaymentSettings = () => {
                   />
                 </div>
               </div>
-              <p className='text-[10px] text-slate-400'>
-                One item per line: qty x unit price. Delivery charge auto-fills from
-                the selected area. Phone is only used by risk-level rules.
+              <p className='text-[10px] text-slate-400 dark:text-slate-500'>
+                One item per line: qty x unit price. Delivery charge auto-fills
+                from the selected area. Phone is only used by risk-level rules.
               </p>
             </div>
 
@@ -878,8 +915,8 @@ const PrepaymentSettings = () => {
                 <div className='flex h-full min-h-[140px] flex-col items-center justify-center gap-2 text-center'>
                   <TrendingUp className='h-7 w-7 text-slate-300 dark:text-slate-600' />
                   <p className='text-[12px] text-slate-500 dark:text-slate-400'>
-                    Pick a district &amp; area, then evaluate to preview which rule
-                    wins and why.
+                    Pick a district &amp; area, then evaluate to preview which
+                    rule wins and why.
                   </p>
                 </div>
               ) : (
@@ -893,9 +930,13 @@ const PrepaymentSettings = () => {
                     <div className='flex items-baseline justify-between'>
                       <span
                         className={`text-[10px] font-semibold uppercase tracking-wider ${
-                          testResult.required ? "text-white/80" : "text-slate-400"
+                          testResult.required
+                            ? "text-white/80"
+                            : "text-slate-400 dark:text-slate-500"
                         }`}>
-                        {testResult.required ? "Advance required" : "No prepayment"}
+                        {testResult.required
+                          ? "Advance required"
+                          : "No prepayment"}
                       </span>
                       {testResult.required && (
                         <span className='text-xl font-bold tabular-nums'>
@@ -906,7 +947,9 @@ const PrepaymentSettings = () => {
                     {testResult.appliedRule && (
                       <div
                         className={`mt-1 text-[12px] ${
-                          testResult.required ? "text-white/90" : "text-slate-500"
+                          testResult.required
+                            ? "text-white/90"
+                            : "text-slate-500 dark:text-slate-400"
                         }`}>
                         via “{testResult.appliedRule.name}”
                       </div>
@@ -932,8 +975,8 @@ const PrepaymentSettings = () => {
                   </div>
                   {!testResult.zoneMatched && (
                     <div className='rounded-md border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/30 px-2.5 py-1.5 text-[11px] text-amber-700 dark:text-amber-300'>
-                      ⚠ Selected area did not resolve to a delivery zone — zone-based
-                      rules were skipped.
+                      ⚠ Selected area did not resolve to a delivery zone —
+                      zone-based rules were skipped.
                     </div>
                   )}
                   {sortedBreakdown.length > 0 && (
@@ -956,9 +999,13 @@ const PrepaymentSettings = () => {
                                   <Trophy className='mr-1 inline h-3 w-3 text-emerald-600 dark:text-emerald-400' />
                                 )}
                                 {b.ruleName}{" "}
-                                <span className='opacity-70'>({b.matchedBy})</span>
+                                <span className='opacity-70'>
+                                  ({b.matchedBy})
+                                </span>
                               </span>
-                              <span className='tabular-nums'>৳{b.computedAmount}</span>
+                              <span className='tabular-nums'>
+                                ৳{b.computedAmount}
+                              </span>
                             </div>
                           );
                         })}
@@ -973,7 +1020,7 @@ const PrepaymentSettings = () => {
           {/* Footer */}
           <div className='px-4 py-3 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'>
             <div className='flex items-center justify-between gap-2'>
-              <span className='text-[10px] text-slate-400'>
+              <span className='text-[10px] text-slate-400 dark:text-slate-500'>
                 {testArea
                   ? `${testArea.name}, ${testDistrict}`
                   : "select a district & area"}
@@ -1006,8 +1053,8 @@ const PrepaymentSettings = () => {
               {editingRule ? "Edit Rule" : "New Prepayment Rule"}
             </DialogTitle>
             <DialogDescription>
-              A rule = when it applies (conditions) + what must be prepaid (basis).
-              Leave all conditions unset to match every order.
+              A rule = when it applies (conditions) + what must be prepaid
+              (basis). Leave all conditions unset to match every order.
             </DialogDescription>
           </DialogHeader>
 
@@ -1026,7 +1073,9 @@ const PrepaymentSettings = () => {
                 <Input
                   type='number'
                   value={form.priority}
-                  onChange={(e) => setForm({ ...form, priority: Number(e.target.value) })}
+                  onChange={(e) =>
+                    setForm({ ...form, priority: Number(e.target.value) })
+                  }
                 />
               </div>
             </div>
@@ -1036,7 +1085,9 @@ const PrepaymentSettings = () => {
               <Textarea
                 rows={2}
                 value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, description: e.target.value })
+                }
               />
             </div>
 
@@ -1044,7 +1095,9 @@ const PrepaymentSettings = () => {
               <SectionLabel>Delivery zones</SectionLabel>
               <div className='flex flex-wrap gap-2 rounded-lg border border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-slate-800/40 p-3'>
                 {zones.length === 0 && (
-                  <span className='text-[11px] text-slate-400'>No zones configured</span>
+                  <span className='text-[11px] text-slate-400 dark:text-slate-500'>
+                    No zones configured
+                  </span>
                 )}
                 {zones.map((zone) => {
                   const checked = form.zones.includes(zone._id);
@@ -1061,7 +1114,9 @@ const PrepaymentSettings = () => {
                         onCheckedChange={() => toggleZone(zone._id)}
                       />
                       {zone.label || zone.name}
-                      <span className='text-slate-400 text-[10px]'>৳{zone.charge}</span>
+                      <span className='text-slate-400 dark:text-slate-500 text-[10px]'>
+                        ৳{zone.charge}
+                      </span>
                     </label>
                   );
                 })}
@@ -1074,7 +1129,9 @@ const PrepaymentSettings = () => {
                 <Input
                   type='number'
                   value={form.minOrderTotal}
-                  onChange={(e) => setForm({ ...form, minOrderTotal: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, minOrderTotal: e.target.value })
+                  }
                   placeholder='no minimum'
                 />
               </div>
@@ -1083,7 +1140,9 @@ const PrepaymentSettings = () => {
                 <Input
                   type='number'
                   value={form.maxOrderTotal}
-                  onChange={(e) => setForm({ ...form, maxOrderTotal: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, maxOrderTotal: e.target.value })
+                  }
                   placeholder='no maximum'
                 />
               </div>
@@ -1137,39 +1196,50 @@ const PrepaymentSettings = () => {
             <div className='rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/40 p-4 space-y-3'>
               <SectionLabel>Advance basis *</SectionLabel>
               <div className='grid grid-cols-1 gap-2 md:grid-cols-2'>
-                {(Object.keys(BASIS_META) as PrepaymentBasisType[]).map((type) => {
-                  const meta = BASIS_META[type];
-                  const selected = form.basisType === type;
-                  return (
-                    <button
-                      key={type}
-                      type='button'
-                      onClick={() => setForm({ ...form, basisType: type })}
-                      className={`rounded-lg border p-3 text-left transition-all ${
-                        selected
-                          ? `${meta.chip} shadow-sm scale-[1.01]`
-                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-primary/40 hover:shadow-sm"
-                      }`}>
-                      <span className='block text-[12px] font-medium'>{meta.label}</span>
-                      <span
-                        className={`block text-[10px] ${
-                          selected ? "opacity-80" : "text-slate-400"
+                {(Object.keys(BASIS_META) as PrepaymentBasisType[]).map(
+                  (type) => {
+                    const meta = BASIS_META[type];
+                    const selected = form.basisType === type;
+                    return (
+                      <button
+                        key={type}
+                        type='button'
+                        onClick={() => setForm({ ...form, basisType: type })}
+                        className={`rounded-lg border p-3 text-left transition-all ${
+                          selected
+                            ? `${meta.chip} shadow-sm scale-[1.01]`
+                            : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-primary/40 hover:shadow-sm"
                         }`}>
-                        {meta.hint}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className='block text-[12px] font-medium'>
+                          {meta.label}
+                        </span>
+                        <span
+                          className={`block text-[10px] ${
+                            selected
+                              ? "opacity-80"
+                              : "text-slate-400 dark:text-slate-500"
+                          }`}>
+                          {meta.hint}
+                        </span>
+                      </button>
+                    );
+                  },
+                )}
               </div>
-              {(form.basisType === "percentage" || form.basisType === "fixed") && (
+              {(form.basisType === "percentage" ||
+                form.basisType === "fixed") && (
                 <div className='space-y-1.5'>
                   <Label>
-                    {form.basisType === "percentage" ? "Percent (%)" : "Amount (৳)"}
+                    {form.basisType === "percentage"
+                      ? "Percent (%)"
+                      : "Amount (৳)"}
                   </Label>
                   <Input
                     type='number'
                     value={form.basisValue}
-                    onChange={(e) => setForm({ ...form, basisValue: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, basisValue: e.target.value })
+                    }
                     max={form.basisType === "percentage" ? 100 : undefined}
                   />
                 </div>
@@ -1180,7 +1250,9 @@ const PrepaymentSettings = () => {
                   <Input
                     type='number'
                     value={form.basisMin}
-                    onChange={(e) => setForm({ ...form, basisMin: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, basisMin: e.target.value })
+                    }
                     placeholder='no clamp'
                   />
                 </div>
@@ -1189,7 +1261,9 @@ const PrepaymentSettings = () => {
                   <Input
                     type='number'
                     value={form.basisMax}
-                    onChange={(e) => setForm({ ...form, basisMax: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, basisMax: e.target.value })
+                    }
                     placeholder='no clamp'
                   />
                 </div>
@@ -1214,9 +1288,13 @@ const PrepaymentSettings = () => {
               disabled={saving}
               className='bg-gradient-to-r from-indigo-500 to-violet-600 text-white hover:from-indigo-600 hover:to-violet-700'>
               {saving ? (
-                <ButtonLoadingText text={editingRule ? "Saving…" : "Creating…"} />
+                <ButtonLoadingText
+                  text={editingRule ? "Saving…" : "Creating…"}
+                />
+              ) : editingRule ? (
+                "Save changes"
               ) : (
-                editingRule ? "Save changes" : "Create rule"
+                "Create rule"
               )}
             </Button>
           </DialogFooter>
@@ -1231,8 +1309,8 @@ const PrepaymentSettings = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete rule?</AlertDialogTitle>
             <AlertDialogDescription>
-              “{deletingRule?.name}” will stop applying to new orders immediately. This
-              cannot be undone.
+              “{deletingRule?.name}” will stop applying to new orders
+              immediately. This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

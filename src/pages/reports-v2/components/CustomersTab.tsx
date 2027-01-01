@@ -148,8 +148,8 @@ const CustomersTab: React.FC<Props> = ({
         {summaryCards.map((card, i) => (
           <div
             key={i}
-            className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className='text-xs text-slate-500 mb-1'>{card.label}</p>
+            className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className='text-xs text-muted-foreground mb-1'>{card.label}</p>
             <p className={`text-xl font-bold ${card.color}`}>
               {card.isCurrency
                 ? card.value
@@ -160,13 +160,13 @@ const CustomersTab: React.FC<Props> = ({
       </div>
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Customer Retention
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 One-time vs repeat customers (
                 {(rpSummary.repeatRate || 0).toFixed(1)}% repeat rate)
               </p>
@@ -195,13 +195,13 @@ const CustomersTab: React.FC<Props> = ({
           </CardContent>
         </Card>
 
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Customer Health Score
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Multi-dimensional customer metrics
               </p>
             </div>
@@ -239,13 +239,13 @@ const CustomersTab: React.FC<Props> = ({
         </Card>
       </div>
 
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader className='pb-2 flex flex-row items-center justify-between'>
           <div>
-            <CardTitle className='text-base font-semibold text-slate-900'>
+            <CardTitle className='text-base font-semibold text-foreground'>
               Geographic Distribution
             </CardTitle>
-            <p className='text-xs text-slate-500'>
+            <p className='text-xs text-muted-foreground'>
               Customer density across Bangladesh districts
             </p>
           </div>
@@ -264,13 +264,13 @@ const CustomersTab: React.FC<Props> = ({
         </CardContent>
       </Card>
 
-      <Card className='border-slate-100 shadow-sm'>
+      <Card className='border-border shadow-sm'>
         <CardHeader className='pb-2 flex flex-row items-center justify-between'>
           <div>
-            <CardTitle className='text-base font-semibold text-slate-900'>
+            <CardTitle className='text-base font-semibold text-foreground'>
               Top Customers by Spend
             </CardTitle>
-            <p className='text-xs text-slate-500'>
+            <p className='text-xs text-muted-foreground'>
               Bubble size = total spend, position = orders vs spend
             </p>
           </div>
@@ -332,50 +332,50 @@ const CustomersTab: React.FC<Props> = ({
             />
           </div>
 
-          <div className='bg-white rounded-lg border border-slate-100 overflow-hidden'>
-            <div className='px-4 py-2.5 border-b border-slate-100 flex items-center justify-between'>
-              <h4 className='text-sm font-semibold text-slate-900'>
+          <div className='bg-background rounded-lg border border-border overflow-hidden'>
+            <div className='px-4 py-2.5 border-b border-border flex items-center justify-between'>
+              <h4 className='text-sm font-semibold text-foreground'>
                 Customer Details
               </h4>
-              <span className='text-[10px] text-slate-400 bg-slate-50 px-2 py-0.5 rounded-full'>
+              <span className='text-[10px] text-muted-foreground bg-muted px-2 py-0.5 rounded-full'>
                 {clvData.length} customers
               </span>
             </div>
             <div className='overflow-x-auto max-h-96 overflow-y-auto'>
               <table className='w-full text-sm '>
                 <thead className='sticky top-0  z-10'>
-                  <tr className='bg-slate-100/80'>
-                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                  <tr className='bg-muted/80'>
+                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       #
                     </th>
-                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       Customer
                     </th>
-                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       Orders
                     </th>
-                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       Avg Order
                     </th>
-                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-right px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       Total Spend
                     </th>
-                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       First Order
                     </th>
-                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-slate-500 uppercase tracking-wider'>
+                    <th className='text-left px-4 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider'>
                       Last Order
                     </th>
                   </tr>
                 </thead>
-                <tbody className='divide-y divide-slate-50 '>
+                <tbody className='divide-y divide-border '>
                   {clvData.map((c, i) => {
                     const maxSpend = clvData[0]?.spend || 1;
                     const pct = (c.spend / maxSpend) * 100;
                     return (
                       <tr
                         key={i}
-                        className='hover:bg-slate-50/40 transition-colors'>
+                        className='hover:bg-muted/40 transition-colors'>
                         <td className='px-4 py-2.5'>
                           <div
                             className='w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-bold'
@@ -387,20 +387,20 @@ const CustomersTab: React.FC<Props> = ({
                           </div>
                         </td>
                         <td className='px-4 py-2.5'>
-                          <p className='font-medium text-slate-900'>{c.name}</p>
-                          <p className='text-[10px] text-slate-400'>
+                          <p className='font-medium text-foreground'>{c.name}</p>
+                          <p className='text-[10px] text-muted-foreground'>
                             {c.email}
                           </p>
                         </td>
-                        <td className='px-4 py-2.5 text-right font-medium text-slate-700 tabular-nums'>
+                        <td className='px-4 py-2.5 text-right font-medium text-foreground tabular-nums'>
                           {c.orders}
                         </td>
-                        <td className='px-4 py-2.5 text-right font-medium text-slate-700 tabular-nums'>
+                        <td className='px-4 py-2.5 text-right font-medium text-foreground tabular-nums'>
                           {formatCurrency(c.avgOrder)}
                         </td>
                         <td className='px-4 py-2.5 text-right'>
                           <div className='flex items-center justify-end gap-2'>
-                            <div className='w-16 bg-slate-100 rounded-full h-1.5'>
+                            <div className='w-16 bg-muted rounded-full h-1.5'>
                               <div
                                 className='h-1.5 rounded-full'
                                 style={{
@@ -409,12 +409,12 @@ const CustomersTab: React.FC<Props> = ({
                                 }}
                               />
                             </div>
-                            <span className='font-semibold text-slate-900 tabular-nums w-16 text-right'>
+                            <span className='font-semibold text-foreground tabular-nums w-16 text-right'>
                               {formatCurrency(c.spend)}
                             </span>
                           </div>
                         </td>
-                        <td className='px-4 py-2.5 text-xs text-slate-500'>
+                        <td className='px-4 py-2.5 text-xs text-muted-foreground'>
                           {c.firstOrder
                             ? new Date(c.firstOrder).toLocaleDateString(
                                 "en-US",
@@ -426,7 +426,7 @@ const CustomersTab: React.FC<Props> = ({
                               )
                             : "-"}
                         </td>
-                        <td className='px-4 py-2.5 text-xs text-slate-500'>
+                        <td className='px-4 py-2.5 text-xs text-muted-foreground'>
                           {c.lastOrder
                             ? new Date(c.lastOrder).toLocaleDateString(
                                 "en-US",
@@ -449,13 +449,13 @@ const CustomersTab: React.FC<Props> = ({
       </Card>
 
       {inactiveCustomers.length > 0 && (
-        <Card className='border-slate-100 shadow-sm'>
+        <Card className='border-border shadow-sm'>
           <CardHeader className='pb-2 flex flex-row items-center justify-between'>
             <div>
-              <CardTitle className='text-base font-semibold text-slate-900'>
+              <CardTitle className='text-base font-semibold text-foreground'>
                 Inactive Customers
               </CardTitle>
-              <p className='text-xs text-slate-500'>
+              <p className='text-xs text-muted-foreground'>
                 Customers who haven't ordered recently
               </p>
             </div>
@@ -470,13 +470,13 @@ const CustomersTab: React.FC<Props> = ({
               {inactiveCustomers.slice(0, 6).map((c, i) => (
                 <div
                   key={i}
-                  className='bg-slate-50 rounded-lg p-3 border border-slate-100'>
-                  <p className='font-medium text-slate-900 text-sm'>
+                  className='bg-muted rounded-lg p-3 border border-border'>
+                  <p className='font-medium text-foreground text-sm'>
                     {c.customerName}
                   </p>
-                  <p className='text-xs text-slate-500'>{c.email}</p>
+                  <p className='text-xs text-muted-foreground'>{c.email}</p>
                   <div className='flex justify-between mt-2 text-xs'>
-                    <span className='text-slate-500'>
+                    <span className='text-muted-foreground'>
                       {c.totalOrders} orders
                     </span>
                     <span className='text-red-600 font-medium'>
@@ -495,7 +495,7 @@ const CustomersTab: React.FC<Props> = ({
 
 const EmptyState = () => (
   <div className='flex items-center justify-center py-20'>
-    <p className='text-slate-500'>No customer data available.</p>
+    <p className='text-muted-foreground'>No customer data available.</p>
   </div>
 );
 

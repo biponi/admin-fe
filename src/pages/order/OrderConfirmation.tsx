@@ -115,25 +115,25 @@ export const OrderConfirmation: React.FC = () => {
   return (
     <MainView title='Order Confirmation'>
       <>
-        <div className='pb-8  bg-slate-50'>
+        <div className='pb-8 bg-muted dark:bg-background pt-2'>
           {/* ─── Mobile app-bar (native-app style) ─── */}
-          <div className='mobile:flex hidden sticky top-0 z-20 -mx-3 px-3 py-3 bg-white/95 backdrop-blur border-b border-gray-100 flex items-center justify-between'>
+          <div className='mobile:flex hidden sticky top-0 z-20 -mx-3 px-3 py-3 bg-background/95 backdrop-blur border-b border-border flex items-center justify-between'>
             <div className='flex items-center gap-2.5 min-w-0'>
               <button
                 onClick={() => navigate("/order")}
                 aria-label='Back'
-                className='w-9 h-9 shrink-0 rounded-full border border-gray-200 bg-white active:bg-gray-100
+                className='w-9 h-9 shrink-0 rounded-full border border-border bg-background active:bg-muted
                            flex items-center justify-center transition-colors'>
-                <ChevronLeft className='w-4.5 h-4.5 text-gray-700' />
+                <ChevronLeft className='w-4.5 h-4.5 text-foreground' />
               </button>
               <div className='h-9 w-9 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center'>
                 <CheckCircle2 className='h-5 w-5 text-primary' />
               </div>
               <div className='min-w-0'>
-                <h1 className='text-[15px] font-bold text-gray-900 truncate leading-tight'>
+                <h1 className='text-[15px] font-bold text-foreground truncate leading-tight'>
                   Order Confirmation
                 </h1>
-                <p className='text-[11px] text-gray-400 truncate mt-0.5'>
+                <p className='text-[11px] text-muted-foreground truncate mt-0.5'>
                   Verify processing orders before packaging
                 </p>
               </div>
@@ -142,11 +142,11 @@ export const OrderConfirmation: React.FC = () => {
               onClick={handleRefresh}
               disabled={loading}
               aria-label='Refresh'
-              className='w-9 h-9 shrink-0 rounded-full border border-gray-200 bg-white active:bg-gray-100
+              className='w-9 h-9 shrink-0 rounded-full border border-border bg-background active:bg-muted
                          flex items-center justify-center disabled:opacity-50 transition-colors'>
               <RefreshCw
                 className={cn(
-                  "w-4 h-4 text-gray-600",
+                  "w-4 h-4 text-muted-foreground",
                   loading && "animate-spin",
                 )}
               />
@@ -154,13 +154,13 @@ export const OrderConfirmation: React.FC = () => {
           </div>
 
           {/* ─── Desktop page header ─── */}
-          <div className='sticky top-0 bg-white/70 pb-4 px-40 backdrop-blur border-b border-gray-100 hidden md:flex items-center justify-between pt-4'>
+          <div className='sticky top-0 bg-background/70 py-4 px-40 backdrop-blur border-b border-border hidden md:flex items-center justify-between pt-4'>
             <div className='flex items-center gap-3'>
               <button
                 onClick={() => navigate("/order")}
-                className='w-8 h-8 rounded-lg border border-gray-200 bg-white hover:bg-gray-50
+                className='w-8 h-8 rounded-lg border border-border bg-background hover:bg-muted
                            flex items-center justify-center transition-colors shadow-sm'>
-                <ChevronLeft className='w-4 h-4 text-gray-600' />
+                <ChevronLeft className='w-4 h-4 text-muted-foreground' />
               </button>
               <div className='flex items-center justify-center h-10 w-10 rounded-lg bg-primary text-primary-foreground shadow-sm'>
                 <CheckCircle2 className='h-5 w-5' />
@@ -176,14 +176,14 @@ export const OrderConfirmation: React.FC = () => {
             </div>
 
             <div className='flex items-center gap-3'>
-              <span className='rounded-md px-2.5 py-1 text-base font-semibold text-gray-500 tabular-nums'>
+              <span className='rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
                 {totalCount} total
               </span>
               <button
                 onClick={handleRefresh}
                 disabled={loading}
-                className='flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200
-                           bg-white hover:bg-gray-50 text-sm font-medium text-gray-600
+                className='flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border
+                           bg-background hover:bg-muted text-sm font-medium text-muted-foreground
                            disabled:opacity-50 transition-colors shadow-sm'>
                 <RefreshCw
                   className={cn("w-3.5 h-3.5", loading && "animate-spin")}
@@ -194,9 +194,9 @@ export const OrderConfirmation: React.FC = () => {
           </div>
 
           {/* ─── Panel: the whole workspace lives inside one cohesive surface ─── */}
-          <div className=' w-full md:max-w-7xl mx-auto rounded-2xl border bg-white sm:shadow-sm overflow-hidden '>
+          <div className=' w-full md:max-w-7xl mx-auto rounded-2xl border bg-background sm:shadow-sm overflow-hidden '>
             {/* Stats strip */}
-            <div className='grid grid-cols-3 divide-x divide-gray-100 border-b border-gray-100'>
+            <div className='grid grid-cols-3 divide-x divide-gray-100 border-b border-border dark:bg-background py-2'>
               {stats.map(({ label, value, icon: Icon, accent, bg }) => (
                 <div
                   key={label}
@@ -209,10 +209,10 @@ export const OrderConfirmation: React.FC = () => {
                     <Icon className={cn("w-4 h-4", accent)} />
                   </div>
                   <div className='min-w-0'>
-                    <p className='text-lg sm:text-xl font-bold text-gray-900 leading-none tabular-nums'>
+                    <p className='text-lg sm:text-xl font-bold text-foreground leading-none tabular-nums'>
                       {value}
                     </p>
-                    <p className='text-[10px] sm:text-[11px] font-medium text-gray-500 mt-1 truncate'>
+                    <p className='text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-1 truncate'>
                       {label}
                     </p>
                   </div>
@@ -221,14 +221,14 @@ export const OrderConfirmation: React.FC = () => {
             </div>
 
             {/* Toolbar — desktop */}
-            <div className='hidden md:flex items-center justify-between flex-wrap gap-3 px-5 py-3 border-b border-gray-100 bg-gray-50/40'>
-              <p className='text-xs text-gray-400 font-medium'>
+            <div className='hidden md:flex items-center justify-between flex-wrap gap-3 px-5 py-3 border-b border-border bg-muted/40'>
+              <p className='text-xs text-muted-foreground font-medium'>
                 Showing{" "}
-                <span className='text-gray-700 font-semibold'>
+                <span className='text-foreground font-semibold'>
                   {orders.length}
                 </span>{" "}
                 of{" "}
-                <span className='text-gray-700 font-semibold'>
+                <span className='text-foreground font-semibold'>
                   {totalCount}
                 </span>{" "}
                 orders
@@ -237,7 +237,7 @@ export const OrderConfirmation: React.FC = () => {
               <div className='flex items-center gap-3'>
                 {/* Search */}
                 <div className='relative'>
-                  <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400' />
+                  <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground' />
                   <Input
                     type='text'
                     placeholder='Search by order # or phone...'
@@ -246,12 +246,12 @@ export const OrderConfirmation: React.FC = () => {
                       setSearchQuery(e.target.value);
                       handlePageChange(0);
                     }}
-                    className='pl-8 pr-8 h-8 w-52 text-xs rounded-lg border-gray-200 bg-white shadow-sm focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400'
+                    className='pl-8 pr-8 h-8 w-52 text-xs rounded-lg border-border bg-background shadow-sm focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400'
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
-                      className='absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600'>
+                      className='absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground/70 hover:text-muted-foreground'>
                       <X className='w-3 h-3' />
                     </button>
                   )}
@@ -259,19 +259,21 @@ export const OrderConfirmation: React.FC = () => {
 
                 {/* Sort indicator */}
                 <div className='flex items-center gap-1.5 px-2.5 py-1  cursor-not-allowed'>
-                  <ArrowUpDown className='w-3 h-3 text-gray-400' />
-                  <span className='text-[11px] text-gray-700 font-semibold'>
+                  <ArrowUpDown className='w-3 h-3 text-muted-foreground' />
+                  <span className='text-[11px] text-foreground font-semibold'>
                     Oldest first
                   </span>
                 </div>
 
                 {/* Page size */}
                 <div className='flex items-center gap-1.5'>
-                  <span className='text-xs text-gray-400'>Per page</span>
+                  <span className='text-xs text-muted-foreground'>
+                    Per page
+                  </span>
                   <Select
                     value={String(limit)}
                     onValueChange={(v) => handleLimitChange(Number(v))}>
-                    <SelectTrigger className='h-8 w-[68px] text-xs rounded-lg border-gray-200 bg-white shadow-sm'>
+                    <SelectTrigger className='h-8 w-[68px] text-xs rounded-lg border-border bg-background shadow-sm'>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -290,9 +292,9 @@ export const OrderConfirmation: React.FC = () => {
             </div>
 
             {/* Toolbar — mobile */}
-            <div className='mobile:flex hidden items-center gap-2 px-3 py-2.5 border-b border-gray-100 bg-gray-50/40'>
+            <div className='mobile:flex hidden items-center gap-2 px-3 py-2.5 border-b border-border bg-muted/40'>
               <div className='relative flex-1'>
-                <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400' />
+                <Search className='absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground' />
                 <Input
                   type='text'
                   placeholder='Search order # or phone'
@@ -301,12 +303,12 @@ export const OrderConfirmation: React.FC = () => {
                     setSearchQuery(e.target.value);
                     handlePageChange(0);
                   }}
-                  className='pl-8 pr-8 h-9 text-sm rounded-xl border-gray-200 bg-white'
+                  className='pl-8 pr-8 h-9 text-sm rounded-xl border-border bg-background'
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className='absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400'>
+                    className='absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground'>
                     <X className='w-3.5 h-3.5' />
                   </button>
                 )}
@@ -314,19 +316,21 @@ export const OrderConfirmation: React.FC = () => {
               <button
                 onClick={() => setMobileFilterOpen(true)}
                 aria-label='Sort and display options'
-                className='w-9 h-9 shrink-0 rounded-xl border border-gray-200 bg-white active:bg-gray-100
+                className='w-9 h-9 shrink-0 rounded-xl border border-border bg-background active:bg-muted
                            flex items-center justify-center transition-colors'>
-                <SlidersHorizontal className='w-4 h-4 text-gray-600' />
+                <SlidersHorizontal className='w-4 h-4 text-muted-foreground' />
               </button>
             </div>
 
-            <p className='mobile:block hidden px-3 pt-2.5 text-[11px] text-gray-400 font-medium'>
+            <p className='mobile:block hidden px-3 pt-2.5 text-[11px] text-muted-foreground font-medium'>
               Showing{" "}
-              <span className='text-gray-700 font-semibold'>
+              <span className='text-foreground font-semibold'>
                 {orders.length}
               </span>{" "}
               of{" "}
-              <span className='text-gray-700 font-semibold'>{totalCount}</span>{" "}
+              <span className='text-foreground font-semibold'>
+                {totalCount}
+              </span>{" "}
               orders
             </p>
 
@@ -337,7 +341,7 @@ export const OrderConfirmation: React.FC = () => {
                   {[...Array(6)].map((_, i) => (
                     <div
                       key={i}
-                      className='rounded-xl border border-gray-100 bg-white p-4 space-y-3'>
+                      className='rounded-xl border border-border bg-background p-4 space-y-3'>
                       <div className='flex items-start justify-between'>
                         <div className='space-y-1.5'>
                           <Skeleton className='h-5 w-28' />
@@ -357,15 +361,15 @@ export const OrderConfirmation: React.FC = () => {
               ) : orders.length === 0 ? (
                 <>
                   {/* Desktop empty state */}
-                  <div className='hidden md:flex flex-col items-center justify-center py-16 sm:py-20 gap-3 rounded-xl border border-dashed border-gray-200 bg-gray-50/50'>
-                    <div className='w-14 h-14 rounded-2xl bg-white border border-gray-100 shadow-sm flex items-center justify-center'>
-                      <ClipboardList className='w-6 h-6 text-gray-300' />
+                  <div className='hidden md:flex flex-col items-center justify-center py-16 sm:py-20 gap-3 rounded-xl border border-dashed border-border bg-muted/50'>
+                    <div className='w-14 h-14 rounded-2xl bg-background border border-border shadow-sm flex items-center justify-center'>
+                      <ClipboardList className='w-6 h-6 text-muted-foreground' />
                     </div>
                     <div className='text-center px-4'>
-                      <p className='text-sm font-semibold text-gray-700'>
+                      <p className='text-sm font-semibold text-foreground'>
                         No orders pending confirmation
                       </p>
-                      <p className='text-xs text-gray-400 mt-1'>
+                      <p className='text-xs text-muted-foreground mt-1'>
                         All processing orders have been handled.
                       </p>
                     </div>
@@ -410,15 +414,15 @@ export const OrderConfirmation: React.FC = () => {
 
             {/* ─── Pagination footer ─── */}
             {totalPages > 1 && (
-              <div className='flex items-center justify-between px-3 sm:px-5 py-3 border-t border-gray-100 bg-gray-50/40'>
+              <div className='flex items-center justify-between px-3 sm:px-5 py-3 border-t border-border bg-muted/40'>
                 {/* Desktop pager */}
-                <p className='hidden md:block text-xs text-gray-400 tabular-nums'>
+                <p className='hidden md:block text-xs text-muted-foreground tabular-nums'>
                   Page{" "}
-                  <span className='font-semibold text-gray-700'>
+                  <span className='font-semibold text-foreground'>
                     {currentPage + 1}
                   </span>{" "}
                   of{" "}
-                  <span className='font-semibold text-gray-700'>
+                  <span className='font-semibold text-foreground'>
                     {totalPages}
                   </span>
                 </p>
@@ -427,8 +431,8 @@ export const OrderConfirmation: React.FC = () => {
                   <button
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 0 || loading}
-                    className='w-8 h-8 rounded-lg border border-gray-200 bg-white flex items-center justify-center
-                               text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed
+                    className='w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center
+                               text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed
                                transition-colors shadow-sm'>
                     <PrevIcon className='w-4 h-4' />
                   </button>
@@ -443,7 +447,7 @@ export const OrderConfirmation: React.FC = () => {
                           "w-8 h-8 rounded-lg text-xs font-semibold transition-colors",
                           page === currentPage
                             ? "bg-indigo-600 text-white shadow-sm shadow-indigo-100"
-                            : "border border-gray-200 bg-white text-gray-500 hover:bg-gray-50",
+                            : "border border-border bg-background text-muted-foreground hover:bg-muted",
                         )}>
                         {page + 1}
                       </button>
@@ -453,8 +457,8 @@ export const OrderConfirmation: React.FC = () => {
                   <button
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage >= totalPages - 1 || loading}
-                    className='w-8 h-8 rounded-lg border border-gray-200 bg-white flex items-center justify-center
-                               text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed
+                    className='w-8 h-8 rounded-lg border border-border bg-background flex items-center justify-center
+                               text-muted-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed
                                transition-colors shadow-sm'>
                     <ChevronRight className='w-4 h-4' />
                   </button>
@@ -465,20 +469,20 @@ export const OrderConfirmation: React.FC = () => {
                   <button
                     onClick={() => handlePageChange(currentPage - 1)}
                     disabled={currentPage === 0 || loading}
-                    className='flex-1 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center gap-1
-                               text-sm font-medium text-gray-600 active:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed
+                    className='flex-1 h-10 rounded-xl border border-border bg-background flex items-center justify-center gap-1
+                               text-sm font-medium text-muted-foreground active:bg-muted disabled:opacity-40 disabled:cursor-not-allowed
                                transition-colors'>
                     <PrevIcon className='w-4 h-4' />
                     Prev
                   </button>
-                  <span className='text-xs font-semibold text-gray-500 tabular-nums px-2 shrink-0'>
+                  <span className='text-xs font-semibold text-muted-foreground tabular-nums px-2 shrink-0'>
                     {currentPage + 1} / {totalPages}
                   </span>
                   <button
                     onClick={() => handlePageChange(currentPage + 1)}
                     disabled={currentPage >= totalPages - 1 || loading}
-                    className='flex-1 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center gap-1
-                               text-sm font-medium text-gray-600 active:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed
+                    className='flex-1 h-10 rounded-xl border border-border bg-background flex items-center justify-center gap-1
+                               text-sm font-medium text-muted-foreground active:bg-muted disabled:opacity-40 disabled:cursor-not-allowed
                                transition-colors'>
                     Next
                     <ChevronRight className='w-4 h-4' />
@@ -502,21 +506,21 @@ export const OrderConfirmation: React.FC = () => {
               <DrawerTitle>Sort & display</DrawerTitle>
             </DrawerHeader>
             <div className='px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-3'>
-              <div className='flex items-center justify-between rounded-xl border border-gray-200 px-3.5 py-3'>
+              <div className='flex items-center justify-between rounded-xl border border-border px-3.5 py-3'>
                 <div>
-                  <p className='text-xs font-semibold text-gray-700'>
+                  <p className='text-xs font-semibold text-foreground'>
                     Sort order
                   </p>
-                  <p className='text-[11px] text-gray-400 mt-0.5'>
+                  <p className='text-[11px] text-muted-foreground mt-0.5'>
                     Oldest orders first
                   </p>
                 </div>
-                <span className='text-[11px] font-medium text-gray-400'>
+                <span className='text-[11px] font-medium text-muted-foreground'>
                   Default
                 </span>
               </div>
-              <div className='flex items-center justify-between rounded-xl border border-gray-200 px-3.5 py-3'>
-                <p className='text-xs font-semibold text-gray-700'>
+              <div className='flex items-center justify-between rounded-xl border border-border px-3.5 py-3'>
+                <p className='text-xs font-semibold text-foreground'>
                   Orders per page
                 </p>
                 <Select

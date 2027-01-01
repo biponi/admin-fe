@@ -33,19 +33,19 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
     })) || [];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+    <div className="bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-4 md:p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-border">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0">
               <CreditCard className="h-4.5 w-4.5 text-indigo-600" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-lg font-semibold text-foreground">
                 Payment Methods
               </h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Payment method breakdown and analytics
               </p>
             </div>
@@ -53,7 +53,7 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
               onClick={onDownload}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors">
               <Download className="h-3.5 w-3.5" />
               Download
             </button>
@@ -70,7 +70,7 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
               <CreditCard className="h-4 w-4" />
               <p className="text-sm font-medium">Total Transactions</p>
             </div>
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-foreground">
               {data.summary?.totalTransactions || 0}
             </p>
           </div>
@@ -78,18 +78,18 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
             <p className="text-sm font-medium text-emerald-600 mb-2">
               Total Amount
             </p>
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-foreground">
               {formatCurrency(data.summary?.totalAmount || 0)}
             </p>
           </div>
         </div>
 
         {/* Chart */}
-        <div className="bg-slate-50 rounded-xl p-4">
-          <h4 className="text-sm font-semibold text-slate-900 mb-1">
+        <div className="bg-muted rounded-xl p-4">
+          <h4 className="text-sm font-semibold text-foreground mb-1">
             Payment Distribution
           </h4>
-          <p className="text-xs text-slate-500 mb-4">
+          <p className="text-xs text-muted-foreground mb-4">
             Amount distribution by payment method
           </p>
           <ResponsiveContainer width="100%" height={200}>
@@ -126,29 +126,29 @@ const PaymentMethodsCard: React.FC<PaymentMethodsCardProps> = ({
 
         {/* Breakdown List */}
         <div>
-          <h4 className="text-sm font-semibold text-slate-900 mb-3">
+          <h4 className="text-sm font-semibold text-foreground mb-3">
             Method Breakdown
           </h4>
           <div className="space-y-2">
             {data.breakdown?.map((method: any, index: number) => (
               <div
                 key={index}
-                className="flex items-center justify-between p-3 bg-slate-50 rounded-xl border border-slate-100 hover:bg-slate-100/70 hover:border-slate-200 transition-colors">
+                className="flex items-center justify-between p-3 bg-muted rounded-xl border border-border/60 hover:bg-muted/70 hover:border-border transition-colors">
                 <div className="flex items-center gap-3">
                   <div
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                   />
                   <div>
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-foreground">
                       {method.paymentType.toUpperCase()}
                     </p>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-muted-foreground">
                       {method.transactionCount} transactions
                     </p>
                   </div>
                 </div>
-                <p className="font-bold text-slate-900">
+                <p className="font-bold text-foreground">
                   {formatCurrency(method.totalAmount)}
                 </p>
               </div>

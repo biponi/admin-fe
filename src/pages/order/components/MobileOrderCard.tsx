@@ -195,7 +195,7 @@ const MobileOrderCard: React.FC<Props> = ({
     <>
       <div
         className={cn(
-          "bg-white rounded-xl border-x-0 border-t-0 border-b border-gray-200 drop-shadow-md hover:shadow-sm transition-all duration-300 overflow-hidden active:scale-[0.98]",
+          "bg-background rounded-xl border-x-0 border-t-0 border-b border-border drop-shadow-md hover:shadow-sm transition-all duration-300 overflow-hidden active:scale-[0.98]",
           isBulkAdded && "ring-2 ring-primary ring-offset-0",
         )}>
         {/* Header */}
@@ -215,7 +215,7 @@ const MobileOrderCard: React.FC<Props> = ({
                     type='checkbox'
                     checked={isBulkAdded}
                     onChange={() => handleBulkCheck(!isBulkAdded)}
-                    className='w-5 h-5 text-primary border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-primary/20 transition-colors'
+                    className='w-5 h-5 text-primary border-2 border-border rounded-xl focus:ring-2 focus:ring-primary/20 transition-colors'
                   />
                   {isBulkAdded && (
                     <div className='absolute inset-0 bg-primary/20 rounded-md animate-pulse pointer-events-none' />
@@ -226,7 +226,7 @@ const MobileOrderCard: React.FC<Props> = ({
               <div className='h-8 w-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-sm'>
                 <Package className='h-4 w-4 text-white' />
               </div>
-              <span className='font-semibold text-lg text-gray-900'>
+              <span className='font-semibold text-lg text-foreground'>
                 #{orderNumber}
               </span>
             </div>
@@ -254,7 +254,7 @@ const MobileOrderCard: React.FC<Props> = ({
                   <Button
                     variant='ghost'
                     size='sm'
-                    className='h-8 w-8 p-0 hover:bg-gray-100 rounded-full'>
+                    className='h-8 w-8 p-0 hover:bg-muted rounded-full'>
                     <MoreVertical className='h-4 w-4' />
                   </Button>
                 </DropdownMenuTrigger>
@@ -307,12 +307,12 @@ const MobileOrderCard: React.FC<Props> = ({
         {/* Status & Provider */}
         <div className='px-4 pb-3'>
           <div className='flex items-center justify-between text-xs'>
-            <div className='flex items-center gap-2 text-gray-600'>
+            <div className='flex items-center gap-2 text-muted-foreground'>
               <Clock className='h-3 w-3' />
               <span>{getRelativeTime(updatedAt)}</span>
             </div>
             {provider && status === "shipped" && (
-              <div className='flex items-center gap-1 text-gray-600'>
+              <div className='flex items-center gap-1 text-muted-foreground'>
                 <Truck className='h-3 w-3' />
                 <span className='font-medium'>{provider}</span>
               </div>
@@ -322,21 +322,21 @@ const MobileOrderCard: React.FC<Props> = ({
 
         {/* Customer Info */}
         <div className='px-4 pb-3'>
-          <div className='flex items-center gap-3 p-3 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl'>
+          <div className='flex items-center gap-3 p-3 bg-muted rounded-xl'>
             <Avatar className='h-10 w-10 border-2 border-white shadow-sm'>
               <AvatarFallback className='bg-gradient-to-br from-blue-500 to-purple-600 text-white text-sm font-semibold'>
                 {customerName?.charAt(0)?.toUpperCase() || "?"}
               </AvatarFallback>
             </Avatar>
             <div className='flex-1 min-w-0'>
-              <h3 className='font-semibold text-gray-900 truncate'>
+              <h3 className='font-semibold text-foreground truncate'>
                 {customerName}
               </h3>
-              <div className='flex items-center gap-1 text-xs text-gray-600 mt-0.5'>
+              <div className='flex items-center gap-1 text-xs text-muted-foreground mt-0.5'>
                 <MapPin className='h-3 w-3' />
                 <span>{district}</span>
               </div>
-              <div className='flex items-center gap-1 text-sm text-gray-600 mt-0.5'>
+              <div className='flex items-center gap-1 text-sm text-muted-foreground mt-0.5'>
                 <Phone className='h-3 w-3' />
                 <span>{customerPhoneNumber}</span>
               </div>
@@ -344,7 +344,7 @@ const MobileOrderCard: React.FC<Props> = ({
             <Button
               variant='ghost'
               size='sm'
-              className='h-8 w-8 p-0 rounded-full bg-white shadow-sm hover:bg-gray-100'
+              className='h-8 w-8 p-0 rounded-full bg-background shadow-sm hover:bg-muted'
               asChild>
               <a href={`tel:${customerPhoneNumber}`}>
                 <Phone className='h-4 w-4' />

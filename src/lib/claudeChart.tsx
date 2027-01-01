@@ -26,7 +26,7 @@ import {
   type ChartData,
   type ChartOptions,
 } from "chart.js";
-import { claudeHex } from "./claude";
+import { claudeHex, claudeHexDark } from "./claude";
 
 ChartJS.register(
   CategoryScale,
@@ -167,6 +167,14 @@ export const statusColors = {
   neutral: { text: "#57554D", bg: "#F5F1EA", border: "#E8E4DC" },
 } as const;
 
+/** Dark-surface counterpart of statusColors — same hues, flipped for contrast on a dark card. */
+export const statusColorsDark = {
+  good: { text: "#4ADE80", bg: "#0F2A1A", border: "#1E4430" },
+  warn: { text: "#FACC15", bg: "#2A2310", border: "#473816" },
+  bad: { text: "#FB7185", bg: "#2A1016", border: "#47202A" },
+  neutral: { text: "#A6A6A6", bg: "#262626", border: "#292929" },
+} as const;
+
 /** Shared tooltip / legend / scale chrome (text always in ink tokens). */
 export const claudeChartTheme = {
   tooltip: {
@@ -204,6 +212,30 @@ export const claudeChartTheme = {
       grid: { color: "#E8E4DC", drawTicks: false },
       border: { color: "#D8D3C8" },
       ticks: { color: "#8A877D", font: { size: 11 } },
+      beginAtZero: true,
+    },
+  },
+} as const;
+
+/** Dark-surface counterpart of claudeChartTheme — tooltip stays the same (it's already a dark chip). */
+export const claudeChartThemeDark = {
+  tooltip: claudeChartTheme.tooltip,
+  legend: {
+    labels: {
+      ...claudeChartTheme.legend.labels,
+      color: claudeHexDark.mutedInk,
+    },
+  },
+  scales: {
+    x: {
+      grid: { color: claudeHexDark.border, drawTicks: false },
+      border: { color: claudeHexDark.borderStrong },
+      ticks: { color: claudeHexDark.faintInk, font: { size: 11 } },
+    },
+    y: {
+      grid: { color: claudeHexDark.border, drawTicks: false },
+      border: { color: claudeHexDark.borderStrong },
+      ticks: { color: claudeHexDark.faintInk, font: { size: 11 } },
       beginAtZero: true,
     },
   },

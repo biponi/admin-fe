@@ -118,12 +118,12 @@ export function ReturnOrderDetailPanel({
     iconColor: string;
     children: React.ReactNode;
   }) => (
-    <div className="rounded-xl border border-gray-100 bg-white overflow-hidden">
-      <div className="flex items-center gap-2.5 px-4 py-2.5 bg-gray-50/70 border-b border-gray-100">
+    <div className="rounded-xl border border-border bg-background overflow-hidden">
+      <div className="flex items-center gap-2.5 px-4 py-2.5 bg-muted/70 border-b border-border">
         <span className={cn("p-1.5 rounded-lg", iconBg)}>
           <Icon className={cn("h-3.5 w-3.5", iconColor)} />
         </span>
-        <span className="text-[12px] font-bold uppercase tracking-widest text-gray-500">
+        <span className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground">
           {title}
         </span>
       </div>
@@ -142,14 +142,14 @@ export function ReturnOrderDetailPanel({
     value: React.ReactNode;
     valueClass?: string;
   }) => (
-    <div className="flex items-center justify-between gap-4 py-2.5 border-b border-gray-50 last:border-0">
-      <span className="flex items-center gap-1.5 text-xs font-medium text-gray-400 shrink-0">
+    <div className="flex items-center justify-between gap-4 py-2.5 border-b border-border last:border-0">
+      <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground shrink-0">
         {Icon && <Icon className="h-3 w-3" />}
         {label}
       </span>
       <span
         className={cn(
-          "text-sm font-semibold text-gray-900 text-right truncate",
+          "text-sm font-semibold text-foreground text-right truncate",
           valueClass
         )}
       >
@@ -164,18 +164,18 @@ export function ReturnOrderDetailPanel({
         className={cn(
           "flex flex-col gap-0 p-0",
           "w-full sm:max-w-md",
-          "bg-gray-50 border-l border-gray-100"
+          "bg-muted border-l border-border"
         )}
       >
         {/* Header */}
-        <div className="px-5 pt-5 pb-4 bg-white border-b border-gray-100">
+        <div className="px-5 pt-5 pb-4 bg-background border-b border-border">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 min-w-0">
               <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 bg-orange-50">
                 <StatusIcon className="h-4.5 w-4.5 text-orange-600" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-base font-semibold text-gray-900 leading-tight">
+                <h2 className="text-base font-semibold text-foreground leading-tight">
                   Return #{returnOrder.orderNumber}
                 </h2>
                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
@@ -188,7 +188,7 @@ export function ReturnOrderDetailPanel({
                     <StatusIcon className="h-2.5 w-2.5" />
                     {statusConfig.label}
                   </span>
-                  <span className="text-xs font-medium text-gray-400">
+                  <span className="text-xs font-medium text-muted-foreground">
                     {dayjs(returnOrder.timestamps?.createdAt).format(
                       "MMM D, YYYY"
                     )}
@@ -228,11 +228,11 @@ export function ReturnOrderDetailPanel({
 
           {/* Original Order Number */}
           {returnOrder.originalOrderNumber && (
-            <div className="mt-2 px-3 py-2 bg-gray-50 border border-gray-100 rounded-lg">
-              <span className="text-xs font-medium text-gray-500">
+            <div className="mt-2 px-3 py-2 bg-muted border border-border rounded-lg">
+              <span className="text-xs font-medium text-muted-foreground">
                 Original Order:{" "}
               </span>
-              <span className="text-xs font-bold text-gray-900">
+              <span className="text-xs font-bold text-foreground">
                 #{returnOrder.originalOrderNumber}
               </span>
             </div>
@@ -253,28 +253,28 @@ export function ReturnOrderDetailPanel({
                 {returnOrder.products?.map((product, index) => (
                   <div
                     key={index}
-                    className="flex items-start gap-2.5 py-3 border-b border-gray-50 last:border-0"
+                    className="flex items-start gap-2.5 py-3 border-b border-border last:border-0"
                   >
                     {product?.thumbnail ? (
                       <img
                         src={product.thumbnail}
                         alt={product?.name ?? "Product"}
-                        className="w-11 h-11 rounded-lg object-cover border border-gray-100 flex-shrink-0 bg-white"
+                        className="w-11 h-11 rounded-lg object-cover border border-border flex-shrink-0 bg-background"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = PlaceHolderImage;
                         }}
                       />
                     ) : (
-                      <div className="w-11 h-11 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center flex-shrink-0">
-                        <Package className="h-4 w-4 text-gray-300" />
+                      <div className="w-11 h-11 rounded-lg border border-dashed border-border bg-muted flex items-center justify-center flex-shrink-0">
+                        <Package className="h-4 w-4 text-muted-foreground" />
                       </div>
                     )}
 
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 uppercase leading-snug mb-1 line-clamp-2">
+                      <p className="text-sm font-semibold text-foreground uppercase leading-snug mb-1 line-clamp-2">
                         {product?.name}
                       </p>
-                      <p className="text-[12px] text-gray-400 mb-1.5">
+                      <p className="text-[12px] text-muted-foreground mb-1.5">
                         Qty: {product?.quantity}
                       </p>
                       {!!product?.variation && (
@@ -293,7 +293,7 @@ export function ReturnOrderDetailPanel({
                       <p className="text-sm font-bold text-orange-600 tabular-nums">
                         {formatCurrency(product?.totalPrice)}
                       </p>
-                      <p className="text-[12px] text-gray-400 mt-1 tabular-nums">
+                      <p className="text-[12px] text-muted-foreground mt-1 tabular-nums">
                         {formatCurrency(product?.unitPrice)} each
                       </p>
                     </div>
@@ -359,16 +359,16 @@ export function ReturnOrderDetailPanel({
                 iconColor="text-indigo-600"
               >
                 <div className="py-3 space-y-2">
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-sm font-semibold text-foreground">
                     {returnOrder.customer?.name}
                   </p>
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-                    <Phone className="h-3 w-3 text-gray-300" />
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Phone className="h-3 w-3 text-muted-foreground" />
                     {returnOrder.customer?.phoneNumber}
                   </p>
                   {returnOrder.customer?.email && (
-                    <p className="flex items-center gap-1.5 text-xs font-medium text-gray-500 truncate">
-                      <Mail className="h-3 w-3 text-gray-300" />
+                    <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground truncate">
+                      <Mail className="h-3 w-3 text-muted-foreground" />
                       {returnOrder.customer.email}
                     </p>
                   )}
@@ -383,13 +383,13 @@ export function ReturnOrderDetailPanel({
                 iconColor="text-green-600"
               >
                 <div className="py-3 space-y-2">
-                  <p className="text-sm font-semibold text-gray-800">
+                  <p className="text-sm font-semibold text-foreground">
                     {returnOrder.shipping?.division}
                   </p>
-                  <p className="text-xs font-medium text-gray-700">
+                  <p className="text-xs font-medium text-foreground">
                     {returnOrder.shipping?.district}
                   </p>
-                  <p className="text-xs font-medium text-gray-500 leading-relaxed">
+                  <p className="text-xs font-medium text-muted-foreground leading-relaxed">
                     {returnOrder.shipping?.address}
                   </p>
                 </div>
@@ -405,7 +405,7 @@ export function ReturnOrderDetailPanel({
                     Return Notes
                   </span>
                 </div>
-                <p className="text-xs font-medium text-gray-700 leading-relaxed italic">
+                <p className="text-xs font-medium text-foreground leading-relaxed italic">
                   "{returnOrder.notes}"
                 </p>
               </div>
@@ -423,13 +423,13 @@ export function ReturnOrderDetailPanel({
                   {returnOrder.payment.map((payment, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0"
+                      className="flex items-center justify-between py-2 border-b border-border last:border-0"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium text-gray-500 capitalize">
+                        <span className="text-xs font-medium text-muted-foreground capitalize">
                           {payment.paymentType}
                         </span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-muted-foreground">
                           {dayjs(payment.date).format("MMM D, YYYY")}
                         </span>
                       </div>
@@ -447,8 +447,8 @@ export function ReturnOrderDetailPanel({
         </ScrollArea>
 
         {/* Footer */}
-        <div className="shrink-0 px-4 py-3 bg-white border-t border-gray-100 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-400 min-w-0">
+        <div className="shrink-0 px-4 py-3 bg-background border-t border-border flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground min-w-0">
             <Clock className="h-3 w-3 shrink-0" />
             <span className="truncate">
               Processed{" "}
@@ -464,7 +464,7 @@ export function ReturnOrderDetailPanel({
           <Button
             variant="outline"
             size="sm"
-            className="text-xs border-gray-200 text-gray-600 hover:text-gray-900"
+            className="text-xs border-border text-muted-foreground hover:text-foreground"
             onClick={onClose}
           >
             Close

@@ -133,7 +133,6 @@ const TAB_BADGE_COLORS: Record<string, string> = {
   amber: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
 };
 
-
 /* ─────────────────────────────────────────────────────────
    Main component
 ───────────────────────────────────────────────────────── */
@@ -840,13 +839,13 @@ export const OrderListV2: React.FC = () => {
      RENDER
   ═══════════════════════════════════════════════════════ */
   return (
-    <div className='flex flex-col h-full bg-gray-50/60'>
+    <div className='flex flex-col h-full bg-muted/60'>
       {/* ── Header ───────────────────────────────────────── */}
       <motion.header
         variants={fadeIn}
         initial='hidden'
         animate='visible'
-        className='bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm'>
+        className='bg-background border-b border-border sticky top-0 z-40 shadow-sm'>
         {/* Top row: title + actions */}
         <div className='px-4 sm:px-6 lg:px-8'>
           <div className='flex items-center justify-between h-16 gap-4'>
@@ -856,13 +855,13 @@ export const OrderListV2: React.FC = () => {
                 <LayoutList className='h-4 w-4 text-white' />
               </div>
               <div className='min-w-0'>
-                <h1 className='text-lg font-semibold text-gray-900 truncate leading-tight'>
+                <h1 className='text-lg font-semibold text-foreground truncate leading-tight'>
                   Orders
-                  <span className='ml-2 text-xs font-medium text-gray-400 tracking-wide uppercase align-middle'>
+                  <span className='ml-2 text-xs font-medium text-muted-foreground tracking-wide uppercase align-middle'>
                     Beta 2.1
                   </span>
                 </h1>
-                <p className='text-xs text-gray-500 leading-none mt-0.5'>
+                <p className='text-xs text-muted-foreground leading-none mt-0.5'>
                   {totalOrders.toLocaleString()} orders total
                 </p>
               </div>
@@ -875,7 +874,7 @@ export const OrderListV2: React.FC = () => {
                 size='sm'
                 onClick={refreshOrders}
                 disabled={isRefreshing}
-                className='hidden sm:flex items-center gap-1.5 h-9 text-gray-600 border-gray-200 hover:bg-gray-50'>
+                className='hidden sm:flex items-center gap-1.5 h-9 text-muted-foreground border-border hover:bg-muted'>
                 <RefreshCw
                   className={cn("h-3.5 w-3.5", isRefreshing && "animate-spin")}
                 />
@@ -900,7 +899,7 @@ export const OrderListV2: React.FC = () => {
             {/* Tabs — scrollable on mobile */}
             <div className='flex-1 min-w-0 overflow-x-auto no-scrollbar'>
               <Tabs value={activeTab} onValueChange={handleTabChange}>
-                <TabsList className='h-9 bg-gray-100/80 p-1 rounded-lg inline-flex gap-0.5 w-max'>
+                <TabsList className='h-9 bg-muted/80 p-1 rounded-lg inline-flex gap-0.5 w-max'>
                   {STATUS_TABS.map((tab) => {
                     const count =
                       tab.value === "all"
@@ -912,8 +911,8 @@ export const OrderListV2: React.FC = () => {
                         value={tab.value}
                         className={cn(
                           "h-7 px-3 text-xs font-medium rounded-md gap-1.5 whitespace-nowrap",
-                          "data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-gray-900",
-                          "text-gray-500 hover:text-gray-700 transition-all",
+                          "data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-foreground",
+                          "text-muted-foreground hover:text-foreground transition-all",
                         )}>
                         {tab.label}
                         {count > 0 && (
@@ -922,7 +921,7 @@ export const OrderListV2: React.FC = () => {
                               "inline-flex items-center justify-center px-1.5 py-0 rounded-full text-[10px] font-semibold leading-4 min-w-[18px]",
                               "color" in tab
                                 ? TAB_BADGE_COLORS[tab.color]
-                                : "bg-gray-200 text-gray-600",
+                                : "bg-muted text-muted-foreground",
                             )}>
                             {count}
                           </span>
@@ -947,16 +946,20 @@ export const OrderListV2: React.FC = () => {
                   value={sort ? `${sort.by}:${sort.dir}` : "none"}
                   onValueChange={(value) => {
                     if (value === "none") return setSort(null);
-                    const option = SORT_OPTIONS.find((o) => `${o.by}:${o.dir}` === value);
+                    const option = SORT_OPTIONS.find(
+                      (o) => `${o.by}:${o.dir}` === value,
+                    );
                     setSort(option ? { by: option.by, dir: option.dir } : null);
                   }}>
-                  <SelectTrigger className='h-9 w-[180px] bg-white text-xs'>
+                  <SelectTrigger className='h-9 w-[180px] bg-background text-xs'>
                     <SelectValue placeholder='Sort' />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value='none'>Default order</SelectItem>
                     {SORT_OPTIONS.map((option) => (
-                      <SelectItem key={`${option.by}:${option.dir}`} value={`${option.by}:${option.dir}`}>
+                      <SelectItem
+                        key={`${option.by}:${option.dir}`}
+                        value={`${option.by}:${option.dir}`}>
                         {option.label}
                       </SelectItem>
                     ))}
@@ -980,7 +983,7 @@ export const OrderListV2: React.FC = () => {
           {activeTab !== "return" && (searchQuery.trim() || sort) && (
             <div className='flex flex-wrap items-center gap-1.5 pt-2'>
               {searchQuery.trim() && (
-                <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                <span className='flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[11px] text-muted-foreground'>
                   Search: "{searchQuery.trim()}"
                   <button
                     onClick={() => setSearchQuery("")}
@@ -990,8 +993,13 @@ export const OrderListV2: React.FC = () => {
                 </span>
               )}
               {sort && (
-                <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
-                  Sorted by: {SORT_OPTIONS.find((o) => o.by === sort.by && o.dir === sort.dir)?.label}
+                <span className='flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[11px] text-muted-foreground'>
+                  Sorted by:{" "}
+                  {
+                    SORT_OPTIONS.find(
+                      (o) => o.by === sort.by && o.dir === sort.dir,
+                    )?.label
+                  }
                   <button
                     onClick={() => setSort(null)}
                     className='grid h-[16px] w-[16px] place-items-center rounded-full'>
@@ -1008,7 +1016,7 @@ export const OrderListV2: React.FC = () => {
       {activeTab === "return" ? (
         <ReturnOrdersView onBackToOrders={() => handleTabChange("all")} />
       ) : (
-        <div className='flex-1 overflow-auto px-4 sm:px-6 lg:px-8 py-5'>
+        <div className='flex-1 overflow-auto px-4 sm:px-6 lg:px-8 py-5 dark:bg-background'>
           {isLoading ? (
             <div className='flex items-center justify-center h-72'>
               <PageLoader domain='orders' text='Loading Orders' />
@@ -1061,14 +1069,14 @@ export const OrderListV2: React.FC = () => {
 
       {/* ── Pagination ────────────────────────────────────── */}
       {activeTab !== "return" && totalPages > 1 && (
-        <div className='bg-white border-t border-gray-200 px-4 sm:px-6 lg:px-8 py-3'>
+        <div className='bg-background border-t border-border px-4 sm:px-6 lg:px-8 py-3'>
           <div className='flex items-center justify-between gap-4'>
             {/* Page size + info */}
             <div className='flex items-center gap-3'>
               <Select
                 value={pageSize.toString()}
                 onValueChange={(v) => setPageSize(Number(v))}>
-                <SelectTrigger className='w-[72px] h-8 text-xs border-gray-200'>
+                <SelectTrigger className='w-[72px] h-8 text-xs border-border'>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -1082,11 +1090,15 @@ export const OrderListV2: React.FC = () => {
                   ))}
                 </SelectContent>
               </Select>
-              <span className='text-xs text-gray-500 hidden sm:block'>
+              <span className='text-xs text-muted-foreground hidden sm:block'>
                 per page · Page{" "}
-                <span className='font-medium text-gray-700'>{currentPage}</span>{" "}
+                <span className='font-medium text-foreground'>
+                  {currentPage}
+                </span>{" "}
                 of{" "}
-                <span className='font-medium text-gray-700'>{totalPages}</span>
+                <span className='font-medium text-foreground'>
+                  {totalPages}
+                </span>
               </span>
             </div>
 
@@ -1097,10 +1109,10 @@ export const OrderListV2: React.FC = () => {
                 size='sm'
                 onClick={prevPage}
                 disabled={currentPage === 1}
-                className='h-8 w-8 p-0 border-gray-200'>
+                className='h-8 w-8 p-0 border-border'>
                 <ChevronLeft className='h-4 w-4' />
               </Button>
-              <span className='sm:hidden text-xs text-gray-500 px-2'>
+              <span className='sm:hidden text-xs text-muted-foreground px-2'>
                 {currentPage} / {totalPages}
               </span>
               <Button
@@ -1108,7 +1120,7 @@ export const OrderListV2: React.FC = () => {
                 size='sm'
                 onClick={nextPage}
                 disabled={currentPage === totalPages}
-                className='h-8 w-8 p-0 border-gray-200'>
+                className='h-8 w-8 p-0 border-border'>
                 <ChevronRight className='h-4 w-4' />
               </Button>
             </div>
@@ -1177,7 +1189,7 @@ export const OrderListV2: React.FC = () => {
       {/* ── Fraud detection sheet ─────────────────────────── */}
       <Sheet open={fraudDialogOpen} onOpenChange={setFraudDialogOpen}>
         <SheetContent className='w-full sm:max-w-[460px] p-0 flex flex-col gap-0 overflow-hidden'>
-          <SheetHeader className='px-4 py-3 border-b border-slate-200 bg-gradient-to-r from-rose-50 to-red-50 flex flex-row items-center justify-between space-y-0'>
+          <SheetHeader className='px-4 py-3 border-b border-border bg-gradient-to-r from-rose-50 to-red-50 flex flex-row items-center justify-between space-y-0'>
             <div className='flex items-center gap-2.5'>
               <span className='inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-rose-500 to-red-600 shadow-sm'>
                 <Shield className='h-3.5 w-3.5 text-white' />
@@ -1203,13 +1215,13 @@ export const OrderListV2: React.FC = () => {
                 />
               ) : (
                 <div className='flex flex-col items-center justify-center h-64 text-center gap-3'>
-                  <div className='h-14 w-14 rounded-2xl bg-gray-100 flex items-center justify-center'>
-                    <Shield className='h-7 w-7 text-gray-400' />
+                  <div className='h-14 w-14 rounded-2xl bg-muted flex items-center justify-center'>
+                    <Shield className='h-7 w-7 text-muted-foreground' />
                   </div>
-                  <p className='text-sm font-medium text-gray-700'>
+                  <p className='text-sm font-medium text-foreground'>
                     No customer phone number
                   </p>
-                  <p className='text-xs text-gray-500 max-w-[200px]'>
+                  <p className='text-xs text-muted-foreground max-w-[200px]'>
                     Fraud risk is tracked by phone number — this order has none.
                   </p>
                 </div>
@@ -1243,15 +1255,15 @@ export const OrderListV2: React.FC = () => {
                     <div key={index} className='relative'>
                       {/* connector line */}
                       {index < arr.length - 1 && (
-                        <div className='absolute left-[-18px] top-5 bottom-0 w-px bg-gray-200' />
+                        <div className='absolute left-[-18px] top-5 bottom-0 w-px bg-border' />
                       )}
                       {/* dot */}
                       <div
                         className={cn(
-                          "absolute left-[-22px] top-1.5 h-3 w-3 rounded-full border-2 border-white",
+                          "absolute left-[-22px] top-1.5 h-3 w-3 rounded-full border-2 border-background",
                           index === 0
                             ? "bg-blue-500 shadow-sm shadow-blue-200"
-                            : "bg-gray-300",
+                            : "bg-muted-foreground",
                         )}
                       />
                       <div className='pb-6'>
@@ -1259,25 +1271,25 @@ export const OrderListV2: React.FC = () => {
                           <p
                             className={cn(
                               "text-sm font-medium",
-                              index === 0 ? "text-blue-700" : "text-gray-800",
+                              index === 0 ? "text-blue-700" : "text-foreground",
                             )}>
                             {timeline.status}
                           </p>
-                          <span className='text-[11px] text-gray-400 whitespace-nowrap flex-shrink-0'>
+                          <span className='text-[11px] text-muted-foreground whitespace-nowrap flex-shrink-0'>
                             {new Date(timeline.timestamp).toLocaleString()}
                           </span>
                         </div>
                         {timeline.location && (
-                          <p className='text-xs text-gray-500 mb-0.5'>
+                          <p className='text-xs text-muted-foreground mb-0.5'>
                             📍 {timeline.location}
                           </p>
                         )}
                         {timeline.remarks && (
-                          <p className='text-xs text-gray-400 italic'>
+                          <p className='text-xs text-muted-foreground italic'>
                             {timeline.remarks}
                           </p>
                         )}
-                        <p className='text-[11px] text-gray-400 mt-1'>
+                        <p className='text-[11px] text-muted-foreground mt-1'>
                           via {timeline.updatedBy}
                         </p>
                       </div>
@@ -1286,13 +1298,13 @@ export const OrderListV2: React.FC = () => {
               </div>
             ) : (
               <div className='flex flex-col items-center justify-center h-64 text-center gap-3'>
-                <div className='h-14 w-14 rounded-2xl bg-gray-100 flex items-center justify-center'>
-                  <Package className='h-7 w-7 text-gray-400' />
+                <div className='h-14 w-14 rounded-2xl bg-muted flex items-center justify-center'>
+                  <Package className='h-7 w-7 text-muted-foreground' />
                 </div>
-                <p className='text-sm font-medium text-gray-700'>
+                <p className='text-sm font-medium text-foreground'>
                   No tracking yet
                 </p>
-                <p className='text-xs text-gray-500 max-w-[220px]'>
+                <p className='text-xs text-muted-foreground max-w-[220px]'>
                   Tracking details appear here once the order is shipped.
                 </p>
               </div>
@@ -1375,7 +1387,7 @@ export const OrderListV2: React.FC = () => {
                   )}
                 </p>
                 <div className='flex items-center justify-between pt-1'>
-                  <span className='text-xs text-gray-500'>
+                  <span className='text-xs text-muted-foreground'>
                     {selection.selectedIds.size} order
                     {selection.selectedIds.size !== 1 ? "s" : ""} selected
                   </span>
@@ -1425,7 +1437,7 @@ export const OrderListV2: React.FC = () => {
                 <CheckCircle className='h-3.5 w-3.5 text-blue-600' />
               </span>
               Selected orders
-              <span className='ml-1 text-sm text-gray-500 font-normal'>
+              <span className='ml-1 text-sm text-muted-foreground font-normal'>
                 ({selection.selectedIds.size})
               </span>
             </SheetTitle>
@@ -1440,15 +1452,15 @@ export const OrderListV2: React.FC = () => {
                 return (
                   <div
                     key={order.id}
-                    className='flex items-center justify-between p-3 bg-gray-50 hover:bg-gray-100 rounded-xl border border-gray-100 transition-colors'>
+                    className='flex items-center justify-between p-3 bg-muted/50 hover:bg-muted rounded-xl border border-border transition-colors'>
                     <div>
                       <div className='flex items-center gap-2 mb-0.5'>
-                        <span className='text-sm font-semibold text-gray-900'>
+                        <span className='text-sm font-semibold text-foreground'>
                           #{order.orderNumber}
                         </span>
                         <StatusBadge status={order.status} />
                       </div>
-                      <p className='text-xs text-gray-500'>
+                      <p className='text-xs text-muted-foreground'>
                         {order.customer?.name} ·{" "}
                         {formatCurrency(order.totalPrice)}
                       </p>
@@ -1461,7 +1473,7 @@ export const OrderListV2: React.FC = () => {
                         if (selection.selectedIds.size === 1)
                           setSelectedOrdersViewerOpen(false);
                       }}
-                      className='h-7 w-7 p-0 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg'>
+                      className='h-7 w-7 p-0 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 rounded-lg'>
                       <XCircle className='h-4 w-4' />
                     </Button>
                   </div>

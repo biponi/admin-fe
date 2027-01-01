@@ -112,10 +112,10 @@ const OrderPreview: React.FC<Props> = ({
     return (
       <Card
         key={`${product?.id}-${index}`}
-        className='border border-gray-200 hover:border-blue-200 transition-all duration-200'>
+        className='border border-border hover:border-blue-200 transition-all duration-200'>
         <CardContent className='p-2.5'>
           <div className='flex items-start gap-3'>
-            <div className='w-14 h-14 rounded-lg overflow-hidden border border-gray-200 flex-shrink-0'>
+            <div className='w-14 h-14 rounded-lg overflow-hidden border border-border flex-shrink-0'>
               <img
                 alt={product?.name}
                 className='w-full h-full object-cover'
@@ -126,7 +126,7 @@ const OrderPreview: React.FC<Props> = ({
             <div className='flex-1 min-w-0'>
               <div className='flex items-start justify-between'>
                 <div className='flex-1 min-w-0'>
-                  <h4 className='font-semibold text-sm text-gray-900 truncate'>
+                  <h4 className='font-semibold text-sm text-foreground truncate'>
                     {product?.name}
                   </h4>
 
@@ -158,10 +158,10 @@ const OrderPreview: React.FC<Props> = ({
                 </div>
 
                 <div className='text-right ml-3'>
-                  <div className='font-bold text-sm text-gray-900'>
+                  <div className='font-bold text-sm text-foreground'>
                     ৳{product?.totalPrice}
                   </div>
-                  <div className='text-xs text-gray-500'>
+                  <div className='text-xs text-muted-foreground'>
                     ৳
                     {(product?.totalPrice / product?.selectedQuantity).toFixed(
                       2,
@@ -213,39 +213,39 @@ const OrderPreview: React.FC<Props> = ({
         {/* Summary Header */}
         <div className='flex items-center gap-2 mb-4'>
           <Calculator className='w-5 h-5 text-blue-600' />
-          <span className='font-semibold text-gray-900'>Order Summary</span>
+          <span className='font-semibold text-foreground'>Order Summary</span>
         </div>
 
         {/* Order Stats */}
-        <div className='grid grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg'>
+        <div className='grid grid-cols-2 gap-4 p-4 bg-muted rounded-lg'>
           <div className='text-center'>
             <div className='text-2xl font-bold text-blue-600'>
               {orderProducts?.length || 0}
             </div>
-            <div className='text-xs text-gray-600'>Products</div>
+            <div className='text-xs text-muted-foreground'>Products</div>
           </div>
           <div className='text-center'>
             <div className='text-2xl font-bold text-green-600'>
               {totalItems}
             </div>
-            <div className='text-xs text-gray-600'>Items</div>
+            <div className='text-xs text-muted-foreground'>Items</div>
           </div>
         </div>
 
         {/* Pricing Breakdown */}
         <div className='space-y-3'>
           <div className='flex items-center justify-between py-2'>
-            <span className='text-sm text-gray-600 flex items-center gap-2'>
+            <span className='text-sm text-muted-foreground flex items-center gap-2'>
               <Package className='w-4 h-4' />
               Subtotal
             </span>
-            <span className='font-medium text-gray-900'>
+            <span className='font-medium text-foreground'>
               ৳{transection.totalPrice}
             </span>
           </div>
 
           <div className='flex items-center justify-between py-2'>
-            <span className='text-sm text-gray-600 flex items-center gap-2'>
+            <span className='text-sm text-muted-foreground flex items-center gap-2'>
               <Receipt className='w-4 h-4' />
               Discount
             </span>
@@ -255,11 +255,11 @@ const OrderPreview: React.FC<Props> = ({
           </div>
 
           <div className='flex items-center justify-between py-2'>
-            <span className='text-sm text-gray-600 flex items-center gap-2'>
+            <span className='text-sm text-muted-foreground flex items-center gap-2'>
               <Truck className='w-4 h-4' />
               Delivery
             </span>
-            <span className='font-medium text-gray-900'>
+            <span className='font-medium text-foreground'>
               ৳{transection.deliveryCharge}
             </span>
           </div>
@@ -267,11 +267,11 @@ const OrderPreview: React.FC<Props> = ({
           <Separator />
 
           <div className='flex items-center justify-between py-2 text-base font-semibold'>
-            <span className='text-gray-900 flex items-center gap-2'>
+            <span className='text-foreground flex items-center gap-2'>
               <DollarSign className='w-4 h-4' />
               Total Amount
             </span>
-            <span className='text-gray-900'>
+            <span className='text-foreground'>
               ৳
               {transection.totalPrice +
                 transection.deliveryCharge -
@@ -317,45 +317,45 @@ const OrderPreview: React.FC<Props> = ({
       <div className='space-y-4'>
         <div className='flex items-center gap-2 mb-4'>
           <User className='w-5 h-5 text-blue-600' />
-          <span className='font-semibold text-gray-900'>Customer Details</span>
+          <span className='font-semibold text-foreground'>Customer Details</span>
         </div>
 
         <div className='space-y-4'>
-          <div className='flex items-center gap-3 p-3 bg-gray-50 rounded-lg'>
+          <div className='flex items-center gap-3 p-3 bg-muted rounded-lg'>
             <div className='w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center'>
               <User className='w-5 h-5 text-blue-600' />
             </div>
             <div>
-              <div className='font-medium text-gray-900'>
+              <div className='font-medium text-foreground'>
                 {customerInformation.customer.name}
               </div>
-              <div className='text-sm text-gray-500'>Customer Name</div>
+              <div className='text-sm text-muted-foreground'>Customer Name</div>
             </div>
           </div>
 
           {customerInformation.customer.email && (
-            <div className='flex items-center gap-3 p-3 bg-gray-50 rounded-lg'>
+            <div className='flex items-center gap-3 p-3 bg-muted rounded-lg'>
               <div className='w-10 h-10 bg-green-100 rounded-full flex items-center justify-center'>
                 <Mail className='w-5 h-5 text-green-600' />
               </div>
               <div>
-                <div className='font-medium text-gray-900'>
+                <div className='font-medium text-foreground'>
                   {customerInformation.customer.email}
                 </div>
-                <div className='text-sm text-gray-500'>Email Address</div>
+                <div className='text-sm text-muted-foreground'>Email Address</div>
               </div>
             </div>
           )}
 
-          <div className='flex items-center gap-3 p-3 bg-gray-50 rounded-lg'>
+          <div className='flex items-center gap-3 p-3 bg-muted rounded-lg'>
             <div className='w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center'>
               <Phone className='w-5 h-5 text-purple-600' />
             </div>
             <div>
-              <div className='font-medium text-gray-900'>
+              <div className='font-medium text-foreground'>
                 {customerInformation.customer.phoneNumber}
               </div>
-              <div className='text-sm text-gray-500'>Phone Number</div>
+              <div className='text-sm text-muted-foreground'>Phone Number</div>
             </div>
           </div>
         </div>
@@ -367,7 +367,7 @@ const OrderPreview: React.FC<Props> = ({
       <div className='space-y-4'>
         <div className='flex items-center gap-2 mb-4'>
           <MapPin className='w-5 h-5 text-orange-600' />
-          <span className='font-semibold text-gray-900'>Shipping Address</span>
+          <span className='font-semibold text-foreground'>Shipping Address</span>
         </div>
 
         <div className='p-4 bg-orange-50 rounded-lg border border-orange-200'>
@@ -376,14 +376,14 @@ const OrderPreview: React.FC<Props> = ({
               <div className='text-sm text-orange-700 font-medium'>
                 District
               </div>
-              <div className='text-gray-900 font-semibold'>
+              <div className='text-foreground font-semibold'>
                 {customerInformation.shipping.division.name}
               </div>
             </div>
 
             <div>
               <div className='text-sm text-orange-700 font-medium'>Area</div>
-              <div className='text-gray-900 font-semibold'>
+              <div className='text-foreground font-semibold'>
                 {customerInformation.shipping.district.name}
               </div>
             </div>
@@ -392,7 +392,7 @@ const OrderPreview: React.FC<Props> = ({
               <div className='text-sm text-orange-700 font-medium'>
                 Full Address
               </div>
-              <div className='text-gray-900 mt-1 p-3 bg-white rounded border border-orange-100'>
+              <div className='text-foreground mt-1 p-3 bg-background rounded border border-orange-100'>
                 {customerInformation.shipping.address}
               </div>
             </div>
@@ -403,8 +403,8 @@ const OrderPreview: React.FC<Props> = ({
   };
   const renderCustomerinforamtionPreview = () => {
     return (
-      <Card className='border-2 border-gray-200 shadow-sm'>
-        <CardHeader className='bg-gradient-to-r from-gray-50 to-gray-100 border-b rounded-lg m-2'>
+      <Card className='border-2 border-border shadow-sm'>
+        <CardHeader className='bg-muted border-b rounded-lg m-2'>
           <CardTitle className='flex items-center gap-2 text-xl'>
             <ShoppingCart className='w-6 h-6 text-blue-600' />
             Order Preview
@@ -420,8 +420,8 @@ const OrderPreview: React.FC<Props> = ({
 
           <div className='space-y-4'>
             <div className='flex items-center gap-2'>
-              <FileText className='w-5 h-5 text-gray-600' />
-              <Label className='font-semibold text-gray-900'>Order Notes</Label>
+              <FileText className='w-5 h-5 text-muted-foreground' />
+              <Label className='font-semibold text-foreground'>Order Notes</Label>
             </div>
             <Textarea
               className='w-full min-h-[120px] border-2 focus:border-blue-500 rounded-lg'
@@ -436,7 +436,7 @@ const OrderPreview: React.FC<Props> = ({
   };
 
   return (
-    <div className='min-h-screen border-2 border-dashed border-gray-200 rounded-lg bg-white'>
+    <div className='min-h-screen border-2 border-dashed border-border rounded-lg bg-background'>
       <div className='container max-w-full mx-auto px-3 sm:px-4 lg:px-6 py-3 md:py-4'>
         {/* Header */}
         <div className='mb-3 md:mb-4 hidden md:block'>
@@ -445,10 +445,10 @@ const OrderPreview: React.FC<Props> = ({
               <ShoppingCart className='w-5 h-5 text-white' />
             </div>
             <div>
-              <h1 className='text-2xl font-bold text-gray-900'>
+              <h1 className='text-2xl font-bold text-foreground'>
                 Order Preview
               </h1>
-              <p className='text-xs text-gray-600 mt-0.5'>
+              <p className='text-xs text-muted-foreground mt-0.5'>
                 Review order details before confirmation
               </p>
             </div>
@@ -470,7 +470,7 @@ const OrderPreview: React.FC<Props> = ({
               </TabsList>
               <TabsContent value='products' className='mt-2'>
                 {/* Products Card */}
-                <Card className='border border-gray-200 shadow-sm'>
+                <Card className='border border-border shadow-sm'>
                   <CardHeader className='bg-gradient-to-r from-green-50 to-emerald-50 border-b border-green-200 p-3'>
                     <CardTitle className='flex items-center gap-2 text-base text-green-800'>
                       <ShoppingCart className='w-4 h-4' />
@@ -503,12 +503,12 @@ const OrderPreview: React.FC<Props> = ({
               </CardContent>
 
               {/* Action Buttons */}
-              <div className='p-3 border-t bg-white rounded-b-lg'>
+              <div className='p-3 border-t bg-background rounded-b-lg'>
                 <div className='flex flex-col gap-2'>
                   <Button
                     variant='outline'
                     onClick={handleBack}
-                    className='flex-1 border-gray-300 hover:bg-gray-50 h-9 text-sm'>
+                    className='flex-1 border-border hover:bg-muted h-9 text-sm'>
                     <ArrowLeft className='w-3.5 h-3.5 mr-1.5' />
                     Back to Edit
                   </Button>

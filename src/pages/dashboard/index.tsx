@@ -243,11 +243,11 @@ const DashboardPage: React.FC = () => {
             {/* Mobile Card List */}
             <div className='sm:hidden space-y-3 p-4'>
               {orders.slice(0, 8).map((order, index) => (
-                <div key={order.id} className='bg-gray-50 rounded-lg p-3 space-y-2'>
+                <div key={order.id} className='bg-muted rounded-lg p-3 space-y-2'>
                   <div className='flex justify-between items-start'>
                     <div>
                       <p className='font-medium text-sm'>#{order.id}</p>
-                      <p className='text-xs text-gray-600'>{order.customer.name}</p>
+                      <p className='text-xs text-muted-foreground'>{order.customer.name}</p>
                     </div>
                     <Badge
                       variant={
@@ -264,7 +264,7 @@ const DashboardPage: React.FC = () => {
                     </Badge>
                   </div>
                   <div className='flex justify-between items-center'>
-                    <span className='text-xs text-gray-500'>Order #{index + 1}</span>
+                    <span className='text-xs text-muted-foreground'>Order #{index + 1}</span>
                     <span className='font-semibold text-sm'>৳ {order.totalPrice.toFixed(2)}</span>
                   </div>
                 </div>
@@ -310,20 +310,20 @@ const DashboardPage: React.FC = () => {
             {/* Mobile Card List */}
             <div className='sm:hidden space-y-3 p-4'>
               {trendingProducts.slice(0, 8).map((product, index) => (
-                <div key={product.id} className='bg-gray-50 rounded-lg p-3 space-y-2'>
+                <div key={product.id} className='bg-muted rounded-lg p-3 space-y-2'>
                   <div className='flex justify-between items-start'>
                     <div className='flex-1 min-w-0'>
                       <p className='font-medium text-sm truncate'>{product.productName}</p>
-                      <p className='text-xs text-gray-600'>{product.categoryName}</p>
+                      <p className='text-xs text-muted-foreground'>{product.categoryName}</p>
                     </div>
                     <div className='text-right'>
                       <p className='font-semibold text-sm'>{product.totalRevenue}</p>
-                      <p className='text-xs text-gray-500'>{product.totalSales} sales</p>
+                      <p className='text-xs text-muted-foreground'>{product.totalSales} sales</p>
                     </div>
                   </div>
                   {product.variation && (
                     <div className='flex justify-between items-center'>
-                      <span className='text-xs text-gray-500'>#{index + 1}</span>
+                      <span className='text-xs text-muted-foreground'>#{index + 1}</span>
                       <span className='text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded'>{product.variation}</span>
                     </div>
                   )}

@@ -133,15 +133,15 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
   const totalOrders = data.totalCount;
 
   return (
-    <Card className='border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
+    <Card className='border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]'>
       <CardHeader>
         <div className='flex items-center justify-between'>
           <div>
-            <CardTitle className='flex items-center gap-2 text-[15px] font-semibold text-slate-900'>
+            <CardTitle className='flex items-center gap-2 text-[15px] font-semibold text-foreground'>
               <ShoppingCart className='h-4 w-4' />
               Orders Breakdown
             </CardTitle>
-            <CardDescription className='text-[12px] text-slate-400'>
+            <CardDescription className='text-[12px] text-muted-foreground'>
               Total Orders: {totalOrders}
             </CardDescription>
           </div>
@@ -151,7 +151,7 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
               onValueChange={(value: "status" | "payment") =>
                 setChartType(value)
               }>
-              <SelectTrigger className='w-[180px] border-slate-200 focus:border-indigo-300'>
+              <SelectTrigger className='w-[180px] border-border focus:border-indigo-300'>
                 <SelectValue placeholder='Select breakdown' />
               </SelectTrigger>
               <SelectContent>
@@ -164,7 +164,7 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
                 variant='outline'
                 size='sm'
                 onClick={() => onDownload("csv", "orders-breakdown")}
-                className='h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150'>
+                className='h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150'>
                 <Download className='h-3.5 w-3.5' />
                 Export CSV
               </Button>
@@ -176,7 +176,7 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
         <div className='space-y-6'>
           {/* Pie Chart */}
           <div className='h-[300px]'>
-            <h4 className='text-[13px] font-semibold text-slate-900 mb-4 text-center'>
+            <h4 className='text-[13px] font-semibold text-foreground mb-4 text-center'>
               {chartType === "status"
                 ? "Order Status Distribution"
                 : "Payment Status Distribution"}
@@ -208,7 +208,7 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
 
           {/* Bar Chart */}
           <div className='h-[250px]'>
-            <h4 className='text-[13px] font-semibold text-slate-900 mb-4 text-center'>
+            <h4 className='text-[13px] font-semibold text-foreground mb-4 text-center'>
               {chartType === "status"
                 ? "Order Status Count"
                 : "Payment Status Count"}
@@ -236,28 +236,28 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
           </div>
 
           {/* Summary Stats */}
-          <div className='grid grid-cols-2 gap-4 pt-4 border-t border-slate-200'>
+          <div className='grid grid-cols-2 gap-4 pt-4 border-t border-border'>
             {chartType === "status" ? (
               <>
-                <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
+                <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
                   <div className='absolute left-0 top-0 bottom-0 w-[3px] bg-emerald-500 my-2.5 rounded-full' />
-                  <p className='text-[11px] text-slate-500'>Completed Orders</p>
+                  <p className='text-[11px] text-muted-foreground'>Completed Orders</p>
                   <p className='text-[22px] font-semibold text-emerald-600 leading-none'>
                     {data.byStatus.completed || 0}
                   </p>
-                  <p className='text-[11px] text-slate-400 mt-1'>
+                  <p className='text-[11px] text-muted-foreground mt-1'>
                     {totalOrders > 0
                       ? `${((data.byStatus.completed / totalOrders) * 100).toFixed(1)}%`
                       : "0%"}
                   </p>
                 </div>
-                <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
+                <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
                   <div className='absolute left-0 top-0 bottom-0 w-[3px] bg-amber-500 my-2.5 rounded-full' />
-                  <p className='text-[11px] text-slate-500'>Pending Orders</p>
+                  <p className='text-[11px] text-muted-foreground'>Pending Orders</p>
                   <p className='text-[22px] font-semibold text-amber-600 leading-none'>
                     {data.byStatus.pending || 0}
                   </p>
-                  <p className='text-[11px] text-slate-400 mt-1'>
+                  <p className='text-[11px] text-muted-foreground mt-1'>
                     {totalOrders > 0
                       ? `${((data.byStatus.pending / totalOrders) * 100).toFixed(1)}%`
                       : "0%"}
@@ -266,25 +266,25 @@ const OrdersBreakdownCard: React.FC<OrdersBreakdownCardProps> = ({
               </>
             ) : (
               <>
-                <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
+                <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
                   <div className='absolute left-0 top-0 bottom-0 w-[3px] bg-emerald-500 my-2.5 rounded-full' />
-                  <p className='text-[11px] text-slate-500'>Fully Paid</p>
+                  <p className='text-[11px] text-muted-foreground'>Fully Paid</p>
                   <p className='text-[22px] font-semibold text-emerald-600 leading-none'>
                     {data.byPaymentStatus.fullyPaid || 0}
                   </p>
-                  <p className='text-[11px] text-slate-400 mt-1'>
+                  <p className='text-[11px] text-muted-foreground mt-1'>
                     {totalOrders > 0
                       ? `${((data.byPaymentStatus.fullyPaid / totalOrders) * 100).toFixed(1)}%`
                       : "0%"}
                   </p>
                 </div>
-                <div className='bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
+                <div className='bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3 relative overflow-hidden'>
                   <div className='absolute left-0 top-0 bottom-0  bg-rose-500 w-[3px] my-2.5 rounded-full' />
-                  <p className='text-[11px] text-slate-500'>Unpaid Orders</p>
+                  <p className='text-[11px] text-muted-foreground'>Unpaid Orders</p>
                   <p className='text-[22px] font-semibold text-rose-600 leading-none'>
                     {data.byPaymentStatus.unpaid || 0}
                   </p>
-                  <p className='text-[11px] text-slate-400 mt-1'>
+                  <p className='text-[11px] text-muted-foreground mt-1'>
                     {totalOrders > 0
                       ? `${((data.byPaymentStatus.unpaid / totalOrders) * 100).toFixed(1)}%`
                       : "0%"}

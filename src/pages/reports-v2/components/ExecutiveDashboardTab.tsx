@@ -163,7 +163,7 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
         {kpiCards.map((kpi, i) => {
           const Icon = kpi.icon;
           return (
-            <div key={i} className="bg-white rounded-xl border border-slate-100 shadow-sm p-4 hover:shadow-md transition-all duration-200">
+            <div key={i} className="bg-background rounded-xl border border-border shadow-sm p-4 hover:shadow-md transition-all duration-200">
               <div className="flex items-center justify-between mb-3">
                 <div className={`w-9 h-9 rounded-lg ${kpi.bg} flex items-center justify-center`}>
                   <Icon className={`h-4 w-4 ${kpi.iconColor}`} />
@@ -175,19 +175,19 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
                   </div>
                 )}
               </div>
-              <p className="text-xl font-bold text-slate-900">{kpi.value}</p>
-              <p className="text-xs text-slate-500 mt-1">{kpi.title}</p>
-              {kpi.subtitle && <p className="text-xs text-slate-400">{kpi.subtitle}</p>}
+              <p className="text-xl font-bold text-foreground">{kpi.value}</p>
+              <p className="text-xs text-muted-foreground mt-1">{kpi.title}</p>
+              {kpi.subtitle && <p className="text-xs text-muted-foreground">{kpi.subtitle}</p>}
             </div>
           );
         })}
       </div>
 
-      <Card className="border-slate-100 shadow-sm">
+      <Card className="border-border shadow-sm">
         <CardHeader className="pb-2 flex flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-base font-semibold text-slate-900">Sales Trend (Combo)</CardTitle>
-            <p className="text-xs text-slate-500">Revenue as bars, orders as line overlay</p>
+            <CardTitle className="text-base font-semibold text-foreground">Sales Trend (Combo)</CardTitle>
+            <p className="text-xs text-muted-foreground">Revenue as bars, orders as line overlay</p>
           </div>
           <InfoPopover title="Sales Trend (Combo Chart)" description="Shows daily revenue and number of orders over time. Only includes active orders (processing, completed, shipped)." formula="Revenue = Total order value after discounts. Orders = Count of orders placed each day." />
         </CardHeader>
@@ -197,11 +197,11 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Revenue Distribution</CardTitle>
-              <p className="text-xs text-slate-500">Breakdown by revenue segment</p>
+              <CardTitle className="text-base font-semibold text-foreground">Revenue Distribution</CardTitle>
+              <p className="text-xs text-muted-foreground">Breakdown by revenue segment</p>
             </div>
             <InfoPopover title="Revenue Distribution (Doughnut)" description="Breaks down your total revenue into four parts: product sales, shipping income, discounts given, and refunds paid out." formula="Product sales = What customers paid for items | Shipping = Delivery charges collected | Discounts = Amount reduced from prices | Refunds = Money returned to customers" />
           </CardHeader>
@@ -210,11 +210,11 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Performance Radar</CardTitle>
-              <p className="text-xs text-slate-500">Multi-dimensional business health score</p>
+              <CardTitle className="text-base font-semibold text-foreground">Performance Radar</CardTitle>
+              <p className="text-xs text-muted-foreground">Multi-dimensional business health score</p>
             </div>
             <InfoPopover title="Performance Radar" description="Six key business metrics scored on a 0-100 scale. Larger area means healthier business performance." formula="Revenue vs 500k target | Completion rate = Completed orders out of total | Customers vs 500 target | AOV vs 5,000 target | Revenue growth % | Retention = 100 minus refund rate" />
           </CardHeader>
@@ -225,11 +225,11 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Top Categories</CardTitle>
-              <p className="text-xs text-slate-500">Revenue by product category</p>
+              <CardTitle className="text-base font-semibold text-foreground">Top Categories</CardTitle>
+              <p className="text-xs text-muted-foreground">Revenue by product category</p>
             </div>
             <InfoPopover title="Top Categories (Bar Chart)" description="Your top 10 product categories ranked by how much revenue they generated." formula="Revenue = Total sales value (after discounts) from all products in each category. Sorted from highest to lowest." />
           </CardHeader>
@@ -238,11 +238,11 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Sales Heatmap</CardTitle>
-              <p className="text-xs text-slate-500">Sales intensity by hour of day</p>
+              <CardTitle className="text-base font-semibold text-foreground">Sales Heatmap</CardTitle>
+              <p className="text-xs text-muted-foreground">Sales intensity by hour of day</p>
             </div>
             <InfoPopover title="Sales Heatmap (Hourly)" description="Shows which hours of the day bring in the most sales. Darker cells = more revenue. Great for identifying peak shopping times." formula="Each cell = Total sales and order count for that hour across all days in the period. Only active orders counted." />
           </CardHeader>
@@ -250,7 +250,7 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
             <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
               {heatmapData.map((item, i) => {
                 const intensity = item.intensity;
-                const bg = intensity > 80 ? "bg-indigo-600 text-white" : intensity > 60 ? "bg-indigo-500 text-white" : intensity > 40 ? "bg-indigo-400 text-white" : intensity > 20 ? "bg-indigo-200 text-slate-700" : "bg-indigo-50 text-slate-500";
+                const bg = intensity > 80 ? "bg-indigo-600 text-white" : intensity > 60 ? "bg-indigo-500 text-white" : intensity > 40 ? "bg-indigo-400 text-white" : intensity > 20 ? "bg-indigo-200 text-foreground" : "bg-indigo-50 text-muted-foreground";
                 return (
                   <div key={i} className={`${bg} rounded-lg p-2.5 text-center transition-all hover:scale-105 cursor-default`} title={`${item.hour}: ${formatCurrency(item.sales)} (${item.orders} orders)`}>
                     <p className="text-[10px] font-medium opacity-80">{item.hour}</p>
@@ -265,11 +265,11 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
       </div>
 
       {periodComparison.length > 0 && (
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Period Comparison</CardTitle>
-              <p className="text-xs text-slate-500">Current vs previous period performance</p>
+              <CardTitle className="text-base font-semibold text-foreground">Period Comparison</CardTitle>
+              <p className="text-xs text-muted-foreground">Current vs previous period performance</p>
             </div>
             <InfoPopover title="Period Comparison" description="Compares this period's performance against the exact same length of time before it." formula="Example: If you selected Jan 1-30, the previous period is Dec 2-31 (same 30-day window). Growth = ((This period - Previous period) / Previous period) × 100" />
           </CardHeader>
@@ -285,8 +285,8 @@ const ExecutiveDashboardTab: React.FC<Props> = ({ data, formatCurrency, formatNu
 const EmptyState = () => (
   <div className="flex items-center justify-center py-20">
     <div className="text-center">
-      <BarChart3 className="h-12 w-12 text-slate-300 mx-auto mb-3" />
-      <p className="text-slate-500">No data available. Adjust date range and try again.</p>
+      <BarChart3 className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
+      <p className="text-muted-foreground">No data available. Adjust date range and try again.</p>
     </div>
   </div>
 );

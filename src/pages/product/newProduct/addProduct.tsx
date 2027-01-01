@@ -1,16 +1,8 @@
 import {
   PlusCircle,
-  Upload,
-  X,
   Save,
   Package,
   XIcon as XCircle,
-  DollarSign,
-  FileText,
-  Layers,
-  Image,
-  Search,
-  Table2,
 } from "lucide-react";
 import {
   Select,
@@ -22,15 +14,11 @@ import {
 import {
   Tabs,
   TabsContent,
-  TabsList,
-  TabsTrigger,
 } from "../../../components/ui/tabs";
 import { useEffect, useRef, useState } from "react";
 import TiptapEditor from "../../../components/ui/tiptap";
 import { Input } from "../../../components/ui/input";
 import { Label } from "../../../components/ui/label";
-import { Switch } from "../../../components/ui/switch";
-import PlaceHolderImage from "../../../assets/placeholder.svg";
 import CustomAlertDialog from "../../../coreComponents/OptionModal";
 import AIGenerateButton from "../../../components/aiSeo/AIGenerateButton";
 import AIVersionsSheet from "../../../components/aiSeo/AIVersionsSheet";
@@ -53,10 +41,17 @@ import {
 import { useNavigate } from "react-router-dom";
 import { filterImageGroups } from "../../../utils/functions";
 import MultiCategorySelect from "../../../components/customComponent/MultiCategorySelect";
-import { VariantImageUploader } from "../../../components/product/VariantImageUploader";
 import { ImageGroupManager } from "../../../components/product/ImageGroupManager";
 import V2SimpleVariationManager from "../../../components/product/V2SimpleVariationManager";
 import V1VariationManager from "../../../components/product/V1VariationManager";
+import { ProductSummaryBar } from "./components/ProductSummaryBar";
+import { ProductFormTabsList } from "./components/ProductFormTabsList";
+import { ProductPhotosPanel } from "./components/ProductPhotosPanel";
+import { SizeGuidePanel } from "./components/SizeGuidePanel";
+import {
+  VariationModePicker,
+  VariationSettings,
+} from "./components/VariationSettings";
 import MetaEntriesEditor from "../../../components/product/MetaEntriesEditor";
 import { MobilePage } from "../../../components/mobile";
 import { PageHeader } from "../../../components/PageHeader";
@@ -848,7 +843,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
       title='Add Product'
       icon={<Package className='h-5 w-5 text-primary' />}
       subtitle='Create a new product with detailed information'>
-      <div className='min-h-screen bg-slate-50/60'>
+      <div className='min-h-screen bg-muted/60 dark:bg-background'>
         <div className='max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6 mobile:pb-[calc(9.5rem+env(safe-area-inset-bottom))]'>
           {/* Header Section */}
           <PageHeader
@@ -870,19 +865,19 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                         dialogBtn.current.click();
                       }
                     }}
-                    className='inline-flex items-center text-[12px] gap-1.5 px-3 h-8 text-sm font-normal text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-sm'>
+                    className='inline-flex items-center text-[12px] gap-1.5 px-3 h-8 text-sm font-normal text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 shadow-sm'>
                     <XCircle className='h-4 w-4' />
                     <span>Discard</span>
                   </button>
                   <button
                     onClick={() => createProductAndContinue()}
-                    className='inline-flex items-center text-[12px] gap-1.5 px-3 h-8 text-sm font-normal text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-sm'>
+                    className='inline-flex items-center text-[12px] gap-1.5 px-3 h-8 text-sm font-normal text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 shadow-sm'>
                     <Save className='h-4 w-4' />
                     Save & Continue
                   </button>
                   <button
                     onClick={() => createProductAndExit()}
-                    className='inline-flex items-center text-[12px] gap-1.5 px-4 h-8 text-sm font-normal text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-150 shadow-sm shadow-indigo-200'>
+                    className='inline-flex items-center text-[12px] gap-1.5 px-4 h-8 text-sm font-normal text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 active:bg-indigo-800 transition-all duration-150'>
                     <Save className='h-4 w-4' />
                     Save Product
                   </button>
@@ -891,72 +886,34 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
             }
           />
 
-          {/* Preview Strip */}
-          <div className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm'>
-            <div className='h-10 w-10 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden'>
-              {formData.thumbnail ? (
-                <img
-                  src={URL.createObjectURL(formData.thumbnail)}
-                  alt=''
-                  className='h-full w-full object-cover'
-                />
-              ) : (
-                <Package className='w-5 h-5 text-slate-400' />
-              )}
-            </div>
-            <div className='min-w-0 flex-1'>
-              <div className='flex items-center gap-1.5'>
-                <span className='truncate text-[13px] font-semibold text-slate-900'>
-                  {formData.name || "New product"}
-                </span>
-              </div>
-              <div className='truncate text-[11px] text-slate-400 mt-0.5 font-mono'>
-                {formData.sku || "No SKU"} · {formData.categoryIds?.length || 0}{" "}
-                categories
-              </div>
-            </div>
-            <div className='flex items-center gap-2 shrink-0'>
-              <span
-                className={`text-xs font-medium ${formData.active ? "text-emerald-600" : "text-slate-400"}`}>
-                {formData.active ? "Active" : "Inactive"}
-              </span>
-              <Switch
-                checked={formData.active}
-                onCheckedChange={(checked) =>
-                  updateFormData({ ...formData, active: checked })
-                }
-                className='data-[state=checked]:bg-emerald-500'
-              />
-            </div>
-          </div>
+          <ProductSummaryBar
+            imageSrc={formData.thumbnail
+                ? URL.createObjectURL(formData.thumbnail)
+                : undefined}
+            name={formData.name || "New product"}
+            sku={formData.sku}
+            categoryCount={formData.categoryIds?.length || 0}
+            variantCount={formData.variation?.length || 0}
+            quantity={formData.quantity}
+            active={formData.active}
+            onActiveChange={(checked) =>
+              updateFormData({ ...formData, active: checked })
+            }
+          />
 
           {/* Tabbed Layout */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden'>
+          <div className='bg-background rounded-xl border border-border overflow-hidden'>
             <Tabs
               value={activeTab}
               onValueChange={setActiveTab}
               className='w-full'>
-              <div className='border-b border-slate-100'>
-                <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start overflow-x-auto scrollbar-hide'>
-                  {[
-                    { value: "basic", icon: FileText, label: "Basic Info" },
-                    { value: "details", icon: Package, label: "Details" },
-                    { value: "pricing", icon: DollarSign, label: "Pricing" },
-                    { value: "variations", icon: Layers, label: "Variations" },
-                    { value: "images", icon: Image, label: "Images" },
-                    { value: "seo", icon: Search, label: "SEO" },
-                    { value: "meta", icon: Table2, label: "Meta Data" },
-                  ].map((tab) => (
-                    <TabsTrigger
-                      key={tab.value}
-                      value={tab.value}
-                      className='relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent text-slate-500 hover:text-slate-700 data-[state=active]:text-indigo-600 data-[state=active]:border-indigo-600 data-[state=active]:bg-transparent transition-all duration-150 focus-visible:outline-none flex-shrink-0'>
-                      <tab.icon className='h-4 w-4' />
-                      <span className='whitespace-nowrap'>{tab.label}</span>
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </div>
+              <ProductFormTabsList
+                variantCount={formData.variation?.length || 0}
+                photoCount={
+                  (formData.thumbnail ? 1 : 0) + (formData.images?.length || 0)
+                }
+                hasSizeGuide={!!formData.sizeGuideImage}
+              />
 
               {/* ── Basic Info Tab ── */}
               <TabsContent
@@ -967,7 +924,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='name'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Product Name <span className='text-red-500'>*</span>
                       </Label>
                       <Input
@@ -985,7 +942,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='description'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Description
                       </Label>
                       <TiptapEditor
@@ -1005,10 +962,10 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                 <div className='grid gap-6 md:grid-cols-2'>
                   <div className='space-y-4'>
                     <div className='space-y-1'>
-                      <h3 className='text-sm font-medium text-slate-900'>
+                      <h3 className='text-base font-semibold text-foreground'>
                         Category & Identification
                       </h3>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-sm text-muted-foreground'>
                         Organize and identify your product
                       </p>
                     </div>
@@ -1033,7 +990,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='product-sku'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Product SKU <span className='text-red-500'>*</span>
                       </Label>
                       <Input
@@ -1046,7 +1003,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                         className='h-10 font-mono'
                         required
                       />
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-xs text-muted-foreground'>
                         Stock Keeping Unit - unique identifier
                       </p>
                     </div>
@@ -1054,7 +1011,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='brand'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Brand
                       </Label>
                       <Input
@@ -1066,7 +1023,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                         placeholder='e.g. Samsung'
                         className='h-10'
                       />
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-xs text-muted-foreground'>
                         Used for SEO content and AI generation
                       </p>
                     </div>
@@ -1074,17 +1031,17 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
 
                   <div className='space-y-4'>
                     <div className='space-y-1'>
-                      <h3 className='text-sm font-medium text-slate-900'>
+                      <h3 className='text-base font-semibold text-foreground'>
                         Pricing & Inventory
                       </h3>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-sm text-muted-foreground'>
                         Set price and stock quantity
                       </p>
                     </div>
                     <div className='space-y-2'>
                       <Label
                         htmlFor='product-unit-price'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Unit Price <span className='text-red-500'>*</span>
                       </Label>
                       <Input
@@ -1104,7 +1061,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='quantity'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Total Quantity
                       </Label>
                       <Input
@@ -1114,13 +1071,13 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                         value={formData?.quantity}
                         onChange={handleChange}
                         placeholder='0'
-                        className={`h-10 ${hasVariation ? "bg-slate-50 text-slate-500 cursor-not-allowed" : ""}`}
+                        className={`h-10 ${hasVariation ? "bg-muted text-muted-foreground cursor-not-allowed" : ""}`}
                         min='0'
                         disabled={hasVariation}
                       />
                       {hasVariation && (
-                        <p className='text-xs text-amber-600 font-medium'>
-                          Auto-calculated from variations
+                        <p className='text-xs text-muted-foreground'>
+                          Added up from your variants
                         </p>
                       )}
                     </div>
@@ -1135,17 +1092,17 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                 <div className='grid gap-6 md:grid-cols-2'>
                   <div className='space-y-4'>
                     <div className='space-y-1'>
-                      <h3 className='text-sm font-medium text-slate-900'>
+                      <h3 className='text-base font-semibold text-foreground'>
                         Discount
                       </h3>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-sm text-muted-foreground'>
                         Set product discount rules
                       </p>
                     </div>
                     <div className='space-y-2'>
                       <Label
                         htmlFor='discount-type'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Discount Type
                       </Label>
                       <Select
@@ -1169,7 +1126,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                     <div className='space-y-2'>
                       <Label
                         htmlFor='discount'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Discount Value
                       </Label>
                       <Input
@@ -1189,7 +1146,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                         step={formData?.discountType === "%" ? "1" : "0.01"}
                       />
                       {formData?.discountType && (
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           {formData?.discountType === "%"
                             ? "Enter percentage (0-100)"
                             : "Enter fixed amount to deduct"}
@@ -1200,17 +1157,17 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
 
                   <div className='space-y-4'>
                     <div className='space-y-1'>
-                      <h3 className='text-sm font-medium text-slate-900'>
+                      <h3 className='text-base font-semibold text-foreground'>
                         Commission
                       </h3>
-                      <p className='text-xs text-slate-500'>
+                      <p className='text-sm text-muted-foreground'>
                         Set seller commission rules
                       </p>
                     </div>
                     <div className='space-y-2'>
                       <Label
                         htmlFor='commission-type'
-                        className='text-sm font-medium text-slate-700'>
+                        className='text-sm font-medium text-foreground'>
                         Commission Type
                       </Label>
                       <Select
@@ -1244,7 +1201,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                       <div className='space-y-2'>
                         <Label
                           htmlFor='commission-rate'
-                          className='text-sm font-medium text-slate-700'>
+                          className='text-sm font-medium text-foreground'>
                           {formData?.commissionType === "percentage"
                             ? "Commission Rate (%)"
                             : "Commission Amount"}
@@ -1273,7 +1230,7 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                           }
                           className='h-10'
                         />
-                        <p className='text-xs text-slate-500'>
+                        <p className='text-xs text-muted-foreground'>
                           {formData?.commissionType === "percentage"
                             ? "This percentage of the product price will be paid as commission"
                             : "This fixed amount will be paid as commission per item"}
@@ -1288,165 +1245,46 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
               <TabsContent
                 value='variations'
                 className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
-                <div className='space-y-4'>
-                  <div className='flex flex-col md:flex-row md:items-center md:justify-between gap-4'>
-                    <div className='flex items-center gap-4'>
-                      <Label
-                        htmlFor='variation-toggle'
-                        className='text-sm font-medium text-slate-700'>
-                        Enable Variations
-                      </Label>
-                      <div className='flex items-center gap-2'>
-                        <span
-                          className={`text-sm ${
-                            !hasVariation
-                              ? "font-semibold text-slate-900"
-                              : "text-slate-500"
-                          }`}
-                          aria-hidden='true'>
-                          No
-                        </span>
-                        <Switch
-                          id='variation-toggle'
-                          checked={hasVariation}
-                          onCheckedChange={(value) => {
-                            setHasVariation(value);
-                            if (!value) {
-                              updateFormData({ ...formData, variation: [] });
-                            }
-                          }}
-                          aria-describedby='variation-help'
-                        />
-                        <span
-                          className={`text-sm ${
-                            hasVariation
-                              ? "font-semibold text-slate-900"
-                              : "text-slate-500"
-                          }`}
-                          aria-hidden='true'>
-                          Yes
-                        </span>
-                      </div>
-                    </div>
-
-                    {hasVariation && (
-                      <div className='flex flex-col md:flex-row md:items-center gap-4'>
-                        <Label
-                          htmlFor='same-price-toggle'
-                          className='text-sm font-medium text-slate-700'>
-                          Same Unit Price for All
-                        </Label>
-                        <div className='flex items-center gap-2'>
-                          <span
-                            className={`text-sm ${
-                              !isSameUnitPrice
-                                ? "font-semibold text-slate-900"
-                                : "text-slate-500"
-                            }`}
-                            aria-hidden='true'>
-                            No
-                          </span>
-                          <Switch
-                            id='same-price-toggle'
-                            checked={isSameUnitPrice}
-                            onCheckedChange={handleSameUnitPrice}
-                            aria-describedby='same-price-help'
-                          />
-                          <span
-                            className={`text-sm ${
-                              isSameUnitPrice
-                                ? "font-semibold text-slate-900"
-                                : "text-slate-500"
-                            }`}
-                            aria-hidden='true'>
-                            Yes
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className='space-y-1 text-xs text-slate-500'>
-                    <p id='variation-help'>
-                      Enable variations to create different versions of your
-                      product with unique combinations of attributes.
-                    </p>
-                    {hasVariation && (
-                      <p id='same-price-help'>
-                        When enabled, all variations will inherit the main
-                        product's unit price.
-                      </p>
-                    )}
-                  </div>
+                <div className='space-y-6'>
+                  <VariationSettings
+                    hasVariation={hasVariation}
+                    onHasVariationChange={(value) => {
+                      setHasVariation(value);
+                      if (!value) {
+                        updateFormData({ ...formData, variation: [] });
+                      }
+                    }}
+                    isSameUnitPrice={isSameUnitPrice}
+                    onSameUnitPriceChange={handleSameUnitPrice}
+                  />
 
                   {hasVariation && (
                     <Tabs
                       value={variationTab}
                       onValueChange={setVariationTab}
                       className='w-full'>
-                      <TabsList className='grid w-full grid-cols-2 h-10 bg-slate-100 rounded-lg'>
-                        <TabsTrigger
-                          value='v1'
-                          className='flex items-center gap-2 text-sm rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm'>
-                          <span>Advanced</span>
-                        </TabsTrigger>
-                        <TabsTrigger
-                          value='v2'
-                          className='flex items-center gap-2 text-sm rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm'>
-                          <span>Simple</span>
-                        </TabsTrigger>
-                      </TabsList>
-
-                      <TabsContent value='v1' className='mt-4'>
-                        <div className='space-y-4'>
-                          <div className='text-sm text-slate-600 bg-indigo-50 p-3 rounded-lg border border-indigo-100'>
-                            <strong>Advanced Mode:</strong> Manually configure
-                            each variation with full control over all
-                            properties.
-                          </div>
-                          {renderV1VariationView()}
-                        </div>
+                      <VariationModePicker />
+                      <TabsContent value='v1' className='mt-6'>
+                        {renderV1VariationView()}
                       </TabsContent>
-
-                      <TabsContent value='v2' className='mt-4'>
-                        <div className='space-y-4'>
-                          <div className='text-sm text-slate-600 bg-emerald-50 p-3 rounded-lg border border-emerald-100'>
-                            <strong>Simple Mode:</strong> Quick setup for size
-                            and color combinations. Variations are
-                            auto-generated.
-                          </div>
-                          <V2SimpleVariationManager
-                            formData={formData}
-                            updateFormData={updateFormData}
-                            isSameUnitPrice={isSameUnitPrice}
-                            mode='create'
-                          />
-                        </div>
+                      <TabsContent value='v2' className='mt-6'>
+                        <V2SimpleVariationManager
+                          formData={formData}
+                          updateFormData={updateFormData}
+                          isSameUnitPrice={isSameUnitPrice}
+                          mode='create'
+                        />
                       </TabsContent>
                     </Tabs>
                   )}
 
-                  {!hasVariation && (
-                    <div className='text-center py-12 text-slate-500'>
-                      <div className='inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4'>
-                        <Layers className='w-8 h-8 text-slate-400' />
-                      </div>
-                      <p className='mb-1 font-medium text-slate-700'>
-                        No variations configured
-                      </p>
-                      <p className='text-sm'>
-                        Enable variations above to add different sizes, colors,
-                        or other variants.
-                      </p>
-                    </div>
-                  )}
-
                   {hasVariation && variationTab === "v1" && (
                     <button
+                      type='button'
                       onClick={addNewVariation}
-                      className='w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-indigo-600 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-all duration-150'>
+                      className='inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border text-sm font-medium text-indigo-600 transition-colors hover:border-indigo-400 hover:bg-indigo-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-indigo-400 dark:hover:bg-indigo-950/30'>
                       <PlusCircle className='h-4 w-4' />
-                      Add New Variation
+                      Add variant
                     </button>
                   )}
                 </div>
@@ -1456,299 +1294,105 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
               <TabsContent
                 value='images'
                 className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
-                <div className='grid items-start gap-6 lg:grid-cols-2'>
-                  {/* ── Product Images panel ── */}
-                  <div className='overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
-                    <div className='flex items-center gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3.5 md:px-5'>
-                      <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600'>
-                        <Image className='h-4 w-4' />
-                      </div>
-                      <div className='min-w-0'>
-                        <h3 className='text-[15px] font-semibold text-slate-900'>
-                          Product Images
-                        </h3>
-                        <p className='truncate text-[13px] text-slate-500'>
-                          Thumbnail, size guide, and gallery images
-                        </p>
-                      </div>
-                    </div>
+                <div className='space-y-8'>
+                  <ProductPhotosPanel
+                    thumbnailSrc={
+                      formData?.thumbnail
+                        ? URL.createObjectURL(formData.thumbnail)
+                        : undefined
+                    }
+                    thumbnailRef={fileRef}
+                    onThumbnailChange={(e) => {
+                      //@ts-ignore
+                      const file = e.target.files[0];
+                      updateFormData({
+                        ...formData,
+                        thumbnail: file,
+                      });
+                    }}
+                    onThumbnailPick={() => {
+                      if (!!fileRef) {
+                        //@ts-ignore
+                        fileRef.current.click();
+                      }
+                    }}
+                    gallerySrcs={(formData?.images || []).map((imgData) =>
+                      URL.createObjectURL(imgData),
+                    )}
+                    galleryRef={fileRef2}
+                    onGalleryChange={(e) => {
+                      //@ts-ignore
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        updateFormData({
+                          ...formData,
+                          images: [...formData?.images, file],
+                        });
+                      }
+                    }}
+                    onGalleryPick={() => {
+                      if (!!fileRef2) {
+                        //@ts-ignore
+                        fileRef2.current.click();
+                      }
+                    }}
+                    onGalleryRemove={(index) => {
+                      const newImages = formData.images.filter(
+                        (_, i) => i !== index,
+                      );
+                      updateFormData({
+                        ...formData,
+                        images: newImages,
+                      });
+                    }}
+                    onOpenSizeGuide={() => setActiveTab("size-guide")}
+                  />
 
-                    <div className='space-y-6 p-4 md:p-5'>
-                      {/* Main thumbnail */}
-                      <section className='space-y-3'>
-                        <div>
-                          <p className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
-                            Main Thumbnail
-                          </p>
-                          <p className='text-[13px] text-slate-500'>
-                            Primary image shown in listings, search, and cart
-                          </p>
-                        </div>
-                        <Input
-                          id='picture-thumbnail'
-                          type='file'
-                          className='hidden'
-                          ref={fileRef}
-                          name='thumbnail'
-                          accept='.png, .jpg, .jpeg'
-                          onChange={(e) => {
-                            //@ts-ignore
-                            const file = e.target.files[0];
-                            updateFormData({
-                              ...formData,
-                              thumbnail: file,
-                            });
-                          }}
-                        />
-                        <div className='flex flex-col gap-3 sm:flex-row sm:items-start'>
-                          <div className='relative w-full shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 sm:w-40'>
-                            <img
-                              alt='Product_thumbnail'
-                              className='aspect-square w-full object-cover'
-                              src={
-                                !!formData?.thumbnail
-                                  ? URL.createObjectURL(formData.thumbnail)
-                                  : PlaceHolderImage
-                              }
-                            />
-                            {!formData?.thumbnail && (
-                              <div className='absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 text-center'>
-                                <Image className='h-5 w-5 text-slate-300' />
-                                <p className='text-xs text-slate-400'>
-                                  No thumbnail yet
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                          <div className='flex flex-1 flex-col gap-2'>
-                            <button
-                              onClick={() => {
-                                if (!!fileRef) {
-                                  //@ts-ignore
-                                  fileRef.current.click();
-                                }
-                              }}
-                              className='inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 text-[13px] font-medium text-indigo-600 transition-all duration-150 hover:border-indigo-300 hover:bg-indigo-100 sm:w-auto'>
-                              <Upload className='h-4 w-4' />
-                              {!!formData?.thumbnail
-                                ? "Change Thumbnail"
-                                : "Upload Thumbnail"}
-                            </button>
-                            <p className='text-xs text-slate-400'>
-                              PNG or JPG · square image recommended
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-
-                      <div className='border-t border-slate-100' />
-
-                      {/* Size guide / extra info chart (optional single image) */}
-                      <section className='space-y-3'>
-                        <div>
-                          <p className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
-                            Size Guide / Extra Info Chart
-                            <span className='ml-1.5 normal-case tracking-normal text-slate-300'>
-                              Optional
-                            </span>
-                          </p>
-                          <p className='text-[13px] text-slate-500'>
-                            e.g. a measurement chart shown to customers on the
-                            product page
-                          </p>
-                        </div>
-                        <Input
-                          id='picture-size-guide'
-                          type='file'
-                          className='hidden'
-                          ref={sizeGuideFileRef}
-                          name='sizeGuideImage'
-                          accept='.png, .jpg, .jpeg'
-                          onChange={(e) => {
-                            //@ts-ignore
-                            const file = e.target.files[0];
-                            if (!file) return;
-                            updateFormData({
-                              ...formData,
-                              sizeGuideImage: file,
-                            });
-                          }}
-                        />
-                        <div className='flex flex-col gap-3 sm:flex-row sm:items-start'>
-                          <div className='relative w-full shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 sm:w-52'>
-                            <img
-                              alt='Product_size_guide'
-                              className='aspect-[4/3] w-full object-contain'
-                              src={
-                                !!formData?.sizeGuideImage
-                                  ? URL.createObjectURL(formData.sizeGuideImage)
-                                  : PlaceHolderImage
-                              }
-                            />
-                            {!formData?.sizeGuideImage && (
-                              <div className='absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-3 text-center'>
-                                <Image className='h-5 w-5 text-slate-300' />
-                                <p className='text-xs text-slate-400'>
-                                  No size guide yet
-                                </p>
-                              </div>
-                            )}
-                            {!!formData?.sizeGuideImage && (
-                              <button
-                                onClick={() =>
-                                  updateFormData({
-                                    ...formData,
-                                    sizeGuideImage: null,
-                                  })
-                                }
-                                className='absolute right-1.5 top-1.5 z-10 rounded-full bg-white/90 p-1.5 text-slate-500 shadow-sm ring-1 ring-slate-200 transition-all duration-200 hover:bg-red-50 hover:text-red-500 mobile:opacity-100'>
-                                <X className='h-3.5 w-3.5' />
-                              </button>
-                            )}
-                          </div>
-                          <div className='flex flex-1 flex-col gap-2'>
-                            <button
-                              onClick={() => {
-                                if (!!sizeGuideFileRef) {
-                                  //@ts-ignore
-                                  sizeGuideFileRef.current.click();
-                                }
-                              }}
-                              className='inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 text-[13px] font-medium text-slate-700 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 sm:w-auto'>
-                              <Upload className='h-4 w-4' />
-                              {!!formData?.sizeGuideImage
-                                ? "Change Size Guide"
-                                : "Upload Size Guide"}
-                            </button>
-                            <p className='text-xs text-slate-400'>
-                              Optional · PNG or JPG
-                            </p>
-                          </div>
-                        </div>
-                      </section>
-
-                      <div className='border-t border-slate-100' />
-
-                      {/* Additional gallery images */}
-                      <section className='space-y-3'>
-                        <div className='flex items-start justify-between gap-3'>
-                          <div className='min-w-0'>
-                            <p className='text-[10px] font-semibold uppercase tracking-wider text-slate-400'>
-                              Additional Images
-                            </p>
-                            <p className='text-[13px] text-slate-500'>
-                              Extra gallery photos shown on the product page
-                            </p>
-                          </div>
-                          <span className='shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[11px] font-semibold tabular-nums text-slate-600'>
-                            {formData?.images?.length || 0} / 6
-                          </span>
-                        </div>
-                        <div className='grid grid-cols-3 gap-2 sm:gap-3'>
-                          {formData?.images?.map((imgData, index) => (
-                            <div
-                              key={index}
-                              className='group relative aspect-square overflow-hidden rounded-lg border border-slate-200 transition-all hover:border-indigo-300'>
-                              <img
-                                alt={`Product_image_${index + 1}`}
-                                className='h-full w-full object-cover'
-                                src={URL.createObjectURL(imgData)}
-                              />
-
-                              <button
-                                onClick={() => {
-                                  const newImages = formData.images.filter(
-                                    (_, i) => i !== index,
-                                  );
-                                  updateFormData({
-                                    ...formData,
-                                    images: newImages,
-                                  });
-                                }}
-                                className='absolute right-1 top-1 z-10 rounded-full bg-red-500/90 p-1 text-white shadow-md transition-all duration-200 hover:scale-110 hover:bg-red-600 opacity-100 sm:right-2 sm:top-2 sm:p-1.5 sm:opacity-0 sm:group-hover:opacity-100'>
-                                <X className='h-3 w-3 sm:h-3.5 sm:w-3.5' />
-                              </button>
-
-                              <div className='absolute bottom-1 left-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm sm:bottom-2 sm:left-2 sm:px-2 sm:py-1 sm:text-xs'>
-                                {index + 1}
-                              </div>
-                            </div>
-                          ))}
-
-                          <Input
-                            id='picture-additional'
-                            type='file'
-                            className='hidden'
-                            ref={fileRef2}
-                            name='images'
-                            accept='.png, .jpg, .jpeg'
-                            onChange={(e) => {
-                              //@ts-ignore
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                updateFormData({
-                                  ...formData,
-                                  images: [...formData?.images, file],
-                                });
-                              }
-                            }}
-                          />
-
-                          {(!formData?.images ||
-                            formData?.images?.length < 6) && (
-                            <button
-                              className='group flex aspect-square w-full items-center justify-center rounded-lg border-2 border-dashed border-slate-300 transition-all hover:border-indigo-400 hover:bg-indigo-50'
-                              onClick={() => {
-                                if (!!fileRef2) {
-                                  //@ts-ignore
-                                  fileRef2.current.click();
-                                }
-                              }}>
-                              <div className='flex flex-col items-center gap-1 sm:gap-2'>
-                                <PlusCircle className='h-5 w-5 text-slate-400 transition-colors group-hover:text-indigo-500 sm:h-6 sm:w-6' />
-                                <span className='text-[10px] font-medium text-slate-500 sm:text-xs'>
-                                  Add
-                                </span>
-                              </div>
-                            </button>
-                          )}
-                        </div>
-
-                        {formData?.images && formData.images.length >= 6 && (
-                          <p className='text-xs font-medium text-amber-600'>
-                            Maximum 6 additional images reached
-                          </p>
-                        )}
-                      </section>
-                    </div>
-                  </div>
-
-                  {/* ── Image Groups panel ── */}
-                  <div className='overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
-                    <div className='flex items-center gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3.5 md:px-5'>
-                      <div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600'>
-                        <Layers className='h-4 w-4' />
-                      </div>
-                      <div className='min-w-0'>
-                        <h3 className='text-[15px] font-semibold text-slate-900'>
-                          Image Groups
-                        </h3>
-                        <p className='text-[13px] text-slate-500'>
-                          Organize images by color/attribute (optional, requires
-                          variations)
-                        </p>
-                      </div>
-                    </div>
-                    <div className='p-4 md:p-5'>
-                      <ImageGroupManager
-                        imageGroups={imageGroups}
-                        variations={formData.variation || []}
-                        onImageGroupsChange={setImageGroups}
-                        mode='create'
-                      />
-                    </div>
+                  <div className='border-t border-border pt-8'>
+                    <ImageGroupManager
+                      imageGroups={imageGroups}
+                      variations={formData.variation || []}
+                      onImageGroupsChange={setImageGroups}
+                      mode='create'
+                    />
                   </div>
                 </div>
+              </TabsContent>
+
+              {/* ── Size Guide Tab ── */}
+              <TabsContent
+                value='size-guide'
+                className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
+                <SizeGuidePanel
+                  src={
+                    formData?.sizeGuideImage
+                      ? URL.createObjectURL(formData.sizeGuideImage)
+                      : undefined
+                  }
+                  inputRef={sizeGuideFileRef}
+                  onFileChange={(e) => {
+                    //@ts-ignore
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    updateFormData({
+                      ...formData,
+                      sizeGuideImage: file,
+                    });
+                  }}
+                  onPick={() => {
+                      if (!!sizeGuideFileRef) {
+                        //@ts-ignore
+                        sizeGuideFileRef.current.click();
+                      }
+                    }}
+                  onRemove={() =>
+                    updateFormData({
+                      ...formData,
+                      sizeGuideImage: null,
+                    })
+                  }
+                  onOpenImages={() => setActiveTab("images")}
+                />
               </TabsContent>
 
               {/* ── SEO Tab ── */}
@@ -1756,10 +1400,10 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                 value='seo'
                 className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
                 <div className='space-y-1 mb-4'>
-                  <h3 className='text-sm font-medium text-slate-900'>
+                  <h3 className='text-base font-semibold text-foreground'>
                     SEO Settings
                   </h3>
-                  <p className='text-xs text-slate-500'>
+                  <p className='text-sm text-muted-foreground'>
                     Optimize your product for search engines
                   </p>
                 </div>
@@ -1783,10 +1427,10 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
                 value='meta'
                 className='p-4 md:p-6 mt-0 focus-visible:outline-none'>
                 <div className='space-y-1 mb-4'>
-                  <h3 className='text-sm font-medium text-slate-900'>
+                  <h3 className='text-base font-semibold text-foreground'>
                     Meta Data
                   </h3>
-                  <p className='text-xs text-slate-500'>
+                  <p className='text-sm text-muted-foreground'>
                     Custom key-value data for admin-panel product search (e.g.
                     age, material). Not shown on the storefront.
                   </p>
@@ -1800,11 +1444,11 @@ const AddProduct: React.FC<Props> = ({ createProduct, categories }) => {
           </div>
 
           {/* Mobile Bottom Action Bar — floats above the global bottom tab bar */}
-          <div className='mobile:block hidden fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3'>
+          <div className='mobile:block hidden fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 bg-background/95 backdrop-blur-md border-t border-border px-4 py-3'>
             <div className='flex gap-3'>
               <button
                 variant='outline'
-                className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-full'
+                className='m3-ripple flex-1 h-11 inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-muted-foreground bg-background border border-border rounded-full'
                 onClick={() => dialogBtn?.current?.click()}>
                 <XCircle className='w-4 h-4' />
                 Discard

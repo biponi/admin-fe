@@ -39,12 +39,12 @@ const TrendCard: React.FC<TrendCardProps> = ({
   return (
     <Card className='h-full'>
       <CardHeader className='pb-2 sm:pb-4'>
-        <h3 className="text-sm sm:text-lg font-medium text-gray-700">{title}</h3>
+        <h3 className="text-sm sm:text-lg font-medium text-foreground">{title}</h3>
       </CardHeader>
       <CardContent className='space-y-3 sm:space-y-4'>
         <div>
-          <p className="text-xl sm:text-2xl font-bold text-gray-900">{currentMetric.toLocaleString()}</p>
-          <p className="text-xs sm:text-sm text-gray-600">
+          <p className="text-xl sm:text-2xl font-bold text-foreground">{currentMetric.toLocaleString()}</p>
+          <p className="text-xs sm:text-sm text-muted-foreground">
             vs last month:{" "}
             <span className={`font-medium ${
               currentMetric - previousMetric >= 0 

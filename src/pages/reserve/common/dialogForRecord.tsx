@@ -202,7 +202,7 @@ const DialogForRecord = ({
         key={index}
         className={`group cursor-pointer p-4 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 border-0 ${
           isOutOfStock
-            ? "bg-gray-100 opacity-60 cursor-not-allowed"
+            ? "bg-gray-100 dark:bg-gray-800 opacity-60 cursor-not-allowed"
             : "bg-gradient-to-br from-card to-card/95 hover:from-purple-50/50 hover:to-indigo-50/50"
         }`}
         onClick={() => {

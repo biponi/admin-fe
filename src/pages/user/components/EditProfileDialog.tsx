@@ -13,7 +13,7 @@ import {
   DrawerDescription,
   DrawerClose,
 } from "../../../components/ui/drawer";
-import { X } from "lucide-react";
+import { X, UserRound, KeyRound, Eye, EyeOff, Check } from "lucide-react";
 import { Input } from "../../../components/ui/input";
 import { useIsMobile } from "../../../components/hooks/use-mobile";
 import { updateUserInfo, changeUserPassword } from "../../../api/user";
@@ -36,8 +36,13 @@ interface EditProfileDialogProps {
   onProfileUpdate: () => void;
 }
 
-const pillButton =
-  "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-200 disabled:opacity-50 disabled:pointer-events-none";
+const actionButton =
+  "inline-flex h-8 items-center gap-1.5 rounded-full bg-[#d6b267] px-3.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-[#dcbb78] disabled:opacity-40 disabled:pointer-events-none";
+
+const fieldLabel = "text-xs font-medium text-zinc-400";
+
+const darkInput =
+  "h-10 border-zinc-700 bg-zinc-800/80 text-white placeholder:text-zinc-500 focus-visible:ring-1 focus-visible:ring-[#d6b267]/50 focus-visible:border-[#d6b267]/40";
 
 export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
   open,
@@ -55,6 +60,7 @@ export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [showOTPDialog, setShowOTPDialog] = useState(false);
   const [isSavingPassword, setIsSavingPassword] = useState(false);
 
@@ -65,6 +71,7 @@ export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
       setAvatarPreview("");
       setNewPassword("");
       setConfirmPassword("");
+      setShowPassword(false);
     }
   }, [open, profile.name]);
 
@@ -131,65 +138,136 @@ export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
     }
   };
 
-  const darkInput =
-    "border-zinc-700 bg-zinc-800 text-white placeholder:text-zinc-500 focus-visible:ring-zinc-600";
+  const hasAvatarChange = Boolean(avatarFile);
+  const profileDirty = name.trim() !== profile.name.trim() || hasAvatarChange;
+
+  const hasLengthRequirement = newPassword.length >= 8;
+  const passwordsMatch = newPassword.length > 0 && newPassword === confirmPassword;
+  const showPasswordHints = newPassword.length > 0 || confirmPassword.length > 0;
 
   const body = (
     <div className='px-5 pb-5 sm:px-6 sm:pb-6'>
-      {/* Name / avatar row */}
-      <div className='border-t border-dashed border-zinc-800 pt-4'>
-        <div className='flex items-center justify-between'>
-          <span className='text-[10px] font-semibold uppercase tracking-wide text-zinc-500'>
-            Profile
+      {/* Profile section */}
+      <div className='border-t border-zinc-800 pt-4'>
+        <div className='flex items-center justify-between gap-3'>
+          <span className='inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200'>
+            <UserRound className='h-4 w-4 text-zinc-500' />
+            Profile details
           </span>
           <button
             type='button'
             onClick={handleSaveProfile}
-            disabled={isSavingProfile || !name.trim()}
-            className={pillButton}>
-            {isSavingProfile ? <Dots className='h-3 w-3 text-current' /> : "Save"}
+            disabled={isSavingProfile || !name.trim() || !profileDirty}
+            className={actionButton}>
+            {isSavingProfile ? (
+              <Dots className='h-3 w-3 text-current' />
+            ) : (
+              "Save"
+            )}
           </button>
         </div>
-        <Input
-          className={`mt-2 ${darkInput}`}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder='Full name'
-        />
-        <p className='mt-1.5 text-xs text-zinc-500'>
-          Tap the avatar on the banner above to change your photo.
+
+        <div className='mt-3 space-y-1.5'>
+          <label htmlFor='profile-name' className={fieldLabel}>
+            Full name
+          </label>
+          <Input
+            id='profile-name'
+            className={darkInput}
+            value={name}
+            autoComplete='name'
+            onChange={(e) => setName(e.target.value)}
+            placeholder='Your full name'
+          />
+        </div>
+        <p className='mt-2 text-xs text-zinc-500'>
+          Tap the avatar above to change your photo.
         </p>
       </div>
 
-      {/* Password row */}
-      <div className='mt-4 border-t border-dashed border-zinc-800 pt-4'>
-        <div className='flex items-center justify-between'>
-          <span className='text-[10px] font-semibold uppercase tracking-wide text-zinc-500'>
-            Password
+      {/* Password section */}
+      <div className='mt-5 border-t border-zinc-800 pt-4'>
+        <div className='flex items-center justify-between gap-3'>
+          <span className='inline-flex items-center gap-1.5 text-sm font-medium text-zinc-200'>
+            <KeyRound className='h-4 w-4 text-zinc-500' />
+            Change password
           </span>
           <button
             type='button'
             onClick={handleRequestPasswordChange}
-            disabled={!newPassword || !confirmPassword || isSavingPassword}
-            className={pillButton}>
+            disabled={
+              !newPassword ||
+              !confirmPassword ||
+              isSavingPassword ||
+              !hasLengthRequirement ||
+              !passwordsMatch
+            }
+            className={actionButton}>
             {isSavingPassword ? <Dots className='h-3 w-3 text-current' /> : "Update"}
           </button>
         </div>
-        <div className='mt-2 space-y-2'>
-          <Input
-            type='password'
-            placeholder='New password'
-            className={darkInput}
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-          />
-          <Input
-            type='password'
-            placeholder='Confirm new password'
-            className={darkInput}
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-          />
+
+        <div className='mt-3 space-y-2.5'>
+          <div className='space-y-1.5'>
+            <label htmlFor='new-password' className={fieldLabel}>
+              New password
+            </label>
+            <div className='relative'>
+              <Input
+                id='new-password'
+                type={showPassword ? "text" : "password"}
+                placeholder='At least 8 characters'
+                className={`${darkInput} pr-10`}
+                autoComplete='new-password'
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+              <button
+                type='button'
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className='absolute right-0 top-0 flex h-10 w-10 items-center justify-center text-zinc-500 hover:text-zinc-300'>
+                {showPassword ? (
+                  <EyeOff className='h-4 w-4' />
+                ) : (
+                  <Eye className='h-4 w-4' />
+                )}
+              </button>
+            </div>
+          </div>
+          <div className='space-y-1.5'>
+            <label htmlFor='confirm-password' className={fieldLabel}>
+              Confirm new password
+            </label>
+            <Input
+              id='confirm-password'
+              type={showPassword ? "text" : "password"}
+              placeholder='Re-enter new password'
+              className={darkInput}
+              autoComplete='new-password'
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
+          </div>
+
+          {showPasswordHints && (
+            <div className='flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5'>
+              <span
+                className={`inline-flex items-center gap-1 text-[11px] ${
+                  hasLengthRequirement ? "text-emerald-400" : "text-zinc-500"
+                }`}>
+                <Check className='h-3 w-3' />
+                8+ characters
+              </span>
+              <span
+                className={`inline-flex items-center gap-1 text-[11px] ${
+                  passwordsMatch ? "text-emerald-400" : "text-zinc-500"
+                }`}>
+                <Check className='h-3 w-3' />
+                Passwords match
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -212,7 +290,7 @@ export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
       {!isMobile ? (
         <Dialog open={open} onOpenChange={onOpenChange}>
           <DialogContent className='gap-0 overflow-hidden rounded-2xl border-zinc-800 bg-zinc-900 p-0 text-white sm:max-w-md'>
-            <DialogTitle className='sr-only'>Edit Profile</DialogTitle>
+            <DialogTitle className='sr-only'>Edit profile</DialogTitle>
             <DialogDescription className='sr-only'>
               Update your personal information and password
             </DialogDescription>
@@ -223,7 +301,7 @@ export const EditProfileDialog: React.FC<EditProfileDialogProps> = ({
       ) : (
         <Drawer open={open} onOpenChange={onOpenChange}>
           <DrawerContent className='border-zinc-800 bg-zinc-900 text-white'>
-            <DrawerTitle className='sr-only'>Edit Profile</DrawerTitle>
+            <DrawerTitle className='sr-only'>Edit profile</DrawerTitle>
             <DrawerDescription className='sr-only'>
               Update your personal information and password
             </DrawerDescription>

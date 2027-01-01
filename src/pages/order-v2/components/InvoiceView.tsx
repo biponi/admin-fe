@@ -22,25 +22,25 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
 
   return (
     <div
-      className='invoice-container bg-white p-8 max-w-4xl mx-auto'
+      className='invoice-container bg-background p-8 max-w-4xl mx-auto'
       style={{ fontFamily: "Arial, sans-serif" }}>
       {/* Header */}
       <div className='border-b-2 border-gray-800 pb-6 mb-6'>
         <div className='flex justify-between items-start'>
           <div>
-            <h1 className='text-3xl font-bold text-gray-800 mb-2'>INVOICE</h1>
-            <p className='text-gray-600'>
+            <h1 className='text-3xl font-bold text-foreground mb-2'>INVOICE</h1>
+            <p className='text-muted-foreground'>
               Order #{formatOrderNumber(order.orderNumber)}
             </p>
           </div>
           <div className='text-right'>
-            <h2 className='text-2xl font-bold text-gray-800 mb-2'>
+            <h2 className='text-2xl font-bold text-foreground mb-2'>
               Your Company Name
             </h2>
-            <p className='text-sm text-gray-600'>123 Business Street</p>
-            <p className='text-sm text-gray-600'>City, State 12345</p>
-            <p className='text-sm text-gray-600'>Phone: (123) 456-7890</p>
-            <p className='text-sm text-gray-600'>Email: info@company.com</p>
+            <p className='text-sm text-muted-foreground'>123 Business Street</p>
+            <p className='text-sm text-muted-foreground'>City, State 12345</p>
+            <p className='text-sm text-muted-foreground'>Phone: (123) 456-7890</p>
+            <p className='text-sm text-muted-foreground'>Email: info@company.com</p>
           </div>
         </div>
       </div>
@@ -48,21 +48,21 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
       {/* Customer & Order Info */}
       <div className='grid grid-cols-2 gap-6 mb-8'>
         <div>
-          <h3 className='text-sm font-bold text-gray-800 mb-2 uppercase'>
+          <h3 className='text-sm font-bold text-foreground mb-2 uppercase'>
             Bill To:
           </h3>
-          <p className='text-gray-700 font-semibold'>{order.customer.name}</p>
-          <p className='text-sm text-gray-600'>{order.customer.phoneNumber}</p>
+          <p className='text-foreground font-semibold'>{order.customer.name}</p>
+          <p className='text-sm text-muted-foreground'>{order.customer.phoneNumber}</p>
           {order.customer.email && (
-            <p className='text-sm text-gray-600'>{order.customer.email}</p>
+            <p className='text-sm text-muted-foreground'>{order.customer.email}</p>
           )}
         </div>
         <div>
-          <h3 className='text-sm font-bold text-gray-800 mb-2 uppercase'>
+          <h3 className='text-sm font-bold text-foreground mb-2 uppercase'>
             Ship To:
           </h3>
-          <p className='text-sm text-gray-700'>{order.shipping.address}</p>
-          <p className='text-sm text-gray-600'>
+          <p className='text-sm text-foreground'>{order.shipping.address}</p>
+          <p className='text-sm text-muted-foreground'>
             {order.shipping.district}, {order.shipping.division}
           </p>
         </div>
@@ -71,24 +71,24 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
       {/* Order Details */}
       <div className='grid grid-cols-2 gap-6 mb-8'>
         <div>
-          <p className='text-sm text-gray-600'>
+          <p className='text-sm text-muted-foreground'>
             <span className='font-semibold'>Invoice Date:</span>{" "}
             {formatDate(order.timestamps.createdAt)}
           </p>
-          <p className='text-sm text-gray-600'>
+          <p className='text-sm text-muted-foreground'>
             <span className='font-semibold'>Status:</span>{" "}
             <span className='capitalize'>{order.status}</span>
           </p>
         </div>
         <div>
           {order.payment && order.payment.length > 0 && (
-            <p className='text-sm text-gray-600'>
+            <p className='text-sm text-muted-foreground'>
               <span className='font-semibold'>Payment Method:</span>{" "}
               {order.payment[0].paymentType}
             </p>
           )}
           {order.courier?.trackingCode && (
-            <p className='text-sm text-gray-600'>
+            <p className='text-sm text-muted-foreground'>
               <span className='font-semibold'>Tracking Code:</span>{" "}
               {order.courier.trackingCode}
             </p>
@@ -100,31 +100,31 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
       <table className='w-full mb-8 border-collapse'>
         <thead>
           <tr className='border-b-2 border-gray-800'>
-            <th className='text-left py-3 text-sm font-bold text-gray-800 uppercase'>
+            <th className='text-left py-3 text-sm font-bold text-foreground uppercase'>
               Item
             </th>
-            <th className='text-center py-3 text-sm font-bold text-gray-800 uppercase'>
+            <th className='text-center py-3 text-sm font-bold text-foreground uppercase'>
               Quantity
             </th>
-            <th className='text-right py-3 text-sm font-bold text-gray-800 uppercase'>
+            <th className='text-right py-3 text-sm font-bold text-foreground uppercase'>
               Unit Price
             </th>
-            <th className='text-right py-3 text-sm font-bold text-gray-800 uppercase'>
+            <th className='text-right py-3 text-sm font-bold text-foreground uppercase'>
               Total
             </th>
           </tr>
         </thead>
         <tbody>
           {order.products.map((product, index) => (
-            <tr key={index} className='border-b border-gray-300'>
-              <td className='py-3 text-sm text-gray-700'>{product.name}</td>
-              <td className='py-3 text-sm text-gray-700 text-center'>
+            <tr key={index} className='border-b border-border'>
+              <td className='py-3 text-sm text-foreground'>{product.name}</td>
+              <td className='py-3 text-sm text-foreground text-center'>
                 {product.quantity}
               </td>
-              <td className='py-3 text-sm text-gray-700 text-right'>
+              <td className='py-3 text-sm text-foreground text-right'>
                 {formatCurrency(product.unitPrice)}
               </td>
-              <td className='py-3 text-sm text-gray-700 text-right font-semibold'>
+              <td className='py-3 text-sm text-foreground text-right font-semibold'>
                 {formatCurrency(product.totalPrice)}
               </td>
             </tr>
@@ -135,20 +135,20 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
       {/* Totals */}
       <div className='flex justify-end mb-8'>
         <div className='w-80'>
-          <div className='flex justify-between py-2 border-b border-gray-300'>
-            <span className='text-sm text-gray-600'>Subtotal:</span>
-            <span className='text-sm text-gray-700 font-semibold'>
+          <div className='flex justify-between py-2 border-b border-border'>
+            <span className='text-sm text-muted-foreground'>Subtotal:</span>
+            <span className='text-sm text-foreground font-semibold'>
               {formatCurrency(subtotal)}
             </span>
           </div>
-          <div className='flex justify-between py-2 border-b border-gray-300'>
-            <span className='text-sm text-gray-600'>Delivery Charge:</span>
-            <span className='text-sm text-gray-700 font-semibold'>
+          <div className='flex justify-between py-2 border-b border-border'>
+            <span className='text-sm text-muted-foreground'>Delivery Charge:</span>
+            <span className='text-sm text-foreground font-semibold'>
               {formatCurrency(order.deliveryCharge || 0)}
             </span>
           </div>
           {order.discount > 0 && (
-            <div className='flex justify-between py-2 border-b border-gray-300'>
+            <div className='flex justify-between py-2 border-b border-border'>
               <span className='text-sm text-green-600'>Discount:</span>
               <span className='text-sm text-green-600 font-semibold'>
                 - {formatCurrency(order.discount)}
@@ -156,19 +156,19 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
             </div>
           )}
           <div className='flex justify-between py-3 border-t-2 border-gray-800 mt-2'>
-            <span className='text-base font-bold text-gray-800'>Total:</span>
-            <span className='text-base font-bold text-gray-800'>
+            <span className='text-base font-bold text-foreground'>Total:</span>
+            <span className='text-base font-bold text-foreground'>
               {formatCurrency(grandTotal)}
             </span>
           </div>
-          <div className='flex justify-between py-2 border-b border-gray-300'>
+          <div className='flex justify-between py-2 border-b border-border'>
             <span className='text-sm text-green-600 font-semibold'>Paid:</span>
             <span className='text-sm text-green-600 font-semibold'>
               {formatCurrency(order.paid)}
             </span>
           </div>
           {order.remaining > 0 && (
-            <div className='flex justify-between py-2 border-b border-gray-300'>
+            <div className='flex justify-between py-2 border-b border-border'>
               <span className='text-sm text-red-600 font-semibold'>
                 Balance Due:
               </span>
@@ -183,17 +183,17 @@ export const InvoiceView: React.FC<InvoiceViewProps> = ({ order }) => {
       {/* Notes */}
       {order.notes && (
         <div className='mb-8'>
-          <h3 className='text-sm font-bold text-gray-800 mb-2 uppercase'>
+          <h3 className='text-sm font-bold text-foreground mb-2 uppercase'>
             Notes:
           </h3>
-          <p className='text-sm text-gray-600 italic'>{order.notes}</p>
+          <p className='text-sm text-muted-foreground italic'>{order.notes}</p>
         </div>
       )}
 
       {/* Footer */}
-      <div className='border-t border-gray-300 pt-6 text-center'>
-        <p className='text-xs text-gray-500'>Thank you for your business!</p>
-        <p className='text-xs text-gray-500 mt-1'>
+      <div className='border-t border-border pt-6 text-center'>
+        <p className='text-xs text-muted-foreground'>Thank you for your business!</p>
+        <p className='text-xs text-muted-foreground mt-1'>
           For questions about this invoice, please contact us at
           info@company.com
         </p>

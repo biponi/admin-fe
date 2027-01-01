@@ -344,178 +344,178 @@ const ReportsV2: React.FC = () => {
             className='m3-ripple grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/10 text-primary active:scale-95 transition-transform disabled:opacity-50'
             {...rippleProps()}>
             <RefreshCw
-              className={cn('h-4.5 w-4.5', isLoading && 'animate-spin')}
+              className={cn("h-4.5 w-4.5", isLoading && "animate-spin")}
             />
           </button>
         }>
-      <div className='min-h-screen bg-slate-50/60'>
-        <div className='max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))]'>
-          {/* Header */}
-          <PageHeader
-            className='mobile:hidden'
-            icon={<BarChart3 className='h-5 w-5 text-white' />}
-            title='Report Analytics'
-            subtitle='Comprehensive business intelligence dashboard'
-            actions={
-              <Button
-                variant='outline'
-                size='sm'
-                onClick={fetchAllData}
-                disabled={isLoading}
-                className='border-slate-200'>
-                <RefreshCw
-                  className={cn("h-4 w-4 mr-2", isLoading && "animate-spin")}
-                />
-                Refresh
-              </Button>
-            }
-          />
+        <div className='min-h-screen bg-muted/60 dark:bg-background'>
+          <div className='max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6 mobile:pb-[calc(5rem+env(safe-area-inset-bottom))]'>
+            {/* Header */}
+            <PageHeader
+              className='mobile:hidden'
+              icon={<BarChart3 className='h-5 w-5 text-white' />}
+              title='Report Analytics'
+              subtitle='Comprehensive business intelligence dashboard'
+              actions={
+                <Button
+                  variant='outline'
+                  size='sm'
+                  onClick={fetchAllData}
+                  disabled={isLoading}
+                  className='border-border'>
+                  <RefreshCw
+                    className={cn("h-4 w-4 mr-2", isLoading && "animate-spin")}
+                  />
+                  Refresh
+                </Button>
+              }
+            />
 
-          {/* Data Freshness Notice */}
-          <div className='bg-amber-50 border border-amber-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3'>
-            <div className='flex-shrink-0 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-amber-100 flex items-center justify-center'>
-              <RefreshCw className='h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-600' />
+            {/* Data Freshness Notice */}
+            <div className='bg-amber-50 border border-amber-200 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3'>
+              <div className='flex-shrink-0 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-amber-100 flex items-center justify-center'>
+                <RefreshCw className='h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-600' />
+              </div>
+              <div>
+                <p className='text-xs sm:text-sm font-medium text-amber-800'>
+                  Data refreshes every 12 hours
+                </p>
+                <p className='text-[10px] sm:text-xs text-amber-600 mt-0.5'>
+                  Today's data will be reflected in the next refresh cycle. Last
+                  updated data is from the previous 12-hour cycle.
+                </p>
+              </div>
             </div>
-            <div>
-              <p className='text-xs sm:text-sm font-medium text-amber-800'>
-                Data refreshes every 12 hours
-              </p>
-              <p className='text-[10px] sm:text-xs text-amber-600 mt-0.5'>
-                Today's data will be reflected in the next refresh cycle. Last
-                updated data is from the previous 12-hour cycle.
-              </p>
-            </div>
-          </div>
 
-          {/* Date Controls */}
-          <div className='bg-white rounded-xl border border-slate-100 shadow-sm p-3 sm:p-4'>
-            <div className='flex flex-col md:flex-row md:items-center gap-3 sm:gap-4'>
-              {/* Preset Buttons */}
-              <div className='flex items-center gap-2 flex-wrap'>
-                <div className='inline-flex items-center bg-slate-100 p-1 rounded-lg'>
-                  <Button
-                    variant={dateMode === "preset" ? "default" : "ghost"}
-                    size='sm'
-                    onClick={() => setDateMode("preset")}
-                    className={cn(
-                      "rounded-md transition-all duration-200 text-xs",
-                      dateMode === "preset"
-                        ? "bg-white shadow-sm text-indigo-600"
-                        : "hover:bg-white/50 text-slate-600",
-                    )}>
-                    Presets
-                  </Button>
-                  <Button
-                    variant={dateMode === "range" ? "default" : "ghost"}
-                    size='sm'
-                    onClick={() => setDateMode("range")}
-                    className={cn(
-                      "rounded-md transition-all duration-200 text-xs",
-                      dateMode === "range"
-                        ? "bg-white shadow-sm text-indigo-600"
-                        : "hover:bg-white/50 text-slate-600",
-                    )}>
-                    Custom Range
-                  </Button>
+            {/* Date Controls */}
+            <div className='bg-background rounded-xl border border-border shadow-sm p-3 sm:p-4'>
+              <div className='flex flex-col md:flex-row md:items-center gap-3 sm:gap-4'>
+                {/* Preset Buttons */}
+                <div className='flex items-center gap-2 flex-wrap'>
+                  <div className='inline-flex items-center bg-muted p-1 rounded-lg'>
+                    <Button
+                      variant={dateMode === "preset" ? "default" : "ghost"}
+                      size='sm'
+                      onClick={() => setDateMode("preset")}
+                      className={cn(
+                        "rounded-md transition-all duration-200 text-xs",
+                        dateMode === "preset"
+                          ? "bg-background shadow-sm text-indigo-600"
+                          : "hover:bg-white/50 text-muted-foreground",
+                      )}>
+                      Presets
+                    </Button>
+                    <Button
+                      variant={dateMode === "range" ? "default" : "ghost"}
+                      size='sm'
+                      onClick={() => setDateMode("range")}
+                      className={cn(
+                        "rounded-md transition-all duration-200 text-xs",
+                        dateMode === "range"
+                          ? "bg-background shadow-sm text-indigo-600"
+                          : "hover:bg-white/50 text-muted-foreground",
+                      )}>
+                      Custom Range
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Preset chips or Date Range Picker */}
+                {dateMode === "preset" ? (
+                  <div className='flex items-center gap-1 sm:gap-1.5 flex-wrap'>
+                    {presets.map((p) => (
+                      <button
+                        key={p.value}
+                        onClick={() => applyPreset(p.value)}
+                        className={cn(
+                          "px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium rounded-lg transition-all duration-200 border",
+                          preset === p.value
+                            ? "bg-indigo-50 border-indigo-200 text-indigo-700"
+                            : "bg-background border-border text-muted-foreground hover:bg-muted",
+                        )}>
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <DateRangePicker
+                    key={dateMode}
+                    initialDateFrom={dateRange.from}
+                    initialDateTo={dateRange.to}
+                    showCompare={false}
+                    onUpdate={(values: {
+                      range: DateRange;
+                      rangeCompare?: DateRange | undefined;
+                    }) => {
+                      setDateRange({
+                        from: startOfDay(values.range.from || new Date()),
+                        to: endOfDay(values.range.to || new Date()),
+                      });
+                    }}
+                  />
+                )}
+
+                {/* Period display */}
+                <div className='ml-auto text-[10px] sm:text-xs text-muted-foreground flex items-center gap-1.5'>
+                  <CalendarIcon className='h-3 w-3 sm:h-3.5 sm:w-3.5' />
+                  <span className='hidden sm:inline'>
+                    {format(dateRange.from, "MMM dd, yyyy")} —{" "}
+                    {format(dateRange.to, "MMM dd, yyyy")}
+                  </span>
+                  <span className='sm:hidden'>
+                    {format(dateRange.from, "MMM dd")} —{" "}
+                    {format(dateRange.to, "MMM dd")}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Tab Navigation */}
+            <div className='bg-background rounded-xl border border-border shadow-sm overflow-hidden'>
+              <div className='border-b border-border'>
+                <div className='flex overflow-x-auto scrollbar-hide'>
+                  {TABS.map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={cn(
+                          "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 border-b-2 -mb-px",
+                          isActive
+                            ? "border-indigo-600 text-indigo-600 bg-indigo-50/50"
+                            : "border-transparent text-muted-foreground hover:text-foreground hover:bg-muted",
+                        )}>
+                        <Icon className='h-3.5 w-3.5 sm:h-4 sm:w-4' />
+                        <span className='hidden sm:inline'>{tab.label}</span>
+                        <span className='sm:hidden'>
+                          {tab.id === "dashboard" && "Exec"}
+                          {tab.id === "sales" && "Sales"}
+                          {tab.id === "orders" && "Orders"}
+                          {tab.id === "products" && "Products"}
+                          {tab.id === "customers" && "Customers"}
+                          {tab.id === "payments" && "Pay"}
+                          {tab.id === "inventory" && "Inv"}
+                          {tab.id === "refunds" && "Ref"}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Preset chips or Date Range Picker */}
-              {dateMode === "preset" ? (
-                <div className='flex items-center gap-1 sm:gap-1.5 flex-wrap'>
-                  {presets.map((p) => (
-                    <button
-                      key={p.value}
-                      onClick={() => applyPreset(p.value)}
-                      className={cn(
-                        "px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-medium rounded-lg transition-all duration-200 border",
-                        preset === p.value
-                          ? "bg-indigo-50 border-indigo-200 text-indigo-700"
-                          : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50",
-                      )}>
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <DateRangePicker
-                  key={dateMode}
-                  initialDateFrom={dateRange.from}
-                  initialDateTo={dateRange.to}
-                  showCompare={false}
-                  onUpdate={(values: {
-                    range: DateRange;
-                    rangeCompare?: DateRange | undefined;
-                  }) => {
-                    setDateRange({
-                      from: startOfDay(values.range.from || new Date()),
-                      to: endOfDay(values.range.to || new Date()),
-                    });
-                  }}
-                />
-              )}
-
-              {/* Period display */}
-              <div className='ml-auto text-[10px] sm:text-xs text-slate-500 flex items-center gap-1.5'>
-                <CalendarIcon className='h-3 w-3 sm:h-3.5 sm:w-3.5' />
-                <span className='hidden sm:inline'>
-                  {format(dateRange.from, "MMM dd, yyyy")} —{" "}
-                  {format(dateRange.to, "MMM dd, yyyy")}
-                </span>
-                <span className='sm:hidden'>
-                  {format(dateRange.from, "MMM dd")} —{" "}
-                  {format(dateRange.to, "MMM dd")}
-                </span>
+              {/* Tab Content */}
+              <div className='p-3 sm:p-4 md:p-6'>
+                {isLoading ? (
+                  <PageLoader domain='analytics' text='Loading Reports' />
+                ) : (
+                  renderTabContent()
+                )}
               </div>
-            </div>
-          </div>
-
-          {/* Tab Navigation */}
-          <div className='bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden'>
-            <div className='border-b border-slate-100'>
-              <div className='flex overflow-x-auto scrollbar-hide'>
-                {TABS.map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={cn(
-                        "flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 border-b-2 -mb-px",
-                        isActive
-                          ? "border-indigo-600 text-indigo-600 bg-indigo-50/50"
-                          : "border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50",
-                      )}>
-                      <Icon className='h-3.5 w-3.5 sm:h-4 sm:w-4' />
-                      <span className='hidden sm:inline'>{tab.label}</span>
-                      <span className='sm:hidden'>
-                        {tab.id === "dashboard" && "Exec"}
-                        {tab.id === "sales" && "Sales"}
-                        {tab.id === "orders" && "Orders"}
-                        {tab.id === "products" && "Products"}
-                        {tab.id === "customers" && "Customers"}
-                        {tab.id === "payments" && "Pay"}
-                        {tab.id === "inventory" && "Inv"}
-                        {tab.id === "refunds" && "Ref"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Tab Content */}
-            <div className='p-3 sm:p-4 md:p-6'>
-              {isLoading ? (
-                <PageLoader domain='analytics' text='Loading Reports' />
-              ) : (
-                renderTabContent()
-              )}
             </div>
           </div>
         </div>
-      </div>
       </MobilePage>
     </MainView>
   );

@@ -99,16 +99,16 @@ const PurchaseOrderHistoryTab = ({
     <div className='space-y-6'>
       {/* Summary Cards */}
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4'>
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Purchases
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {purchaseHistory?.summary.totalPurchaseOrders || 0}
               </p>
-              <p className='text-xs text-slate-500'>purchase orders</p>
+              <p className='text-xs text-muted-foreground'>purchase orders</p>
             </div>
             <div className='bg-indigo-100 p-2.5 rounded-lg'>
               <ShoppingCart className='h-5 w-5 text-indigo-600' strokeWidth={2.5} />
@@ -116,16 +116,16 @@ const PurchaseOrderHistoryTab = ({
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Total Cost
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 ৳{purchaseHistory?.summary.totalCost?.toLocaleString() || 0}
               </p>
-              <p className='text-xs text-slate-500'>total spent</p>
+              <p className='text-xs text-muted-foreground'>total spent</p>
             </div>
             <div className='bg-emerald-100 p-2.5 rounded-lg'>
               <DollarSign className='h-5 w-5 text-emerald-600' strokeWidth={2.5} />
@@ -133,17 +133,17 @@ const PurchaseOrderHistoryTab = ({
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Quantity Purchased
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 {purchaseHistory?.summary.totalQuantityPurchased?.toLocaleString() ||
                   0}
               </p>
-              <p className='text-xs text-slate-500'>total units</p>
+              <p className='text-xs text-muted-foreground'>total units</p>
             </div>
             <div className='bg-purple-100 p-2.5 rounded-lg'>
               <Package className='h-5 w-5 text-purple-600' strokeWidth={2.5} />
@@ -151,20 +151,20 @@ const PurchaseOrderHistoryTab = ({
           </div>
         </div>
 
-        <div className='bg-white rounded-lg border border-slate-100 p-4 hover:border-slate-200 transition-colors'>
+        <div className='bg-background rounded-lg border border-border/60 p-4 hover:border-border transition-colors'>
           <div className='flex items-start justify-between'>
             <div className='space-y-1'>
-              <p className='text-xs text-slate-500 font-medium uppercase tracking-wide'>
+              <p className='text-xs text-muted-foreground font-medium uppercase tracking-wide'>
                 Avg Cost/Unit
               </p>
-              <p className='text-2xl font-bold text-slate-900'>
+              <p className='text-2xl font-bold text-foreground'>
                 ৳
                 {typeof purchaseHistory?.summary.averageCostPerUnit ===
                 "number"
                   ? purchaseHistory.summary.averageCostPerUnit.toFixed(2)
                   : purchaseHistory?.summary.averageCostPerUnit || 0}
               </p>
-              <p className='text-xs text-slate-500'>per unit cost</p>
+              <p className='text-xs text-muted-foreground'>per unit cost</p>
             </div>
             <div className='bg-orange-100 p-2.5 rounded-lg'>
               <TrendingUp className='h-5 w-5 text-orange-600' strokeWidth={2.5} />
@@ -174,43 +174,43 @@ const PurchaseOrderHistoryTab = ({
       </div>
 
       {/* Filter Section */}
-      <div className='bg-white rounded-lg border border-slate-100 shadow-sm'>
+      <div className='bg-background rounded-lg border border-border shadow-sm'>
         <div className='p-4'>
           <div className='flex items-center gap-2 mb-4'>
             <div className='bg-indigo-100 p-2 rounded-lg'>
               <Filter className='h-5 w-5 text-indigo-600' strokeWidth={2} />
             </div>
-            <h3 className='text-base font-semibold text-slate-800'>Filters</h3>
+            <h3 className='text-base font-semibold text-foreground'>Filters</h3>
           </div>
           <div className='grid grid-cols-1 md:grid-cols-5 gap-4'>
             <div>
-              <label className='text-sm font-semibold text-slate-700 mb-1 block'>
+              <label className='text-sm font-semibold text-foreground mb-1 block'>
                 Start Date
               </label>
               <Input
                 type='date'
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className='border border-slate-200 bg-white focus-visible:ring-indigo-500'
+                className='border border-border bg-background focus-visible:ring-indigo-500'
               />
             </div>
             <div>
-              <label className='text-sm font-semibold text-slate-700 mb-1 block'>
+              <label className='text-sm font-semibold text-foreground mb-1 block'>
                 End Date
               </label>
               <Input
                 type='date'
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className='border border-slate-200 bg-white focus-visible:ring-indigo-500'
+                className='border border-border bg-background focus-visible:ring-indigo-500'
               />
             </div>
             <div>
-              <label className='text-sm font-semibold text-slate-700 mb-1 block'>
+              <label className='text-sm font-semibold text-foreground mb-1 block'>
                 Sort By
               </label>
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className='border border-slate-200 bg-white focus:ring-indigo-500'>
+                <SelectTrigger className='border border-border bg-background focus:ring-indigo-500'>
                   <SelectValue placeholder='Sort by' />
                 </SelectTrigger>
                 <SelectContent>
@@ -224,13 +224,13 @@ const PurchaseOrderHistoryTab = ({
               </Select>
             </div>
             <div>
-              <label className='text-sm font-semibold text-slate-700 mb-1 block'>
+              <label className='text-sm font-semibold text-foreground mb-1 block'>
                 Sort Order
               </label>
               <Select
                 value={sortOrder}
                 onValueChange={(v: "asc" | "desc") => setSortOrder(v)}>
-                <SelectTrigger className='border border-slate-200 bg-white focus:ring-indigo-500'>
+                <SelectTrigger className='border border-border bg-background focus:ring-indigo-500'>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -248,7 +248,7 @@ const PurchaseOrderHistoryTab = ({
               <Button
                 onClick={handleReset}
                 variant='outline'
-                className='border border-slate-200'>
+                className='border border-border'>
                 <X className='h-4 w-4 mr-1' />
                 Reset
               </Button>
@@ -258,24 +258,24 @@ const PurchaseOrderHistoryTab = ({
       </div>
 
       {/* DataTable */}
-      <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+      <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
         <div className='overflow-x-auto'>
           <Table>
             <TableHeader>
-              <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
-                <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+              <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
+                <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                   Purchase Number
                 </TableHead>
-                <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                   Variants
                 </TableHead>
-                <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                   Total Quantity
                 </TableHead>
-                <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3 text-right'>
+                <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3 text-right'>
                   Total Cost
                 </TableHead>
-                <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+                <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                   Purchase Date
                 </TableHead>
               </TableRow>
@@ -295,25 +295,25 @@ const PurchaseOrderHistoryTab = ({
                 return (
                   <TableRow
                     key={purchase.purchaseOrderId}
-                    className='cursor-pointer border-b border-slate-50 hover:bg-slate-50/60 transition-colors group'
+                    className='cursor-pointer border-b border-border hover:bg-muted/60 transition-colors group'
                     onClick={() => handlePurchaseClick(purchase)}>
-                    <TableCell className='py-3.5 font-medium text-slate-800'>
+                    <TableCell className='py-3.5 font-medium text-foreground'>
                       #{purchase.purchaseNumber}
                     </TableCell>
                     <TableCell className='py-3.5'>
                       <Badge
                         variant='secondary'
-                        className='text-xs bg-slate-100 text-slate-700 border border-slate-200'>
+                        className='text-xs bg-muted text-foreground border border-border'>
                         {variantCount} variant{variantCount > 1 ? "s" : ""}
                       </Badge>
                     </TableCell>
-                    <TableCell className='py-3.5 text-right text-sm tabular-nums text-slate-600 font-medium'>
+                    <TableCell className='py-3.5 text-right text-sm tabular-nums text-muted-foreground font-medium'>
                       {totalQuantity}
                     </TableCell>
-                    <TableCell className='py-3.5 text-right text-sm tabular-nums text-slate-600 font-medium'>
+                    <TableCell className='py-3.5 text-right text-sm tabular-nums text-muted-foreground font-medium'>
                       ৳{totalCost?.toLocaleString()}
                     </TableCell>
-                    <TableCell className='py-3.5 text-sm text-slate-500'>
+                    <TableCell className='py-3.5 text-sm text-muted-foreground'>
                       {format(
                         new Date(purchase.purchaseDate),
                         "MMM dd, yyyy hh:mm a",
@@ -328,7 +328,7 @@ const PurchaseOrderHistoryTab = ({
                   <TableCell
                     colSpan={5}
                     className='text-center py-16'>
-                    <div className='flex flex-col items-center gap-2 text-slate-400'>
+                    <div className='flex flex-col items-center gap-2 text-muted-foreground'>
                       <Inbox className='h-8 w-8 opacity-40' />
                       <p className='text-sm font-medium'>
                         No purchase orders found
@@ -342,11 +342,11 @@ const PurchaseOrderHistoryTab = ({
         </div>
 
         {/* Pagination */}
-        <div className='border-t border-slate-100 bg-slate-50/50 p-3'>
+        <div className='border-t border-border bg-muted/50 p-3'>
           <div className='flex flex-col sm:flex-row items-center justify-between gap-3'>
-            <div className='text-xs text-slate-500 order-2 sm:order-1'>
+            <div className='text-xs text-muted-foreground order-2 sm:order-1'>
               Showing{" "}
-              <span className='font-medium text-slate-700'>
+              <span className='font-medium text-foreground'>
                 {((purchaseHistory?.pagination.currentPage || 1) - 1) *
                   (purchaseParams.limit || 20) +
                   1}
@@ -358,7 +358,7 @@ const PurchaseOrderHistoryTab = ({
                 )}
               </span>{" "}
               of{" "}
-              <span className='font-medium text-slate-700'>
+              <span className='font-medium text-foreground'>
                 {purchaseHistory?.pagination.totalItems || 0}
               </span>{" "}
               purchase orders
@@ -369,7 +369,7 @@ const PurchaseOrderHistoryTab = ({
                 onValueChange={(value) =>
                   fetchPurchaseHistory({ limit: Number(value), page: 1 })
                 }>
-                <SelectTrigger className='w-20 h-8 text-xs border border-slate-200 bg-white'>
+                <SelectTrigger className='w-20 h-8 text-xs border border-border bg-background'>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -387,10 +387,10 @@ const PurchaseOrderHistoryTab = ({
                     page: (purchaseParams.page || 1) - 1,
                   })
                 }
-                className='border border-slate-200'>
+                className='border border-border'>
                 Previous
               </Button>
-              <span className='text-xs text-slate-500 font-medium px-2'>
+              <span className='text-xs text-muted-foreground font-medium px-2'>
                 {purchaseHistory?.pagination.currentPage} /{" "}
                 {purchaseHistory?.pagination.totalPages}
               </span>
@@ -403,7 +403,7 @@ const PurchaseOrderHistoryTab = ({
                     page: (purchaseParams.page || 1) + 1,
                   })
                 }
-                className='border border-slate-200'>
+                className='border border-border'>
                 Next
               </Button>
             </div>
@@ -423,11 +423,11 @@ const PurchaseOrderHistoryTab = ({
             <ScrollArea className='h-[60vh] px-4'>
               <div className='space-y-4'>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Product Details
                   </h3>
                   <div className='space-y-3'>
-                    <h4 className='font-medium text-sm text-slate-700'>
+                    <h4 className='font-medium text-sm text-foreground'>
                       Product Variants (
                       {selectedPurchase?.productDetails?.length || 0})
                     </h4>
@@ -436,38 +436,38 @@ const PurchaseOrderHistoryTab = ({
                         (variant: any, idx: number) => (
                           <div
                             key={idx}
-                            className='bg-white rounded-lg border border-slate-100 p-4 shadow-sm'>
+                            className='bg-background rounded-lg border border-border p-4 shadow-sm'>
                             <div className='space-y-2 text-sm'>
-                              <p className='font-semibold text-base text-slate-800'>
+                              <p className='font-semibold text-base text-foreground'>
                                 {variant.title}
                               </p>
-                              <p className='text-xs text-slate-600 font-mono'>
+                              <p className='text-xs text-muted-foreground font-mono'>
                                 {variant.sku}
                               </p>
-                              <div className='grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100'>
+                              <div className='grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border'>
                                 <div>
-                                  <span className='text-slate-600 font-medium'>
+                                  <span className='text-muted-foreground font-medium'>
                                     Qty:
                                   </span>{" "}
-                                  <span className='font-semibold text-slate-800'>
+                                  <span className='font-semibold text-foreground'>
                                     {variant.quantity}
                                   </span>
                                 </div>
                                 <div>
-                                  <span className='text-slate-600 font-medium'>
+                                  <span className='text-muted-foreground font-medium'>
                                     Unit:
                                   </span>{" "}
                                   ৳
-                                  <span className='font-semibold text-slate-800'>
+                                  <span className='font-semibold text-foreground'>
                                     {variant.unitPrice}
                                   </span>
                                 </div>
                                 <div>
-                                  <span className='text-slate-600 font-medium'>
+                                  <span className='text-muted-foreground font-medium'>
                                     Cost:
                                   </span>{" "}
                                   ৳
-                                  <span className='font-semibold text-slate-800'>
+                                  <span className='font-semibold text-foreground'>
                                     {variant.totalCost}
                                   </span>
                                 </div>
@@ -480,12 +480,12 @@ const PurchaseOrderHistoryTab = ({
                   </div>
                 </div>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Order Summary
                   </h3>
                   <div className='bg-emerald-50 p-4 rounded-lg border border-emerald-200'>
                     <p className='text-base'>
-                      <span className='text-slate-700 font-semibold'>
+                      <span className='text-foreground font-semibold'>
                         Total Amount:
                       </span>{" "}
                       <span className='font-bold text-xl text-emerald-700'>
@@ -495,15 +495,15 @@ const PurchaseOrderHistoryTab = ({
                   </div>
                 </div>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Dates
                   </h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-200'>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <p className='flex items-center gap-2'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Purchase Date:
                       </span>{" "}
-                      <span className='font-semibold text-slate-800'>
+                      <span className='font-semibold text-foreground'>
                         {selectedPurchase &&
                           format(
                             new Date(selectedPurchase.purchaseDate),
@@ -512,10 +512,10 @@ const PurchaseOrderHistoryTab = ({
                       </span>
                     </p>
                     <p className='flex items-center gap-2'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Created At:
                       </span>{" "}
-                      <span className='font-semibold text-slate-800'>
+                      <span className='font-semibold text-foreground'>
                         {selectedPurchase &&
                           format(
                             new Date(selectedPurchase.createdAt),
@@ -536,18 +536,18 @@ const PurchaseOrderHistoryTab = ({
               <SheetTitle>
                 Purchase #{selectedPurchase?.purchaseNumber}
               </SheetTitle>
-              <SheetDescription className='text-slate-600'>
+              <SheetDescription className='text-muted-foreground'>
                 Full purchase order details
               </SheetDescription>
             </SheetHeader>
             <ScrollArea className='h-[calc(100vh-200px)] mt-6'>
               <div className='space-y-6'>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Product Details
                   </h3>
                   <div className='space-y-2'>
-                    <p className='text-sm text-slate-600 font-medium'>
+                    <p className='text-sm text-muted-foreground font-medium'>
                       {selectedPurchase?.productDetails?.length || 0} variant(s)
                       in this order
                     </p>
@@ -555,38 +555,38 @@ const PurchaseOrderHistoryTab = ({
                       (variant: any, idx: number) => (
                         <div
                           key={idx}
-                          className='bg-slate-50 rounded-lg border border-slate-100 p-4 shadow-sm'>
+                          className='bg-muted rounded-lg border border-border p-4 shadow-sm'>
                           <div className='space-y-2 text-sm'>
-                            <p className='font-semibold text-base text-slate-800'>
+                            <p className='font-semibold text-base text-foreground'>
                               {variant.title}
                             </p>
-                            <p className='text-xs text-slate-600 font-mono'>
+                            <p className='text-xs text-muted-foreground font-mono'>
                               {variant.sku}
                             </p>
-                            <div className='grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-200'>
+                            <div className='grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border'>
                               <div>
-                                <span className='text-slate-600 font-semibold'>
+                                <span className='text-muted-foreground font-semibold'>
                                   Qty:
                                 </span>{" "}
-                                <span className='font-semibold text-slate-800'>
+                                <span className='font-semibold text-foreground'>
                                   {variant.quantity}
                                 </span>
                               </div>
                               <div>
-                                <span className='text-slate-600 font-semibold'>
+                                <span className='text-muted-foreground font-semibold'>
                                   Unit:
                                 </span>{" "}
                                 ৳
-                                <span className='font-semibold text-slate-800'>
+                                <span className='font-semibold text-foreground'>
                                   {variant.unitPrice}
                                 </span>
                               </div>
                               <div>
-                                <span className='text-slate-600 font-semibold'>
+                                <span className='text-muted-foreground font-semibold'>
                                   Cost:
                                 </span>{" "}
                                 ৳
-                                <span className='font-semibold text-slate-800'>
+                                <span className='font-semibold text-foreground'>
                                   {variant.totalCost}
                                 </span>
                               </div>
@@ -598,12 +598,12 @@ const PurchaseOrderHistoryTab = ({
                   </div>
                 </div>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Order Summary
                   </h3>
                   <div className='space-y-2 text-sm bg-emerald-50 p-4 rounded-lg border border-emerald-200'>
                     <p className='text-base'>
-                      <span className='text-slate-700 font-semibold'>
+                      <span className='text-foreground font-semibold'>
                         Total Amount:
                       </span>{" "}
                       <span className='font-bold text-xl text-emerald-700'>
@@ -613,15 +613,15 @@ const PurchaseOrderHistoryTab = ({
                   </div>
                 </div>
                 <div>
-                  <h3 className='font-semibold mb-3 text-base text-slate-800'>
+                  <h3 className='font-semibold mb-3 text-base text-foreground'>
                     Dates
                   </h3>
-                  <div className='space-y-2 text-sm bg-slate-50 p-4 rounded-lg border border-slate-200'>
+                  <div className='space-y-2 text-sm bg-muted p-4 rounded-lg border border-border'>
                     <p className='flex items-center gap-2'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Purchase Date:
                       </span>{" "}
-                      <span className='font-semibold text-slate-800'>
+                      <span className='font-semibold text-foreground'>
                         {selectedPurchase &&
                           format(
                             new Date(selectedPurchase.purchaseDate),
@@ -630,10 +630,10 @@ const PurchaseOrderHistoryTab = ({
                       </span>
                     </p>
                     <p className='flex items-center gap-2'>
-                      <span className='text-slate-600 font-medium'>
+                      <span className='text-muted-foreground font-medium'>
                         Created At:
                       </span>{" "}
-                      <span className='font-semibold text-slate-800'>
+                      <span className='font-semibold text-foreground'>
                         {selectedPurchase &&
                           format(
                             new Date(selectedPurchase.createdAt),

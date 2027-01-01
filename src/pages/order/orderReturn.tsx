@@ -261,10 +261,10 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
             {/* Return Reason Selection */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label className="text-[13px] font-semibold uppercase tracking-wide text-gray-900">
+                <Label className="text-[13px] font-semibold uppercase tracking-wide text-foreground">
                   Return reason
                 </Label>
-                <span className="text-xs text-gray-400">Required</span>
+                <span className="text-xs text-muted-foreground">Required</span>
               </div>
 
               <RadioGroup
@@ -296,7 +296,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                               }
                             : undefined
                         }
-                        className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-gray-200 bg-white px-3 py-2.5 transition-colors duration-150 hover:border-gray-300"
+                        className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-border/60 bg-background px-3 py-2.5 transition-colors duration-150 hover:border-border"
                       >
                         <div
                           style={{
@@ -314,10 +314,10 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                           />
                         </div>
                         <div className="min-w-0 flex-1 pt-0.5">
-                          <div className="text-[13px] font-medium leading-tight text-gray-900">
+                          <div className="text-[13px] font-medium leading-tight text-foreground">
                             {reason.label}
                           </div>
-                          <div className="mt-0.5 text-[11px] leading-snug text-gray-500">
+                          <div className="mt-0.5 text-[11px] leading-snug text-muted-foreground">
                             {reason.description}
                           </div>
                         </div>
@@ -348,7 +348,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
             <div className="mt-5 space-y-2">
               <Label
                 htmlFor="returnReasonDetails"
-                className="text-[13px] font-semibold uppercase tracking-wide text-gray-900"
+                className="text-[13px] font-semibold uppercase tracking-wide text-foreground"
               >
                 Additional details <span className="text-red-500">*</span>
               </Label>
@@ -357,34 +357,34 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                 placeholder="Describe the issue — what’s damaged, what was expected, etc."
                 value={returnReasonDetails}
                 onChange={(e) => setReturnReasonDetails(e.target.value)}
-                className="min-h-[76px] resize-none border-gray-200 text-sm focus-visible:ring-gray-900/10"
+                className="min-h-[76px] resize-none border-border text-sm focus-visible:ring-gray-900/10"
                 disabled={isSubmitting}
               />
             </div>
 
-            <Separator className="my-5 bg-gray-100" />
+            <Separator className="my-5 bg-muted" />
 
             {/* Products Selection Header */}
             <div className="mb-2.5 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Package className="h-4 w-4 text-gray-500" />
-                <h3 className="text-[13px] font-semibold uppercase tracking-wide text-gray-900">
+                <Package className="h-4 w-4 text-muted-foreground" />
+                <h3 className="text-[13px] font-semibold uppercase tracking-wide text-foreground">
                   Products
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={handleSelectAll}
-                className="text-xs font-medium text-gray-500 transition-colors hover:text-gray-900"
+                className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 Select all
               </button>
             </div>
 
             {/* Products List */}
-            <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+            <div className="overflow-hidden rounded-lg border border-border bg-background">
               {/* Table Header (desktop) */}
-              <div className="hidden grid-cols-12 gap-2 border-b border-gray-100 bg-gray-50/80 px-3 py-2 text-[11px] font-medium uppercase tracking-wide text-gray-500 sm:grid">
+              <div className="hidden grid-cols-12 gap-2 border-b border-border bg-muted/80 px-3 py-2 text-[11px] font-medium uppercase tracking-wide text-muted-foreground sm:grid">
                 <div className="col-span-5">Product</div>
                 <div className="col-span-2 text-center">Available</div>
                 <div className="col-span-3 text-center">Return qty</div>
@@ -392,7 +392,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
               </div>
 
               {/* Table Body */}
-              <div className="divide-y divide-gray-100">
+              <div className="divide-y divide-border">
                 {order.products.map((product, index) => {
                   const selectedProduct = selectedProducts.find(
                     (sp) =>
@@ -417,7 +417,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                       animate={{ opacity: 1 }}
                       transition={{ delay: index * 0.02 }}
                       className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 transition-colors duration-150 sm:grid sm:grid-cols-12 sm:gap-2 sm:gap-y-0 ${
-                        isActive ? "bg-emerald-50/40" : "hover:bg-gray-50"
+                        isActive ? "bg-emerald-50/40" : "hover:bg-muted"
                       }`}
                     >
                       {/* Product Name & Variation */}
@@ -431,15 +431,15 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = PlaceHolderImage;
                             }}
-                            className="h-8 w-8 flex-shrink-0 rounded-md border border-gray-200 object-cover"
+                            className="h-8 w-8 flex-shrink-0 rounded-md border border-border object-cover"
                           />
                         ) : (
-                          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-gray-100">
-                            <Package className="h-3.5 w-3.5 text-gray-500" />
+                          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-muted">
+                            <Package className="h-3.5 w-3.5 text-muted-foreground" />
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <div className="truncate text-[13px] font-medium text-gray-900">
+                          <div className="truncate text-[13px] font-medium text-foreground">
                             {product.name}
                           </div>
                           {product.hasVariation && product.variation && (
@@ -461,7 +461,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
 
                       {/* Available Quantity */}
                       <div className="flex items-center sm:col-span-2 sm:justify-center">
-                        <span className="text-xs font-medium tabular-nums text-gray-500">
+                        <span className="text-xs font-medium tabular-nums text-muted-foreground">
                           {product.quantity} pcs
                         </span>
                       </div>
@@ -479,7 +479,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                             )
                           }
                           disabled={returnQuantity <= 0}
-                          className="h-7 w-7 border-gray-200 p-0"
+                          className="h-7 w-7 border-border p-0"
                         >
                           <Minus className="h-3 w-3" />
                         </Button>
@@ -497,7 +497,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                           }}
                           min="0"
                           max={product.quantity}
-                          className="h-7 w-11 border-gray-200 p-0 text-center text-xs font-semibold tabular-nums"
+                          className="h-7 w-11 border-border p-0 text-center text-xs font-semibold tabular-nums"
                         />
 
                         <Button
@@ -511,7 +511,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                             )
                           }
                           disabled={returnQuantity >= product.quantity}
-                          className="h-7 w-7 border-gray-200 p-0"
+                          className="h-7 w-7 border-border p-0"
                         >
                           <Plus className="h-3 w-3" />
                         </Button>
@@ -524,7 +524,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
                             {formatCurrency(refundAmount)}
                           </span>
                         ) : (
-                          <span className="text-xs text-gray-300">—</span>
+                          <span className="text-xs text-muted-foreground">—</span>
                         )}
                       </div>
                     </motion.div>
@@ -533,8 +533,8 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
               </div>
 
               {/* Table Footer */}
-              <div className="border-t border-gray-100 bg-gray-50/80 px-3 py-2">
-                <span className="text-[11px] text-gray-500">
+              <div className="border-t border-border bg-muted/80 px-3 py-2">
+                <span className="text-[11px] text-muted-foreground">
                   {order.products.length} product
                   {order.products.length !== 1 ? "s" : ""} in this order
                 </span>
@@ -577,9 +577,9 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
       </div>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-gray-100 bg-white px-4 py-3 sm:px-6 sm:py-4">
+      <div className="shrink-0 border-t border-border bg-background px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-end sm:gap-2">
-          <div className="flex items-center gap-2 text-xs text-gray-400 sm:mr-auto">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground sm:mr-auto">
             <Receipt className="h-3.5 w-3.5" />
             <span>
               {selectedProducts.length > 0
@@ -593,7 +593,7 @@ const AdjustReturnProduct: React.FC<AdjustReturnProductProps> = ({
             variant="outline"
             onClick={handleClose}
             disabled={isSubmitting}
-            className="w-full border-gray-200 sm:w-auto"
+            className="w-full border-border sm:w-auto"
           >
             Cancel
           </Button>

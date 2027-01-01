@@ -69,16 +69,16 @@ const SingleItem: React.FC<Props> = ({
   };
 
   return (
-    <TableRow className='group border-slate-100 hover:bg-slate-50/80 transition-colors'>
+    <TableRow className='group border-border hover:bg-muted/80 transition-colors'>
       {/* Image */}
       <TableCell className='hidden sm:table-cell py-2.5'>
         <div className='flex items-center'>
           {isChild && (
-            <CornerDownRight className='h-3.5 w-3.5 text-slate-300 mr-2 shrink-0' />
+            <CornerDownRight className='h-3.5 w-3.5 text-muted-foreground mr-2 shrink-0' />
           )}
           <img
             alt={name}
-            className='h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-slate-100'
+            className='h-9 w-9 shrink-0 rounded-lg object-cover ring-1 ring-border'
             src={image || PlaceHolderImage}
           />
         </div>
@@ -87,7 +87,7 @@ const SingleItem: React.FC<Props> = ({
       {/* Name with hierarchy indication */}
       <TableCell className='font-medium py-2.5'>
         <div className='flex items-center gap-1.5'>
-          <span className='text-sm text-slate-800 truncate'>{name}</span>
+          <span className='text-sm text-foreground truncate'>{name}</span>
           {level === 0 && (
             <span className='shrink-0 rounded-full bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-indigo-600'>
               Root
@@ -95,7 +95,7 @@ const SingleItem: React.FC<Props> = ({
           )}
         </div>
         {parentName && (
-          <div className='text-[11px] text-slate-400 mt-0.5'>
+          <div className='text-[11px] text-muted-foreground mt-0.5'>
             under {parentName}
           </div>
         )}
@@ -105,11 +105,11 @@ const SingleItem: React.FC<Props> = ({
       <TableCell>
         <div className='flex flex-col gap-1'>
           {breadcrumb && (
-            <span className='text-[11px] text-slate-400 max-w-xs truncate'>
+            <span className='text-[11px] text-muted-foreground max-w-xs truncate'>
               {breadcrumb}
             </span>
           )}
-          <span className='inline-flex w-fit items-center rounded-md border border-slate-200 px-1.5 py-0.5 font-mono text-[11px] text-slate-500'>
+          <span className='inline-flex w-fit items-center rounded-md border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground'>
             L{level}
           </span>
         </div>
@@ -121,7 +121,7 @@ const SingleItem: React.FC<Props> = ({
           className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium ${
             active
               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-slate-200 bg-slate-50 text-slate-500"
+              : "border-border bg-muted text-muted-foreground"
           }`}>
           <span
             className={`h-1.5 w-1.5 rounded-full ${
@@ -134,7 +134,7 @@ const SingleItem: React.FC<Props> = ({
 
       {/* Level (hidden on mobile) */}
       <TableCell className='hidden md:table-cell'>
-        <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-slate-200 px-1.5 font-mono text-[11px] text-slate-500'>
+        <span className='inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-border px-1.5 font-mono text-[11px] text-muted-foreground'>
           {level}
         </span>
       </TableCell>
@@ -142,9 +142,9 @@ const SingleItem: React.FC<Props> = ({
       {/* Total Products */}
       <TableCell className='hidden md:table-cell'>
         <div className='flex items-center gap-1.5'>
-          <span className='text-sm text-slate-600'>{totalProduct || 0}</span>
+          <span className='text-sm text-muted-foreground'>{totalProduct || 0}</span>
           {totalProduct === 0 && (
-            <span className='text-[10px] uppercase tracking-widest text-slate-300'>
+            <span className='text-[10px] uppercase tracking-widest text-muted-foreground'>
               Empty
             </span>
           )}
@@ -158,7 +158,7 @@ const SingleItem: React.FC<Props> = ({
             {discount}% off
           </span>
         ) : (
-          <span className='text-xs text-slate-300'>—</span>
+          <span className='text-xs text-muted-foreground'>—</span>
         )}
       </TableCell>
 
@@ -170,7 +170,7 @@ const SingleItem: React.FC<Props> = ({
               aria-haspopup='true'
               size='icon'
               variant='ghost'
-              className='h-8 w-8 text-slate-400 hover:text-slate-700'>
+              className='h-8 w-8 text-muted-foreground hover:text-foreground'>
               <MoreHorizontal className='h-4 w-4' />
               <span className='sr-only'>Toggle menu</span>
             </Button>
@@ -199,7 +199,7 @@ const SingleItem: React.FC<Props> = ({
                       <div className='space-y-3'>
                         <p>
                           Are you sure you want to delete{" "}
-                          <span className='font-medium text-slate-700'>
+                          <span className='font-medium text-foreground'>
                             "{name}"
                           </span>
                           ?
@@ -215,9 +215,9 @@ const SingleItem: React.FC<Props> = ({
                             type='checkbox'
                             checked={forceDelete}
                             onChange={(e) => setForceDelete(e.target.checked)}
-                            className='rounded border-slate-300 text-indigo-600 focus:ring-indigo-500'
+                            className='rounded border-border text-indigo-600 focus:ring-indigo-500'
                           />
-                          <span className='text-[11px] uppercase tracking-widest text-slate-500'>
+                          <span className='text-[11px] uppercase tracking-widest text-muted-foreground'>
                             Force delete children &amp; products
                           </span>
                         </label>

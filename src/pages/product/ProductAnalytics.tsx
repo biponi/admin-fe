@@ -114,11 +114,11 @@ const ProductAnalytics = () => {
   if (!hasRequiredPermission("product", "summary")) {
     const denied = (
       <div className='flex flex-col items-center justify-center py-16 text-center px-6'>
-        <div className='w-10 h-10 rounded-xl bg-[#FBEFF3] flex items-center justify-center mb-3'>
-          <XCircle className='h-5 w-5 text-[#B3365B]' />
+        <div className='w-10 h-10 rounded-xl bg-[#FBEFF3] dark:bg-[#2A1016] flex items-center justify-center mb-3'>
+          <XCircle className='h-5 w-5 text-[#B3365B] dark:text-[#FB7185]' />
         </div>
         <h3 className={cn(claude.title, "mb-1")}>Access denied</h3>
-        <p className='text-xs text-[#8A877D]'>
+        <p className='text-xs text-[#8A877D] dark:text-[#808080]'>
           You don't have permission to view product analytics.
         </p>
       </div>

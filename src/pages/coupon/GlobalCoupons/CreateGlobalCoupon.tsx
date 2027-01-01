@@ -33,7 +33,7 @@ const Field = ({
   children: React.ReactNode;
 }) => (
   <div className='space-y-1.5'>
-    <label className='text-xs font-medium text-slate-600'>
+    <label className='text-xs font-medium text-muted-foreground'>
       {label}
       {required && <span className='text-rose-500 ml-0.5'>*</span>}
     </label>
@@ -41,7 +41,7 @@ const Field = ({
     {error ? (
       <p className='text-xs text-rose-600'>{error}</p>
     ) : hint ? (
-      <p className='text-xs text-slate-400'>{hint}</p>
+      <p className='text-xs text-muted-foreground'>{hint}</p>
     ) : null}
   </div>
 );
@@ -57,11 +57,11 @@ const Section = ({
   children: React.ReactNode;
 }) => (
   <div className='space-y-4'>
-    <div className='flex items-center gap-2 pb-3 border-b border-slate-100'>
+    <div className='flex items-center gap-2 pb-3 border-b border-border'>
       <div className='w-6 h-6 rounded-md bg-indigo-50 flex items-center justify-center'>
         <Icon className='h-3.5 w-3.5 text-indigo-600' />
       </div>
-      <h3 className='text-sm font-semibold text-slate-700'>{title}</h3>
+      <h3 className='text-sm font-semibold text-foreground'>{title}</h3>
     </div>
     {children}
   </div>
@@ -83,7 +83,7 @@ const ToggleCard = ({
     className={`flex items-start gap-3 p-4 rounded-xl border cursor-pointer transition-all ${
       checked
         ? "border-indigo-200 bg-indigo-50/60"
-        : "border-slate-100 bg-white hover:bg-slate-50"
+        : "border-border bg-background hover:bg-muted"
     }`}>
     <div className='relative mt-0.5 shrink-0'>
       <input
@@ -94,7 +94,7 @@ const ToggleCard = ({
       />
       <div
         className={`w-4 h-4 rounded border-2 flex items-center justify-center transition-colors ${
-          checked ? "bg-indigo-600 border-indigo-600" : "border-slate-300"
+          checked ? "bg-indigo-600 border-indigo-600" : "border-border"
         }`}>
         {checked && (
           <svg
@@ -113,8 +113,8 @@ const ToggleCard = ({
       </div>
     </div>
     <div>
-      <p className='text-sm font-medium text-slate-800'>{title}</p>
-      <p className='text-xs text-slate-500 mt-0.5'>{description}</p>
+      <p className='text-sm font-medium text-foreground'>{title}</p>
+      <p className='text-xs text-muted-foreground mt-0.5'>{description}</p>
     </div>
   </label>
 );
@@ -266,7 +266,7 @@ export default function CreateGlobalCoupon() {
           <button
             type='button'
             onClick={() => navigate("/coupons/global")}
-            className='m3-ripple h-10 flex-1 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-full transition-colors'>
+            className='m3-ripple h-10 flex-1 text-sm font-medium text-muted-foreground bg-background border border-border rounded-full transition-colors'>
             Cancel
           </button>
           <button
@@ -285,7 +285,7 @@ export default function CreateGlobalCoupon() {
           </button>
         </div>
       }>
-    <div className='min-h-screen bg-slate-50/60'>
+    <div className='min-h-screen bg-muted/60'>
       <div className='max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-6 space-y-6'>
         {/* Page header */}
         <div className='hidden md:block'>
@@ -297,7 +297,7 @@ export default function CreateGlobalCoupon() {
               <button
                 type='button'
                 onClick={() => navigate("/coupons/global")}
-                className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 shadow-sm'>
+                className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 shadow-sm'>
                 <ArrowLeft className='h-4 w-4' />
                 Back
               </button>
@@ -310,7 +310,7 @@ export default function CreateGlobalCoupon() {
           onSubmit={handleSubmit}
           className='space-y-5'>
           {/* Basic info */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-5'>
+          <div className='bg-background rounded-2xl border border-border shadow-sm p-6 space-y-5'>
             <Section icon={Tag} title='Basic information'>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
                 <Field
@@ -328,7 +328,7 @@ export default function CreateGlobalCoupon() {
                           .replace(/[^A-Z0-9]/g, ""),
                       })
                     }
-                    className={`h-9 text-sm font-mono tracking-widest border-slate-200 focus-visible:ring-indigo-500 ${errors.code ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm font-mono tracking-widest border-border focus-visible:ring-indigo-500 ${errors.code ? "border-rose-400" : ""}`}
                   />
                 </Field>
 
@@ -337,7 +337,7 @@ export default function CreateGlobalCoupon() {
                     placeholder='e.g. Summer Sale 2025'
                     value={formData.name}
                     onChange={(e) => set({ name: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.name ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.name ? "border-rose-400" : ""}`}
                   />
                 </Field>
               </div>
@@ -351,18 +351,18 @@ export default function CreateGlobalCoupon() {
                   placeholder='Describe this coupon…'
                   value={formData.description}
                   onChange={(e) => set({ description: e.target.value })}
-                  className='w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 resize-none text-slate-800 placeholder:text-slate-400'
+                  className='w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 resize-none text-foreground placeholder:text-muted-foreground'
                 />
               </Field>
             </Section>
           </div>
 
           {/* Discount config */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-5'>
+          <div className='bg-background rounded-2xl border border-border shadow-sm p-6 space-y-5'>
             <Section icon={Percent} title='Discount configuration'>
               {/* Type toggle */}
               <Field label='Discount type' required>
-                <div className='grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl w-full sm:w-72'>
+                <div className='grid grid-cols-2 gap-2 p-1 bg-muted rounded-xl w-full sm:w-72'>
                   {(["fixed", "percentage"] as const).map((type) => (
                     <button
                       key={type}
@@ -370,8 +370,8 @@ export default function CreateGlobalCoupon() {
                       onClick={() => set({ discountType: type })}
                       className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${
                         formData.discountType === type
-                          ? "bg-white text-indigo-700 shadow-sm"
-                          : "text-slate-500 hover:text-slate-700"
+                          ? "bg-background text-indigo-700 shadow-sm"
+                          : "text-muted-foreground hover:text-foreground"
                       }`}>
                       {type === "fixed" ? (
                         <>
@@ -406,7 +406,7 @@ export default function CreateGlobalCoupon() {
                     }
                     value={formData.discountValue}
                     onChange={(e) => set({ discountValue: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.discountValue ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.discountValue ? "border-rose-400" : ""}`}
                   />
                 </Field>
 
@@ -423,7 +423,7 @@ export default function CreateGlobalCoupon() {
                     onChange={(e) =>
                       set({ maxUsesPerCustomer: e.target.value })
                     }
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.maxUsesPerCustomer ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.maxUsesPerCustomer ? "border-rose-400" : ""}`}
                   />
                 </Field>
 
@@ -435,7 +435,7 @@ export default function CreateGlobalCoupon() {
                     placeholder='Unlimited'
                     value={formData.totalUsageLimit}
                     onChange={(e) => set({ totalUsageLimit: e.target.value })}
-                    className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                    className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                   />
                 </Field>
               </div>
@@ -452,7 +452,7 @@ export default function CreateGlobalCoupon() {
                       onChange={(e) =>
                         set({ maxDiscountAmount: e.target.value })
                       }
-                      className='h-9 text-sm border-slate-200 focus-visible:ring-indigo-500'
+                      className='h-9 text-sm border-border focus-visible:ring-indigo-500'
                     />
                   </Field>
                 </div>
@@ -461,7 +461,7 @@ export default function CreateGlobalCoupon() {
           </div>
 
           {/* Validity */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-6'>
+          <div className='bg-background rounded-2xl border border-border shadow-sm p-6'>
             <Section icon={Calendar} title='Validity period'>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
                 <Field label='Valid from' required error={errors.validFrom}>
@@ -469,7 +469,7 @@ export default function CreateGlobalCoupon() {
                     type='datetime-local'
                     value={formData.validFrom}
                     onChange={(e) => set({ validFrom: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.validFrom ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.validFrom ? "border-rose-400" : ""}`}
                   />
                 </Field>
 
@@ -478,7 +478,7 @@ export default function CreateGlobalCoupon() {
                     type='datetime-local'
                     value={formData.validUntil}
                     onChange={(e) => set({ validUntil: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.validUntil ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.validUntil ? "border-rose-400" : ""}`}
                   />
                 </Field>
               </div>
@@ -486,7 +486,7 @@ export default function CreateGlobalCoupon() {
           </div>
 
           {/* Additional settings */}
-          <div className='bg-white rounded-2xl border border-slate-100 shadow-sm p-6 space-y-5'>
+          <div className='bg-background rounded-2xl border border-border shadow-sm p-6 space-y-5'>
             <Section icon={Settings2} title='Additional settings'>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-5'>
                 <Field
@@ -498,7 +498,7 @@ export default function CreateGlobalCoupon() {
                     min='0'
                     value={formData.minOrderAmount}
                     onChange={(e) => set({ minOrderAmount: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.minOrderAmount ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.minOrderAmount ? "border-rose-400" : ""}`}
                   />
                 </Field>
 
@@ -511,7 +511,7 @@ export default function CreateGlobalCoupon() {
                     min='0'
                     value={formData.priority}
                     onChange={(e) => set({ priority: e.target.value })}
-                    className={`h-9 text-sm border-slate-200 focus-visible:ring-indigo-500 ${errors.priority ? "border-rose-400" : ""}`}
+                    className={`h-9 text-sm border-border focus-visible:ring-indigo-500 ${errors.priority ? "border-rose-400" : ""}`}
                   />
                 </Field>
               </div>
@@ -538,7 +538,7 @@ export default function CreateGlobalCoupon() {
             <button
               type='button'
               onClick={() => navigate("/coupons/global")}
-              className='h-10 px-5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors'>
+              className='h-10 px-5 text-sm font-medium text-muted-foreground bg-background border border-border rounded-xl hover:bg-muted transition-colors'>
               Cancel
             </button>
             <button

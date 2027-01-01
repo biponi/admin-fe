@@ -99,7 +99,7 @@ export function MobileProductFilterSheet({
         <SheetHeader>
           <SheetTitle>Filters</SheetTitle>
           {activeFilterCount > 0 && (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted-foreground">
               {activeFilterCount} filter{activeFilterCount > 1 ? "s" : ""} active
             </p>
           )}
@@ -131,7 +131,7 @@ export function MobileProductFilterSheet({
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                       isSelected
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-muted/60 text-foreground hover:bg-muted"
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export function MobileProductFilterSheet({
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                       isSelected
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-muted/60 text-foreground hover:bg-muted"
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -211,7 +211,7 @@ export function MobileProductFilterSheet({
                     className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                       isSelected
                         ? "bg-blue-600 text-white shadow-md"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        : "bg-muted/60 text-foreground hover:bg-muted"
                     }`}
                   >
                     {category.name}

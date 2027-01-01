@@ -100,23 +100,23 @@ const RefundsSection: React.FC<{ refunds: RefundsData; formatCurrency: (v: numbe
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-slate-900">Refund & Return Analytics</h2>
+      <h2 className="text-lg font-semibold text-foreground">Refund & Return Analytics</h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {summaryCards.map((card, i) => (
-          <div key={i} className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className="text-xs text-slate-500 mb-1">{card.label}</p>
+          <div key={i} className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
             <p className={`text-lg font-bold ${card.color}`}>{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Return Reasons</CardTitle>
-              <p className="text-xs text-slate-500">Why customers return products</p>
+              <CardTitle className="text-base font-semibold text-foreground">Return Reasons</CardTitle>
+              <p className="text-xs text-muted-foreground">Why customers return products</p>
             </div>
             <InfoPopover title="Return Reasons" description="Why customers are returning products — broken down by reason." formula="Count = Number of returns per reason | Amount = Total refund paid out per reason | Average = Refund amount per return" />
           </CardHeader>
@@ -125,11 +125,11 @@ const RefundsSection: React.FC<{ refunds: RefundsData; formatCurrency: (v: numbe
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Return Trend</CardTitle>
-              <p className="text-xs text-slate-500">Daily returns and refund amounts</p>
+              <CardTitle className="text-base font-semibold text-foreground">Return Trend</CardTitle>
+              <p className="text-xs text-muted-foreground">Daily returns and refund amounts</p>
             </div>
             <InfoPopover title="Return Trend" description="Daily count of return requests and total refund amounts over time." formula="Returns = Number of return orders placed each day | Refund amount = Total BDT refunded each day. Helps spot spikes that may indicate product or service issues." />
           </CardHeader>
@@ -140,10 +140,10 @@ const RefundsSection: React.FC<{ refunds: RefundsData; formatCurrency: (v: numbe
       </div>
 
       {returnedProducts.length > 0 && (
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Most Returned Products</CardTitle>
+              <CardTitle className="text-base font-semibold text-foreground">Most Returned Products</CardTitle>
             </div>
             <InfoPopover title="Most Returned Products" description="Products that customers return the most. May indicate quality, sizing, or description issues." formula="Return count = Number of times this product was returned | Total returned = Units returned | Refund amount = Total money refunded for this product" />
           </CardHeader>
@@ -221,23 +221,23 @@ const CouponsSection: React.FC<{ coupons: CouponsData; formatCurrency: (v: numbe
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-slate-900">Coupon & Discount Analytics</h2>
+      <h2 className="text-lg font-semibold text-foreground">Coupon & Discount Analytics</h2>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {summaryCards.map((card, i) => (
-          <div key={i} className={`${card.bg} rounded-xl border border-slate-100 p-4`}>
-            <p className="text-xs text-slate-500 mb-1">{card.label}</p>
+          <div key={i} className={`${card.bg} rounded-xl border border-border p-4`}>
+            <p className="text-xs text-muted-foreground mb-1">{card.label}</p>
             <p className={`text-lg font-bold ${card.color}`}>{card.value}</p>
           </div>
         ))}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Top Coupons</CardTitle>
-              <p className="text-xs text-slate-500">Coupon usage and revenue generated</p>
+              <CardTitle className="text-base font-semibold text-foreground">Top Coupons</CardTitle>
+              <p className="text-xs text-muted-foreground">Coupon usage and revenue generated</p>
             </div>
             <InfoPopover title="Top Coupons" description="Your most-used coupon codes ranked by how many times they were applied." formula="Usage = Number of orders using this coupon | Revenue = Total sales from coupon orders | Sorted by most used first" />
           </CardHeader>
@@ -246,11 +246,11 @@ const CouponsSection: React.FC<{ coupons: CouponsData; formatCurrency: (v: numbe
           </CardContent>
         </Card>
 
-        <Card className="border-slate-100 shadow-sm">
+        <Card className="border-border shadow-sm">
           <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-base font-semibold text-slate-900">Discount Impact</CardTitle>
-              <p className="text-xs text-slate-500">How discounts affect order behavior</p>
+              <CardTitle className="text-base font-semibold text-foreground">Discount Impact</CardTitle>
+              <p className="text-xs text-muted-foreground">How discounts affect order behavior</p>
             </div>
             <InfoPopover title="Discount Impact" description="Compares order values between customers who used a coupon vs those who didn't." formula="With coupon = Average order value when a coupon was applied | Without coupon = Average order value with no coupon | Impact = How much more (or less) customers spend with coupons" />
           </CardHeader>
@@ -265,7 +265,7 @@ const CouponsSection: React.FC<{ coupons: CouponsData; formatCurrency: (v: numbe
 
 const EmptyState = () => (
   <div className="flex items-center justify-center py-20">
-    <p className="text-slate-500">No refund or coupon data available.</p>
+    <p className="text-muted-foreground">No refund or coupon data available.</p>
   </div>
 );
 

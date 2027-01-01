@@ -121,22 +121,22 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
     return (
       <div className={claude.card + " overflow-hidden"}>
         <div className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
             <User className='h-3.5 w-3.5' />
           </span>
           <div>
-            <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+            <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
               User Performance Overview
             </h3>
-            <p className='text-[11px] text-[#8A877D] mt-0.5'>
+            <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
               Select a user to view their performance metrics
             </p>
           </div>
         </div>
         <div className='p-5'>
           <div className={claude.panel + " p-4 text-center"}>
-            <User className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8]' />
-            <p className='text-[13px] text-[#57554D]'>
+            <User className='w-12 h-12 mx-auto mb-3 text-[#D8D3C8] dark:text-[#333333]' />
+            <p className='text-[13px] text-[#57554D] dark:text-[#A6A6A6]'>
               No users found in the selected date range
             </p>
           </div>
@@ -149,14 +149,14 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
     <>
       <div className={claude.card + " overflow-hidden"}>
         <div className={`flex items-center gap-2.5 px-4 py-3 ${claude.cardHeader}`}>
-          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 bg-[#D97757]/10 text-[#D97757]'>
+          <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#D97757]/20 dark:border-[#E08A63]/20 bg-[#D97757]/10 dark:bg-[#E08A63]/10 text-[#D97757] dark:text-[#E08A63]'>
             <User className='h-3.5 w-3.5' />
           </span>
           <div>
-            <h3 className='text-[13px] font-semibold text-[#141413] leading-tight'>
+            <h3 className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] leading-tight'>
               User Performance Overview
             </h3>
-            <p className='text-[11px] text-[#8A877D] mt-0.5'>
+            <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-0.5'>
               Select a user to view their performance metrics
             </p>
           </div>
@@ -178,12 +178,12 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                       <span className='font-medium text-foreground'>
                         {user.userName}
                       </span>
-                      <span className='text-[11px] text-[#8A877D]'>
+                      <span className='text-[11px] text-[#8A877D] dark:text-[#808080]'>
                         ({user.userEmail})
                       </span>
                       <Badge
                         variant='outline'
-                        className='ml-2 rounded-md bg-[#FAF9F6] border-[#E8E4DC] text-[#57554D]'>
+                        className='ml-2 rounded-md bg-[#FAF9F6] dark:bg-[#121212] border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]'>
                         {user.userType}
                       </Badge>
                     </div>
@@ -206,13 +206,13 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                       <Activity className='h-4 w-4' />
                     </div>
                   </div>
-                  <p className='text-lg font-semibold text-[#141413] tabular-nums'>
+                  <p className='text-lg font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                     {(
                       selectedUser.orderOperations.total +
                       selectedUser.productAdjustments.total
                     ).toLocaleString()}
                   </p>
-                  <p className='text-xs text-[#57554D] mt-1'>
+                  <p className='text-xs text-[#57554D] dark:text-[#A6A6A6] mt-1'>
                     Combined activities
                   </p>
                 </div>
@@ -225,25 +225,25 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                       <ShoppingCart className='h-4 w-4' />
                     </div>
                   </div>
-                  <p className='text-lg font-semibold text-[#141413] tabular-nums'>
+                  <p className='text-lg font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                     {selectedUser.orderOperations.total.toLocaleString()}
                   </p>
-                  <div className='text-[11px] text-[#8A877D] mt-1 space-y-0.5'>
+                  <div className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-1 space-y-0.5'>
                     <div className='flex justify-between'>
                       <span>Creates:</span>
-                      <span className='font-medium text-[#B85A3D]'>
+                      <span className='font-medium text-[#B85A3D] dark:text-[#E08A63]'>
                         {selectedUser.orderOperations.creates}
                       </span>
                     </div>
                     <div className='flex justify-between'>
                       <span>Status:</span>
-                      <span className='font-medium text-[#57554D]'>
+                      <span className='font-medium text-[#57554D] dark:text-[#A6A6A6]'>
                         {selectedUser.orderOperations.statusUpdates}
                       </span>
                     </div>
                     <div className='flex justify-between'>
                       <span>Payments:</span>
-                      <span className='font-medium text-[#57554D]'>
+                      <span className='font-medium text-[#57554D] dark:text-[#A6A6A6]'>
                         {selectedUser.orderOperations.paymentUpdates}
                       </span>
                     </div>
@@ -258,10 +258,10 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                       <Package className='h-4 w-4' />
                     </div>
                   </div>
-                  <p className='text-lg font-semibold text-[#141413] tabular-nums'>
+                  <p className='text-lg font-semibold text-[#141413] dark:text-[#FAFAFA] tabular-nums'>
                     {selectedUser.productAdjustments.total.toLocaleString()}
                   </p>
-                  <div className='text-[11px] text-[#8A877D] mt-1 space-y-0.5'>
+                  <div className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-1 space-y-0.5'>
                     <div className='flex justify-between'>
                       <span>Added:</span>
                       <span className='font-medium text-emerald-600'>
@@ -276,7 +276,7 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                     </div>
                     <div className='flex justify-between'>
                       <span>Products:</span>
-                      <span className='font-medium text-[#57554D]'>
+                      <span className='font-medium text-[#57554D] dark:text-[#A6A6A6]'>
                         {selectedUser.productAdjustments.uniqueProducts}
                       </span>
                     </div>
@@ -291,10 +291,10 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
                       <TrendingUp className='h-4 w-4' />
                     </div>
                   </div>
-                  <p className='text-base font-semibold text-[#141413]'>
+                  <p className='text-base font-semibold text-[#141413] dark:text-[#FAFAFA]'>
                     {dayjs(selectedUser.lastActivity).fromNow()}
                   </p>
-                  <p className='text-[11px] text-[#8A877D] mt-1 tabular-nums'>
+                  <p className='text-[11px] text-[#8A877D] dark:text-[#808080] mt-1 tabular-nums'>
                     {dayjs(selectedUser.lastActivity).format(
                       "MMM DD, YYYY HH:mm",
                     )}
@@ -323,29 +323,29 @@ export const UserPerformanceCard: React.FC<UserPerformanceCardProps> = ({
               )}
 
               {/* User Info and Actions */}
-              <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 bg-[#FAF9F6] rounded-lg border border-[#E8E4DC]'>
+              <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 bg-[#FAF9F6] dark:bg-[#121212] rounded-lg border border-[#E8E4DC] dark:border-[#292929]'>
                 <div className='flex items-center gap-3'>
                   <div className={claude.iconTile + " h-10 w-10"}>
                     <User className='h-5 w-5' />
                   </div>
                   <div>
-                    <p className='text-[13px] font-semibold text-[#141413]'>
+                    <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA]'>
                       {selectedUser.userName}
                     </p>
-                    <p className='text-[11px] text-[#8A877D]'>
+                    <p className='text-[11px] text-[#8A877D] dark:text-[#808080]'>
                       {selectedUser.userEmail}
                     </p>
                   </div>
                   <Badge
                     variant='secondary'
-                    className='rounded-md bg-[#FAF9F6] border border-[#E8E4DC] text-[#57554D]'>
+                    className='rounded-md bg-[#FAF9F6] dark:bg-[#121212] border border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]'>
                     {selectedUser.userType}
                   </Badge>
                 </div>
                 <button
                   onClick={handleViewDetails}
                   disabled={detailLoading}
-                  className='inline-flex items-center justify-center gap-1.5 px-4 py-2 text-[13px] font-medium text-white bg-[#B85A3D] rounded-md hover:bg-[#A34E34] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed'>
+                  className='inline-flex items-center justify-center gap-1.5 px-4 py-2 text-[13px] font-medium text-white bg-[#B85A3D] dark:bg-[#E08A63] rounded-md hover:bg-[#A34E34] transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed'>
                   {detailLoading ? (
                     <ButtonLoadingText text='Loading…' />
                   ) : (

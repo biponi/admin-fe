@@ -73,11 +73,11 @@ const SectionHeading: React.FC<{
       {icon}
     </div>
     <div>
-      <h3 className='text-sm font-semibold text-slate-800 leading-none'>
+      <h3 className='text-sm font-semibold text-foreground leading-none'>
         {title}
       </h3>
       {subtitle && (
-        <p className='text-[11px] text-slate-400 mt-1'>{subtitle}</p>
+        <p className='text-[11px] text-muted-foreground mt-1'>{subtitle}</p>
       )}
     </div>
   </div>
@@ -225,19 +225,19 @@ const UpdateCategory: React.FC<Props> = ({
       />
       <div className='min-w-0 flex-1'>
         <div className='flex items-center gap-1.5'>
-          <span className='truncate text-sm font-semibold text-slate-800'>
+          <span className='truncate text-sm font-semibold text-foreground'>
             {existingCategory?.name || "New category"}
           </span>
           <span
             className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest ${
               existingCategory?.active
                 ? "bg-emerald-100 text-emerald-700"
-                : "bg-slate-200 text-slate-500"
+                : "bg-muted text-muted-foreground"
             }`}>
             {existingCategory?.active ? "Active" : "Inactive"}
           </span>
         </div>
-        <div className='truncate text-[11px] text-slate-500 mt-0.5'>
+        <div className='truncate text-[11px] text-muted-foreground mt-0.5'>
           {existingCategory?.parentId ? (
             getCategoryBreadcrumb(existingCategory.parentId)
           ) : (
@@ -266,7 +266,7 @@ const UpdateCategory: React.FC<Props> = ({
         {renderPreviewStrip()}
 
         {/* Section 1: Basic Information */}
-        <div className='rounded-xl border border-slate-100 bg-white p-4 sm:p-5'>
+        <div className='rounded-xl border border-border bg-background p-4 sm:p-5'>
           <SectionHeading
             icon={<Tag className='h-3.5 w-3.5' />}
             title='Basic information'
@@ -280,7 +280,7 @@ const UpdateCategory: React.FC<Props> = ({
                 onChange={handleChange}
                 placeholder='e.g. Electronics'
                 value={existingCategory?.name ?? ""}
-                className='h-10 border-slate-200 focus-visible:ring-blue-500'
+                className='h-10 border-border focus-visible:ring-blue-500'
               />
             </div>
 
@@ -289,7 +289,7 @@ const UpdateCategory: React.FC<Props> = ({
               <Select
                 value={existingCategory?.parentId || "root"}
                 onValueChange={handleParentChange}>
-                <SelectTrigger className='h-10 border-slate-200 focus:ring-blue-500'>
+                <SelectTrigger className='h-10 border-border focus:ring-blue-500'>
                   <SelectValue placeholder='Select parent category' />
                 </SelectTrigger>
                 <SelectContent>
@@ -306,7 +306,7 @@ const UpdateCategory: React.FC<Props> = ({
                 </SelectContent>
               </Select>
               {existingCategory?.parentId && (
-                <div className='flex items-center gap-1 text-[11px] text-slate-400 mt-1'>
+                <div className='flex items-center gap-1 text-[11px] text-muted-foreground mt-1'>
                   <ChevronRight className='h-3 w-3 shrink-0' />
                   <span className='truncate'>
                     {getCategoryBreadcrumb(existingCategory.parentId)}
@@ -323,14 +323,14 @@ const UpdateCategory: React.FC<Props> = ({
                 onChange={handleChange}
                 value={existingCategory?.description ?? ""}
                 rows={3}
-                className='border-slate-200 focus-visible:ring-blue-500 resize-none'
+                className='border-border focus-visible:ring-blue-500 resize-none'
               />
             </div>
           </div>
         </div>
 
         {/* Section 2: Pricing & Discounts */}
-        <div className='rounded-xl border border-slate-100 bg-white p-4 sm:p-5'>
+        <div className='rounded-xl border border-border bg-background p-4 sm:p-5'>
           <SectionHeading
             icon={<Percent className='h-3.5 w-3.5' />}
             title='Pricing & discounts'
@@ -348,7 +348,7 @@ const UpdateCategory: React.FC<Props> = ({
                     });
                   }
                 }}>
-                <SelectTrigger className='h-10 border-slate-200 focus:ring-blue-500'>
+                <SelectTrigger className='h-10 border-border focus:ring-blue-500'>
                   <SelectValue placeholder='Select discount type' />
                 </SelectTrigger>
                 <SelectContent>
@@ -364,7 +364,7 @@ const UpdateCategory: React.FC<Props> = ({
               </Label>
               <div className='relative'>
                 {isFixedDiscount && (
-                  <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400'>
+                  <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground'>
                     ৳
                   </span>
                 )}
@@ -377,12 +377,12 @@ const UpdateCategory: React.FC<Props> = ({
                   step='0.01'
                   onChange={handleChange}
                   value={existingCategory?.discount ?? ""}
-                  className={`h-10 border-slate-200 focus-visible:ring-blue-500 ${
+                  className={`h-10 border-border focus-visible:ring-blue-500 ${
                     isFixedDiscount ? "pl-7" : ""
                   } ${!isFixedDiscount ? "pr-7" : ""}`}
                 />
                 {!isFixedDiscount && (
-                  <span className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-slate-400'>
+                  <span className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground'>
                     %
                   </span>
                 )}
@@ -392,7 +392,7 @@ const UpdateCategory: React.FC<Props> = ({
         </div>
 
         {/* Section 3: Settings & Media */}
-        <div className='rounded-xl border border-slate-100 bg-white p-4 sm:p-5'>
+        <div className='rounded-xl border border-border bg-background p-4 sm:p-5'>
           <SectionHeading
             icon={<Settings2 className='h-3.5 w-3.5' />}
             title='Settings & media'
@@ -406,19 +406,19 @@ const UpdateCategory: React.FC<Props> = ({
                 placeholder='e.g. Electronics > Computers > Laptops'
                 onChange={handleChange}
                 value={existingCategory?.google_category_type ?? ""}
-                className='h-10 border-slate-200 focus-visible:ring-blue-500'
+                className='h-10 border-border focus-visible:ring-blue-500'
               />
-              <p className='text-[11px] text-slate-400'>
+              <p className='text-[11px] text-muted-foreground'>
                 Optional — used for Google Shopping integration
               </p>
             </div>
 
-            <div className='flex items-center justify-between gap-3 rounded-lg bg-slate-50 border border-slate-100 p-3'>
+            <div className='flex items-center justify-between gap-3 rounded-lg bg-muted border border-border p-3'>
               <div>
                 <Label htmlFor='active-status' className='cursor-pointer'>
                   Active status
                 </Label>
-                <p className='text-[11px] text-slate-500 mt-0.5'>
+                <p className='text-[11px] text-muted-foreground mt-0.5'>
                   {existingCategory?.active
                     ? "Visible to customers"
                     : "Hidden from customers"}
@@ -447,7 +447,7 @@ const UpdateCategory: React.FC<Props> = ({
                 <img
                   alt='Selected'
                   src={previewImageSrc}
-                  className='h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-slate-200'
+                  className='h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-border'
                 />
                 <Input
                   id='picture'
@@ -458,7 +458,7 @@ const UpdateCategory: React.FC<Props> = ({
                     const file = e.target.files[0];
                     if (!!existingCategory && !!file) setImage(file);
                   }}
-                  className='h-10 border-slate-200 text-sm file:mr-3 file:h-full file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:text-xs file:font-medium file:text-blue-700 hover:file:bg-blue-100'
+                  className='h-10 border-border text-sm file:mr-3 file:h-full file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:text-xs file:font-medium file:text-blue-700 hover:file:bg-blue-100'
                 />
               </div>
             </div>
@@ -478,10 +478,10 @@ const UpdateCategory: React.FC<Props> = ({
         )}
       </div>
       <div>
-        <h2 className='text-xl font-semibold text-slate-900 leading-tight'>
+        <h2 className='text-xl font-semibold text-foreground leading-tight'>
           {isNewCategory ? "Create category" : "Update category"}
         </h2>
-        <p className='text-sm text-slate-500 mt-0.5'>
+        <p className='text-sm text-muted-foreground mt-0.5'>
           Configure category settings and hierarchy
         </p>
       </div>
@@ -497,7 +497,7 @@ const UpdateCategory: React.FC<Props> = ({
             {renderFormView()}
           </ScrollArea>
 
-          <div className='flex flex-col gap-2 p-4 bg-white border-t border-slate-100'>
+          <div className='flex flex-col gap-2 p-4 bg-background border-t border-border'>
             <Button
               disabled={!!!existingCategory?.name || loading}
               onClick={() => handleSubmit()}
@@ -512,7 +512,7 @@ const UpdateCategory: React.FC<Props> = ({
               )}
             </Button>
             <DrawerClose className='w-full'>
-              <Button className='w-full h-11 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 rounded-lg shadow-sm transition-all duration-150'>
+              <Button className='w-full h-11 bg-background border border-border/60 text-foreground hover:bg-muted hover:border-border rounded-lg shadow-sm transition-all duration-150'>
                 <X className='h-4 w-4' />
                 Cancel
               </Button>
@@ -533,10 +533,10 @@ const UpdateCategory: React.FC<Props> = ({
         </ScrollArea>
 
         {/* Sticky footer */}
-        <div className='flex items-center gap-2 px-6 py-4 border-t border-slate-100 bg-white'>
+        <div className='flex items-center gap-2 px-6 py-4 border-t border-border bg-background'>
           <Button
             onClick={() => handleOpenChange(false)}
-            className='h-10 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 rounded-lg shadow-sm transition-all duration-150'>
+            className='h-10 bg-background border border-border/60 text-foreground hover:bg-muted hover:border-border rounded-lg shadow-sm transition-all duration-150'>
             <X className='h-4 w-4' />
             Cancel
           </Button>

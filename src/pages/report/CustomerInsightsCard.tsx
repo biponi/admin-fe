@@ -32,19 +32,19 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
     })) || [];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
+    <div className="bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden">
       {/* Header */}
-      <div className="p-4 md:p-5 border-b border-slate-100">
+      <div className="p-4 md:p-5 border-b border-border">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-indigo-50 flex items-center justify-center shrink-0">
               <Users className="h-4.5 w-4.5 text-indigo-600" />
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="text-lg font-semibold text-foreground">
                 Customer Insights
               </h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-muted-foreground mt-1">
                 Customer analytics and top performers
               </p>
             </div>
@@ -52,7 +52,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
           {useRoleCheck().hasRequiredPermission("Report", "download") && (
             <button
               onClick={onDownload}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors">
               <Download className="h-3.5 w-3.5" />
               Download
             </button>
@@ -69,7 +69,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <Users className="h-4 w-4" />
               <p className="text-sm font-medium">Total</p>
             </div>
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-foreground">
               {data.summary?.totalUniqueCustomers || 0}
             </p>
           </div>
@@ -79,7 +79,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <UserPlus className="h-4 w-4" />
               <p className="text-sm font-medium">New</p>
             </div>
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-foreground">
               {data.summary?.newCustomers || 0}
             </p>
           </div>
@@ -89,7 +89,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <UserCheck className="h-4 w-4" />
               <p className="text-sm font-medium">Returning</p>
             </div>
-            <p className="text-2xl font-bold text-slate-900">
+            <p className="text-2xl font-bold text-foreground">
               {data.summary?.returningCustomers || 0}
             </p>
           </div>
@@ -102,7 +102,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <Users className="h-3.5 w-3.5" />
               <p className="text-xs font-medium">Total</p>
             </div>
-            <p className="text-lg font-bold text-slate-900">
+            <p className="text-lg font-bold text-foreground">
               {data.summary?.totalUniqueCustomers || 0}
             </p>
           </div>
@@ -112,7 +112,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <UserPlus className="h-3.5 w-3.5" />
               <p className="text-xs font-medium">New</p>
             </div>
-            <p className="text-lg font-bold text-slate-900">
+            <p className="text-lg font-bold text-foreground">
               {data.summary?.newCustomers || 0}
             </p>
           </div>
@@ -122,7 +122,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
               <UserCheck className="h-3.5 w-3.5" />
               <p className="text-xs font-medium">Returning</p>
             </div>
-            <p className="text-lg font-bold text-slate-900">
+            <p className="text-lg font-bold text-foreground">
               {data.summary?.returningCustomers || 0}
             </p>
           </div>
@@ -131,7 +131,7 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
         {/* Top Customers List */}
         {topCustomersData.length > 0 && (
           <div>
-            <h3 className="text-sm font-semibold text-slate-900 mb-3">
+            <h3 className="text-sm font-semibold text-foreground mb-3">
               Top 5 Customers by Spending
             </h3>
             <div className="space-y-2">
@@ -144,25 +144,25 @@ const CustomerInsightsCard: React.FC<CustomerInsightsCardProps> = ({
                 return (
                   <div
                     key={index}
-                    className="flex items-center gap-3 p-3 rounded-xl border border-slate-100 hover:border-slate-200 hover:shadow-sm transition-all">
+                    className="flex items-center gap-3 p-3 rounded-xl border border-border/60 hover:border-border hover:shadow-sm transition-all">
                     <div className="shrink-0 w-6 h-6 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-semibold">
                       {index + 1}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-900 truncate">
+                      <p className="text-sm font-medium text-foreground truncate">
                         {customer.name}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-muted-foreground">
                         {customer.orders} orders
                       </p>
-                      <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden mt-1.5">
+                      <div className="h-1.5 bg-muted rounded-full overflow-hidden mt-1.5">
                         <div
                           className="h-full bg-indigo-500 rounded-full"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                     </div>
-                    <p className="shrink-0 text-sm font-bold text-slate-900">
+                    <p className="shrink-0 text-sm font-bold text-foreground">
                       {formatCurrency(customer.spent)}
                     </p>
                   </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import {
@@ -9,19 +9,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "../../components/ui/chart";
-import { DASHBOARD_THEME, accentBadgeClass, pillClass } from "./dashboardTheme";
+import { accentBadgeClass, pillClass, useDashboardTheme } from "./dashboardTheme";
 import { calculateGrowthPercentage } from "./reportCard";
-
-const chartConfig = {
-  totalOrders: {
-    label: "Order Amount: ",
-    color: DASHBOARD_THEME.accent,
-  },
-  totalPurchases: {
-    label: "Purchase Amount: ",
-    color: DASHBOARD_THEME.accentTint1,
-  },
-} satisfies ChartConfig;
 
 interface Props {
   title: string;
@@ -46,6 +35,7 @@ const InteractiveCardComponent: React.FC<Props> = ({
   totalPurchase,
   growthPercentage,
 }) => {
+  const theme = useDashboardTheme();
   const [showOrders, setShowOrders] = useState(true);
   const [showPurchases, setShowPurchases] = useState(true);
 
@@ -54,12 +44,21 @@ const InteractiveCardComponent: React.FC<Props> = ({
       ? growthPercentage
       : calculateGrowthPercentage(0, totalOrder);
 
+  const chartConfig = useMemo(
+    () =>
+      ({
+        totalOrders: { label: "Order Amount: ", color: theme.accent },
+        totalPurchases: { label: "Purchase Amount: ", color: theme.accentTint1 },
+      }) satisfies ChartConfig,
+    [theme],
+  );
+
   return (
-    <div className='bg-[#EFEDEB] rounded-3xl p-4 sm:p-5 flex flex-col gap-4 h-full'>
+    <div className='bg-[#EFEDEB] dark:bg-[#1A1A1A] rounded-3xl p-4 sm:p-5 flex flex-col gap-4 h-full'>
       <div className='flex items-start justify-between gap-3 flex-wrap'>
         <div className='min-w-0'>
-          <p className='text-base font-semibold text-[#1A1A1A]'>{title}</p>
-          <p className='text-xs text-[#9A9A98] mt-0.5 truncate'>{subTitle}</p>
+          <p className='text-base font-semibold text-[#1A1A1A] dark:text-[#FAFAFA]'>{title}</p>
+          <p className='text-xs text-[#9A9A98] dark:text-[#A6A6A6] mt-0.5 truncate'>{subTitle}</p>
         </div>
         <span
           className={`${accentBadgeClass} inline-flex items-center gap-1 px-2.5 h-7 text-xs font-semibold shrink-0`}>
@@ -73,15 +72,15 @@ const InteractiveCardComponent: React.FC<Props> = ({
       </div>
 
       <div className='flex items-center gap-2 flex-wrap'>
-        <span className={`${pillClass} px-3 h-7 flex items-center text-xs font-medium text-[#1A1A1A]`}>
+        <span className={`${pillClass} px-3 h-7 flex items-center text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAFA]`}>
           Orders&nbsp;<span className='font-bold'>{totalOrder.toLocaleString()}</span>
         </span>
-        <span className={`${pillClass} px-3 h-7 flex items-center text-xs font-medium text-[#1A1A1A]`}>
+        <span className={`${pillClass} px-3 h-7 flex items-center text-xs font-medium text-[#1A1A1A] dark:text-[#FAFAFA]`}>
           Purchases&nbsp;<span className='font-bold'>{totalPurchase.toLocaleString()}</span>
         </span>
       </div>
 
-      <div className='bg-white rounded-2xl p-2 sm:p-3'>
+      <div className='bg-background rounded-2xl p-2 sm:p-3'>
         <ChartContainer
           config={chartConfig}
           className='aspect-auto h-[220px] sm:h-[260px] w-full'>
@@ -90,36 +89,36 @@ const InteractiveCardComponent: React.FC<Props> = ({
               <linearGradient id='dashOrders' x1='0' y1='0' x2='0' y2='1'>
                 <stop
                   offset='5%'
-                  stopColor={DASHBOARD_THEME.accent}
+                  stopColor={theme.accent}
                   stopOpacity={0.35}
                 />
                 <stop
                   offset='95%'
-                  stopColor={DASHBOARD_THEME.accent}
+                  stopColor={theme.accent}
                   stopOpacity={0.02}
                 />
               </linearGradient>
               <linearGradient id='dashPurchases' x1='0' y1='0' x2='0' y2='1'>
                 <stop
                   offset='5%'
-                  stopColor={DASHBOARD_THEME.accentTint1}
+                  stopColor={theme.accentTint1}
                   stopOpacity={0.4}
                 />
                 <stop
                   offset='95%'
-                  stopColor={DASHBOARD_THEME.accentTint1}
+                  stopColor={theme.accentTint1}
                   stopOpacity={0.02}
                 />
               </linearGradient>
             </defs>
-            <CartesianGrid vertical={false} stroke='#EFEDEB' />
+            <CartesianGrid vertical={false} stroke={theme.tileBg} />
             <XAxis
               dataKey='_id'
               tickLine={false}
               axisLine={false}
               tickMargin={8}
               minTickGap={32}
-              tick={{ fill: DASHBOARD_THEME.label, fontSize: 12 }}
+              tick={{ fill: theme.label, fontSize: 12 }}
               tickFormatter={(value) => {
                 const date = new Date(value);
                 return date.toLocaleDateString("en-US", {
@@ -132,7 +131,7 @@ const InteractiveCardComponent: React.FC<Props> = ({
               width={40}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: DASHBOARD_THEME.label, fontSize: 11 }}
+              tick={{ fill: theme.label, fontSize: 11 }}
               tickFormatter={(v) =>
                 v >= 1000 ? `${(v / 1000).toFixed(0)}K` : `${v}`
               }
@@ -156,7 +155,7 @@ const InteractiveCardComponent: React.FC<Props> = ({
                 dataKey='totalOrders'
                 type='monotone'
                 fill='url(#dashOrders)'
-                stroke={DASHBOARD_THEME.accent}
+                stroke={theme.accent}
                 strokeWidth={2}
                 dot={false}
               />
@@ -166,7 +165,7 @@ const InteractiveCardComponent: React.FC<Props> = ({
                 dataKey='totalPurchases'
                 type='monotone'
                 fill='url(#dashPurchases)'
-                stroke={DASHBOARD_THEME.accentTint1}
+                stroke={theme.accentTint1}
                 strokeWidth={2}
                 dot={false}
               />
@@ -177,12 +176,12 @@ const InteractiveCardComponent: React.FC<Props> = ({
         <div className='flex items-center gap-2 flex-wrap px-1 pt-2'>
           {(
             [
-              ["Orders", showOrders, setShowOrders, DASHBOARD_THEME.accent],
+              ["Orders", showOrders, setShowOrders, theme.accent],
               [
                 "Purchases",
                 showPurchases,
                 setShowPurchases,
-                DASHBOARD_THEME.accentTint1,
+                theme.accentTint1,
               ],
             ] as const
           ).map(([label, visible, setVisible, color]) => (
@@ -190,7 +189,7 @@ const InteractiveCardComponent: React.FC<Props> = ({
               key={label}
               onClick={() => setVisible(!visible)}
               className={`${pillClass} inline-flex items-center gap-1.5 px-3 h-7 text-xs font-medium transition-opacity ${
-                visible ? "text-[#1A1A1A]" : "opacity-40"
+                visible ? "text-[#1A1A1A] dark:text-[#FAFAFA]" : "opacity-40"
               }`}>
               <span
                 className='h-2 w-2 rounded-full'

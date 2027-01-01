@@ -46,12 +46,8 @@ import { PageHeader } from "../../../components/PageHeader";
 
 const CategoryList = () => {
   const navigate = useNavigate();
-  const {
-    loading,
-    categories,
-    fetchCategories,
-    deleteExistingCategory,
-  } = useCategory();
+  const { loading, categories, fetchCategories, deleteExistingCategory } =
+    useCategory();
   const { hasRequiredPermission, hasSomePermissionsForPage } = useRoleCheck();
   const [viewMode, setViewMode] = useState<"flat" | "tree">("flat");
   const [levelFilter, setLevelFilter] = useState<string>("all");
@@ -207,30 +203,30 @@ const CategoryList = () => {
     ) : (
       <Table>
         <TableHeader>
-          <TableRow className='bg-slate-50 hover:bg-slate-50 border-b border-slate-100'>
+          <TableRow className='bg-muted/60 hover:bg-muted border-b border-border'>
             <TableHead className='hidden w-[100px] sm:table-cell'>
               <span className='sr-only'>Image</span>
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Name
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Hierarchy
             </TableHead>
-            <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Status
             </TableHead>
-            <TableHead className='hidden md:table-cell text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='hidden md:table-cell text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Level
             </TableHead>
-            <TableHead className='hidden md:table-cell text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='hidden md:table-cell text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Total Products
             </TableHead>
-            <TableHead className='hidden md:table-cell text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+            <TableHead className='hidden md:table-cell text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
               Discount
             </TableHead>
             {hasSomePermissionsForPage("category", ["edit", "delete"]) && (
-              <TableHead className='text-xs font-semibold text-slate-500 uppercase tracking-wide py-3'>
+              <TableHead className='text-xs font-semibold text-muted-foreground uppercase tracking-wide py-3'>
                 <span className='sr-only'>Actions</span>
               </TableHead>
             )}
@@ -263,14 +259,14 @@ const CategoryList = () => {
     }
 
     return (
-      <div className='min-h-screen bg-gray-50 sm:hidden'>
+      <div className='min-h-screen bg-muted sm:hidden'>
         {/* Mobile Header */}
         <MobileCategoryHeader
           totalCategories={totalCategories}
           activeCategories={activeCategories}
           inactiveCategories={inactiveCategories}
           hasCreatePermission={hasRequiredPermission("category", "create")}
-        onCreateCategory={() => navigate("/category/create")}
+          onCreateCategory={() => navigate("/category/create")}
           selectedTab={activeTab}
         />
 
@@ -330,7 +326,7 @@ const CategoryList = () => {
   const renderDesktopView = () => {
     return (
       <div className='hidden sm:block'>
-        <div className='min-h-screen bg-slate-50/60'>
+        <div className='min-h-screen bg-muted/60 dark:bg-background'>
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6'>
             {/* Page Header */}
             <PageHeader
@@ -339,7 +335,7 @@ const CategoryList = () => {
               title='Category Management'
               subtitle='Organize and manage product categories'
               count={
-                <span className='rounded-md px-2.5 py-1 text-base font-semibold text-slate-500 tabular-nums'>
+                <span className='rounded-md px-2.5 py-1 text-base font-semibold text-muted-foreground tabular-nums'>
                   {totalCategories} total
                 </span>
               }
@@ -348,7 +344,7 @@ const CategoryList = () => {
                   <button
                     onClick={handleRefresh}
                     disabled={isRefreshing}
-                    className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-all duration-150 disabled:opacity-50 shadow-sm'>
+                    className='inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted-foreground bg-background border border-border/60 rounded-lg hover:bg-muted hover:border-border transition-all duration-150 disabled:opacity-50 shadow-sm'>
                     <RefreshCw
                       className={`h-3.5 w-3.5 ${isRefreshing ? "animate-spin" : ""}`}
                     />
@@ -397,7 +393,7 @@ const CategoryList = () => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className='flex items-center gap-3 bg-white rounded-xl border border-slate-100 px-4 py-3 shadow-sm'>
+                  className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm'>
                   <div
                     className={`w-2 h-2 rounded-full ${stat.bg.replace("bg-", "bg-").replace("50", "400")}`}
                   />
@@ -406,7 +402,7 @@ const CategoryList = () => {
                       className={`text-lg font-semibold ${stat.accent} leading-none`}>
                       {stat.value}
                     </p>
-                    <p className='text-xs text-slate-500 mt-0.5 truncate'>
+                    <p className='text-xs text-muted-foreground mt-0.5 truncate'>
                       {stat.label}
                     </p>
                   </div>
@@ -415,19 +411,19 @@ const CategoryList = () => {
             </div>
 
             {/* Tabs */}
-            <div className='bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden'>
+            <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
               <Tabs
                 value={activeTab}
                 onValueChange={setActiveTab}
                 className='w-full'>
                 {/* Tab Bar */}
-                <div className='border-b border-slate-100'>
+                <div className='border-b border-border'>
                   <TabsList className='h-auto bg-transparent p-0 gap-0 rounded-none flex justify-start'>
                     <TabsTrigger
                       value='all'
                       className='
                         relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                        text-slate-500 hover:text-slate-700
+                        text-muted-foreground hover:text-foreground
                         data-[state=active]:text-blue-600 data-[state=active]:border-blue-600
                         data-[state=active]:bg-transparent
                         transition-all duration-150
@@ -440,7 +436,7 @@ const CategoryList = () => {
                       value='active'
                       className='
                         relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                        text-slate-500 hover:text-slate-700
+                        text-muted-foreground hover:text-foreground
                         data-[state=active]:text-blue-600 data-[state=active]:border-blue-600
                         data-[state=active]:bg-transparent
                         transition-all duration-150
@@ -453,7 +449,7 @@ const CategoryList = () => {
                       value='inactive'
                       className='
                         relative flex items-center gap-2 px-4 py-4 text-sm font-medium rounded-none border-b-2 border-transparent
-                        text-slate-500 hover:text-slate-700
+                        text-muted-foreground hover:text-foreground
                         data-[state=active]:text-blue-600 data-[state=active]:border-blue-600
                         data-[state=active]:bg-transparent
                         transition-all duration-150
@@ -509,11 +505,11 @@ const CategoryList = () => {
     if (categoryList.length === 0) {
       return (
         <div className='text-center py-12'>
-          <FolderTree className='mx-auto h-12 w-12 text-slate-300 mb-4' />
-          <h3 className='text-lg font-semibold text-slate-900 mb-2'>
+          <FolderTree className='mx-auto h-12 w-12 text-muted-foreground mb-4' />
+          <h3 className='text-lg font-semibold text-foreground mb-2'>
             No categories found
           </h3>
-          <p className='text-sm text-slate-500'>
+          <p className='text-sm text-muted-foreground'>
             {searchQuery || levelFilter !== "all"
               ? "Try adjusting your filters or search query"
               : "Get started by creating your first category"}
@@ -539,18 +535,18 @@ const CategoryList = () => {
           <div className='flex flex-col sm:flex-row gap-3 flex-1'>
             {/* Search */}
             <div className='relative flex-1 max-w-xs'>
-              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400' />
+              <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground' />
               <Input
                 placeholder='Search categories...'
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className='pl-9 h-9 text-sm border-slate-200 bg-white focus-visible:ring-blue-500'
+                className='pl-9 h-9 text-sm border-border bg-background focus-visible:ring-blue-500'
               />
             </div>
 
             {/* Level Filter */}
             <Select value={levelFilter} onValueChange={setLevelFilter}>
-              <SelectTrigger className='w-full sm:w-44 h-9 text-sm border-slate-200 bg-white focus:ring-blue-500'>
+              <SelectTrigger className='w-full sm:w-44 h-9 text-sm border-border bg-background focus:ring-blue-500'>
                 <SelectValue placeholder='All Levels' />
               </SelectTrigger>
               <SelectContent>
@@ -567,7 +563,7 @@ const CategoryList = () => {
             <Select
               value={viewMode}
               onValueChange={(value: "flat" | "tree") => setViewMode(value)}>
-              <SelectTrigger className='w-full sm:w-36 h-9 text-sm border-slate-200 bg-white focus:ring-blue-500'>
+              <SelectTrigger className='w-full sm:w-36 h-9 text-sm border-border bg-background focus:ring-blue-500'>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -584,19 +580,19 @@ const CategoryList = () => {
                 setSearchQuery("");
                 setLevelFilter("all");
               }}
-              className='text-sm text-slate-600 hover:text-slate-800 font-medium'>
+              className='text-sm text-muted-foreground hover:text-foreground font-medium'>
               Clear filters
             </button>
           )}
         </div>
 
         {/* Table Container */}
-        <div className='rounded-xl border border-slate-100 bg-white shadow-sm overflow-hidden'>
+        <div className='rounded-xl border border-border bg-background shadow-sm overflow-hidden'>
           {renderCategoryTable(categoryList)}
         </div>
 
         {/* Footer Count */}
-        <div className='text-xs text-slate-500'>
+        <div className='text-xs text-muted-foreground'>
           Showing <strong>{categoryList.length}</strong> of{" "}
           <strong>{categories.length}</strong> categories
         </div>
@@ -636,11 +632,7 @@ const CategoryList = () => {
     }
   };
 
-  return (
-    <MainView title='Categories'>
-      {mainView()}
-    </MainView>
-  );
+  return <MainView title='Categories'>{mainView()}</MainView>;
 };
 
 export default CategoryList;

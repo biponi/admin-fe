@@ -147,9 +147,9 @@ export const MobileCustomerAnalytics = ({
       {/* ── Toolbar: search + filters + refresh ──────────────────── */}
       <div className='flex items-center gap-2'>
         <div className='relative flex-1 min-w-0'>
-          <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A877D]' />
+          <Search className='absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A877D] dark:text-[#808080]' />
           <Input
-            className='h-10 rounded-full pl-10 pr-4 bg-card border-[#E8E4DC] text-sm'
+            className='h-10 rounded-full pl-10 pr-4 bg-card border-[#E8E4DC] dark:border-[#292929] text-sm'
             placeholder='Search name, phone, email…'
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -174,11 +174,11 @@ export const MobileCustomerAnalytics = ({
       <div className='flex items-center justify-between px-0.5'>
         <button
           onClick={onSelectAll}
-          className='flex items-center gap-2 text-[13px] text-[#57554D]'>
+          className='flex items-center gap-2 text-[13px] text-[#57554D] dark:text-[#A6A6A6]'>
           <Checkbox checked={allSelected} aria-label='Select all customers' />
           Select all
         </button>
-        <span className='text-[13px] text-[#8A877D] tabular-nums'>
+        <span className='text-[13px] text-[#8A877D] dark:text-[#808080] tabular-nums'>
           {pagination.total || rows.length} customers
         </span>
       </div>
@@ -194,8 +194,8 @@ export const MobileCustomerAnalytics = ({
                 onClick={() => onToggleCustomer(customer.customerPhone)}
                 className={`m3-ripple relative w-full rounded-2xl border bg-card px-3.5 py-3 text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? "border-[#D97757]/40 bg-[#D97757]/[0.06]"
-                    : "border-[#E8E4DC] active:bg-[#F5F1EA]"
+                    ? "border-[#D97757]/40 dark:border-[#E08A63]/40 bg-[#D97757]/[0.06] dark:bg-[#E08A63]/[0.06]"
+                    : "border-[#E8E4DC] dark:border-[#292929] active:bg-[#F5F1EA] active:dark:bg-[#262626]"
                 }`}>
                 <div className='flex items-start gap-3'>
                   <Checkbox
@@ -205,12 +205,12 @@ export const MobileCustomerAnalytics = ({
                     aria-label={`Select ${customer.customerName}`}
                     className='mt-1.5'
                   />
-                  <div className='h-10 w-10 shrink-0 rounded-full bg-[#D97757]/10 border border-[#D97757]/20 grid place-items-center text-[11px] font-semibold text-[#9A4B2E]'>
+                  <div className='h-10 w-10 shrink-0 rounded-full bg-[#D97757]/10 dark:bg-[#E08A63]/10 border border-[#D97757]/20 dark:border-[#E08A63]/20 grid place-items-center text-[11px] font-semibold text-[#9A4B2E] dark:text-[#E08A63]'>
                     {initials(customer.customerName)}
                   </div>
                   <div className='flex-1 min-w-0'>
                     <div className='flex items-center justify-between gap-2'>
-                      <p className='font-medium text-[15px] text-[#141413] truncate'>
+                      <p className='font-medium text-[15px] text-[#141413] dark:text-[#FAFAFA] truncate'>
                         {customer.customerName}
                       </p>
                       <span
@@ -224,7 +224,7 @@ export const MobileCustomerAnalytics = ({
                         Active
                       </span>
                     </div>
-                    <div className='mt-1 space-y-0.5 text-xs text-[#57554D]'>
+                    <div className='mt-1 space-y-0.5 text-xs text-[#57554D] dark:text-[#A6A6A6]'>
                       <div className='flex items-center gap-1.5'>
                         <Phone className='h-3 w-3 shrink-0' />
                         <span className='truncate'>{customer.customerPhone}</span>
@@ -239,33 +239,33 @@ export const MobileCustomerAnalytics = ({
 
                     {/* Mini stats */}
                     <div className='mt-2.5 grid grid-cols-3 gap-2'>
-                      <div className='rounded-xl bg-[#FAF9F6] border border-[#F0EDE6] py-2 text-center'>
-                        <ShoppingBag className='mx-auto h-3 w-3 text-[#8A877D]' />
-                        <p className='text-[13px] font-semibold text-[#141413] mt-0.5 tabular-nums'>
+                      <div className='rounded-xl bg-[#FAF9F6] dark:bg-[#121212] border border-[#F0EDE6] py-2 text-center'>
+                        <ShoppingBag className='mx-auto h-3 w-3 text-[#8A877D] dark:text-[#808080]' />
+                        <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] mt-0.5 tabular-nums'>
                           {safeNum(customer.totalOrderCount)}
                         </p>
-                        <p className='text-[10px] text-[#8A877D]'>Orders</p>
+                        <p className='text-[10px] text-[#8A877D] dark:text-[#808080]'>Orders</p>
                       </div>
-                      <div className='rounded-xl bg-[#FAF9F6] border border-[#F0EDE6] py-2 text-center'>
-                        <Wallet className='mx-auto h-3 w-3 text-[#8A877D]' />
-                        <p className='text-[13px] font-semibold text-[#141413] mt-0.5 tabular-nums'>
+                      <div className='rounded-xl bg-[#FAF9F6] dark:bg-[#121212] border border-[#F0EDE6] py-2 text-center'>
+                        <Wallet className='mx-auto h-3 w-3 text-[#8A877D] dark:text-[#808080]' />
+                        <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] mt-0.5 tabular-nums'>
                           ৳{safeNum(customer.totalSpent)}
                         </p>
-                        <p className='text-[10px] text-[#8A877D]'>Spent</p>
+                        <p className='text-[10px] text-[#8A877D] dark:text-[#808080]'>Spent</p>
                       </div>
-                      <div className='rounded-xl bg-[#FAF9F6] border border-[#F0EDE6] py-2 text-center'>
-                        <Calendar className='mx-auto h-3 w-3 text-[#8A877D]' />
-                        <p className='text-[13px] font-semibold text-[#141413] mt-0.5'>
+                      <div className='rounded-xl bg-[#FAF9F6] dark:bg-[#121212] border border-[#F0EDE6] py-2 text-center'>
+                        <Calendar className='mx-auto h-3 w-3 text-[#8A877D] dark:text-[#808080]' />
+                        <p className='text-[13px] font-semibold text-[#141413] dark:text-[#FAFAFA] mt-0.5'>
                           {safeFormatDate(customer.lastOrderDate, "short")}
                         </p>
-                        <p className='text-[10px] text-[#8A877D]'>Last order</p>
+                        <p className='text-[10px] text-[#8A877D] dark:text-[#808080]'>Last order</p>
                       </div>
                     </div>
 
                     <Button
                       variant='outline'
                       size='sm'
-                      className='w-full mt-2.5 h-9 border-[#E8E4DC] text-[#57554D] hover:bg-[#F5F1EA]'
+                      className='w-full mt-2.5 h-9 border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'
                       onClick={(e) => {
                         e.stopPropagation();
                         onViewCustomer(customer);
@@ -289,7 +289,7 @@ export const MobileCustomerAnalytics = ({
                 variant='outline'
                 size='sm'
                 onClick={onReset}
-                className='border-[#E8E4DC] text-[#57554D]'>
+                className='border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6]'>
                 Clear filters
               </Button>
             ) : undefined
@@ -310,14 +310,14 @@ export const MobileCustomerAnalytics = ({
           <div className='flex items-center gap-2'>
             <button
               onClick={onClearSelection}
-              className='h-10 w-10 shrink-0 rounded-full grid place-items-center text-[#8A877D] hover:bg-[#F5F1EA]'
+              className='h-10 w-10 shrink-0 rounded-full grid place-items-center text-[#8A877D] dark:text-[#808080] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'
               aria-label='Clear selection'>
               <X className='h-4 w-4' />
             </button>
             {canBulkCommunicate && (
               <Button
                 onClick={onBulkCommunicate}
-                className='flex-1 h-10 bg-[#141413] hover:bg-[#57554D] text-white text-sm'>
+                className='flex-1 h-10 bg-[#141413] dark:bg-[#FAFAFA] hover:bg-[#57554D] hover:dark:bg-[#A6A6A6] text-white text-sm'>
                 <Megaphone className='h-4 w-4 mr-2' />
                 Message {selectedCustomers.size} customer
                 {selectedCustomers.size !== 1 ? "s" : ""}
@@ -338,7 +338,7 @@ export const MobileCustomerAnalytics = ({
           <div>
             <label className={claude.microLabel + " mb-1.5 block"}>Status</label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className='h-10 text-sm border-[#E8E4DC] bg-white'>
+              <SelectTrigger className='h-10 text-sm border-[#E8E4DC] dark:border-[#292929] bg-white'>
                 <SelectValue placeholder='All statuses' />
               </SelectTrigger>
               <SelectContent>
@@ -355,7 +355,7 @@ export const MobileCustomerAnalytics = ({
                 Sort by
               </label>
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className='h-10 text-sm border-[#E8E4DC] bg-white'>
+                <SelectTrigger className='h-10 text-sm border-[#E8E4DC] dark:border-[#292929] bg-white'>
                   <SelectValue placeholder='Sort by' />
                 </SelectTrigger>
                 <SelectContent>
@@ -374,7 +374,7 @@ export const MobileCustomerAnalytics = ({
               <Select
                 value={sortOrder}
                 onValueChange={(v) => setSortOrder(v as "asc" | "desc")}>
-                <SelectTrigger className='h-10 text-sm border-[#E8E4DC] bg-white'>
+                <SelectTrigger className='h-10 text-sm border-[#E8E4DC] dark:border-[#292929] bg-white'>
                   <SelectValue placeholder='Order' />
                 </SelectTrigger>
                 <SelectContent>
@@ -390,7 +390,7 @@ export const MobileCustomerAnalytics = ({
                 onReset();
                 setFiltersOpen(false);
               }}
-              className='flex items-center gap-1 text-xs font-medium text-[#57554D] hover:text-[#141413]'>
+              className='flex items-center gap-1 text-xs font-medium text-[#57554D] dark:text-[#A6A6A6] hover:text-[#141413] hover:dark:text-[#FAFAFA]'>
               <ChevronDown className='h-3.5 w-3.5 rotate-[-90deg]' />
               Clear all filters
             </button>

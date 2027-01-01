@@ -70,12 +70,12 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
   };
 
   return (
-    <Card className="border-slate-100 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+    <Card className="border-border shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle className="text-[15px] font-semibold text-slate-900">Daily Summary</CardTitle>
-            <CardDescription className="text-[12px] text-slate-400">
+            <CardTitle className="text-[15px] font-semibold text-foreground">Daily Summary</CardTitle>
+            <CardDescription className="text-[12px] text-muted-foreground">
               {isSingleDate
                 ? `Report for ${data.date ? formatDate(data.date) : "Date not available"}`
                 : `Reports from ${formatRangeDate(dateRange.from)} to ${formatRangeDate(
@@ -88,7 +88,7 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
               variant="outline"
               size="sm"
               onClick={() => onDownload("csv", "daily-summary")}
-              className="h-8 px-3 gap-1.5 text-[13px] font-medium text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
+              className="h-8 px-3 gap-1.5 text-[13px] font-medium text-muted-foreground border-border/60 hover:border-border hover:bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-150">
               <Download className="h-3.5 w-3.5" />
               Export CSV
             </Button>
@@ -99,25 +99,25 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {/* Products Section */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-slate-400">
+            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-muted-foreground">
               <Package className="h-3.5 w-3.5" />
               Products
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Total Processed</span>
-                <span className="text-[22px] font-semibold text-slate-900 leading-none">{data.products.totalProcessed}</span>
+                <span className="text-[12px] text-muted-foreground">Total Processed</span>
+                <span className="text-[22px] font-semibold text-foreground leading-none">{data.products.totalProcessed}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Items Updated</span>
-                <span className="text-[15px] font-semibold text-slate-900">
+                <span className="text-[12px] text-muted-foreground">Items Updated</span>
+                <span className="text-[15px] font-semibold text-foreground">
                   {data.products.itemsUpdated}
                 </span>
               </div>
               {data.products.processingTime && (
                 <div className="flex justify-between items-baseline">
-                  <span className="text-[11px] text-slate-500">Processing Time</span>
-                  <span className="text-[11px] font-mono text-slate-600">
+                  <span className="text-[11px] text-muted-foreground">Processing Time</span>
+                  <span className="text-[11px] font-mono text-muted-foreground">
                     {data.products.processingTime}
                   </span>
                 </div>
@@ -127,26 +127,26 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
 
           {/* Sales Section */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-slate-400">
+            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-muted-foreground">
               <DollarSign className="h-3.5 w-3.5" />
               Sales
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Total Revenue</span>
+                <span className="text-[12px] text-muted-foreground">Total Revenue</span>
                 <span className="text-[22px] font-semibold text-emerald-600 leading-none">
                   {formatCurrency(data.sales.totalRevenue)}
                 </span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Total Paid</span>
-                <span className="text-[15px] font-semibold text-slate-900">
+                <span className="text-[12px] text-muted-foreground">Total Paid</span>
+                <span className="text-[15px] font-semibold text-foreground">
                   {formatCurrency(data.sales.totalPaid)}
                 </span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Avg Order Value</span>
-                <span className="text-[15px] font-semibold text-slate-900">
+                <span className="text-[12px] text-muted-foreground">Avg Order Value</span>
+                <span className="text-[15px] font-semibold text-foreground">
                   {formatCurrency(data.sales.averageOrderValue)}
                 </span>
               </div>
@@ -155,23 +155,23 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
 
           {/* Orders Section */}
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-slate-400">
+            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-muted-foreground">
               <ShoppingCart className="h-3.5 w-3.5" />
               Orders
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Total Orders</span>
-                <span className="text-[22px] font-semibold text-slate-900 leading-none">{data.orders.totalCount}</span>
+                <span className="text-[12px] text-muted-foreground">Total Orders</span>
+                <span className="text-[22px] font-semibold text-foreground leading-none">{data.orders.totalCount}</span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Completed</span>
+                <span className="text-[12px] text-muted-foreground">Completed</span>
                 <span className="text-[15px] font-semibold text-emerald-600">
                   {data.orders.byStatus.completed || 0}
                 </span>
               </div>
               <div className="flex justify-between items-baseline">
-                <span className="text-[12px] text-slate-500">Pending</span>
+                <span className="text-[12px] text-muted-foreground">Pending</span>
                 <span className="text-[15px] font-semibold text-amber-600">
                   {data.orders.byStatus.pending || 0}
                 </span>
@@ -181,27 +181,27 @@ const DailySummaryCard: React.FC<DailySummaryCardProps> = ({
 
           {/* Additional Metrics */}
           <div className="space-y-3 md:col-span-2 lg:col-span-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-slate-400">
+            <div className="flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-muted-foreground">
               <TrendingUp className="h-3.5 w-3.5" />
               Additional Metrics
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
-                <p className="text-[11px] text-slate-500">Total Discount</p>
-                <p className="text-[15px] font-semibold text-slate-900">
+              <div className="bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
+                <p className="text-[11px] text-muted-foreground">Total Discount</p>
+                <p className="text-[15px] font-semibold text-foreground">
                   {formatCurrency(data.sales.totalDiscount)}
                 </p>
               </div>
-              <div className="bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
-                <p className="text-[11px] text-slate-500">Delivery Charge</p>
-                <p className="text-[15px] font-semibold text-slate-900">
+              <div className="bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
+                <p className="text-[11px] text-muted-foreground">Delivery Charge</p>
+                <p className="text-[15px] font-semibold text-foreground">
                   {formatCurrency(data.sales.totalDeliveryCharge)}
                 </p>
               </div>
               {data.processingTime && (
-                <div className="bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
-                  <p className="text-[11px] text-slate-500">Report Generation</p>
-                  <p className="text-[15px] font-semibold text-slate-900">{data.processingTime}</p>
+                <div className="bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-3">
+                  <p className="text-[11px] text-muted-foreground">Report Generation</p>
+                  <p className="text-[15px] font-semibold text-foreground">{data.processingTime}</p>
                 </div>
               )}
             </div>

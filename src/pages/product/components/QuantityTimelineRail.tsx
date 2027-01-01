@@ -95,14 +95,14 @@ const QuantityTimelineRail = ({
                 {!isMobile && (
                   <span
                     aria-hidden
-                    className='absolute left-0 right-0 top-1/2 h-px bg-slate-200'
+                    className='absolute left-0 right-0 top-1/2 h-px bg-muted'
                   />
                 )}
                 <span
                   className={`relative z-10 inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide shadow-sm ring-4 ring-white ${
                     isTodayLabel
                       ? "bg-indigo-600 text-white"
-                      : "bg-slate-100 text-slate-700"
+                      : "bg-muted text-foreground"
                   }`}>
                   {dayLabel(group.date)}
                 </span>
@@ -114,7 +114,7 @@ const QuantityTimelineRail = ({
               {!isMobile && (
                 <span
                   aria-hidden
-                  className='absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-slate-200'
+                  className='absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-muted'
                 />
               )}
 
@@ -154,7 +154,7 @@ const QuantityTimelineRail = ({
                         <button
                           type='button'
                           onClick={() => onSelect(event)}
-                          className={`group/card block w-full max-w-[420px] rounded-xl border bg-white p-4 text-left transition-all duration-150 border-slate-200 hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 mb-6 ${
+                          className={`group/card block w-full max-w-[420px] rounded-xl border bg-background p-4 text-left transition-all duration-150 border-border hover:border-indigo-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 mb-6 ${
                             !isMobile && onLeft ? "ml-auto" : ""
                           }`}>
                           <div className='flex flex-wrap items-start justify-between gap-2'>
@@ -175,43 +175,43 @@ const QuantityTimelineRail = ({
                                   Qty {event.impact.after ?? "-"}
                                 </Badge>
                                 <span
-                                  className='truncate text-sm font-semibold text-slate-900'
+                                  className='truncate text-sm font-semibold text-foreground'
                                   title={event.reference.display || ""}>
                                   {event.reference.display ||
                                     "Internal event"}
                                 </span>
                               </div>
                               {event.reason && (
-                                <p className='mt-1 truncate text-xs text-slate-500'>
+                                <p className='mt-1 truncate text-xs text-muted-foreground'>
                                   {event.reason}
                                 </p>
                               )}
                             </div>
-                            <span className='shrink-0 text-xs font-medium text-slate-400'>
+                            <span className='shrink-0 text-xs font-medium text-muted-foreground'>
                               {format(new Date(event.createdAt), "HH:mm")}
                             </span>
                           </div>
 
                           {/* quantity flow */}
                           <div className='mt-3 flex flex-wrap items-center gap-2'>
-                            <span className='inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-600'>
+                            <span className='inline-flex items-center gap-1 rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-muted-foreground'>
                               {event.impact.before ?? "-"}
                             </span>
-                            <ArrowRight className='h-3.5 w-3.5 text-slate-400' />
+                            <ArrowRight className='h-3.5 w-3.5 text-muted-foreground' />
                             <span
                               className={`inline-flex items-center rounded-md border px-2 py-1 text-xs font-bold ${changePillClass(
                                 event.impact.change,
                               )}`}>
                               {formatChange(event.impact.change)}
                             </span>
-                            <ArrowRight className='h-3.5 w-3.5 text-slate-400' />
+                            <ArrowRight className='h-3.5 w-3.5 text-muted-foreground' />
                             <span className='inline-flex items-center rounded-md border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-bold text-indigo-700'>
                               {event.impact.after ?? "-"}
                             </span>
 
-                            <span className='ml-auto flex items-center gap-3 text-[11px] text-slate-500'>
+                            <span className='ml-auto flex items-center gap-3 text-[11px] text-muted-foreground'>
                               {event.variationCount > 0 && (
-                                <span className='rounded bg-slate-100 px-1.5 py-0.5'>
+                                <span className='rounded bg-muted px-1.5 py-0.5'>
                                   {event.variationCount} variant
                                   {event.variationCount > 1 ? "s" : ""}
                                 </span>

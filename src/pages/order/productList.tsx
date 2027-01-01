@@ -190,10 +190,10 @@ const OrderProductList: React.FC<Props> = ({
     return (
       <div className='flex flex-col items-center justify-center py-12 px-4 text-center'>
         <div className='w-20 h-20 bg-gradient-to-r from-blue-100 to-purple-100 rounded-full flex items-center justify-center mb-4'>
-          <Package className='w-10 h-10 text-gray-400' />
+          <Package className='w-10 h-10 text-muted-foreground' />
         </div>
-        <h3 className='text-lg font-semibold text-gray-700 mb-2'>{text}</h3>
-        <p className='text-gray-500 max-w-sm'>
+        <h3 className='text-lg font-semibold text-foreground mb-2'>{text}</h3>
+        <p className='text-muted-foreground max-w-sm'>
           {text === "No products found"
             ? "Try searching with different keywords or check your inventory."
             : text}
@@ -261,11 +261,11 @@ const OrderProductList: React.FC<Props> = ({
               className={`group transition-all duration-200 hover:shadow-sm border ${
                 isSelected
                   ? "border-violet-200 bg-violet-50"
-                  : "border-gray-200 hover:border-gray-300"
+                  : "border-border/60 hover:border-border"
               }`}>
               <CardContent className='p-3'>
                 <div className='relative mb-3'>
-                  <div className='aspect-square rounded-md overflow-hidden bg-gray-50 relative border border-gray-100'>
+                  <div className='aspect-square rounded-md overflow-hidden bg-muted relative border border-border'>
                     <img
                       alt={product?.name}
                       className='w-full h-full object-cover'
@@ -297,13 +297,13 @@ const OrderProductList: React.FC<Props> = ({
                 </div>
 
                 <div className='space-y-2'>
-                  <h4 className='font-medium text-sm text-gray-900 leading-tight line-clamp-2 min-h-[2.5rem]'>
+                  <h4 className='font-medium text-sm text-foreground leading-tight line-clamp-2 min-h-[2.5rem]'>
                     {product?.name}
                   </h4>
 
-                  <div className='flex items-center justify-between text-xs text-gray-500'>
+                  <div className='flex items-center justify-between text-xs text-muted-foreground'>
                     <span>{product?.quantity} in stock</span>
-                    <span className='font-semibold text-gray-900'>
+                    <span className='font-semibold text-foreground'>
                       ৳{product?.unitPrice}
                     </span>
                   </div>
@@ -316,7 +316,7 @@ const OrderProductList: React.FC<Props> = ({
                         ? "bg-violet-600 hover:bg-violet-700 text-white"
                         : isAvailable
                           ? "bg-gray-900 hover:bg-gray-800 text-white"
-                          : "bg-gray-100 text-gray-400 cursor-not-allowed"
+                          : "bg-muted text-muted-foreground cursor-not-allowed"
                     }`}>
                     {isSelected ? (
                       <>
@@ -431,9 +431,9 @@ const OrderProductList: React.FC<Props> = ({
     return (
       <div
         key={`${product?.id}-${index}`}
-        className='flex items-start gap-4 py-3 border-b border-gray-200 last:border-0'>
+        className='flex items-start gap-4 py-3 border-b border-border last:border-0'>
         {/* Product Image */}
-        <div className='w-16 h-16 rounded-md overflow-hidden bg-gray-50 flex-shrink-0 border border-gray-200'>
+        <div className='w-16 h-16 rounded-md overflow-hidden bg-muted flex-shrink-0 border border-border'>
           <img
             alt={product?.name}
             className='w-full h-full object-cover'
@@ -444,10 +444,10 @@ const OrderProductList: React.FC<Props> = ({
         {/* Product Details */}
         <div className='flex-1 min-w-0'>
           <div className='flex items-start justify-between mb-2'>
-            <h4 className='font-medium text-sm text-gray-900 truncate pr-2'>
+            <h4 className='font-medium text-sm text-foreground truncate pr-2'>
               {product?.name}
               {productCount > 1 && product.hasVariation && (
-                <span className='ml-2 text-xs text-gray-500'>
+                <span className='ml-2 text-xs text-muted-foreground'>
                   (#{productInstanceNumber})
                 </span>
               )}
@@ -456,7 +456,7 @@ const OrderProductList: React.FC<Props> = ({
               variant='ghost'
               size='sm'
               onClick={handleRemoveProduct}
-              className='text-gray-400 hover:text-red-600 h-8 w-8 p-0 -mt-1'>
+              className='text-muted-foreground hover:text-red-600 h-8 w-8 p-0 -mt-1'>
               <Trash2 className='w-4 h-4' />
             </Button>
           </div>
@@ -466,13 +466,13 @@ const OrderProductList: React.FC<Props> = ({
             <div className='flex gap-2 mb-2'>
               {uniqueColors.length > 0 && (
                 <div className='flex-1'>
-                  <Label className='text-xs text-gray-500 mb-1'>Color</Label>
+                  <Label className='text-xs text-muted-foreground mb-1'>Color</Label>
                   {renderVariantMenu("color", index, uniqueColors)}
                 </div>
               )}
               {uniqueSizes.length > 0 && (
                 <div className='flex-1'>
-                  <Label className='text-xs text-gray-500 mb-1'>Size</Label>
+                  <Label className='text-xs text-muted-foreground mb-1'>Size</Label>
                   {renderVariantMenu("size", index, uniqueSizes)}
                 </div>
               )}
@@ -482,7 +482,7 @@ const OrderProductList: React.FC<Props> = ({
           {/* Quantity and Price */}
           <div className='flex items-center justify-between'>
             <div className='flex items-center gap-2'>
-              <div className='flex items-center border border-gray-300 rounded-md'>
+              <div className='flex items-center border border-border rounded-md'>
                 <Button
                   variant='ghost'
                   size='sm'
@@ -490,10 +490,10 @@ const OrderProductList: React.FC<Props> = ({
                     handleQuantityChange(product.selectedQuantity - 1)
                   }
                   disabled={product.selectedQuantity <= 1}
-                  className='h-8 w-8 p-0 hover:bg-gray-100'>
+                  className='h-8 w-8 p-0 hover:bg-muted'>
                   <Minus className='w-3 h-3' />
                 </Button>
-                <span className='w-10 text-center text-sm font-medium text-gray-900'>
+                <span className='w-10 text-center text-sm font-medium text-foreground'>
                   {product?.selectedQuantity}
                 </span>
                 <Button
@@ -503,32 +503,32 @@ const OrderProductList: React.FC<Props> = ({
                     handleQuantityChange(product.selectedQuantity + 1)
                   }
                   disabled={product.selectedQuantity >= maxQuantity}
-                  className='h-8 w-8 p-0 hover:bg-gray-100'>
+                  className='h-8 w-8 p-0 hover:bg-muted'>
                   <Plus className='w-3 h-3' />
                 </Button>
               </div>
-              <span className='text-xs text-gray-500'>
+              <span className='text-xs text-muted-foreground'>
                 {maxQuantity} available
               </span>
             </div>
 
             <div className='text-right'>
               {product?.discount > 0 ? (
-                <div className='font-semibold text-gray-900'>
+                <div className='font-semibold text-foreground'>
                   <del className='text-red-600'>
                     ৳{product?.unitPrice * product?.selectedQuantity}
                   </del>
-                  <span className='font-semibold text-gray-900 ml-1'>
+                  <span className='font-semibold text-foreground ml-1'>
                     ৳{product?.updatedPrice * product?.selectedQuantity}
                   </span>
                 </div>
               ) : (
-                <div className='font-semibold text-gray-900'>
+                <div className='font-semibold text-foreground'>
                   ৳{product?.unitPrice * product?.selectedQuantity}
                 </div>
               )}
               {product?.discount > 0 ? (
-                <div className='text-xs text-gray-500'>
+                <div className='text-xs text-muted-foreground'>
                   <del className='text-red-600'>
                     {" "}
                     ৳{(product?.unitPrice).toFixed(2)}
@@ -536,7 +536,7 @@ const OrderProductList: React.FC<Props> = ({
                   ৳{(product?.updatedPrice).toFixed(2)} each
                 </div>
               ) : (
-                <div className='text-xs text-gray-500'>
+                <div className='text-xs text-muted-foreground'>
                   ৳{(product?.unitPrice).toFixed(2)} each
                 </div>
               )}
@@ -552,10 +552,10 @@ const OrderProductList: React.FC<Props> = ({
       return (
         <div className='flex flex-col items-center justify-center py-12 text-center'>
           <ShoppingBag className='w-12 h-12 text-gray-200 mb-3' />
-          <p className='text-sm font-medium text-gray-500'>
+          <p className='text-sm font-medium text-muted-foreground'>
             No items added yet
           </p>
-          <p className='text-xs text-gray-400 mt-1'>
+          <p className='text-xs text-muted-foreground mt-1'>
             Search and select products to add them to the order
           </p>
         </div>
@@ -577,25 +577,25 @@ const OrderProductList: React.FC<Props> = ({
     <div className='space-y-6'>
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
         {/* Product Search Section - Medusa Style */}
-        <Card className='border border-gray-200 shadow-sm rounded-lg bg-white'>
-          <CardHeader className='border-b border-gray-200 p-4'>
-            <CardTitle className='text-base font-medium text-gray-900'>
+        <Card className='border border-border shadow-sm rounded-lg bg-background'>
+          <CardHeader className='border-b border-border p-4'>
+            <CardTitle className='text-base font-medium text-foreground'>
               Products
             </CardTitle>
-            <CardDescription className='text-sm text-gray-500 mt-1'>
+            <CardDescription className='text-sm text-muted-foreground mt-1'>
               Search and select products for the order
             </CardDescription>
           </CardHeader>
           <CardContent className='p-4'>
             {/* Search Input - Medusa Style */}
             <div className='relative mb-4'>
-              <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400' />
+              <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground' />
               <Input
                 type='text'
                 placeholder='Search products...'
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                className='pl-10 h-10 text-sm border-gray-300 focus:border-violet-500 focus:ring-violet-500'
+                className='pl-10 h-10 text-sm border-border focus:border-violet-500 focus:ring-violet-500'
               />
               {isSearching && (
                 <Dots className='absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-6 text-muted-foreground' />
@@ -604,7 +604,7 @@ const OrderProductList: React.FC<Props> = ({
 
             {/* Results Summary */}
             {query && !isSearching && products.length > 0 && (
-              <div className='mb-4 text-xs text-gray-500'>
+              <div className='mb-4 text-xs text-muted-foreground'>
                 {products.length} product{products.length !== 1 ? "s" : ""}{" "}
                 found
               </div>
@@ -616,14 +616,14 @@ const OrderProductList: React.FC<Props> = ({
         </Card>
 
         {/* Selected Products Section - Medusa Style */}
-        <Card className='border border-gray-200 shadow-sm bg-white'>
-          <CardHeader className='border-b border-gray-200 p-4'>
+        <Card className='border border-border shadow-sm bg-background'>
+          <CardHeader className='border-b border-border p-4'>
             <div className='flex items-center justify-between'>
               <div>
-                <CardTitle className='text-base font-medium text-gray-900'>
+                <CardTitle className='text-base font-medium text-foreground'>
                   Items
                 </CardTitle>
-                <CardDescription className='text-sm text-gray-500 mt-1'>
+                <CardDescription className='text-sm text-muted-foreground mt-1'>
                   {selectedProducts.length > 0
                     ? `${selectedProducts.length} item${
                         selectedProducts.length !== 1 ? "s" : ""
@@ -650,7 +650,7 @@ const OrderProductList: React.FC<Props> = ({
             setProducts([]);
             toast.success("Order cleared successfully");
           }}
-          className='h-10 px-4 text-sm font-medium border-gray-300 hover:bg-gray-50'
+          className='h-10 px-4 text-sm font-medium border-border hover:bg-muted'
           disabled={selectedProducts.length === 0}>
           <RotateCcw className='w-4 h-4 mr-2' />
           Clear

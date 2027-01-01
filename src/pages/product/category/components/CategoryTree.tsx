@@ -122,8 +122,8 @@ const CategoryTree: React.FC<CategoryTreeProps> = ({
 
   return (
     <>
-      <div className='flex items-center justify-between border-b border-slate-100 bg-slate-50/60 px-4 py-2'>
-        <span className='text-[11px] font-semibold uppercase tracking-widest text-slate-400'>
+      <div className='flex items-center justify-between border-b border-border bg-muted/60 px-4 py-2'>
+        <span className='text-[11px] font-semibold uppercase tracking-widest text-muted-foreground'>
           {categories.length} root{" "}
           {categories.length === 1 ? "category" : "categories"}
         </span>
@@ -132,7 +132,7 @@ const CategoryTree: React.FC<CategoryTreeProps> = ({
             size='sm'
             variant='ghost'
             onClick={expandAll}
-            className='h-7 gap-1.5 px-2 text-xs text-slate-500 hover:text-indigo-600'>
+            className='h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-indigo-600'>
             <ChevronsUpDown className='h-3.5 w-3.5' />
             Expand all
           </Button>
@@ -140,7 +140,7 @@ const CategoryTree: React.FC<CategoryTreeProps> = ({
             size='sm'
             variant='ghost'
             onClick={collapseAll}
-            className='h-7 gap-1.5 px-2 text-xs text-slate-500 hover:text-indigo-600'>
+            className='h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-indigo-600'>
             <ChevronsDownUp className='h-3.5 w-3.5' />
             Collapse all
           </Button>
@@ -149,11 +149,11 @@ const CategoryTree: React.FC<CategoryTreeProps> = ({
 
       <Table>
         <TableHeader>
-          <TableRow className='border-slate-100 hover:bg-transparent'>
+          <TableRow className='border-border hover:bg-transparent'>
             {columns.map((col) => (
               <TableHead
                 key={col.label || "actions"}
-                className={`text-[11px] uppercase tracking-widest text-slate-400 ${col.className}`}>
+                className={`text-[11px] uppercase tracking-widest text-muted-foreground ${col.className}`}>
                 {col.label}
               </TableHead>
             ))}
@@ -166,7 +166,7 @@ const CategoryTree: React.FC<CategoryTreeProps> = ({
             <TableRow>
               <td
                 colSpan={columns.length}
-                className='py-10 text-center text-sm text-slate-400'>
+                className='py-10 text-center text-sm text-muted-foreground'>
                 No categories yet.
               </td>
             </TableRow>

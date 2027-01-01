@@ -142,7 +142,7 @@ const BlogList = () => {
 
       {/* Filters */}
       <div className='flex rounded-lg flex-col sm:flex-row gap-3'>
-        <div className='relative flex-1 bg-white rounded-lg border border-gray-200'>
+        <div className='relative flex-1 bg-background rounded-lg border border-border'>
           <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground' />
           <Input
             placeholder='Search posts...'
@@ -152,7 +152,7 @@ const BlogList = () => {
           />
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
-          <SelectTrigger className='w-[150px] bg-white'>
+          <SelectTrigger className='w-[150px] bg-background'>
             <SelectValue placeholder='Status' />
           </SelectTrigger>
           <SelectContent>
@@ -163,7 +163,7 @@ const BlogList = () => {
           </SelectContent>
         </Select>
         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-          <SelectTrigger className='w-[180px] bg-white'>
+          <SelectTrigger className='w-[180px] bg-background'>
             <SelectValue placeholder='Category' />
           </SelectTrigger>
           <SelectContent>
@@ -181,7 +181,7 @@ const BlogList = () => {
       </div>
 
       {/* Table */}
-      <div className='border rounded-lg bg-white'>
+      <div className='border rounded-lg bg-background'>
         <Table>
           <TableHeader>
             <TableRow>

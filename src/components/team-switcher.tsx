@@ -37,9 +37,7 @@ export function TeamSwitcher() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <SidebarMenuButton
-              size='lg'
-              className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'>
+            <SidebarMenuButton className='h-10 data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground dark:border-border'>
               {/* Logo icon — always visible */}
               <div className='flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-white/15 backdrop-blur-sm text-sidebar-primary-foreground'>
                 <img

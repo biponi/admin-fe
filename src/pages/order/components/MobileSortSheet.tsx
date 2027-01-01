@@ -45,7 +45,7 @@ export function MobileSortSheet({
       <SheetContent className="w-full sm:max-w-md pb-safe-bottom">
         <SheetHeader>
           <SheetTitle>Sort Orders</SheetTitle>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             Choose how to order your list
           </p>
         </SheetHeader>
@@ -58,7 +58,7 @@ export function MobileSortSheet({
                 className={`flex items-center space-x-3 p-4 rounded-lg border-2 transition-all cursor-pointer ${
                   selectedSort === option.value
                     ? "border-blue-600 bg-blue-50"
-                    : "border-gray-200 hover:border-gray-300"
+                    : "border-border/60 hover:border-border"
                 }`}
                 onClick={() => setSelectedSort(option.value)}
               >

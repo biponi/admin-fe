@@ -9,12 +9,12 @@ interface RequestStatisticsProps {
 export const RequestStatistics = ({ statistics, isLoading = false }: RequestStatisticsProps) => {
   if (isLoading) {
     return (
-      <div className="bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-5">
+      <div className="bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-5">
         <div className="grid gap-4 md:grid-cols-3">
           {[1, 2, 3].map((i) => (
             <div key={i} className="animate-pulse">
-              <div className="h-3 bg-slate-100 rounded w-1/3 mb-2"></div>
-              <div className="h-6 bg-slate-100 rounded w-1/2"></div>
+              <div className="h-3 bg-muted rounded w-1/3 mb-2"></div>
+              <div className="h-6 bg-muted rounded w-1/2"></div>
             </div>
           ))}
         </div>
@@ -54,7 +54,7 @@ export const RequestStatistics = ({ statistics, isLoading = false }: RequestStat
   ];
 
   return (
-    <div className="bg-white border border-slate-100 rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-5">
+    <div className="bg-background border border-border rounded-xl shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-5">
       <div className="grid gap-6 md:grid-cols-3">
         {statItems.map((stat) => {
           const Icon = stat.icon;
@@ -63,7 +63,7 @@ export const RequestStatistics = ({ statistics, isLoading = false }: RequestStat
               <div className={`w-2 h-2 rounded-full ${stat.dotColor} shrink-0`} />
               <div className="flex items-center gap-2 min-w-0 flex-1">
                 <Icon className={`h-4 w-4 ${stat.color} shrink-0`} />
-                <p className="text-[12px] text-slate-500 font-medium truncate">{stat.label}</p>
+                <p className="text-[12px] text-muted-foreground font-medium truncate">{stat.label}</p>
               </div>
               <p className={`text-[15px] font-semibold ${stat.color} leading-none`}>
                 {stat.value}

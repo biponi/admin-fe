@@ -318,15 +318,15 @@ const OrderList = () => {
 
   const renderDesktopEmptyView = () => {
     return (
-      <Card className='border-dashed border-2 border-gray-200'>
+      <Card className='border-dashed border-2 border-border'>
         <CardContent className='flex flex-col items-center justify-center py-24 text-center'>
-          <div className='w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-6'>
-            <ShoppingBag className='w-10 h-10 text-gray-400' />
+          <div className='w-20 h-20 bg-muted rounded-full flex items-center justify-center mb-6'>
+            <ShoppingBag className='w-10 h-10 text-muted-foreground' />
           </div>
-          <h3 className='text-xl font-semibold text-gray-900 mb-2'>
+          <h3 className='text-xl font-semibold text-foreground mb-2'>
             {inputValue ? "No Orders Found" : "No Orders Yet"}
           </h3>
-          <p className='text-gray-600 mb-6 max-w-sm'>
+          <p className='text-muted-foreground mb-6 max-w-sm'>
             {inputValue
               ? `No orders match your search for "${inputValue}". Try adjusting your search terms.`
               : "You haven't received any orders yet. Start by creating your first order or wait for customers to place orders."}
@@ -385,17 +385,17 @@ const OrderList = () => {
     ];
 
     return (
-      <div className='p-1 rounded-xl bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200'>
+      <div className='p-1 rounded-xl bg-muted border border-border'>
         <Collapsible>
           <CollapsibleTrigger asChild>
             <Button
               variant={"ghost"}
-              className='w-full flex justify-between items-center border border-dashed bg-white'>
+              className='w-full flex justify-between items-center border border-dashed bg-background'>
               {" "}
               <Filter className='w-4 h-4' />
               <span>
                 Status Filter{" "}
-                <span className='ml-[2px] px-1.5 py-1 bg-gray-100 uppercase font-semibold text-xs rounded-md'>
+                <span className='ml-[2px] px-1.5 py-1 bg-muted uppercase font-semibold text-xs rounded-md'>
                   {selectedStatus || "All"}
                 </span>
               </span>
@@ -411,7 +411,7 @@ const OrderList = () => {
                   className={`h-12 flex flex-col items-center gap-1 text-xs font-medium transition-all duration-200 ${
                     selectedStatus === key
                       ? `${color} text-white shadow-lg hover:shadow-xl`
-                      : "text-gray-600 hover:text-gray-900 hover:bg-white hover:shadow-md"
+                      : "text-muted-foreground hover:text-foreground hover:bg-background hover:shadow-md"
                   }`}>
                   <Icon className='w-4 h-4' />
                   {label}
@@ -469,12 +469,12 @@ const OrderList = () => {
               setSelectedStatus(value);
             }
           }}>
-          <TabsList className='grid w-full grid-cols-7 bg-gray-100 rounded-xl p-1'>
+          <TabsList className='grid w-full grid-cols-7 bg-muted rounded-xl p-1'>
             {statusConfig.map(({ key, label, icon: Icon, count }) => (
               <TabsTrigger
                 key={key}
                 value={key}
-                className='flex items-center gap-2 text-sm font-medium data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-lg transition-all duration-200'>
+                className='flex items-center gap-2 text-sm font-medium data-[state=active]:bg-background data-[state=active]:shadow-sm rounded-lg transition-all duration-200'>
                 <Icon className='w-4 h-4' />
                 <span className='hidden lg:inline'>{label}</span>
                 <span className='font-semibold'>
@@ -504,7 +504,7 @@ const OrderList = () => {
                 getOrderList();
               }
             }}
-            className='border-gray-300 hover:bg-gray-50 w-full md:w-auto'>
+            className='border-border hover:bg-muted w-full md:w-auto'>
             <RefreshCw className='w-4 h-4 mr-2' />
             Refresh
           </Button>
@@ -557,7 +557,7 @@ const OrderList = () => {
 
   const renderMobileView = () => {
     return (
-      <div className='min-h-screen bg-gray-50 sm:hidden'>
+      <div className='min-h-screen bg-muted sm:hidden'>
         {/* Mobile Header */}
         <MobileOrderHeader
           totalOrders={totalOrders}
@@ -643,16 +643,16 @@ const OrderList = () => {
 
               {/* Mobile Pagination */}
               {inputValue === "" && (
-                <div className='bg-white rounded-xl border border-gray-200 p-4 mt-4 mb-32 shadow-sm'>
+                <div className='bg-background rounded-xl border border-border p-4 mt-4 mb-32 shadow-sm'>
                   {/* Items count */}
-                  <div className='text-center text-sm text-gray-600 mb-4'>
+                  <div className='text-center text-sm text-muted-foreground mb-4'>
                     Showing{" "}
-                    <span className='font-semibold text-gray-900'>
+                    <span className='font-semibold text-foreground'>
                       {(Number(currentPageNum) - 1) * limit + 1}-
                       {Math.min(Number(currentPageNum) * limit, totalOrders)}
                     </span>{" "}
                     of{" "}
-                    <span className='font-semibold text-gray-900'>
+                    <span className='font-semibold text-foreground'>
                       {totalOrders}
                     </span>{" "}
                     orders
@@ -672,7 +672,7 @@ const OrderList = () => {
 
                     {/* Page indicator */}
                     <div className='flex items-center gap-2'>
-                      <span className='text-sm font-medium text-gray-700'>
+                      <span className='text-sm font-medium text-foreground'>
                         Page {currentPageNum} of {totalPages}
                       </span>
                       <Select
@@ -777,7 +777,7 @@ const OrderList = () => {
 
   const renderDesktopView = () => {
     return (
-      <div className='min-h-screen md:min-h-[80vh] bg-white hidden sm:block'>
+      <div className='min-h-screen md:min-h-[80vh] bg-background hidden sm:block'>
         <div className='max-w-full mx-auto px-0 sm:px-6 lg:px-8'>
           {/* Header Section */}
           <div className='mb-2 px-4 md:px-0'>
@@ -795,7 +795,7 @@ const OrderList = () => {
                   <Button
                     variant='outline'
                     onClick={() => getOrderList()}
-                    className='border-gray-300 hover:bg-gray-50'>
+                    className='border-border hover:bg-muted'>
                     <RefreshCw className='w-4 h-4 mr-2' />
                     Refresh
                   </Button>
@@ -901,8 +901,8 @@ const OrderList = () => {
           {/* Search and Filters Bar */}
           <div className='mb-2 px-4 md:px-0'>
             <div className='flex flex-row sm:flex-row gap-4 items-center justify-between'>
-              <div className='relative border border-gray-300 rounded-lg flex-1 max-w-full md:hidden'>
-                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4' />
+              <div className='relative border border-border rounded-lg flex-1 max-w-full md:hidden'>
+                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4' />
                 <Input
                   type='text'
                   placeholder='Search orders, customers, or order numbers...'
@@ -939,7 +939,7 @@ const OrderList = () => {
                   onValueChange={(value) =>
                     setSort(value === "none" ? null : (value as SortOption))
                   }>
-                  <SelectTrigger className='h-9 w-44 bg-white'>
+                  <SelectTrigger className='h-9 w-44 bg-background'>
                     <SelectValue placeholder='Sort' />
                   </SelectTrigger>
                   <SelectContent>
@@ -966,7 +966,7 @@ const OrderList = () => {
               {(selectedStatus || inputValue.trim() || sort) && (
                 <div className='flex flex-wrap items-center gap-1.5'>
                   {selectedStatus && (
-                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                    <span className='flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[11px] text-muted-foreground'>
                       Status: {selectedStatus}
                       <button
                         onClick={() => setSelectedStatus("")}
@@ -976,7 +976,7 @@ const OrderList = () => {
                     </span>
                   )}
                   {inputValue.trim() && (
-                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                    <span className='flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[11px] text-muted-foreground'>
                       Search: "{inputValue.trim()}"
                       <button
                         onClick={() => setInputValue("")}
@@ -986,7 +986,7 @@ const OrderList = () => {
                     </span>
                   )}
                   {sort && (
-                    <span className='flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-[11px] text-gray-600'>
+                    <span className='flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-[11px] text-muted-foreground'>
                       Sorted by: {SORT_OPTIONS.find((o) => o.value === sort)?.label}
                       <button
                         onClick={() => setSort(null)}
@@ -1016,16 +1016,16 @@ const OrderList = () => {
                 <Card className='border-0 shadow-none overflow-hidden'>
                   {/* Desktop Table View */}
                   <div className='block'>
-                    <CardHeader className='bg-white border-0  px-4 md:px-0 py-2  '>
+                    <CardHeader className='bg-background border-0  px-4 md:px-0 py-2  '>
                       <div className='flex items-center justify-between'>
                         <div>
-                          <CardTitle className='flex items-center gap-2 text-gray-800'>
+                          <CardTitle className='flex items-center gap-2 text-foreground'>
                             <Grid3X3 className='w-5 h-5' />
                             Orders List
                           </CardTitle>
                         </div>
-                        <div className='relative flex-1 max-w-md border border-gray-200 shadow-md rounded-lg'>
-                          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4' />
+                        <div className='relative flex-1 max-w-md border border-border shadow-md rounded-lg'>
+                          <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4' />
                           <Input
                             type='text'
                             placeholder='Search orders, customers, or order numbers...'
@@ -1033,18 +1033,18 @@ const OrderList = () => {
                             onChange={(event) =>
                               setInputValue(event.target.value)
                             }
-                            className='pl-10 pr-4 h-9 border border-sidebar focus:border-sidebar rounded-md bg-white'
+                            className='pl-10 pr-4 h-9 border border-sidebar focus:border-sidebar rounded-md bg-background'
                           />
                         </div>
                       </div>
                     </CardHeader>
 
                     <div className='overflow-hidden'>
-                      <ScrollArea className='h-[65vh] border  border-gray-200 rounded-lg'>
+                      <ScrollArea className='h-[65vh] border  border-border rounded-lg'>
                         <Table
                           divClass='max-h-[65vh] overflow-y-auto'
                           className='relative'>
-                          <TableHeader className='sticky top-0  border-b-2 border-gray-100 bg-sidebar'>
+                          <TableHeader className='sticky top-0  border-b-2 border-border bg-sidebar'>
                             <TableRow className='w-full'>
                               {!selectedStatus.includes("return") && (
                                 <TableHead className='w-12  bg-sidebar'>
@@ -1176,9 +1176,9 @@ const OrderList = () => {
 
                   {/* Pagination Footer */}
                   {inputValue === "" && (
-                    <CardFooter className='bg-white border-0 pt-2'>
+                    <CardFooter className='bg-background border-0 pt-2'>
                       <div className='w-full flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4'>
-                        <div className='text-sm text-gray-800'>
+                        <div className='text-sm text-foreground'>
                           Showing{" "}
                           <span className='font-semibold'>
                             {(Number(currentPageNum) - 1) * limit + 1}-
@@ -1340,12 +1340,12 @@ const OrderList = () => {
       children: React.ReactNode;
       trailing?: React.ReactNode;
     }) => (
-      <div className='rounded-xl border border-gray-100 bg-white overflow-hidden'>
-        <div className='flex items-center gap-2.5 px-4 py-2.5 bg-gray-50/70 border-b border-gray-100'>
+      <div className='rounded-xl border border-border bg-background overflow-hidden'>
+        <div className='flex items-center gap-2.5 px-4 py-2.5 bg-muted/70 border-b border-border'>
           <span className={cn("p-1.5 rounded-lg", iconBg)}>
             <Icon className={cn("h-3.5 w-3.5", iconColor)} />
           </span>
-          <span className='text-[12px] font-bold uppercase tracking-widest text-gray-500'>
+          <span className='text-[12px] font-bold uppercase tracking-widest text-muted-foreground'>
             {title}
           </span>
           {trailing && <div className='ml-auto'>{trailing}</div>}
@@ -1365,14 +1365,14 @@ const OrderList = () => {
       value: React.ReactNode;
       valueClass?: string;
     }) => (
-      <div className='flex items-center justify-between gap-4 py-2.5 border-b border-gray-50 last:border-0'>
-        <span className='flex items-center gap-1.5 text-xs font-medium text-gray-400 shrink-0'>
+      <div className='flex items-center justify-between gap-4 py-2.5 border-b border-border last:border-0'>
+        <span className='flex items-center gap-1.5 text-xs font-medium text-muted-foreground shrink-0'>
           {Icon && <Icon className='h-3 w-3' />}
           {label}
         </span>
         <span
           className={cn(
-            "text-sm font-semibold text-gray-900 text-right truncate",
+            "text-sm font-semibold text-foreground text-right truncate",
             valueClass,
           )}>
           {value}
@@ -1387,10 +1387,10 @@ const OrderList = () => {
           className={cn(
             "flex flex-col gap-0 p-0",
             "w-full sm:max-w-md",
-            "bg-gray-50 border-l border-gray-100",
+            "bg-muted border-l border-border",
           )}>
           {/* ── Header ── */}
-          <div className='px-5 pt-5 pb-4 bg-white border-b border-gray-100'>
+          <div className='px-5 pt-5 pb-4 bg-background border-b border-border'>
             {/* Top row */}
             <div className='flex items-start justify-between gap-3'>
               <div className='flex items-start gap-3 min-w-0'>
@@ -1404,7 +1404,7 @@ const OrderList = () => {
                     (status === "cancel" || status === "cancelled") &&
                       "bg-red-50",
                     status === "return" && "bg-orange-50",
-                    !STATUS_CONFIG[status] && "bg-gray-100",
+                    !STATUS_CONFIG[status] && "bg-muted",
                   )}>
                   <StatusIcon
                     className={cn(
@@ -1415,13 +1415,13 @@ const OrderList = () => {
                       (status === "cancel" || status === "cancelled") &&
                         "text-red-600",
                       status === "return" && "text-orange-600",
-                      !STATUS_CONFIG[status] && "text-gray-500",
+                      !STATUS_CONFIG[status] && "text-muted-foreground",
                     )}
                   />
                 </div>
 
                 <div className='min-w-0'>
-                  <h2 className='text-base font-semibold text-gray-900 leading-tight'>
+                  <h2 className='text-base font-semibold text-foreground leading-tight'>
                     Order #{selectedOrder?.orderNumber}
                   </h2>
                   <div className='flex items-center gap-2 mt-1.5 flex-wrap'>
@@ -1433,7 +1433,7 @@ const OrderList = () => {
                       <StatusIcon className='h-2.5 w-2.5' />
                       {cfg.label}
                     </span>
-                    <span className='text-xs font-medium text-gray-400'>
+                    <span className='text-xs font-medium text-muted-foreground'>
                       {dayjs(selectedOrder?.timestamps.createdAt).format(
                         "MMM D, YYYY",
                       )}
@@ -1448,7 +1448,7 @@ const OrderList = () => {
                   size='sm'
                   variant='outline'
                   onClick={() => handleGenerateInvoice()}
-                  className='h-8 gap-1.5 text-xs border-gray-200 text-gray-700 hover:text-gray-900 px-2.5'>
+                  className='h-8 gap-1.5 text-xs border-border text-muted-foreground hover:text-foreground px-2.5'>
                   <Download className='h-3.5 w-3.5' />
                   <span className='hidden sm:inline'>Invoice</span>
                 </Button>
@@ -1458,7 +1458,7 @@ const OrderList = () => {
                       <Button
                         size='sm'
                         variant='outline'
-                        className='h-8 w-8 p-0 border-gray-200'>
+                        className='h-8 w-8 p-0 border-border'>
                         <MoreVertical className='h-3.5 w-3.5' />
                       </Button>
                     </DropdownMenuTrigger>
@@ -1522,8 +1522,8 @@ const OrderList = () => {
             </div>
 
             {/* Tracking ID bar */}
-            <div className='mt-3 flex items-center gap-2 px-3 py-2 bg-gray-50 border border-gray-100 rounded-lg'>
-              <span className='text-sm font-semibold text-gray-400 shrink-0'>
+            <div className='mt-3 flex items-center gap-2 px-3 py-2 bg-muted border border-border rounded-lg'>
+              <span className='text-sm font-semibold text-muted-foreground shrink-0'>
                 Tracking ID
               </span>
               <code className='flex-1 text-xs font-mono font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded truncate'>
@@ -1537,7 +1537,7 @@ const OrderList = () => {
                 {isCopied ? (
                   <Check className='h-3.5 w-3.5 text-green-600' />
                 ) : (
-                  <Clipboard className='h-3.5 w-3.5 text-gray-400' />
+                  <Clipboard className='h-3.5 w-3.5 text-muted-foreground' />
                 )}
               </Button>
               {isCopied && (
@@ -1550,7 +1550,7 @@ const OrderList = () => {
             {/* Inline quick-status buttons (permission-gated) */}
             {/* {canEdit && (
               <div className='mt-3 flex items-center gap-2 flex-wrap'>
-                <span className='text-[12px] font-bold uppercase tracking-widest text-gray-400'>
+                <span className='text-[12px] font-bold uppercase tracking-widest text-muted-foreground'>
                   Quick status
                 </span>
                 {isProcessing && (
@@ -1615,7 +1615,7 @@ const OrderList = () => {
                 iconBg='bg-blue-50'
                 iconColor='text-blue-600'
                 trailing={
-                  <span className='text-[12px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 border border-gray-200'>
+                  <span className='text-[12px] font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border'>
                     {selectedOrder?.products.length ?? 0} items
                   </span>
                 }>
@@ -1623,28 +1623,28 @@ const OrderList = () => {
                   {selectedOrder?.products.map((product, index) => (
                     <div
                       key={index}
-                      className='flex items-start gap-2.5 py-3 border-b border-gray-50 last:border-0'>
+                      className='flex items-start gap-2.5 py-3 border-b border-border last:border-0'>
                       {product?.thumbnail ? (
                         <img
                           src={product.thumbnail}
                           alt={product?.name ?? "Product"}
-                          className='w-11 h-11 rounded-lg object-cover border border-gray-100 flex-shrink-0 bg-white'
+                          className='w-11 h-11 rounded-lg object-cover border border-border flex-shrink-0 bg-background'
                           onError={(e) => {
                             (e.target as HTMLImageElement).src =
                               PlaceHolderImage;
                           }}
                         />
                       ) : (
-                        <div className='w-11 h-11 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center flex-shrink-0'>
-                          <Package className='h-4 w-4 text-gray-300' />
+                        <div className='w-11 h-11 rounded-lg border border-dashed border-border bg-muted flex items-center justify-center flex-shrink-0'>
+                          <Package className='h-4 w-4 text-muted-foreground' />
                         </div>
                       )}
 
                       <div className='flex-1 min-w-0'>
-                        <p className='text-sm font-semibold text-gray-900 uppercase leading-snug mb-1 line-clamp-2'>
+                        <p className='text-sm font-semibold text-foreground uppercase leading-snug mb-1 line-clamp-2'>
                           {product?.name}
                         </p>
-                        <p className='text-[12px] text-gray-400 mb-1.5'>
+                        <p className='text-[12px] text-muted-foreground mb-1.5'>
                           Qty: {product?.quantity}
                         </p>
                         {!!product?.variation && (
@@ -1660,10 +1660,10 @@ const OrderList = () => {
                       </div>
 
                       <div className='text-right shrink-0'>
-                        <p className='text-sm font-bold text-gray-900 tabular-nums'>
+                        <p className='text-sm font-bold text-foreground tabular-nums'>
                           ৳{product?.totalPrice}
                         </p>
-                        <p className='text-[12px] text-gray-400 mt-1 tabular-nums'>
+                        <p className='text-[12px] text-muted-foreground mt-1 tabular-nums'>
                           ৳
                           {(product?.totalPrice / product?.quantity).toFixed(2)}{" "}
                           each
@@ -1726,16 +1726,16 @@ const OrderList = () => {
                       </AvatarFallback>
                     </Avatar>
                     <div className='min-w-0'>
-                      <p className='text-sm font-semibold text-gray-900 truncate'>
+                      <p className='text-sm font-semibold text-foreground truncate'>
                         {selectedOrder?.customer.name}
                       </p>
-                      <p className='flex items-center gap-1 text-xs font-medium text-gray-500 mt-0.5'>
-                        <Phone className='h-3 w-3 text-gray-300' />
+                      <p className='flex items-center gap-1 text-xs font-medium text-muted-foreground mt-0.5'>
+                        <Phone className='h-3 w-3 text-muted-foreground' />
                         {selectedOrder?.customer.phoneNumber}
                       </p>
                       {selectedOrder?.customer.email && (
-                        <p className='flex items-center gap-1 text-xs font-medium text-gray-500 mt-0.5 truncate'>
-                          <Mail className='h-3 w-3 text-gray-300' />
+                        <p className='flex items-center gap-1 text-xs font-medium text-muted-foreground mt-0.5 truncate'>
+                          <Mail className='h-3 w-3 text-muted-foreground' />
                           {selectedOrder?.customer.email}
                         </p>
                       )}
@@ -1750,13 +1750,13 @@ const OrderList = () => {
                   iconBg='bg-green-50'
                   iconColor='text-green-600'>
                   <div className='py-3 space-y-2'>
-                    <p className='text-sm font-semibold text-gray-800'>
+                    <p className='text-sm font-semibold text-foreground'>
                       {selectedOrder?.shipping.division}
                     </p>
-                    <p className='text-xs font-medium text-gray-700'>
+                    <p className='text-xs font-medium text-foreground'>
                       {selectedOrder?.shipping.district}
                     </p>
-                    <p className='text-xs font-medium text-gray-500 leading-relaxed'>
+                    <p className='text-xs font-medium text-muted-foreground leading-relaxed'>
                       {selectedOrder?.shipping.address}
                     </p>
                   </div>
@@ -1772,7 +1772,7 @@ const OrderList = () => {
                       Order notes
                     </span>
                   </div>
-                  <p className='text-xs font-medium text-gray-700 leading-relaxed italic'>
+                  <p className='text-xs font-medium text-foreground leading-relaxed italic'>
                     "{selectedOrder.notes}"
                   </p>
                 </div>
@@ -1783,8 +1783,8 @@ const OrderList = () => {
           </ScrollArea>
 
           {/* ── Footer ── */}
-          <div className='shrink-0 px-4 py-3 bg-white border-t border-gray-100 flex items-center justify-between gap-3'>
-            <div className='flex items-center gap-1.5 text-xs font-medium text-gray-400 min-w-0'>
+          <div className='shrink-0 px-4 py-3 bg-background border-t border-border flex items-center justify-between gap-3'>
+            <div className='flex items-center gap-1.5 text-xs font-medium text-muted-foreground min-w-0'>
               <Clock className='h-3 w-3 shrink-0' />
               <span className='truncate'>
                 Updated{" "}
@@ -1797,7 +1797,7 @@ const OrderList = () => {
               <Button
                 variant='outline'
                 size='sm'
-                className='text-xs border-gray-200 text-gray-600 hover:text-gray-900'
+                className='text-xs border-border text-muted-foreground hover:text-foreground'
                 onClick={() => setShowDetails(false)}>
                 Close
               </Button>
@@ -1832,12 +1832,12 @@ const OrderList = () => {
             {/* Generate Documents */}
             {hasRequiredPermission("order", "documents") && (
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-gray-700'>
+                <div className='text-sm font-medium text-foreground'>
                   Documents
                 </div>
                 <Button
                   variant='outline'
-                  className='w-full justify-start gap-2 bg-white hover:bg-gray-50 border-gray-200'
+                  className='w-full justify-start gap-2 bg-background hover:bg-muted border-border'
                   onClick={() =>
                     generateMultipleModernInvoicesAndDownloadZip(bulkOrders)
                   }>
@@ -1850,12 +1850,12 @@ const OrderList = () => {
             {/* Courier Orders */}
             {hasRequiredPermission("order", "edit") && (
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-gray-700'>
+                <div className='text-sm font-medium text-foreground'>
                   Courier Service
                 </div>
                 <Button
                   variant='outline'
-                  className='w-full justify-start gap-2 bg-white hover:bg-gray-50 border-gray-200'
+                  className='w-full justify-start gap-2 bg-background hover:bg-muted border-border'
                   disabled={isBulkCreating}
                   onClick={async () => {
                     // Get order numbers from selected orders
@@ -1877,7 +1877,7 @@ const OrderList = () => {
             {/* Status Changes */}
             {hasRequiredPermission("order", "update_status") && (
               <div className='space-y-2'>
-                <div className='text-sm font-medium text-gray-700'>
+                <div className='text-sm font-medium text-foreground'>
                   Change Status
                 </div>
                 <div className='grid grid-cols-1 gap-2'>
@@ -1919,7 +1919,7 @@ const OrderList = () => {
             )}
 
             {/* Danger Zone */}
-            <div className='space-y-2 pt-4 border-t border-gray-200'>
+            <div className='space-y-2 pt-4 border-t border-border'>
               <div className='text-sm font-medium text-red-700 flex items-center gap-2'>
                 <AlertCircle className='w-4 h-4' />
                 Danger Zone
@@ -1955,8 +1955,8 @@ const OrderList = () => {
               </div>
             </div>
           </CardContent>
-          <CardFooter className='bg-gray-50 border-t px-6 py-4 rounded-b-lg'>
-            <div className='text-sm text-gray-600 flex items-center gap-2'>
+          <CardFooter className='bg-muted border-t px-6 py-4 rounded-b-lg'>
+            <div className='text-sm text-muted-foreground flex items-center gap-2'>
               <div className='w-2 h-2 bg-blue-500 rounded-full animate-pulse'></div>
               {bulkOrders?.length} of {orders?.length} orders selected
             </div>
@@ -1986,7 +1986,7 @@ const OrderList = () => {
                 onClick={() => {
                   generateMultipleModernInvoicesAndDownloadZip(bulkOrders);
                 }}>
-                <File className='size-5 text-gray-900 mr-2' /> Generate Invoices
+                <File className='size-5 text-foreground mr-2' /> Generate Invoices
               </Button>
             )}
 
@@ -2005,7 +2005,7 @@ const OrderList = () => {
                     refresh();
                   });
                 }}>
-                <PackageCheck className='size-5 text-gray-900 mr-2' />
+                <PackageCheck className='size-5 text-foreground mr-2' />
                 {isBulkCreating ? "Creating..." : "Create Courier"}
               </Button>
             )}
@@ -2119,10 +2119,10 @@ const OrderList = () => {
         <Drawer
           open={isReturnProduct && !!selectedOrder}
           onOpenChange={(open) => setIsReturnProduct(open)}>
-          <DrawerContent className='flex max-h-[88vh] flex-col overflow-hidden rounded-t-2xl border-t border-gray-100 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] [&>div:first-child]:hidden'>
+          <DrawerContent className='flex max-h-[88vh] flex-col overflow-hidden rounded-t-2xl border-t border-border shadow-[0_-8px_30px_rgba(0,0,0,0.12)] [&>div:first-child]:hidden'>
             {/* Header — mirrors the order-v2 ReturnOrderSheet header */}
-            <DrawerHeader className='shrink-0 space-y-0 border-b border-gray-100 px-6 pb-5 pt-6 text-left'>
-              <DrawerTitle className='flex items-center gap-3 text-gray-900'>
+            <DrawerHeader className='shrink-0 space-y-0 border-b border-border px-6 pb-5 pt-6 text-left'>
+              <DrawerTitle className='flex items-center gap-3 text-foreground'>
                 <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-900 shadow-sm'>
                   <RotateCcw className='h-[18px] w-[18px] text-white' />
                 </div>
@@ -2130,7 +2130,7 @@ const OrderList = () => {
                   <span className='text-base font-semibold leading-tight'>
                     Process return
                   </span>
-                  <DrawerDescription className='mt-0.5 text-xs text-gray-500'>
+                  <DrawerDescription className='mt-0.5 text-xs text-muted-foreground'>
                     Order #{selectedOrder?.orderNumber}
                   </DrawerDescription>
                 </div>
@@ -2153,7 +2153,7 @@ const OrderList = () => {
                 type='button'
                 variant='ghost'
                 size='icon'
-                className='absolute right-3 top-3 h-8 w-8 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600'>
+                className='absolute right-3 top-3 h-8 w-8 rounded-full text-muted-foreground/70 hover:bg-muted hover:text-muted-foreground'>
                 <X className='h-4 w-4' />
                 <span className='sr-only'>Close</span>
               </Button>
@@ -2169,8 +2169,8 @@ const OrderList = () => {
         onOpenChange={(open) => setIsReturnProduct(open)}>
         <SheetContent className='flex w-full flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl'>
           {/* Header — identical to order-v2's ReturnOrderSheet */}
-          <SheetHeader className='space-y-0 border-b border-gray-100 px-6 pb-5 pt-6'>
-            <SheetTitle className='flex items-center gap-3 text-gray-900'>
+          <SheetHeader className='space-y-0 border-b border-border px-6 pb-5 pt-6'>
+            <SheetTitle className='flex items-center gap-3 text-foreground'>
               <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-900 shadow-sm'>
                 <RotateCcw className='h-[18px] w-[18px] text-white' />
               </div>
@@ -2178,7 +2178,7 @@ const OrderList = () => {
                 <span className='text-base font-semibold leading-tight'>
                   Process return
                 </span>
-                <SheetDescription className='mt-0.5 text-xs text-gray-500'>
+                <SheetDescription className='mt-0.5 text-xs text-muted-foreground'>
                   Order #{selectedOrder?.orderNumber}
                 </SheetDescription>
               </div>
@@ -2213,16 +2213,16 @@ const OrderList = () => {
           </div>
 
           {/* Desktop Loading */}
-          <div className='hidden sm:flex min-h-[80vh] bg-gradient-to-br from-gray-50 to-gray-100 items-center justify-center'>
+          <div className='hidden sm:flex min-h-[80vh] bg-muted items-center justify-center'>
             <Card className='w-full max-w-md mx-4'>
               <CardContent className='flex flex-col items-center justify-center py-16 text-center'>
                 <div className='w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6'>
                   <ConveyorLoop className='w-8 h-8 text-blue-600' />
                 </div>
-                <h3 className='text-xl font-semibold text-gray-900 mb-2'>
+                <h3 className='text-xl font-semibold text-foreground mb-2'>
                   Loading Orders
                 </h3>
-                <p className='text-gray-600 mb-6'>
+                <p className='text-muted-foreground mb-6'>
                   Please wait while we fetch your order data...
                 </p>
                 <div className='space-y-2 w-full'>
@@ -2247,7 +2247,7 @@ const OrderList = () => {
 
   const renderReturnOrdersView = () => {
     return (
-      <div className='min-h-screen md:min-h-[80vh] bg-white'>
+      <div className='min-h-screen md:min-h-[80vh] bg-background'>
         <div className='max-w-full mx-auto px-0 sm:px-6 lg:px-8'>
           {/* Header Section */}
           <div className='mb-2 px-4 md:px-0'>
@@ -2258,10 +2258,10 @@ const OrderList = () => {
                     <RotateCcw className='w-4 h-4 md:w-6 md:h-6 text-white' />
                   </div>
                   <div>
-                    <h1 className='text-lg md:text-3xl font-bold text-gray-900'>
+                    <h1 className='text-lg md:text-3xl font-bold text-foreground'>
                       Return Orders
                     </h1>
-                    <p className='text-gray-600 hidden md:block'>
+                    <p className='text-muted-foreground hidden md:block'>
                       Manage returns and process refunds
                     </p>
                   </div>
@@ -2281,7 +2281,7 @@ const OrderList = () => {
           <div className='mb-2 px-4 md:px-0'>
             <div className='flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between'>
               <div className='relative flex-1 max-w-md'>
-                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4' />
+                <Search className='absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4' />
                 <Input
                   type='text'
                   placeholder='Search return orders, customers, or order numbers...'
@@ -2298,7 +2298,7 @@ const OrderList = () => {
                     getReturnOrderList();
                     fetchReturnOrderStats();
                   }}
-                  className='border-gray-300 hover:bg-gray-50'>
+                  className='border-border hover:bg-muted'>
                   <RefreshCw className='w-4 h-4 mr-1.5' />
                   Refresh
                 </Button>
@@ -2335,7 +2335,7 @@ const OrderList = () => {
                 {/* Pagination */}
                 {returnOrders.length > 0 && (
                   <div className='mt-4 flex items-center justify-between'>
-                    <div className='text-sm text-gray-600'>
+                    <div className='text-sm text-muted-foreground'>
                       Showing{" "}
                       <span className='font-semibold'>
                         {(returnCurrentPage - 1) * limit + 1}-

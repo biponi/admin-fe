@@ -65,33 +65,33 @@ const SalesTrendChart: React.FC<SalesTrendChartProps> = ({
     })) || [];
 
   return (
-    <div className='bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
+    <div className='bg-background rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden'>
       {/* Header */}
-      <div className='p-4 md:p-5 border-b border-slate-100'>
+      <div className='p-4 md:p-5 border-b border-border'>
         <div className='flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3'>
           <div className='flex items-center gap-3'>
             <div className='w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0'>
               <TrendingUp className='h-4.5 w-4.5 text-emerald-600' />
             </div>
             <div>
-              <h3 className='text-lg font-semibold text-slate-900'>
+              <h3 className='text-lg font-semibold text-foreground'>
                 Sales Trend
               </h3>
-              <p className='text-sm text-slate-500 mt-1'>
+              <p className='text-sm text-muted-foreground mt-1'>
                 Daily sales performance over selected period
               </p>
             </div>
           </div>
           <div className='flex flex-wrap gap-2 gap-y-2'>
-            <div className='inline-flex items-center bg-slate-100 p-1 rounded-lg'>
+            <div className='inline-flex items-center bg-muted p-1 rounded-lg'>
               <Button
                 variant={metric === "revenue" ? "default" : "ghost"}
                 onClick={() => setMetric("revenue")}
                 size='sm'
                 className={`rounded-md transition-all duration-200 ${
                   metric === "revenue"
-                    ? "bg-white shadow-sm text-indigo-600"
-                    : "hover:bg-white/50 text-slate-600"
+                    ? "bg-background shadow-sm text-indigo-600"
+                    : "hover:bg-white/50 text-muted-foreground"
                 }`}>
                 Revenue
               </Button>
@@ -101,8 +101,8 @@ const SalesTrendChart: React.FC<SalesTrendChartProps> = ({
                 size='sm'
                 className={`rounded-md transition-all duration-200 ${
                   metric === "orders"
-                    ? "bg-white shadow-sm text-indigo-600"
-                    : "hover:bg-white/50 text-slate-600"
+                    ? "bg-background shadow-sm text-indigo-600"
+                    : "hover:bg-white/50 text-muted-foreground"
                 }`}>
                 Orders
               </Button>
@@ -110,7 +110,7 @@ const SalesTrendChart: React.FC<SalesTrendChartProps> = ({
             {useRoleCheck().hasRequiredPermission("Report", "download") && (
               <button
                 onClick={onDownload}
-                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors'>
+                className='inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-muted-foreground bg-background border border-border rounded-lg hover:bg-muted transition-colors'>
                 <Download className='h-3.5 w-3.5' />
                 Download
               </button>

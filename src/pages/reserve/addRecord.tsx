@@ -125,7 +125,7 @@ const AddRecord: React.FC = () => {
               variant='outline'
               size='sm'
               onClick={handleCancel}
-              className='h-8 px-3 text-xs rounded-xl border-gray-200 text-gray-600 hover:bg-gray-50 gap-1.5 shrink-0'>
+              className='h-8 px-3 text-xs rounded-xl border-border text-muted-foreground hover:bg-muted gap-1.5 shrink-0'>
               <ArrowLeft className='w-3.5 h-3.5' />
               Back
             </Button>
@@ -133,12 +133,12 @@ const AddRecord: React.FC = () => {
         />
 
         {/* Form card */}
-        <div className='bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden'>
-          <div className='px-5 py-4 border-b border-gray-100'>
-            <h2 className='text-sm font-semibold text-gray-900'>
+        <div className='bg-background rounded-2xl border border-border shadow-sm overflow-hidden'>
+          <div className='px-5 py-4 border-b border-border'>
+            <h2 className='text-sm font-semibold text-foreground'>
               Record Details
             </h2>
-            <p className='text-xs text-gray-400 mt-0.5'>
+            <p className='text-xs text-muted-foreground mt-0.5'>
               Add at least one product to save this record
             </p>
           </div>

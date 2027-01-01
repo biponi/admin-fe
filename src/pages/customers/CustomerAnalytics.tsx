@@ -278,9 +278,9 @@ const CustomerAnalytics = () => {
   ═══════════════════════════════════════════════════════ */
   return (
     <>
-      <div className='flex flex-col h-full bg-[#FAF9F6] text-[#141413]'>
+      <div className='flex flex-col h-full bg-[#FAF9F6] dark:bg-[#121212] text-[#141413] dark:text-[#FAFAFA]'>
         {/* ── Sticky Header ──────────────────────────────────── */}
-        <div className='bg-[#FAF9F6]/95 lg:container sticky top-0 z-40'>
+        <div className='bg-[#FAF9F6]/95 dark:bg-[#121212]/95 lg:container sticky top-0 z-40'>
           <div className='px-4 sm:px-6 lg:px-6'>
             <div className='py-3'>
               <PageHeader
@@ -288,7 +288,7 @@ const CustomerAnalytics = () => {
                 title='Customer Analytics'
                 subtitle='Analyze customer behaviour, orders and lifetime value'
                 count={
-                  <span className='text-base font-semibold text-[#8A877D] tabular-nums'>
+                  <span className='text-base font-semibold text-[#8A877D] dark:text-[#808080] tabular-nums'>
                     {totalCustomers} total
                   </span>
                 }
@@ -297,7 +297,7 @@ const CustomerAnalytics = () => {
                     variant='outline'
                     size='sm'
                     onClick={handleReset}
-                    className='hidden sm:flex items-center gap-1.5 h-9 text-[#57554D] border-[#E8E4DC] hover:bg-[#F5F1EA]'>
+                    className='hidden sm:flex items-center gap-1.5 h-9 text-[#57554D] dark:text-[#A6A6A6] border-[#E8E4DC] dark:border-[#292929] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
                     <X className='h-3.5 w-3.5' />
                     <span>Reset</span>
                   </Button>
@@ -320,7 +320,7 @@ const CustomerAnalytics = () => {
                   <span className={claude.iconTile}>
                     <SlidersHorizontal className='h-4 w-4' />
                   </span>
-                  <span className='text-sm font-semibold text-[#141413]'>
+                  <span className='text-sm font-semibold text-[#141413] dark:text-[#FAFAFA]'>
                     Filters
                   </span>
                   {activeFilterCount > 0 && (
@@ -328,7 +328,7 @@ const CustomerAnalytics = () => {
                   )}
                 </div>
                 <div className='relative flex-1 min-w-[200px]'>
-                  <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A877D]' />
+                  <Search className='absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A877D] dark:text-[#808080]' />
                   <Input
                     className={claude.input + " pl-9"}
                     placeholder='Search name, phone, email…'
@@ -337,7 +337,7 @@ const CustomerAnalytics = () => {
                   />
                 </div>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className='h-9 w-[140px] text-[13px] border-[#E8E4DC] bg-white'>
+                  <SelectTrigger className='h-9 w-[140px] text-[13px] border-[#E8E4DC] dark:border-[#292929] bg-white'>
                     <SelectValue placeholder='Status' />
                   </SelectTrigger>
                   <SelectContent>
@@ -348,7 +348,7 @@ const CustomerAnalytics = () => {
                   </SelectContent>
                 </Select>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className='h-9 w-[160px] text-[13px] border-[#E8E4DC] bg-white'>
+                  <SelectTrigger className='h-9 w-[160px] text-[13px] border-[#E8E4DC] dark:border-[#292929] bg-white'>
                     <SelectValue placeholder='Sort by' />
                   </SelectTrigger>
                   <SelectContent>
@@ -362,7 +362,7 @@ const CustomerAnalytics = () => {
                 <Select
                   value={sortOrder}
                   onValueChange={(v) => setSortOrder(v as "asc" | "desc")}>
-                  <SelectTrigger className='h-9 w-[130px] text-[13px] border-[#E8E4DC] bg-white'>
+                  <SelectTrigger className='h-9 w-[130px] text-[13px] border-[#E8E4DC] dark:border-[#292929] bg-white'>
                     <SelectValue placeholder='Order' />
                   </SelectTrigger>
                   <SelectContent>
@@ -376,7 +376,7 @@ const CustomerAnalytics = () => {
                 <Button
                   onClick={handleReset}
                   variant='outline'
-                  className='h-9 border-[#E8E4DC] text-[#57554D] hover:bg-[#F5F1EA]'>
+                  className='h-9 border-[#E8E4DC] dark:border-[#292929] text-[#57554D] dark:text-[#A6A6A6] hover:bg-[#F5F1EA] hover:dark:bg-[#262626]'>
                   <X className='h-3.5 w-3.5 mr-1.5' />
                   Reset
                 </Button>
@@ -384,16 +384,16 @@ const CustomerAnalytics = () => {
             </div>
             {/* Bulk Actions Bar */}
             {selectedCustomers.size > 0 && (
-              <div className='sticky top-16 z-10 rounded-xl border border-[#D97757]/30 bg-[#FAF9F6] px-5 py-3'>
+              <div className='sticky top-16 z-10 rounded-xl border border-[#D97757]/30 dark:border-[#E08A63]/30 bg-[#FAF9F6] dark:bg-[#121212] px-5 py-3'>
                 <div className='flex flex-wrap items-center justify-between gap-2'>
                   <div className='flex items-center gap-3 flex-wrap'>
-                    <div className='bg-[#B85A3D] text-white px-3.5 py-1.5 rounded-full text-sm font-medium'>
+                    <div className='bg-[#B85A3D] dark:bg-[#E08A63] text-white px-3.5 py-1.5 rounded-full text-sm font-medium'>
                       {selectedCustomers.size} selected
                     </div>
                     {canBulkCommunicate && (
                       <Button
                         onClick={() => setBulkCommModalOpen(true)}
-                        className='bg-[#141413] hover:bg-[#57554D] h-9 text-sm'
+                        className='bg-[#141413] dark:bg-[#FAFAFA] hover:bg-[#57554D] hover:dark:bg-[#A6A6A6] h-9 text-sm'
                         size='sm'>
                         <Megaphone className='h-4 w-4 mr-2' />
                         Send bulk SMS/Email
@@ -404,7 +404,7 @@ const CustomerAnalytics = () => {
                     variant='ghost'
                     size='sm'
                     onClick={handleClearSelection}
-                    className='text-[#57554D] hover:text-[#141413] h-9'>
+                    className='text-[#57554D] dark:text-[#A6A6A6] hover:text-[#141413] hover:dark:text-[#FAFAFA] h-9'>
                     <X className='h-4 w-4 mr-1.5' />
                     Clear selection
                   </Button>
@@ -424,10 +424,10 @@ const CustomerAnalytics = () => {
                     <User className='h-4 w-4' />
                   </span>
                   <span>
-                    <span className='block text-sm font-semibold text-[#141413]'>
+                    <span className='block text-sm font-semibold text-[#141413] dark:text-[#FAFAFA]'>
                       Customer directory
                     </span>
-                    <span className='block text-xs text-[#8A877D]'>
+                    <span className='block text-xs text-[#8A877D] dark:text-[#808080]'>
                       {rows.length} on this page · {totalCustomers} total
                     </span>
                   </span>
@@ -445,13 +445,13 @@ const CustomerAnalytics = () => {
                     onCheckedChange={handleSelectAll}
                     aria-label='Select all customers'
                   />
-                  <span className='text-xs text-[#57554D]'>Select all</span>
+                  <span className='text-xs text-[#57554D] dark:text-[#A6A6A6]'>Select all</span>
                 </div>
               </div>
 
               <div className='max-h-[600px] overflow-auto'>
                 <Table divClass='relative'>
-                  <TableHeader className='sticky top-0 bg-[#FAF9F6] border-b border-[#E8E4DC] z-10'>
+                  <TableHeader className='sticky top-0 bg-[#FAF9F6] dark:bg-[#121212] border-b border-[#E8E4DC] dark:border-[#292929] z-10'>
                     <TableRow className='hover:bg-transparent'>
                       <TableHead className='w-12' />
                       <TableHead className={claude.microLabel}>
@@ -488,9 +488,9 @@ const CustomerAnalytics = () => {
                         <TableRow
                           key={customer.customerPhone || index}
                           className={
-                            "transition-colors hover:bg-[#F5F1EA] " +
+                            "transition-colors hover:bg-[#F5F1EA] hover:dark:bg-[#262626] " +
                             (selectedCustomers.has(customer.customerPhone)
-                              ? "bg-[#D97757]/[0.06] hover:bg-[#D97757]/[0.09]"
+                              ? "bg-[#D97757]/[0.06] dark:bg-[#E08A63]/[0.06] hover:bg-[#D97757]/[0.09] hover:dark:bg-[#E08A63]/[0.09]"
                               : "")
                           }>
                           <TableCell className='w-12'>
@@ -506,20 +506,20 @@ const CustomerAnalytics = () => {
                           </TableCell>
                           <TableCell>
                             <div className='flex items-center gap-3 min-w-[180px]'>
-                              <div className='w-9 h-9 shrink-0 rounded-full bg-[#D97757]/10 border border-[#D97757]/20 flex items-center justify-center text-[11px] font-semibold text-[#9A4B2E]'>
+                              <div className='w-9 h-9 shrink-0 rounded-full bg-[#D97757]/10 dark:bg-[#E08A63]/10 border border-[#D97757]/20 dark:border-[#E08A63]/20 flex items-center justify-center text-[11px] font-semibold text-[#9A4B2E] dark:text-[#E08A63]'>
                                 {initials(customer.customerName)}
                               </div>
                               <div className='min-w-0'>
-                                <p className='font-medium text-sm text-[#141413] truncate max-w-[200px]'>
+                                <p className='font-medium text-sm text-[#141413] dark:text-[#FAFAFA] truncate max-w-[200px]'>
                                   {customer.customerName}
                                 </p>
-                                <p className='text-xs text-[#8A877D] whitespace-nowrap'>
+                                <p className='text-xs text-[#8A877D] dark:text-[#808080] whitespace-nowrap'>
                                   {customer.customerPhone}
                                 </p>
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className='text-[#57554D] text-[13px]'>
+                          <TableCell className='text-[#57554D] dark:text-[#A6A6A6] text-[13px]'>
                             <span className='block max-w-[200px] truncate'>
                               {customer.customerEmail || "—"}
                             </span>
@@ -536,27 +536,27 @@ const CustomerAnalytics = () => {
                               Active
                             </span>
                           </TableCell>
-                          <TableCell className='text-right tabular-nums text-[#57554D]'>
+                          <TableCell className='text-right tabular-nums text-[#57554D] dark:text-[#A6A6A6]'>
                             {customer.totalOrderCount.toLocaleString()}
                           </TableCell>
                           <TableCell className='text-right'>
                             <div className='inline-flex flex-col items-end gap-1 min-w-[120px]'>
-                              <span className='font-medium text-sm text-[#141413] tabular-nums whitespace-nowrap'>
+                              <span className='font-medium text-sm text-[#141413] dark:text-[#FAFAFA] tabular-nums whitespace-nowrap'>
                                 ৳{customer.totalSpent.toLocaleString()}
                               </span>
                               {/* Share of top spender on this page */}
-                              <div className='h-1 w-24 rounded-full bg-[#F5F1EA] overflow-hidden'>
+                              <div className='h-1 w-24 rounded-full bg-[#F5F1EA] dark:bg-[#262626] overflow-hidden'>
                                 <div
-                                  className='h-full rounded-full bg-[#C96442]'
+                                  className='h-full rounded-full bg-[#C96442] dark:bg-[#ED9B76]'
                                   style={{ width: `${spentShare}%` }}
                                 />
                               </div>
                             </div>
                           </TableCell>
-                          <TableCell className='text-[#57554D] text-sm whitespace-nowrap'>
+                          <TableCell className='text-[#57554D] dark:text-[#A6A6A6] text-sm whitespace-nowrap'>
                             {safeFormatDate(customer.lastOrderDate)}
                           </TableCell>
-                          <TableCell className='text-[#57554D] text-sm whitespace-nowrap'>
+                          <TableCell className='text-[#57554D] dark:text-[#A6A6A6] text-sm whitespace-nowrap'>
                             {safeFormatDate(customer.firstOrderDate)}
                           </TableCell>
                           <TableCell className='text-right'>
@@ -564,7 +564,7 @@ const CustomerAnalytics = () => {
                               variant='ghost'
                               size='sm'
                               onClick={() => handleViewCustomer(customer)}
-                              className='h-8 w-8 p-0 hover:bg-[#F5F1EA] hover:text-[#B85A3D]'>
+                              className='h-8 w-8 p-0 hover:bg-[#F5F1EA] hover:dark:bg-[#262626] hover:text-[#B85A3D] hover:dark:text-[#E08A63]'>
                               <Eye className='h-4 w-4' />
                             </Button>
                           </TableCell>
@@ -575,14 +575,14 @@ const CustomerAnalytics = () => {
                       <TableRow>
                         <TableCell colSpan={9} className='text-center py-14'>
                           <div className='flex flex-col items-center gap-3 text-center'>
-                            <div className='h-14 w-14 rounded-2xl bg-[#F5F1EA] flex items-center justify-center'>
-                              <User className='h-7 w-7 text-[#8A877D]' />
+                            <div className='h-14 w-14 rounded-2xl bg-[#F5F1EA] dark:bg-[#262626] flex items-center justify-center'>
+                              <User className='h-7 w-7 text-[#8A877D] dark:text-[#808080]' />
                             </div>
                             <div>
-                              <p className='text-sm font-medium text-[#141413]'>
+                              <p className='text-sm font-medium text-[#141413] dark:text-[#FAFAFA]'>
                                 No customers found
                               </p>
-                              <p className='text-xs text-[#57554D] mt-0.5'>
+                              <p className='text-xs text-[#57554D] dark:text-[#A6A6A6] mt-0.5'>
                                 Try adjusting your filters
                               </p>
                             </div>
@@ -596,11 +596,11 @@ const CustomerAnalytics = () => {
 
               {/* Pagination */}
               {rows.length > 0 && (
-                <div className='border-t border-[#E8E4DC] px-5 py-3'>
+                <div className='border-t border-[#E8E4DC] dark:border-[#292929] px-5 py-3'>
                   <div className='flex flex-wrap items-center justify-between gap-2'>
-                    <div className='text-xs text-[#57554D]'>
+                    <div className='text-xs text-[#57554D] dark:text-[#A6A6A6]'>
                       Showing{" "}
-                      <span className='font-medium text-[#141413]'>
+                      <span className='font-medium text-[#141413] dark:text-[#FAFAFA]'>
                         {(params.page || 1) * (params.limit || 20) -
                           (params.limit || 20) +
                           1}
@@ -611,7 +611,7 @@ const CustomerAnalytics = () => {
                         )}
                       </span>{" "}
                       of{" "}
-                      <span className='font-medium text-[#141413]'>
+                      <span className='font-medium text-[#141413] dark:text-[#FAFAFA]'>
                         {totalCustomers}
                       </span>{" "}
                       customers
@@ -622,16 +622,16 @@ const CustomerAnalytics = () => {
                         size='sm'
                         disabled={(params.page || 1) === 1}
                         onClick={() => handlePageChange((params.page || 1) - 1)}
-                        className='h-8 w-8 p-0 border-[#E8E4DC]'>
+                        className='h-8 w-8 p-0 border-[#E8E4DC] dark:border-[#292929]'>
                         <ChevronLeft className='h-4 w-4' />
                       </Button>
-                      <span className='text-xs text-[#57554D] px-2'>
+                      <span className='text-xs text-[#57554D] dark:text-[#A6A6A6] px-2'>
                         Page{" "}
-                        <span className='font-medium text-[#141413]'>
+                        <span className='font-medium text-[#141413] dark:text-[#FAFAFA]'>
                           {params.page || 1}
                         </span>{" "}
                         of{" "}
-                        <span className='font-medium text-[#141413]'>
+                        <span className='font-medium text-[#141413] dark:text-[#FAFAFA]'>
                           {totalPages}
                         </span>
                       </span>
@@ -640,7 +640,7 @@ const CustomerAnalytics = () => {
                         size='sm'
                         disabled={(params.page || 1) >= totalPages}
                         onClick={() => handlePageChange((params.page || 1) + 1)}
-                        className='h-8 w-8 p-0 border-[#E8E4DC]'>
+                        className='h-8 w-8 p-0 border-[#E8E4DC] dark:border-[#292929]'>
                         <ChevronRight className='h-4 w-4' />
                       </Button>
                     </div>

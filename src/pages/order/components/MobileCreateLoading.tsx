@@ -82,10 +82,10 @@ const MobileCreateLoading: React.FC<MobileCreateLoadingProps> = ({
             />
           </div>
 
-          <h2 className='text-2xl font-bold text-gray-900 mb-2'>
+          <h2 className='text-2xl font-bold text-foreground mb-2'>
             Creating Your Order
           </h2>
-          <p className='text-gray-600 flex items-center justify-center gap-2'>
+          <p className='text-muted-foreground flex items-center justify-center gap-2'>
             <Clock className='w-4 h-4' />
             Please wait while we process everything...
           </p>
@@ -106,7 +106,7 @@ const MobileCreateLoading: React.FC<MobileCreateLoadingProps> = ({
                   "bg-green-50 border-green-200 shadow-sm",
                 step.status === "processing" &&
                   "bg-blue-50 border-blue-200 shadow-md",
-                step.status === "pending" && "bg-gray-50 border-gray-200"
+                step.status === "pending" && "bg-muted border-border"
               )}
               style={{ animationDelay: step.delay }}>
               <div
@@ -114,7 +114,7 @@ const MobileCreateLoading: React.FC<MobileCreateLoadingProps> = ({
                   "w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300",
                   step.status === "completed" && "bg-green-500 text-white",
                   step.status === "processing" && "bg-blue-500 text-white",
-                  step.status === "pending" && "bg-gray-300 text-gray-500"
+                  step.status === "pending" && "bg-gray-300 text-muted-foreground"
                 )}>
                 <Icon
                   className={cn(
@@ -129,7 +129,7 @@ const MobileCreateLoading: React.FC<MobileCreateLoadingProps> = ({
                   "text-sm font-medium transition-colors duration-300",
                   step.status === "completed" && "text-green-800",
                   step.status === "processing" && "text-blue-800",
-                  step.status === "pending" && "text-gray-600"
+                  step.status === "pending" && "text-muted-foreground"
                 )}>
                 {step.text}
               </span>

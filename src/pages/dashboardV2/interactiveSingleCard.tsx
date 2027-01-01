@@ -8,24 +8,37 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "../../components/ui/chart";
-import { DASHBOARD_THEME, pillClass } from "./dashboardTheme";
-
-const chartConfig = {
-  processing: { label: "Processing: ", color: "#F2A992" },
-  completed: { label: "Completed: ", color: "#E1573F" },
-  shipped: { label: "Shipped: ", color: "#C98A76" },
-  cancel: { label: "Cancelled: ", color: "#9A9A98" },
-  failed: { label: "Failed: ", color: "#1A1A1A" },
-  delete: { label: "Deleted: ", color: "#D9D7D4" },
-} satisfies ChartConfig;
+import { useIsDarkMode } from "@/hooks/use-dark-mode";
+import { pillClass, useDashboardTheme } from "./dashboardTheme";
 
 const STATUS_COLORS: Record<string, string> = {
-  processing: chartConfig.processing.color,
-  completed: chartConfig.completed.color,
-  shipped: chartConfig.shipped.color,
-  cancel: chartConfig.cancel.color,
-  failed: chartConfig.failed.color,
-  delete: chartConfig.delete.color,
+  processing: "#F2A992",
+  completed: "#E1573F",
+  shipped: "#C98A76",
+  cancel: "#9A9A98",
+  failed: "#1A1A1A",
+  delete: "#D9D7D4",
+};
+
+// "failed" flips from near-black to near-white in dark mode — the light
+// variant would be invisible against the dark chart panel otherwise.
+// Others just brighten slightly for pop against the darker background.
+const STATUS_COLORS_DARK: Record<string, string> = {
+  processing: "#F2A992",
+  completed: "#F2785E",
+  shipped: "#D9A48E",
+  cancel: "#A6A6A6",
+  failed: "#FAFAFA",
+  delete: "#D9D7D4",
+};
+
+const STATUS_LABELS: Record<string, string> = {
+  processing: "Processing: ",
+  completed: "Completed: ",
+  shipped: "Shipped: ",
+  cancel: "Cancelled: ",
+  failed: "Failed: ",
+  delete: "Deleted: ",
 };
 
 const STATUS_KEYS = Object.keys(STATUS_COLORS);
@@ -47,6 +60,10 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
   subTitle,
   data,
 }) => {
+  const theme = useDashboardTheme();
+  const isDark = useIsDarkMode();
+  const statusColors = isDark ? STATUS_COLORS_DARK : STATUS_COLORS;
+
   const availableStatuses = useMemo(() => {
     if (!data?.length) return [];
     return STATUS_KEYS.filter((key) =>
@@ -61,11 +78,22 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
       ? availableStatuses
       : availableStatuses.filter((s) => s === selected);
 
+  const chartConfig = useMemo(
+    () =>
+      Object.fromEntries(
+        STATUS_KEYS.map((key) => [
+          key,
+          { label: STATUS_LABELS[key], color: statusColors[key] },
+        ]),
+      ) satisfies ChartConfig,
+    [statusColors],
+  );
+
   return (
-    <div className='bg-[#EFEDEB] rounded-3xl p-4 sm:p-5 flex flex-col gap-3 h-full'>
+    <div className='bg-[#EFEDEB] dark:bg-[#1A1A1A] rounded-3xl p-4 sm:p-5 flex flex-col gap-3 h-full'>
       <div className='min-w-0'>
-        <p className='text-base font-semibold text-[#1A1A1A]'>{title}</p>
-        <p className='text-xs text-[#9A9A98] mt-0.5 truncate'>{subTitle}</p>
+        <p className='text-base font-semibold text-[#1A1A1A] dark:text-[#FAFAFA]'>{title}</p>
+        <p className='text-xs text-[#9A9A98] dark:text-[#A6A6A6] mt-0.5 truncate'>{subTitle}</p>
       </div>
 
       <div className='flex items-center gap-2 flex-wrap'>
@@ -73,8 +101,8 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
           onClick={() => setSelected("all")}
           className={`${pillClass} px-3 h-7 text-xs font-medium transition-colors ${
             selected === "all"
-              ? "bg-[#111111] text-white"
-              : "text-[#1A1A1A] hover:bg-[#F7D9D2]/50"
+              ? "bg-[#111111] text-white dark:bg-[#FAFAFA] dark:text-[#111111]"
+              : "text-[#1A1A1A] dark:text-[#FAFAFA] hover:bg-[#F7D9D2]/50 dark:hover:bg-[#2E1912]/50"
           }`}>
           All
         </button>
@@ -84,27 +112,27 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
             onClick={() => setSelected(status)}
             className={`${pillClass} px-3 h-7 text-xs font-medium capitalize transition-colors ${
               selected === status
-                ? "bg-[#111111] text-white"
-                : "text-[#1A1A1A] hover:bg-[#F7D9D2]/50"
+                ? "bg-[#111111] text-white dark:bg-[#FAFAFA] dark:text-[#111111]"
+                : "text-[#1A1A1A] dark:text-[#FAFAFA] hover:bg-[#F7D9D2]/50 dark:hover:bg-[#2E1912]/50"
             }`}>
             {status}
           </button>
         ))}
       </div>
 
-      <div className='bg-white rounded-2xl p-2 sm:p-3'>
+      <div className='bg-background rounded-2xl p-2 sm:p-3'>
         <ChartContainer
           config={chartConfig}
           className='aspect-auto h-[190px] sm:h-[220px] w-full'>
           <AreaChart data={data}>
-            <CartesianGrid vertical={false} stroke='#EFEDEB' />
+            <CartesianGrid vertical={false} stroke={theme.tileBg} />
             <XAxis
               dataKey='_id'
               tickLine={false}
               axisLine={false}
               tickMargin={8}
               minTickGap={32}
-              tick={{ fill: DASHBOARD_THEME.label, fontSize: 12 }}
+              tick={{ fill: theme.label, fontSize: 12 }}
               tickFormatter={(value) => {
                 const date = new Date(value);
                 return date.toLocaleDateString("en-US", {
@@ -117,7 +145,7 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
               width={32}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: DASHBOARD_THEME.label, fontSize: 11 }}
+              tick={{ fill: theme.label, fontSize: 11 }}
               allowDecimals={false}
             />
             <ChartTooltip
@@ -139,9 +167,9 @@ const InteractiveSingleCardComponent: React.FC<Props> = ({
                 key={status}
                 dataKey={status}
                 type='monotone'
-                fill={STATUS_COLORS[status]}
+                fill={statusColors[status]}
                 fillOpacity={0.15}
-                stroke={STATUS_COLORS[status]}
+                stroke={statusColors[status]}
                 strokeWidth={2}
                 dot={false}
               />

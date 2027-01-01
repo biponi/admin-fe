@@ -74,13 +74,13 @@ const SectionHeading: React.FC<{
   subtitle?: string;
   aiButton?: React.ReactNode;
 }> = ({ icon, title, subtitle, aiButton }) => (
-  <div className='flex items-center justify-between mb-4 pb-3 border-b border-slate-100'>
+  <div className='flex items-center justify-between mb-4 pb-3 border-b border-border'>
     <div>
-      <h3 className='text-[11px] font-semibold uppercase tracking-wider text-slate-500'>
+      <h3 className='text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'>
         {title}
       </h3>
       {subtitle && (
-        <p className='text-[11px] text-slate-400 mt-0.5'>{subtitle}</p>
+        <p className='text-[11px] text-muted-foreground mt-0.5'>{subtitle}</p>
       )}
     </div>
     {aiButton}
@@ -372,7 +372,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
   const metaDescLength = formData.metaDescription.length;
 
   return (
-    <div className='min-h-screen bg-white'>
+    <div className='min-h-screen bg-background'>
       <div className='max-w-full mx-auto px-4 md:px-6 lg:px-8 py-6'>
         {/* Page Header */}
         <div className='flex items-center justify-between gap-3 mb-6'>
@@ -381,7 +381,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               variant='outline'
               size='sm'
               onClick={() => navigate("/category")}
-              className='border-slate-300 text-slate-600 hover:bg-slate-50 rounded-md hidden md:inline-flex'>
+              className='border-border text-muted-foreground hover:bg-muted rounded-md hidden md:inline-flex'>
               <ArrowLeft className='h-4 w-4 mr-2' />
               Back
             </Button>
@@ -397,7 +397,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                 <h1 className='text-lg font-semibold text-[#141413] leading-tight'>
                   {mode === "create" ? "Create Category" : "Edit Category"}
                 </h1>
-                <p className='text-[12px] text-slate-500 mt-0.5'>
+                <p className='text-[12px] text-muted-foreground mt-0.5'>
                   {mode === "create"
                     ? "Add a new category to your store"
                     : `Updating "${existingCategory?.name || ""}"`}
@@ -412,11 +412,11 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
         </div>
 
         {/* Preview Strip */}
-        <div className='flex items-center gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm mb-6'>
+        <div className='flex items-center gap-3 bg-background rounded-xl border border-border px-4 py-3 shadow-sm mb-6'>
           <img
             alt='Category preview'
             src={previewImageSrc}
-            className='h-10 w-10 shrink-0 rounded-lg object-cover border border-slate-200'
+            className='h-10 w-10 shrink-0 rounded-lg object-cover border border-border'
           />
           <div className='min-w-0 flex-1'>
             <div className='flex items-center gap-1.5'>
@@ -424,7 +424,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                 {formData.name || "New category"}
               </span>
             </div>
-            <div className='truncate text-[11px] text-slate-400 mt-0.5 font-mono'>
+            <div className='truncate text-[11px] text-muted-foreground mt-0.5 font-mono'>
               {formData.parentId ? (
                 getCategoryBreadcrumb(formData.parentId)
               ) : (
@@ -437,7 +437,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
           </div>
           <div className='flex items-center gap-2 shrink-0'>
             <span
-              className={`text-xs font-medium ${formData.active ? "text-emerald-600" : "text-slate-400"}`}>
+              className={`text-xs font-medium ${formData.active ? "text-emerald-600" : "text-muted-foreground"}`}>
               {formData.active ? "Active" : "Inactive"}
             </span>
             <Switch
@@ -453,7 +453,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
         {/* Form Grid */}
         <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6'>
           {/* Section 1: Basic Information (Left Column) */}
-          <div className='rounded-lg border border-slate-200 bg-white p-4'>
+          <div className='rounded-lg border border-border bg-background p-4'>
             <SectionHeading
               icon={<Tag className='h-3.5 w-3.5' />}
               title='Basic information'
@@ -462,7 +462,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='name'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Category name <span className='text-rose-500'>*</span>
                 </Label>
                 <Input
@@ -472,20 +472,20 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   onChange={handleChange}
                   placeholder='e.g. Electronics'
                   value={formData.name}
-                  className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                  className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                 />
               </div>
 
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='parentId'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Parent category
                 </Label>
                 <Select
                   value={formData.parentId || "root"}
                   onValueChange={handleParentChange}>
-                  <SelectTrigger className='h-9 border-slate-200 focus:ring-[#141413] rounded-md text-[13px]'>
+                  <SelectTrigger className='h-9 border-border focus:ring-[#141413] rounded-md text-[13px]'>
                     <SelectValue placeholder='Select parent category' />
                   </SelectTrigger>
                   <SelectContent>
@@ -502,7 +502,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   </SelectContent>
                 </Select>
                 {formData.parentId && (
-                  <div className='flex items-center gap-1 text-[11px] text-slate-400 mt-1 font-mono'>
+                  <div className='flex items-center gap-1 text-[11px] text-muted-foreground mt-1 font-mono'>
                     <ChevronRight className='h-3 w-3 shrink-0' />
                     <span className='truncate'>
                       {getCategoryBreadcrumb(formData.parentId)}
@@ -514,7 +514,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='shortDescription'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Short description
                 </Label>
                 <Input
@@ -524,9 +524,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   placeholder='Brief one-liner for this category'
                   onChange={handleChange}
                   value={formData.shortDescription}
-                  className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                  className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                 />
-                <p className='text-[11px] text-slate-400'>
+                <p className='text-[11px] text-muted-foreground'>
                   A short summary used in listings and cards
                 </p>
               </div>
@@ -534,7 +534,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
           </div>
 
           {/* Section 3: Pricing & Discounts (Left Column) */}
-          <div className='rounded-lg border border-slate-200 bg-white p-4'>
+          <div className='rounded-lg border border-border bg-background p-4'>
             <SectionHeading
               icon={<Percent className='h-3.5 w-3.5' />}
               title='Pricing & discounts'
@@ -543,7 +543,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='discountType'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Discount type
                 </Label>
                 <Select
@@ -551,7 +551,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   onValueChange={(value: "%" | "fixed" | "flat") =>
                     setFormData((prev) => ({ ...prev, discountType: value }))
                   }>
-                  <SelectTrigger className='h-9 border-slate-200 focus:ring-[#141413] rounded-md text-[13px]'>
+                  <SelectTrigger className='h-9 border-border focus:ring-[#141413] rounded-md text-[13px]'>
                     <SelectValue placeholder='Select discount type' />
                   </SelectTrigger>
                   <SelectContent>
@@ -564,12 +564,12 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='discount'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Discount {isFixedDiscount ? "(\u09F3)" : "(%)"}
                 </Label>
                 <div className='relative'>
                   {isFixedDiscount && (
-                    <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-slate-400 font-mono'>
+                    <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-muted-foreground font-mono'>
                       \u09F3
                     </span>
                   )}
@@ -583,12 +583,12 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                     step='0.01'
                     onChange={handleChange}
                     value={formData.discount || ""}
-                    className={`h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px] font-mono ${
+                    className={`h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px] font-mono ${
                       isFixedDiscount ? "pl-7" : ""
                     } ${!isFixedDiscount ? "pr-7" : ""}`}
                   />
                   {!isFixedDiscount && (
-                    <span className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-slate-400 font-mono'>
+                    <span className='pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-muted-foreground font-mono'>
                       %
                     </span>
                   )}
@@ -598,7 +598,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
           </div>
 
           {/* Section 2: Description & Content (Right Column) */}
-          <div className='rounded-lg border border-slate-200 bg-white p-4'>
+          <div className='rounded-lg border border-border bg-background p-4'>
             <SectionHeading
               icon={<Search className='h-3.5 w-3.5' />}
               title='Description & content'
@@ -607,7 +607,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='description'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Description
                 </Label>
                 <TiptapEditor
@@ -616,12 +616,12 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                     setFormData((prev) => ({ ...prev, description: content }))
                   }
                   placeholder='What belongs in this category? Describe the products, use cases, or themes.'
-                  className='border-slate-200 rounded-md min-h-[150px]'
+                  className='border-border rounded-md min-h-[150px]'
                 />
               </div>
 
               <div className='grid w-full gap-1.5'>
-                <Label className='text-[13px] font-medium text-slate-600'>
+                <Label className='text-[13px] font-medium text-muted-foreground'>
                   Tags
                 </Label>
                 <div className='flex items-center gap-2'>
@@ -631,7 +631,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={handleTagKeyDown}
-                    className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                    className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                   />
                   <Button
                     type='button'
@@ -639,7 +639,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                     size='sm'
                     onClick={handleAddTag}
                     disabled={!tagInput.trim()}
-                    className='h-9 px-3 border-slate-300 text-slate-600 hover:bg-slate-50 rounded-md text-[13px]'>
+                    className='h-9 px-3 border-border text-muted-foreground hover:bg-muted rounded-md text-[13px]'>
                     Add
                   </Button>
                 </div>
@@ -649,7 +649,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                       <Badge
                         key={tag}
                         variant='secondary'
-                        className='gap-1 px-2 py-0.5 text-[11px] bg-slate-100 text-slate-600 hover:bg-slate-200 rounded-md font-mono'>
+                        className='gap-1 px-2 py-0.5 text-[11px] bg-muted/60 text-muted-foreground hover:bg-muted rounded-md font-mono'>
                         {tag}
                         <button
                           type='button'
@@ -666,7 +666,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
           </div>
 
           {/* Section 4: SEO Settings (Right Column) */}
-          <div className='rounded-lg border border-slate-200 bg-white p-4'>
+          <div className='rounded-lg border border-border bg-background p-4'>
             <SectionHeading
               icon={<Search className='h-3.5 w-3.5' />}
               title='SEO settings'
@@ -677,7 +677,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                 <div className='flex items-center justify-between'>
                   <Label
                     htmlFor='seoTitle'
-                    className='text-[13px] font-medium text-slate-600'>
+                    className='text-[13px] font-medium text-muted-foreground'>
                     SEO title
                   </Label>
                   <span
@@ -686,7 +686,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                         ? "text-rose-500"
                         : seoTitleLength > 70
                           ? "text-amber-500"
-                          : "text-slate-400"
+                          : "text-muted-foreground"
                     }`}>
                     {seoTitleLength}/100
                   </span>
@@ -699,9 +699,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   onChange={handleChange}
                   value={formData.seoTitle}
                   maxLength={100}
-                  className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                  className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                 />
-                <p className='text-[11px] text-slate-400'>
+                <p className='text-[11px] text-muted-foreground'>
                   Appears in search engine results. Recommended: 50-60
                   characters.
                 </p>
@@ -711,7 +711,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                 <div className='flex items-center justify-between'>
                   <Label
                     htmlFor='metaDescription'
-                    className='text-[13px] font-medium text-slate-600'>
+                    className='text-[13px] font-medium text-muted-foreground'>
                     Meta description
                   </Label>
                   <span
@@ -720,7 +720,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                         ? "text-rose-500"
                         : metaDescLength > 160
                           ? "text-amber-500"
-                          : "text-slate-400"
+                          : "text-muted-foreground"
                     }`}>
                     {metaDescLength}/200
                   </span>
@@ -733,9 +733,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   onChange={handleChange}
                   rows={3}
                   maxLength={200}
-                  className='min-h-[80px] border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px] resize-y'
+                  className='min-h-[80px] border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px] resize-y'
                 />
-                <p className='text-[11px] text-slate-400'>
+                <p className='text-[11px] text-muted-foreground'>
                   Appears below the title in search results. Recommended:
                   120-160 characters.
                 </p>
@@ -744,7 +744,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='focusKeyphrase'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Focus keyphrase
                 </Label>
                 <Input
@@ -754,9 +754,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   placeholder='e.g. electronics gadgets'
                   onChange={handleChange}
                   value={formData.focusKeyphrase}
-                  className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                  className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                 />
-                <p className='text-[11px] text-slate-400'>
+                <p className='text-[11px] text-muted-foreground'>
                   The main keyword phrase this category should rank for.
                 </p>
               </div>
@@ -764,7 +764,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
               <div className='grid w-full gap-1.5'>
                 <Label
                   htmlFor='google_category_type'
-                  className='text-[13px] font-medium text-slate-600'>
+                  className='text-[13px] font-medium text-muted-foreground'>
                   Google category type
                 </Label>
                 <Input
@@ -774,9 +774,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   placeholder='e.g. Electronics > Computers > Laptops'
                   onChange={handleChange}
                   value={formData.google_category_type}
-                  className='h-9 border-slate-200 focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
+                  className='h-9 border-border focus-visible:ring-[#141413] focus-visible:border-[#141413] rounded-md text-[13px]'
                 />
-                <p className='text-[11px] text-slate-400'>
+                <p className='text-[11px] text-muted-foreground'>
                   Optional — used for Google Shopping integration
                 </p>
               </div>
@@ -785,7 +785,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
         </div>
 
         {/* Section 5: Media (Full Width) */}
-        <div className='rounded-lg border border-slate-200 bg-white p-4 mb-6'>
+        <div className='rounded-lg border border-border bg-background p-4 mb-6'>
           <SectionHeading
             icon={<Settings2 className='h-3.5 w-3.5' />}
             title='Settings & media'
@@ -794,7 +794,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
             <div className='grid w-full md:w-auto gap-1.5 flex-1'>
               <Label
                 htmlFor='picture'
-                className='flex items-center gap-2 text-[13px] font-medium text-slate-600'>
+                className='flex items-center gap-2 text-[13px] font-medium text-muted-foreground'>
                 <ImageIcon className='h-3.5 w-3.5' />
                 Category image
               </Label>
@@ -803,7 +803,7 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                   <img
                     alt='Category preview'
                     src={previewImageSrc}
-                    className='h-24 w-24 shrink-0 rounded-lg object-cover border border-slate-200'
+                    className='h-24 w-24 shrink-0 rounded-lg object-cover border border-border'
                   />
                   {image && (
                     <button
@@ -823,9 +823,9 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
                       const file = e.target.files?.[0];
                       if (file) setImage(file);
                     }}
-                    className='h-9 border-slate-200 text-[13px] rounded-md file:mr-3 file:h-full file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:text-[11px] file:font-medium file:text-slate-700 hover:file:bg-slate-200'
+                    className='h-9 border-border text-[13px] rounded-md file:mr-3 file:h-full file:rounded-md file:border-0 file:bg-muted/60 file:px-3 file:text-[11px] file:font-medium file:text-foreground hover:file:bg-muted'
                   />
-                  <p className='text-[11px] text-slate-400'>
+                  <p className='text-[11px] text-muted-foreground'>
                     Recommended: 512×512px. Max 2MB.
                   </p>
                 </div>
@@ -855,13 +855,13 @@ const CategoryForm: React.FC<CategoryFormProps> = ({
         />
 
         {/* Action Bar */}
-        <div className='sticky bottom-0 mobile:bottom-[calc(4rem+env(safe-area-inset-bottom))] bg-white border-t border-slate-200 py-4 sm:-mx-6 lg:-mx-8 px-4 md:px-6 lg:px-8'>
+        <div className='sticky bottom-0 mobile:bottom-[calc(4rem+env(safe-area-inset-bottom))] bg-background border-t border-border py-4 sm:-mx-6 lg:-mx-8 px-4 md:px-6 lg:px-8'>
           <div className='flex items-center justify-end gap-3'>
             <Button
               type='button'
               variant='outline'
               onClick={() => navigate("/category")}
-              className='border-slate-300 text-slate-600 hover:bg-slate-50 rounded-md w-full md:w-auto'>
+              className='border-border text-muted-foreground hover:bg-muted rounded-md w-full md:w-auto'>
               Cancel
             </Button>
             <Button

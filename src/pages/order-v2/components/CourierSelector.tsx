@@ -100,7 +100,7 @@ export const CourierSelector: React.FC<CourierSelectorProps> = ({
                 />
                 <Label
                   htmlFor={option.value}
-                  className={`flex items-center gap-4 rounded-lg border-2 border-gray-200 p-4 cursor-pointer hover:bg-gray-50 peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all`}>
+                  className={`flex items-center gap-4 rounded-lg border-2 border-border p-4 cursor-pointer hover:bg-muted peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 transition-all`}>
                   <div
                     className={`${!!option?.image ? "" : "p-3"} rounded-full ${option.bgColor}`}>
                     {!!option?.image ? (
@@ -114,10 +114,10 @@ export const CourierSelector: React.FC<CourierSelectorProps> = ({
                     )}
                   </div>
                   <div className='flex-1'>
-                    <div className='font-semibold text-gray-900'>
+                    <div className='font-semibold text-foreground'>
                       {option.label}
                     </div>
-                    <div className='text-sm text-gray-600'>
+                    <div className='text-sm text-muted-foreground'>
                       {option.description}
                     </div>
                   </div>
